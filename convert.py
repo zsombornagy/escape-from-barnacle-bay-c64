@@ -31,22 +31,28 @@ def picture(im,room,boot=False,change=None):
     layer=characters(web,room,boot)
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
-    if style!='classic' and room=='beach':
+    if room=='beach':
         from beach import paint
-        art=paint(im,style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
-        cost=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
+        art=paint(im,'twilight' if style=='classic' else style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
+        indexed=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
+        y,x=divmod(np.arange(600),40)
+        crab=(y>=10)&(y<=12)&(x>=16)&(x<=19)
+        if style=='classic':
+            # All beach variants need the same bitmap under the XOR masks.
+            cost[crab]=indexed[crab]
+        else:
+            cost=indexed
     # For indexed art, a compromise color can waste a slot and turn the sky
     # behind a face pink. Restrict candidates to inks present in that cell.
     candidates = None
-    if room=='jungle' or (room=='beach' and style!='classic'):
+    if room in ('jungle','beach'):
         wanted=cost.argmin(axis=2)
         candidates=np.zeros((600,16),bool)
         candidates[np.arange(600)[:,None],wanted]=True
         candidates[:,0]=True
         if room=='beach':
             # Leave the rest of the approved beach conversion unchanged.
-            y,x=divmod(np.arange(600),40)
-            candidates[(y<10)|(y>12)|(x<16)|(x>19)]=True
+            candidates[~crab]=True
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
     inks = []
