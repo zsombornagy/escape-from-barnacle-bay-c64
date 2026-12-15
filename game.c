@@ -174,7 +174,7 @@ static void draw(void){
             say("i dozed off in our dinghy. the rope came loose. my crew sailed off with my secret chowder recipe! i've got my apron and my wits. mostly the apron.");
             put(10,6,13,"joystick 2   *   fire to play");
         } else {
-            put(3,5,3,"you escaped!  the end... or is it?");
+            put(3,3,3,"you escaped!  the end... or is it?");
             say("compass aglow, i row into the fog after the gilded gull and my chowder recipe. barnaby's feet are warm. the crab is very happy with its coconut.");
             put(10,9,13,"fire to play again");
         }
@@ -202,14 +202,14 @@ static void draw(void){
     put(0,16,3,"<");
     put(0,18,1,spots[target].name);
     put(0,38,3,">");
-    put(2,1,3,"+/-");
+    put(2,1,3,"^"); put(2,3,3,"v");
     if(a>=STICK) put(2,5,13,spots[target].verb==TALK?"give":"use");
     put(2,a>=STICK?10:5,13,verbs[a]);
     put(2,31,7,"[fire]");
     say(line);
-    put(8,1,3,"bag");
+    put(9,1,3,"bag");
     x=6;
-    a=8;
+    a=9;
     for(i=STICK;i<COUNT;i++) if(bag[i]){
         if(x+strlen(verbs[i])>39){ x=6; ++a; }
         put(a,x,15,verbs[i]);
