@@ -3,3 +3,6 @@
 *.o
 *.map
 *.lbl
+boot.bin
+ocean.bin
+engine.prg
