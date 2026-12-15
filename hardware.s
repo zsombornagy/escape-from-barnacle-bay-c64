@@ -1,11 +1,24 @@
-.export _setup, _rooms, _changes, _frame, _song
+.export _setup, _loadRoom, _changes, _frame, _song
 .segment "RODATA"
-_rooms: .incbin "data/rooms.bin"
+_hero: .incbin "data/hero.bin"
+_icons: .incbin "data/icons.bin"
+.export _hero, _icons
 _changes: .incbin "data/changes.bin"
 score:  .incbin "data/music.bin"
 freq:   .incbin "data/freq.bin"
-arrow:
-.byte $ff,$80,$00,$ff,$80,$00,$7f,$00,$00,$3e,$00,$00,$1c,$00,$00,$08,$00,$00
+cursor:
+    .repeat 2, shadow
+        .repeat 21, row
+            .if (row>=2 && row<=6) || (row>=10 && row<=14)
+                .byte $00,$80,$00
+            .elseif row=8
+                .byte $7e,$3f,$00
+            .else
+                .byte 0,0,0
+            .endif
+        .endrepeat
+        .byte 0
+    .endrepeat
 waves: .byte $10,$40,$10
 
 .bss
@@ -23,6 +36,29 @@ note: .res 1
 ntsc: .res 1
 
 .code
+ ; Fetch one scene into the staging area below the software stack.
+_loadRoom:
+    sei
+    clc
+    adc #4
+    sta $de00
+    lda #$37
+    sta $01
+    ldx #0
+fetch:
+    .repeat 24,i
+    lda $8000+256*i,x
+    sta $6000+256*i,x
+    .endrepeat
+    inx
+    beq :+
+    jmp fetch
+:
+    lda #$35
+    sta $01
+    cli
+    rts
+
 _setup:
     sei
     lda #$7f
@@ -56,18 +92,34 @@ copy:
     lda $dd00
     and #$fc
     sta $dd00
-    ldx #63
+    ldx #127
 sprite:
-    lda #0
-    cpx #18
-    bcs blank
-    lda arrow,x
-blank:
-    sta $c400,x
+    lda cursor,x
+    sta $c600,x
     dex
     bpl sprite
-    lda #16
+    lda #24
     sta $c3f8
+    lda #25
+    sta $c3f9
+    lda #0
+    sta $d028
+    sta $d017
+    sta $d01d
+    sta $d01b
+    lda #1
+    sta $d029
+    sta $d02a
+    lda #6
+    sta $d02b
+    lda #9
+    sta $d02c
+    lda #0
+    sta $d025
+    lda #10
+    sta $d026
+    lda #%00110000
+    sta $d01c
     lda #7
     sta $d027
     lda #$08
@@ -103,7 +155,7 @@ blank:
 ignore:
     rti
 
-; Raster 163 fetches the first text row. Switch before the bad line.
+; Raster 171 fetches the first text row. Switch before the bad line.
 irq:
     pha
     lda #1
@@ -112,7 +164,7 @@ irq:
     and #$20
     beq top
     ; Let the last bitmap row finish before selecting the font.
-    lda #162
+    lda #170
 waitline:
     cmp $d012
     bne waitline
@@ -136,22 +188,13 @@ top:
     sta $d016
     lda #$3b
     sta $d011
-    lda #160
+    lda #167
     sta $d012
     txa
     pha
     tya
     pha
     inc _frame
-    lda _frame
-    and #16
-    beq :+
-    lda #7
-    bne setcolor
-:
-    lda #1
-setcolor:
-    sta $d027
     ; The score uses 50 ticks/sec. Skip one frame in six on NTSC.
     lda $02a6
     bne play
