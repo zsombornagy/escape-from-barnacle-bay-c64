@@ -65,3 +65,5 @@ x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.
 ```
 
 Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. It contains spoilers.
+
+For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.

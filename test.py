@@ -166,6 +166,27 @@ def double_fire(name,expect):
 
 shot('starting')
 
+if os.getenv('CHECK_SPLIT'):
+    # Exercise pointer sprite DMA on both sides of the bitmap/text split.
+    from PIL import Image
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        reference=None
+        for ty in (56,119,123,128,134,115):
+            cursor(40,ty)
+            for i in range(65):
+                step()
+                path=Path(tmp)/'split.png'
+                cmd(f'screenshot "{path}" 2')
+                with Image.open(path) as capture:
+                    edge={272:154,247:142}[capture.height]
+                    # Exclude the cursor on the left and the changing verb text.
+                    strip=capture.convert('RGB').crop((176,edge-2,352,edge+2)).tobytes()
+                if reference is None: reference=strip
+                assert strip==reference,('Unstable raster split',ty,i)
+        cursor(80,56)
+
+
 action('walk','JUNGLE',expect='MOURNING')
 view=action('talk','BARNABY',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
