@@ -14,14 +14,13 @@ inks = {
         9:'5b2b17 723a1d 805e3a',8:'8b4c25 a6632f c27f3e 98553e',
         11:'695445 513c31',12:'86705f 80777f',2:'791912 9d261a',
         6:'322483 3c339e',7:'eabc72 dcc187 d89d53',1:'f0dbaa ffef91'},
-    'jungle': {
-        0:'081d1d 0c2b20 05131a 121527 0d1147 39211d 051525 08233a 090d35 151141',
-        5:'1c532d 2b6e37',13:'458e41',6:'13155a 1b1b70 242588 0c3753',
-        9:'4d2b1f 663a24 544231',8:'765e40 804c2b 9a7e55 9c6335',
-        7:'bba16f f7e26d',3:'125471',1:'f7faff',2:'902721 691a1b'}
+
 }
 
 def relight(im,room,rgb):
+    if room=='jungle':
+        from jungle import clearing
+        return rgb[np.asarray(clearing())]
     if room=='shop':
         art=Image.new('L',(160,120))
         shop(ImageDraw.Draw(art))
@@ -62,22 +61,6 @@ def relight(im,room,rgb):
         d.line((102,66,158,66),8)
         for x in range(104,158,10):
             d.line((x,70,x,83),8)
-    elif room=='jungle':
-        for y in range(120):
-            for x in range(160):
-                color=image.getpixel((x,y))
-                if color==(18,61,38): d.point((x,y),5)
-                elif color==(19,21,90) and y<43 and (y<39 or (x+y)%2): d.point((x,y),0)
-                elif color==(12,55,83): d.point((x,y),11)
-        for x,y in [(19,37),(31,39),(48,42),(57,33),(74,48),(94,34),(101,41)]:
-            d.point((x,y),15)
-        door(119,64,13,26,0,9)
-        d.line((104,62,151,62),9)
-        for x,y in [(15,26),(35,30),(54,22),(93,26)]:
-            for j in range(15):
-                d.point((x-j//9,y+j),5 if j%4 else 0)
-        for x in (35,39,41,44,47):
-            d.line((x,64,x,66),0)
     return rgb[np.asarray(art)]
 
 def shop(d):
