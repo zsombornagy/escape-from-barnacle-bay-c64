@@ -2,11 +2,13 @@
 
 Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his secret chowder recipe. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
-![Joystick gameplay captured in VICE](docs/walk.gif)
+![Earlier walking animation preview captured in VICE](docs/walk.gif)
 
 ## Play the cartridge edition
 
 Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
+
+For a different beach, launch [Twilight](twilight.crt) or [Afterglow](afterglow.crt) the same way. Each contains the full game. [Compare all three beaches with the web original](docs/beaches.png).
 
 Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
 
@@ -14,7 +16,7 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 - **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or push the rowboat. In your pockets, double-tap the bottle to open it or the boot to search it.
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
-- Click a line of dialogue to answer. In a Boast Battle, the replies you have learned appear alongside the bad ones.
+- Speech advances automatically. Press fire to skip ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
 
 The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and fire confirms. Its source is at commit `63d673d`.
 
@@ -26,15 +28,29 @@ Dialogue uses short SID chirps with a different pitch range for each speaker. Fi
 
 ## How the cartridge works
 
-This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) keeps its five locations, puzzle chain and three-round Boast Battle. Dialogue is condensed. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
+This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) keeps its five locations, puzzle chain and three-round Boast Battle. At build time, `story.js` runs the web game’s JavaScript handlers and compiles their branches into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
-The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress.
+![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/dialogue.png)
+
+The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and pushing the boat. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
+
+The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–13 hold the story. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
 ## Build and test
 
-Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics and music in `data/` are included. To refresh them from the web source at `_inbox/escape-from-barnacle-bay/`, install Pillow and NumPy, then run `make assets` followed by `make`.
+Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To refresh them from the web source at `_inbox/escape-from-barnacle-bay/`, install Pillow, NumPy and Node.js 20, then run `make assets` followed by `make`. Run `make beaches` to regenerate the two alternate cartridges from the same source.
+
+### Check for dead ends
+
+Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` for the alternatives. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
+
+Each edition passed with 4,863,564 actions and replies across 53,640 reachable decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
+
+### Play through in VICE
+
+The main cartridge passed on PAL and NTSC in VICE. Both alternate beaches passed on PAL. Physical hardware remains untested.
 
 For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs configured.
 
