@@ -341,8 +341,8 @@ static void panel(void){
     sentence();
 }
 static char speech[256];
-static char *names[]={"fennimore","barnaby","hardtack","pruitt","quibble","molly","polly","gull"};
-static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
+static char *names[]={"fennimore","barnaby","hardtack","pruitt","quibble","molly","polly","gull","narrator"};
+static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL,END};
 static u8 who,seen[SEEN],randomByte=1;
 static unsigned pc,options[8],labelsAt[8];
 extern u8 __fastcall__ storyByte(unsigned address);
@@ -399,7 +399,7 @@ static void draw(void){
         put(0,8,7,"escape from barnacle bay");
         if(mode==TITLE){
             put(2,2,3,"fennimore pike, cook, gilded gull");
-            wrap("i dozed off in our dinghy. the rope came loose. my crew sailed off with my secret chowder recipe! i've got my apron and my wits. mostly the apron.",4,1,1);
+            wrap("a ship's cook, a deserted beach and a boat that leaks. fennimore has his apron and his wits. mostly the apron.",4,1,1);
             put(9,6,13,"joystick 2   *   fire to play");
         } else {
             put(2,3,3,"you escaped!  the end... or is it?");

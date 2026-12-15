@@ -33,7 +33,8 @@ def decode(pc):
     op=story[pc];p=pc+1
     if op in (0,11):return op,()
     if op==1:
-        assert story[p]<8 and lines(word(p+1),1)<=7
+        # Speaker 8 is the cartridge narrator and has no conversation menu.
+        assert story[p]<=8 and lines(word(p+1),1)<=7
         return op,(p+3,)
     if op==2:return op,(1<<story[p],word(p+1),word(p+3))
     if op==3:return op,(1<<story[p],story[p+1],p+2)

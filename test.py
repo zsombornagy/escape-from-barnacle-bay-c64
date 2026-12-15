@@ -75,11 +75,11 @@ def drain(expect=''):
 # Wait beyond the former timeout, then hold fire through the next line.
 first=screen()
 for _ in range(160): step()
-assert screen()==first and "MY HEAD" in str(first)
+assert screen()==first and "NARRATOR" in first[0] and "FENNIMORE PIKE" in str(first)
 step(16)
 second=screen()
 for _ in range(320): step(16)
-assert screen()==second and "GILDED GULL" in str(second)
+assert screen()==second and "NARRATOR" in second[0] and "TOW ROPE" in str(second)
 step()
 initial=drain('CHOWDER')
 assert not any(initial[1:5]),initial

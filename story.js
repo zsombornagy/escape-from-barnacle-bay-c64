@@ -49,7 +49,7 @@ const flags=new Proxy({},{
     set:(_,k,v)=>{if(k!=='boatT')set(flag(k),v);return true}
 });
 function say(who,t){
-    const id=people.indexOf(who);assert(id>=0,who);
+    const id=who==='narrator'?people.length:people.indexOf(who);assert(id>=0,who);
     if(typeof t==='string')stream.push(SAY,id,...word(text(t)));
     else stream.push(t.op,id,t.key,t.list.length,...t.list.flatMap(s=>word(text(s))));
 }
@@ -135,7 +135,13 @@ async function main(){
         for(const v of ['give','use'])for(const it of items)await entry(i++,()=>web.performOnItem(v,id,it));
     }
     assert.equal(i,intro);
-    await entry(intro,web.GAME.intro);
+    // The cartridge opens with a narrator. Keep the web cast and menu IDs intact.
+    await entry(intro,()=>{
+        say('narrator','Fennimore Pike woke up in a dinghy with a splitting headache.');
+        say('narrator','While he slept, the tow rope had come loose. The Gilded Gull was nowhere in sight.');
+        say('narrator','His crew had sailed off with his secret chowder recipe.');
+        say('narrator','To catch them, he first had to get off the island.');
+    });
     for(const id of Object.keys(menus)){
         current=Number(id);
         await entry(menuBase+current,()=>menus[id]().filter(Boolean));
