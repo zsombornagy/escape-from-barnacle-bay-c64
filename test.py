@@ -46,6 +46,7 @@ cmd(f'break {pc:04x}')
 step()
 step()
 assert "ESCAPE" in screen()[0]
+step()
 step(16)
 step()
 x,y=80,56
@@ -170,7 +171,23 @@ action('pick','ROD')
 action('use','HARBOUR','ROD',expect='BOOT')
 double_fire('PRUITT','FORM')
 shot('dock2')
-action('walk','RUSTY')
+# Walk through the tavern door, then sample the SID before the welcome ends.
+click(*locations['RUSTY'],'RUSTY')
+for _ in range(120):
+    if 'WHO DARES' in ' '.join(screen()): break
+    step()
+else: raise AssertionError(screen())
+
+def voice3():
+    data=cmd('io d400')
+    return bytes.fromhex(' '.join(data.split('>C:d410')[1].split()[:5]))
+
+step()
+registers=voice3()
+assert registers[2] in (0x40,0x41) and registers[3:5]==bytes([2,83]),registers
+step(16)
+step()
+assert voice3()[3:5]==bytes([0x29,0x97])
 action('talk','HARDTACK')
 answer('WHAT')
 action('talk','HARDTACK')
