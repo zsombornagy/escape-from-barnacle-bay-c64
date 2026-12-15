@@ -27,3 +27,13 @@ The characters blink at different points in the frame counter. Polly flicks a wi
 ![The few cells replaced to move the coconut from the palm to the ground](images/patch.png)
 
 The pink boxes mark the cells replaced when the coconut falls. Each replacement holds a two-byte cell number, eight bitmap bytes and two color bytes. The game remembers story flags. When Fennimore returns, it loads the original beach and reapplies the changes those flags require.
+
+### Walking behind the palm
+
+![Fennimore passing behind the palm trunk and the sign on his way to the docks](images/crossing.gif)
+
+The original web game draws objects in order of depth. On the beach, what matters is where Fennimore's feet touch the sand. Near the water he can pass behind the palm. Closer to the viewer, his whole body should cover the trunk.
+
+The C64 room already contains the tree and sign. To reveal those pixels, the game makes parts of Fennimore transparent. The build tool `depth.py` traces the trunk's curve and the shape of the arrow and post. For each row of the cook's 24-pixel-wide sprite it produces three bytes. A one keeps a bit of the sprite. A zero clears it.
+
+The same mask works on both layers because it clears pairs of bits together. That hides one wide multicolor pixel and the two corresponding white detail pixels. The assembly routine writes the clipped pose into four spare shape slots in RAM at `$C680–$C77F`. The same four hardware sprites display it. As soon as Fennimore steps clear, the pointers can use the original walk cycle again.

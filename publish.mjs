@@ -13,7 +13,7 @@ const links = [];
 const layers = {room:'Scenery',body:'Body',detail:'White detail',pointer:'Cursor',panel:'Text panel'};
 
 function image(file) {
-  if (!/^images\/[\w-]+\.png$/.test(file) && file!=='../walk.gif') throw Error(file);
+  if (!/^images\/[\w-]+\.(png|gif)$/.test(file) && file!=='../walk.gif') throw Error(file);
   const bytes=fs.readFileSync(guide+file);
   const name=file.split('/').pop();
   fs.writeFileSync('_site/images/'+name,bytes);

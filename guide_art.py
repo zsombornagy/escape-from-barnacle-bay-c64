@@ -126,3 +126,21 @@ strip=Image.new('RGB',(140,10),'#0c0d20')
 for n in range(14):
     strip.paste('#ffcb6b',(1+n*10,1,9+n*10,9),icons.crop((0,n*8,8,n*8+8)))
 enlarge(strip,7).save(out/'icons.png')
+
+# Compare every visible foreground pixel with the stationary scene during the walk.
+from depth import foreground
+frames=[]
+for i in range(40,83):
+    shot=capture(f'depth{i:03}')
+    for y in range(54,107):
+        for x in range(234,320):
+            if foreground(x//2,y):
+                assert shot.getpixel((x,y))==scene.getpixel((x,y)),(i,x,y)
+    frames.append(enlarge(shot.crop((200,54,320,109)),6))
+frames[0].save(out/'crossing.gif',save_all=True,append_images=frames[1:],loop=0,duration=70)
+
+walk=[]
+for pattern in ('walk*.png','pub*.png'):
+    for path in sorted(shots.glob(pattern)):
+        walk.append(enlarge(capture(path.stem),2))
+walk[0].save('docs/walk.gif',save_all=True,append_images=walk[1:],loop=0,duration=40)
