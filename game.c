@@ -234,6 +234,33 @@ static char *act(u8 a){
               target==SHORE||target==BACK?BEACH:DOCK);
         return line;
     }
+    if(a==LOOK){
+        switch(target){
+        case CAPTAIN:return "a big hat. an even bigger opinion of himself.";
+        case MOLLY:return "she runs the rusty anchor. even the captain calls her ma'am.";
+        case BIRD:return "a scruffy parrot. he keeps looking at my pockets.";
+        case CLERK:return "a man who looks like he was born holding a rubber stamp.";
+        case MERCHANT:return "a biscuit jar and a compass. i hope that's the price of the shop.";
+        case HERMIT:return happy?"two boots and a grin.":"one bare foot. no wonder he's grumpy.";
+        case FOREST:return "a muddy path into the jungle.";
+        case BAR:return "the rusty anchor. i can hear someone bragging from here.";
+        case STORE:return "quibble's curios. even the sign looks expensive.";
+        case PORT:return "a wooden sign points to the docks.";
+        case SHORE:case BACK:return "back to my dinghy on the beach.";
+        case EXIT:case OUT:return "the door leads back to the docks.";
+        }
+    }
+    if(a>=STICK){
+        if(target==BOAT && a==STICK) return "row with a stick? bold. stupid, but bold.";
+        if(target==SEA && a==ROD) return "nothing bites in these shallows. i need deeper water.";
+        if(target==CRAB && a==STICK) return "i poke the crab. the crab pokes back. harder.";
+        if(!((target==BOAT && a==CORK) || (target==LOCK && a==KEY) ||
+             (target==PALM && a==STICK) || (target==CRAB && a==COCONUT) ||
+             (target==WATER && a==ROD) || (target==CLERK && (a==FORM || a==SIGNED)) ||
+             (target==HERMIT && (a==BOOT || a==FORM)) ||
+             (target==MERCHANT && a==COIN) || (target==BIRD && a==BISCUIT)))
+            return "that won't work.";
+    }
     switch(target){
     case SEA:return "fog so thick you could spread it on toast. i'll need a compass.";
     case TWIG:
