@@ -232,3 +232,170 @@ static void panel(void){
     hover=hit();
     sentence();
 }
+static void dialog(void){
+    u8 i,k;
+    count=0;
+    if(mode==BATTLE){
+        put(0,1,7,"boast battle  /  captain hardtack");
+        put(1,1,3,roundNo==0?"one":"another!");
+        for(i=0;i<6;i++){
+            k=(seed+i)%6;
+            if(k>=3 || known[k]) options[count++]=k;
+        }
+        for(i=0;i<count;i++) put(4+i,2,13,answers[options[i]]);
+        /* The two lines of each boast fit above the six possible replies. */
+        put(2,1,1,roundNo==0?"i once wrestled a sea serpent with":
+                  roundNo==1?"grown men tremble at the very sound":
+                             "my ship is the fastest vessel on");
+        put(3,1,1,roundNo==0?"my bare hands!":roundNo==1?"of my name!":"the seven seas!");
+    } else {
+        put(0,1,7,spots[chat].name);
+        put(2,1,1,chat==HERMIT?"ah, the boot finder!":"what is it, cook?");
+        put(4,2,13,chat==HERMIT?"do you know captain hardtack?":
+                    rules?"i challenge you!":"what's a boast battle?");
+        put(5,2,13,"goodbye.");
+        count=2;
+    }
+    hover=hit();
+    if(hover!=NONE) put(4+hover,0,7,">");
+}
+static void draw(void){
+    memset(SCREEN+BASE,32,400);
+    if(mode==TITLE || mode==WON){
+        REG(0xd015)=0;
+        put(0,8,7,"escape from barnacle bay");
+        if(mode==TITLE){
+            put(2,2,3,"fennimore pike, cook, gilded gull");
+            say("i dozed off in our dinghy. the rope came loose. my crew sailed off with my secret chowder recipe! i've got my apron and my wits. mostly the apron.");
+            put(9,6,13,"joystick 2   *   fire to play");
+        } else {
+            put(2,3,3,"you escaped!  the end... or is it?");
+            say("compass aglow, i row into the fog after the gilded gull and my chowder recipe. barnaby's feet are warm. the crab is very happy with its coconut.");
+            put(9,9,13,"fire to play again");
+        }
+        return;
+    }
+    if(mode==PLAY) panel(); else dialog();
+    sprites();
+}
+static char *act(u8 a){
+    if(a==OPEN){
+        bag[BOTTLE]=0; bag[NOTE]=bag[CORK]=1;
+        return "i pull out the cork and shake the note free.";
+    }
+    if(a==READ){
+        known[2]=1;
+        return "boasting for beginners, lesson 3. a fast ship? pity it spends all its time running away.";
+    }
+    if(a==SEARCH){
+        empty=bag[COIN]=1;
+        return "i tip the boot upside down. out falls a gold doubloon!";
+    }
+    if(a==GO){
+        visit(target==FOREST?WOODS:target==BAR?PUB:target==STORE?SHOP:
+              target==SHORE||target==BACK?BEACH:DOCK);
+        return line;
+    }
+    if(a==LOOK){
+        switch(target){
+        case CAPTAIN:return "a big hat. an even bigger opinion of himself.";
+        case MOLLY:return "she runs the rusty anchor. even the captain calls her ma'am.";
+        case BIRD:return "a scruffy parrot. he keeps looking at my pockets.";
+        case CLERK:return "a man who looks like he was born holding a rubber stamp.";
+        case MERCHANT:return "a biscuit jar and a compass. i hope that's the price of the shop.";
+        case HERMIT:return happy?"two boots and a grin.":"one bare foot. no wonder he's grumpy.";
+        case FOREST:return "a muddy path into the jungle.";
+        case BAR:return "the rusty anchor. i can hear someone bragging from here.";
+        case STORE:return "quibble's curios. even the sign looks expensive.";
+        case PORT:return "a wooden sign points to the docks.";
+        case SHORE:case BACK:return "back to my dinghy on the beach.";
+        case EXIT:case OUT:return "the door leads back to the docks.";
+        }
+    }
+    if(a>=STICK){
+        if(target==BOAT && a==STICK) return "row with a stick? bold. stupid, but bold.";
+        if(target==SEA && a==ROD) return "nothing bites in these shallows. i need deeper water.";
+        if(target==CRAB && a==STICK) return "i poke the crab. the crab pokes back. harder.";
+        if(!((target==BOAT && a==CORK) || (target==LOCK && a==KEY) ||
+             (target==PALM && a==STICK) || (target==CRAB && a==COCONUT) ||
+             (target==WATER && a==ROD) || (target==CLERK && (a==FORM || a==SIGNED)) ||
+             (target==HERMIT && (a==BOOT || a==FORM)) ||
+             (target==MERCHANT && a==COIN) || (target==BIRD && a==BISCUIT)))
+            return "that won't work.";
+    }
+    switch(target){
+    case SEA:return "fog so thick you could spread it on toast. i'll need a compass.";
+    case TWIG:
+        if(a==TAKE){bag[STICK]=1;return "every adventurer needs a good stick.";}
+        return "driftwood. a little long for a spoon.";
+    case PALM:
+        if(down) return "nothing else to knock down. except my dignity.";
+        if(a==STICK){down=1;return "thwack! a coconut lands on my foot.";}
+        return "a coconut clings on, just out of reach.";
+    case NUT:
+        if(a==TAKE){bag[COCONUT]=1;return "one coconut, slightly dented by my foot.";}
+        return "lunch for something with claws.";
+    case CRAB:
+        if(a==COCONUT){bag[a]=0;gone=1;return "he scuttles off with his prize. the bottle is mine!";}
+        return "a hungry little guard with two very sharp opinions.";
+    case GLASS:
+        if(!gone) return "yeowch! the crab won't let me near it.";
+        if(a==TAKE){bag[BOTTLE]=1;return "got it! there's a note inside.";}
+        return "a corked bottle.";
+    case POLE:
+        if(a==TAKE){bag[ROD]=1;return "pruitt: thirty years, never caught a single fish. only junk.";}
+        return "someone left a rod here.";
+    case WATER:
+        if(a==ROD && !fished){fished=bag[BOOT]=1;return "a bite! i reel in... a left boot. something rattles inside.";}
+        return "deep harbour water. full of junk.";
+    case CLERK:
+        if(bag[OARS]) return "pruitt: you have your oars. why do you still have me?";
+        if(a==SIGNED){
+            bag[a]=0; bag[KEY]=bag[OARS]=1;
+            return "ka-chunk! approved! here's your key and your oars. shoo.";
+        }
+        if(a==TALK || a==FORM){
+            bag[FORM]=1;
+            return "pruitt: dinghy impounded! get form 7-b signed by our senior resident, barnaby in the jungle. then you get the key and oars.";
+        }
+        break;
+    case HERMIT:
+        if(a==BOOT){
+            happy=1;bag[a]=0;
+            if(!empty){empty=bag[COIN]=1;return "me boot! warm toes at last! there's a doubloon in here. take it, lad.";}
+            return "me beautiful left boot! warm toes at last!";
+        }
+        if(!happy) return "barnaby: lost me left boot in the harbour. can't sign a thing with me foot freezin'!";
+        if(a==FORM){bag[a]=0;bag[SIGNED]=1;return "scribble. smudge. lick. there, that's me mark.";}
+        if(a==ASK){known[0]=1;return "hardtack wrestled a sea serpent? i was there, lad. it was a garden hose, and the hose won!";}
+        return "barnaby: ninety-seven years here and i've never had warmer toes!";
+    case MERCHANT:
+        if(a==COIN){bag[a]=0;bag[BISCUIT]=1;return "quibble: one biscuit. no refunds. especially after chewing.";}
+        heard=1;
+        return "quibble: compass, 500 doubloons. or beat hardtack for his. biscuits, one doubloon each.";
+    case MOLLY:return "molly: for good comebacks try old barnaby. or feed my parrot. he repeats everything.";
+    case BIRD:
+        if(a==BISCUIT){bag[a]=0;known[1]=1;}
+        return known[1]?"squawk! men tremble at my name! they're trying so hard not to laugh! ha ha ha!":"squawk! cracker! cracker!";
+    case CAPTAIN:
+        if(bag[COMPASS]) return "beaten by a cook! molly, another round!";
+        if(a==DUEL){
+            mode=BATTLE;song=6;roundNo=0;seed=frame%6;
+            return "";
+        }
+        rules=1;
+        return "hardtack: cut down all three boasts and my compass is yours! choose boast battle when you're ready, cook.";
+    case LOCK:
+        if(a==KEY){freeBoat=1;bag[a]=0;return "click! the chain clatters to the sand.";}
+        return "locked tight. the dockmaster's seal.";
+    case BOAT:
+        if(a==CORK){plug=1;bag[a]=0;return "a perfect fit! well... a fit.";}
+        if(!plug) return "a hole in the hull. i'd sink before i got my socks wet.";
+        if(!freeBoat) return "somebody really doesn't want me taking my own boat. it's padlocked.";
+        if(!bag[OARS]) return "i need oars.";
+        if(!bag[COMPASS]) return "in that fog i'd row in circles. i need a compass.";
+        if(a==PUSH){mode=WON;song=7;}
+        return "barnacle bay... it's been damp.";
+    }
+    return a==LOOK?spots[target].name:"that won't work.";
+}
