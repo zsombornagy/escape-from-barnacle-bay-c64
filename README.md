@@ -8,7 +8,7 @@ Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his sec
 
 Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
 
-For a different beach, launch [Twilight](twilight.crt) or [Afterglow](afterglow.crt) the same way. Each contains the full game. [Compare all three beaches with the web original](docs/beaches.png).
+The main cartridge now opens on the **Twilight** beach. [twilight.crt](twilight.crt) is the same build. [Afterglow](afterglow.crt) has a warmer sunset and the same story. [Compare the beach designs](docs/beaches.png).
 
 Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
 
@@ -16,13 +16,13 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 - **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or push the rowboat. In your pockets, double-tap the bottle to open it or the boot to search it.
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
-- Speech advances automatically. Press fire to skip ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
+- Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
 
 The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and fire confirms. Its source is at commit `63d673d`.
 
 ## Art and sound
 
-[Compare the room artwork](docs/room-notes.md) · [See the enlarged cast](docs/cast.png) · [Hear Hardtack in VICE](docs/hardtack.wav)
+[Compare the room artwork](docs/room-notes.md) · [Compare NPC sizes and outlines](docs/cast-options.png) · [Hear Hardtack in VICE](docs/hardtack.wav)
 
 Dialogue uses short SID chirps with a different pitch range for each speaker. Fire interrupts the chatter. Two voices keep playing the score while the third follows the speech rhythm, then resumes the melody. The sample is a recording from the emulator. The cartridge synthesizes the sound live.
 
@@ -40,7 +40,7 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardw
 
 ## Build and test
 
-Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To refresh them from the web source at `_inbox/escape-from-barnacle-bay/`, install Pillow, NumPy and Node.js 20, then run `make assets` followed by `make`. Run `make beaches` to regenerate the two alternate cartridges from the same source.
+Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To refresh them from the web source at `_inbox/escape-from-barnacle-bay/`, install Pillow, NumPy and Node.js 20, then run `make assets` followed by `make`. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Check for dead ends
 
