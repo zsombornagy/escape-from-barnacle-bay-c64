@@ -156,6 +156,7 @@ def double_fire(name,expect):
     return drain(expect)
 
 shot('starting')
+
 action('walk','JUNGLE',expect='MOURNING')
 view=action('talk','BARNABY',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
@@ -234,7 +235,7 @@ action('give','BARNABY','BOOT',expect='DOUBLOON')
 action('talk','BARNABY',expect='BOOT FINDER')
 view=answer('SIGN','MARK')
 assert 'SIGN' not in str(view)
-shot('barnaby')
+shot('barnaby-signed')
 answer('HARDTACK','GARDEN HOSE')
 answer('GOODBYE')
 action('walk','BEACH')
