@@ -9,17 +9,17 @@ header a{text-decoration:none}
 a:hover{color:#fff}
 img{image-rendering:pixelated}
 section{display:grid;grid-template-columns:38% 59%;gap:3%;align-items:center;padding:56px 0 24px}
-small,.bar,figcaption{font:bold 14px/1.6 monospace;letter-spacing:1px;color:#8ce5cd}
+small,.bar{font:bold 14px/1.6 monospace;letter-spacing:1px;color:#8ce5cd}
 small{text-transform:uppercase;letter-spacing:2px}
 h1,h2{font:bold clamp(44px,5.25vw,70px)/1 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
 em{color:#ffcb6b}
-p{max-width:65ch;color:#d2cde1}
+p{color:#d2cde1}
 .keys{font:15px/2.5 monospace;margin:30px 0}
 kbd{display:inline-block;text-align:center;width:78px;border:1px solid #686381;border-bottom-width:3px;border-radius:5px;line-height:1.75;color:#fff}
 #screen{position:relative;background:black;aspect-ratio:4/3;box-shadow:0 0 0 4px #48425e,0 12px 40px #0006}
 #game,#cover{position:absolute;inset:0;width:100%;height:100%}
 #cover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:black}
-#cover img,.pair img{width:100%;display:block}
+#cover img{width:100%;display:block}
 button,#pad{font:bold 17px monospace;background:#ffcb6b;border:none;border-bottom:5px solid #b75a43;padding:14px 22px;cursor:pointer;color:#24172c;border-radius:5px}
 button:hover,#pad:active{background:#ffdf91}
 #status,footer{font:14px/1.7 monospace;color:#c4bcd7;text-align:center}
@@ -35,11 +35,9 @@ input{accent-color:#8ce5cd}
 details,footer,article{border-top:1px solid #393650;padding:24px 0}
 summary{cursor:pointer;color:#ffcb6b}
 h2{font-size:clamp(34px,4vw,48px)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-figure{margin:0}figcaption{padding:10px 0}
-.pair img{aspect-ratio:32/15;object-fit:contain;background:black}
+figure{margin:0}
 @media(max-width:850px){
- section,.pair{display:block}
+ section{display:block}
  section{padding-top:22px}
  h1{margin:10px 0}h1 br{display:none}em:before{content:" "}
  header{font-size:13px;height:62px}
@@ -49,24 +47,23 @@ figure{margin:0}figcaption{padding:10px 0}
 }
 @media(pointer:coarse){.keys{display:none}}
 
-/* The guide is readable at the width of a book page. Plates open at full size. */
+/* Chapters share the player grid’s outer edges. */
 nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;padding:32px 0}
 nav small{grid-column:1/-1}
-article{max-width:960px;margin:auto;padding:54px 0;scroll-margin-top:10px}
-article p,article h3,article h2,article .back{max-width:740px;margin:1.2em auto}
+article{padding:44px 0;scroll-margin-top:10px}
+article p{margin:1em 0;line-height:1.65;text-wrap:pretty}
 article h2{margin-top:0;margin-bottom:24px}
-article h3{margin-top:2em;font:700 26px/1.2 Georgia,serif;color:#ffcb6b}
+article h3{margin:1.6em 0 .6em;font:700 26px/1.2 Georgia,serif;color:#ffcb6b}
 article strong,code{color:#fff3dc}
-article p:has(.plate){max-width:none}
 .plate{display:block;cursor:zoom-in}
 .plate img{display:block;width:100%;margin:auto;background:#17182e}
-.plate img[src*="walk.gif"]{max-width:640px}
-.back{display:block;font:15px monospace}
+.plate img[src*="walk.gif"],.plate img[src*="crossing.gif"]{max-width:720px}
+.back{display:inline-block;margin-top:16px;font:15px monospace}
 .scroll{overflow:auto}
-table{width:min(100%,740px);border-collapse:collapse;font-size:16px;margin:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:24px 0}
 th,td{text-align:left;padding:10px;border-bottom:1px solid #393650}
 th,legend{color:#8ce5cd}
-.inspector{max-width:740px;margin:28px auto}
+.inspector{margin:28px 0}
 .stack{position:relative;background:black;aspect-ratio:8/5}
 .stack img{position:absolute;inset:0;width:100%}
 fieldset{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px;border:1px solid #48425e;margin:12px 0}
