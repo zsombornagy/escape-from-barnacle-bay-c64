@@ -5,7 +5,7 @@ typedef unsigned char u8;
 #define COLOR ((u8*)0xd800)
 #define BASE 600
 #define NONE 255
-extern const u8 hero[], icons[], changes[];
+extern const u8 icons[], changes[];
 extern volatile u8 frame, song;
 void setup(void);
 void showPanel(void);
@@ -668,8 +668,6 @@ static void pointer(u8 j,u8 speed){
 int main(void){
     u8 old=31,j,last,held=0;
     setup();
-    memcpy((void*)0xf300,hero,3072);
-    memcpy((void*)0xc400,hero+3072,512);
     memcpy((void*)0xca00,icons,112);
     picture(BEACH);
     draw();

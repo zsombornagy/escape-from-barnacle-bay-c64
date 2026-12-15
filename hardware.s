@@ -1,8 +1,7 @@
 .export _setup, _loadRoom, _changes, _frame, _song
 .segment "RODATA"
-_hero: .incbin "data/hero.bin"
 _icons: .incbin "data/icons.bin"
-.export _hero, _icons
+.export _icons
 _changes: .incbin "data/changes.bin"
 score:  .incbin "data/music.bin"
 freq:   .incbin "data/freq.bin"
@@ -96,6 +95,23 @@ clear:
     sta $d400,x
     dex
     bpl clear
+    ; Bank 9 holds the walk cycle. Write under the KERNAL before enabling IRQs.
+    lda #9
+    sta $de00
+    lda #$37
+    sta $01
+    ldx #0
+poses:
+    .repeat 12,i
+    lda $8000+i*256,x
+    sta $f300+i*256,x
+    .endrepeat
+    lda $8c00,x
+    sta $c400,x
+    lda $8d00,x
+    sta $c500,x
+    inx
+    bne poses
     lda #$33
     sta $01
     ldx #0
