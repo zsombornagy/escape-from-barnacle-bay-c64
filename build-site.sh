@@ -15,4 +15,8 @@ cp site/* barnacle.crt LICENSE _site/
 revision=$(sha256sum barnacle.crt | cut -c1-16)
 cp barnacle.crt "_site/barnacle-$revision.crt"
 sed -i "s/barnacle\.crt/barnacle-$revision.crt/g" _site/player.js
-sed -i "s/player\.js/player.js?v=$revision/;s/href=\"barnacle.crt\" download/href=\"barnacle-$revision.crt\" download=\"barnacle.crt\"/" _site/index.html
+curl -fsSL --retry 3 https://registry.npmjs.org/marked/-/marked-15.0.12.tgz -o "$out/marked.tgz"
+echo "39a847a896af15b2846f927da55d444619ea55a55c236e10333056474b793aaa  $out/marked.tgz" | sha256sum -c -
+tar -xOf "$out/marked.tgz" package/lib/marked.esm.js > "$out/marked.mjs"
+node publish.mjs "$out/marked.mjs"
+sed -i "s/href=\"barnacle.crt\" download/href=\"barnacle-$revision.crt\" download=\"barnacle.crt\"/" _site/index.html

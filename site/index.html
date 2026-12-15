@@ -7,12 +7,11 @@
 <link rel="stylesheet" href="style.css">
 <body>
 <header><a href="https://zsombornagy.github.io/escape-from-barnacle-bay/"><img src="fenn.png" alt=""> Zsombor Nagy</a><a href="barnacle.crt" download>↓ Download CRT</a></header>
-<main>
+<main id="top">
 <section>
 <div class="intro">
 <small>Commodore 64 edition</small>
-<h1>Escape from<br><em>Barnacle Bay</em></h1>
-<p>One stranded cook. One leaky rowboat. And a dockmaster who insists on paperwork.</p>
+{{intro}}
 <p class="keys"><kbd>← ↑ ↓ →</kbd> Move cursor<br><kbd>Space</kbd> Fire or advance dialogue</p>
 </div>
 <div>
@@ -25,17 +24,11 @@
 </div>
 </section>
 <details><summary>How to play</summary>
-<p>Press fire on the title screen. Move the crosshair with the arrow keys or touch pad. Tap fire to walk or select a verb and a target. Double-tap fire in Walk mode to talk, pick up an object or examine scenery. For Give and Use, choose an item first.</p>
-<p>Every line waits for fire. Pick a reply with the cursor. Progress lasts until you close or reload this page.</p>
+{{controls}}
 </details>
-<article>
-<small>Behind the port</small>
-<h2>From browser game to C64 cartridge</h2>
-<p>Claude built the original web game. Codex built the Commodore 64 version as a 128 KiB Ocean cartridge. Five rooms fit into five switchable banks. Six hardware sprites draw Fennimore and the cursor, while tiny bitmap changes let the islanders blink and talk. All three SID voices play the score throughout the dialogue.</p>
-<div class="pair"><figure><img src="original.png" alt="Original beach at dusk"><figcaption>Web original · 320 × 150</figcaption></figure><figure><img src="twilight.png" alt="Pixel art sunset on the C64"><figcaption>C64 · 160 × 120 multicolor</figcaption></figure></div>
-<p><a href="https://zsombornagy.github.io/escape-from-barnacle-bay/">Play the web original ↗</a></p>
-</article>
-<footer>© Zsombor Nagy · <a href="LICENSE">Game license</a> · <a href="https://github.com/zsombornagy/escape-from-barnacle-bay-c64">GitHub (private)</a><br>
+<nav aria-label="Behind the port"><small>Behind the port</small>{{links}}</nav>
+{{chapters}}
+<footer>Build <code>{{build}}</code> · © Zsombor Nagy · <a href="LICENSE">Game license</a> · <a href="https://github.com/zsombornagy/escape-from-barnacle-bay-c64">GitHub (private)</a><br>
 Powered by <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a> (<a href="data/LICENSE">GPL</a>) and <a href="https://github.com/EmulatorJS/vice-libretro">VICE</a>. Playing downloads the emulator core from npm.</footer>
 </main>
 <script src="player.js"></script>
