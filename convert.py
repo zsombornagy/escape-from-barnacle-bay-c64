@@ -30,3 +30,26 @@ def picture(room):
     return bitmap.tobytes() + (inks[0]*16+inks[1]).tobytes() + inks[2].tobytes()
 
 Path('data/rooms.bin').write_bytes(b''.join(map(picture,rooms)))
+source = (web/'js/game/music.js').read_text()
+notes = ['-','.']
+score = bytearray()
+for name in ['title',*rooms,'battle','ending']:
+    step,body = re.search(name+r':\{step:([\d.]+)(.*?)\]\}',source,re.S).groups()
+    parts = [s.replace('|',' ').split() for inst,s in re.findall(r"inst:'(\w+)'.*?notes:\"([^\"]+)\"",body)
+             if inst not in ('drum','choir')]
+    if len(parts)==2:
+        parts.append([n.split('+')[0] for n in parts[1]])
+        parts[1] = [n.split('+')[-1] if '+' in n else '-' for n in parts[1]]
+    assert len(parts)==3 and len(set(map(len,parts)))==1
+    score.extend([round(float(step)*50),len(parts[0])])
+    for beat in zip(*parts):
+        for chord in beat:
+            n = chord.split('+')[-1]
+            if n not in notes: notes.append(n)
+            score.append(notes.index(n))
+def freq(n):
+    pitch = 'c d e f g a b'.split().index(n[0])
+    midi = 12*(1+int(n[-1]))+[0,2,4,5,7,9,11][pitch]+('#' in n)
+    return round(440*2**((midi-69)/12)*2**24/985248)
+Path('data/music.bin').write_bytes(score)
+Path('data/freq.bin').write_bytes(b''.join(freq(n).to_bytes(2,'little') for n in notes[2:]))
