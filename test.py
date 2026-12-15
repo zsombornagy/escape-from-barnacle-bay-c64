@@ -11,7 +11,7 @@ s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
 def cmd(c):
     s.sendall((c+'\n').encode())
     data=b''
-    while not re.search(rb'\(C:\$....\) $',data):
+    while (c=='x' and b'Stop on' not in data) or not re.search(rb'\(C:\$....\) $',data):
         chunk=s.recv(8192)
         assert chunk
         data+=chunk
