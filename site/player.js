@@ -75,3 +75,9 @@ for (const id of ['pad','fire']) {
     for(const key of id==='pad'?[4,5,6,7]:[0]) input(key,false);
   };
 }
+
+for (const toggle of document.querySelectorAll('[data-layer]')) {
+  const update = () => { el('layer-'+toggle.dataset.layer).hidden = !toggle.checked; };
+  toggle.addEventListener('change', update);
+  update();
+}
