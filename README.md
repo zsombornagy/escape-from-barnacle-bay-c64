@@ -4,6 +4,12 @@ Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his sec
 
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
+## Play in a browser
+
+[Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys and Space, or the touch pad and Fire on a phone. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
+
+GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
+
 ## Play the cartridge edition
 
 Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
