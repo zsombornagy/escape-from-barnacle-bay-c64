@@ -1,5 +1,15 @@
 # Barnacle Bay room comparison
 
+![Web original, previous C64 and current Twilight rooms](twilight-rooms.png)
+
+The right column shows the current cartridge’s room banks in the VICE PAL palette. The docks have a crescent moon and distinct doorways. The tavern uses warmer wood and a red rug. Cyan planks and brass drawer pulls pick out the shop counter. Green vines and a darker sky frame the hut in the jungle.
+
+![NPC size and border study using the previous backgrounds](cast-options.png)
+
+The rightmost figures are in the current game. The study keeps the older backgrounds fixed so you can judge the figures alone. Removing the extra outline saves two display pixels on each side. The converter reserves local colors for the characters and restores small features such as eyes and hat trim by hand.
+
+## Earlier experiments
+
 [View all five rooms at full resolution](rooms.png) · [Compare the cast before and after the character pass](cast.png)
 
 ![Web rooms, earlier cartridge and color experiment](rooms.png)
@@ -10,11 +20,11 @@ The middle column decodes the background banks from the cartridge before the cha
 
 The web scene measures 320 × 150. The cartridge stores 160 × 120 double-width pixels. That halves the horizontal detail and takes 20% off the height. The picture gets wider in proportion, and narrow features such as eyes, lettering and fishing lines can vanish. More cartridge banks can hold more pictures. These limits apply to the individual picture on screen.
 
-Each 4 × 8 block of multicolor pixels shares black and three local colors. In the first conversion, faces competed with the scenery for those colors. The updated cartridge scales up the original character art, adds a dark contour, and prioritizes the character colors when picking each block's three inks. The [cast comparison](cast.png) shows this change with the rest of the scene held steady.
+Each 4 × 8 block of multicolor pixels shares black and three local colors. In the first conversion, faces competed with the scenery for those colors. The first character pass scales up the original character art, adds a dark contour, and prioritizes the character colors when picking each block's three inks. The [cast comparison](cast.png) shows this change with the rest of the scene held steady.
 
 The converter's original palette also differs from the PAL capture. For example, it assumes a much darker blue than the one the emulator shows. On the beach, 1,358 of the 1,502 sampled pixels with green stronger than blue and at least 25% stronger than red became dark gray. The forest lost its depth and the sky became a dominant flat blue.
 
-## Recommended next art pass
+## Original art plan
 
 Start with the beach. Keep the existing layout and reserve hand-drawn pixels for the things players need to recognize. Use the right column as a guide to light and shade. Its repeated patterns are too prominent to apply everywhere.
 
