@@ -198,20 +198,31 @@ irq:
     lda $d011
     and #$20
     beq top
-    ; Let the last bitmap row finish before selecting the font.
+    ; Preload the text controls so the three stores fit in the border,
+    ; even when the pointer sprites fetch data across the split.
+    txa
+    pha
+    tya
+    pha
+    ldx #$08
+    ldy #$1b
     lda #170
 waitline:
     cmp $d012
     bne waitline
-    .repeat 13
+    ; The final bitmap fetch is at cycle 55. Allow for the polling
+    ; loop's seven-cycle jitter before switching the bitmap address.
+    .repeat 23
     nop
     .endrepeat
     lda #$02
     sta $d018
-    lda #$08
-    sta $d016
-    lda #$1b
-    sta $d011
+    sty $d011
+    stx $d016
+    pla
+    tay
+    pla
+    tax
     lda #252
     sta $d012
     pla
