@@ -1,6 +1,7 @@
-.export _setup, _rooms, _frame, _song
+.export _setup, _rooms, _changes, _frame, _song
 .segment "RODATA"
 _rooms: .incbin "data/rooms.bin"
+_changes: .incbin "data/changes.bin"
 score:  .incbin "data/music.bin"
 freq:   .incbin "data/freq.bin"
 arrow:

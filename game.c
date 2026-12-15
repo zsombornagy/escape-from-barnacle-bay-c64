@@ -4,7 +4,7 @@ typedef unsigned char u8;
 #define SCREEN ((u8*)0xc000)
 #define COLOR ((u8*)0xd800)
 #define BASE 560
-extern const u8 rooms[];
+extern const u8 rooms[], changes[];
 extern volatile u8 frame, song;
 void setup(void);
 
@@ -67,6 +67,37 @@ static void say(char *s){
         put(r,c,1,word);
         c+=n+1;
     }
+}
+/* Each record has a cell offset, eight bitmap bytes and two inks. */
+enum { UNLOCK, PATCH_HULL, NO_CRAB, NO_BOTTLE, NO_STICK, BARE_PALM,
+       NO_ROD, WARM_FEET, FALLEN, NO_NUT };
+static void patch(u8 index){
+    const u8 *p=changes;
+    unsigned cell;
+    u8 n;
+    while(index--) p+=1+12u*(*p);
+    n=*p++;
+    while(n--){
+        cell=p[0]+256u*p[1];
+        memcpy((u8*)0xe000+cell*8,p+2,8);
+        SCREEN[cell]=p[10];
+        COLOR[cell]=p[11];
+        p+=12;
+    }
+}
+static void updateObjects(void){
+    if(room==BEACH){
+        if(freeBoat) patch(UNLOCK);
+        if(plug) patch(PATCH_HULL);
+        if(gone) patch(bag[BOTTLE] || bag[NOTE]?NO_BOTTLE:NO_CRAB);
+        if(bag[STICK]) patch(NO_STICK);
+        if(down){
+            patch(BARE_PALM);
+            patch(bag[COCONUT] || gone?NO_NUT:FALLEN);
+        }
+    }
+    if(room==DOCK && bag[ROD]) patch(NO_ROD);
+    if(room==WOODS && happy) patch(WARM_FEET);
 }
 static void picture(u8 id){
     const u8 *src=rooms+5600u*id;
@@ -285,7 +316,7 @@ static void fire(void){
     if(mode==WON){
         memset(bag,0,COUNT);memset(known,0,3);
         down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
-        mode=TITLE;song=0;return;
+        mode=TITLE;song=0;picture(BEACH);return;
     }
     a=options[choice];
     choice=0;
@@ -299,6 +330,7 @@ static void fire(void){
         mode=PLAY;song=3;
     } else {
         line=act(a);
+        updateObjects();
         if(hidden()) move(1);
     }
 }
