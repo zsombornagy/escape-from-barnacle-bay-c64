@@ -92,7 +92,7 @@ blank:
     sta $fffa
     lda #>ignore
     sta $fffb
-    lda #250
+    lda #252
     sta $d012
     lda #1
     sta $d019
@@ -110,13 +110,21 @@ irq:
     lda $d011
     and #$20
     beq top
+    ; Let the last bitmap row finish before selecting the font.
+    lda #162
+waitline:
+    cmp $d012
+    bne waitline
+    .repeat 13
+    nop
+    .endrepeat
     lda #$02
     sta $d018
     lda #$08
     sta $d016
     lda #$1b
     sta $d011
-    lda #250
+    lda #252
     sta $d012
     pla
     rti
@@ -127,7 +135,7 @@ top:
     sta $d016
     lda #$3b
     sta $d011
-    lda #159
+    lda #160
     sta $d012
     txa
     pha
