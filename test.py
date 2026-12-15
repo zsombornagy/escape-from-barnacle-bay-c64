@@ -59,10 +59,12 @@ def card(key,rows):
     assert ' '.join(s for s in rows if s)==expected,(key,rows,expected)
 
 assert "ESCAPE" in screen()[0]
+shot('title')
 card('TITLE_P1',screen()[2:9])
 step(16)
 step()
 card('TITLE_SUB',screen()[1:3])
+shot('title2')
 card('TITLE_P2',screen()[4:9])
 step()
 step(16)
@@ -85,6 +87,7 @@ def drain(expect=''):
     return view
 
 # Wait beyond the former timeout, then hold fire through the next line.
+shot('first')
 first=screen()
 for _ in range(160): step()
 assert screen()==first and first[0]=="FENNIMORE PIKE" and first[2]=="UGH... MY HEAD... WHERE IS EVERYONE?"
@@ -327,6 +330,7 @@ action('walk','BEACH')
 action('use','ROWBOAT','CORK')
 action('use','PADLOCK','KEY')
 view=action('push','ROWBOAT',expect='DAMP')
+shot('end')
 card('END_P1',view[:4])
 card('END_P2',view[4:8])
 card('END_TAIL',view[8:9])
