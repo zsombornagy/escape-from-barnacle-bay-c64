@@ -184,6 +184,32 @@ def double_fire(name,expect):
         step()
     return drain(expect)
 
+def bitmap(address):
+    return int(cmd(f'm {address:04x} {address:04x}').split(f'>C:{address:04x}')[1].split()[0],16)
+
+def crab_cycle(present):
+    # One byte in each claw and one in the eye stalks.
+    cells=(0xed04,0xed1c,0xed16)
+    rest=tuple(banks[4][a-0xe000] for a in cells)
+    samples=set()
+    for i in range(260):
+        step()
+        row=tuple(bitmap(a) for a in cells)
+        samples.add(row)
+        if present and os.getenv('PREVIEW') and i%2==0:
+            shot(f'crab{i:03}')
+    if present:
+        assert rest in samples
+        for i in range(3): assert len({r[i] for r in samples})==2
+        # The layer diagram uses the unmodified room bank.
+        while row!=rest:
+            step()
+            row=tuple(bitmap(a) for a in cells)
+        step()
+    else:
+        assert len(samples)==1 and rest not in samples
+
+crab_cycle(True)
 shot('starting')
 
 if os.getenv('CHECK_SPLIT'):
@@ -232,6 +258,8 @@ action('use','PALM','STICK',expect='DOWN IT COMES')
 shot('fallen')
 double_fire('COCONUT','DENTED')
 action('give','CRAB','COCONUT',expect='UNGUARDED')
+crab_cycle(False)
+shot('fed')
 action('pick','BOTTLE')
 pocket('BOTTLE')
 tap()
@@ -270,9 +298,6 @@ step()
 assert voice3()[3:5]==bytes([0x29,0x97])
 # The tavern greeting animates Hardtack. Watch his mouth, blink,
 # Molly's blink and Polly's wing over a full eight-bit frame cycle.
-def bitmap(address):
-    return int(cmd(f'm {address:04x} {address:04x}').split(f'>C:{address:04x}')[1].split()[0],16)
-
 addresses=(0xe90b,0xe909,0xe880,0xe5ab)
 rest=[banks[6][a-0xe000] for a in addresses]
 samples=[]
