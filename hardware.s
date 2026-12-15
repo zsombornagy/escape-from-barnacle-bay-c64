@@ -470,3 +470,32 @@ quiet:
     lda #$11
     sta $d412
     rts
+
+; Read one byte from the virtual story address in AX. Mask interrupts only
+; while the KERNAL is mapped in place of our RAM vectors.
+.export _storyByte
+_storyByte:
+    sta fetchByte+1
+    txa
+    and #31
+    ora #$80
+    sta fetchByte+2
+    txa
+    lsr
+    lsr
+    lsr
+    lsr
+    lsr
+    clc
+    adc #10
+    sta $de00
+    sei
+    lda #$37
+    sta $01
+fetchByte:
+    lda $8000
+    ldx #$35
+    stx $01
+    cli
+    ldx #0
+    rts

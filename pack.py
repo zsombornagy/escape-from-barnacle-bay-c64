@@ -10,5 +10,8 @@ for offset in range(0,len(rooms),6000):
     rom += rooms[offset:offset+6000].ljust(8192,b'\xff')
 hero = Path("data/hero.bin").read_bytes()
 assert len(hero)==3584
-rom += hero
+rom += hero.ljust(8192,b"\xff")
+story = Path("data/story.bin").read_bytes()
+assert len(story) <= 6*8192
+rom += story
 Path('ocean.bin').write_bytes(rom.ljust(131072,b'\xff'))

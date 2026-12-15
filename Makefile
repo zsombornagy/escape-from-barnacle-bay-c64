@@ -1,15 +1,16 @@
-barnacle.crt: boot.bin engine.prg data/rooms.bin data/hero.bin pack.py
+barnacle.crt: boot.bin engine.prg data/rooms.bin data/hero.bin data/story.bin pack.py
 	python3 pack.py
 	cartconv -q -t ocean -n "ESCAPE FROM BARNACLE BAY" -i ocean.bin -o $@
 
 boot.bin: boot.s
 	cl65 -t none -o $@ boot.s
 
-engine.prg: game.c hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
+engine.prg: game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
 	cl65 -t c64 -Oirs -Wl -D,__HIMEM__=32768,-D,__STACKSIZE__=1024 -m game.map -Ln game.lbl -o $@ game.c hardware.s
 
 assets:
 	python3 convert.py
 	python3 sprites.py
+	node story.js
 
 .PHONY: assets
