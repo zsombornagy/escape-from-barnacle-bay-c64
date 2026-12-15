@@ -292,8 +292,8 @@ static void panel(void){
 static char speech[256];
 static char *names[]={"fennimore","barnaby","hardtack","pruitt","quibble","molly","polly","gull"};
 static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
-static u8 who,seen[SEEN],ticks,randomByte=1;
-static unsigned pc,options[8],labelsAt[8],remaining;
+static u8 who,seen[SEEN],randomByte=1;
+static unsigned pc,options[8],labelsAt[8];
 extern u8 __fastcall__ storyByte(unsigned address);
 static u8 next(void){return storyByte(pc++);}
 static unsigned address(void){
@@ -304,10 +304,9 @@ static void entry(unsigned id){
     pc=id*2;
     pc=address();
 }
-static u8 loadText(unsigned at){
+static void loadText(unsigned at){
     u8 n=0;
     while((speech[n]=storyByte(at+n))!=0) ++n;
-    return n;
 }
 static u8 roll(u8 n){
     randomByte^=randomByte<<3;
@@ -425,8 +424,7 @@ static void resume(void){
             off=address();
             pc+=2*(n-k-1);
         } else off=address();
-        n=loadText(off);
-        remaining=n<26?1500u:58u*n;
+        loadText(off);
         mode=SPEECH;
         break;
     }
@@ -435,7 +433,6 @@ static void resume(void){
     if(mode==SPEECH){
         speaker=actors[who];
         speak(speech);
-        ticks=frame;
     }
 }
 static void run(u8 obj,u8 v,u8 it){
@@ -562,13 +559,8 @@ int main(void){
         if(tapped!=NONE && (u8)(frame-tapFrame)>(REG(0x02a6)?20:24))
             tapped=NONE;
         if((j&16) && !(old&16)) press();
-        else if(mode==SPEECH){
-            u8 now=frame;
-            unsigned elapsed=(u8)(now-ticks)*(REG(0x02a6)?20u:17u);
-            ticks=now;
-            if(elapsed>=remaining) resume();
-            else remaining-=elapsed;
-        } else if(delayed && (u8)(frame-clickedAt)>=(REG(0x02a6)?14:17)){
+        else if(mode==SPEECH) { old=j; continue; }
+        else if(delayed && (u8)(frame-clickedAt)>=(REG(0x02a6)?14:17)){
             u8 i=delayed;
             delayed=0;
             run(END+i-STICK,EXAMINE,0);
