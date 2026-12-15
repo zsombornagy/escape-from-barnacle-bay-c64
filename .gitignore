@@ -1,2 +1,5 @@
 /_inbox/
 .DS_Store
+*.o
+*.map
+*.lbl
