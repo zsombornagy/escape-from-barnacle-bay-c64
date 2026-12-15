@@ -399,3 +399,152 @@ static char *act(u8 a){
     }
     return a==LOOK?spots[target].name:"that won't work.";
 }
+static void resetVerb(void){ verb=WALK;item=0; }
+static void arrive(void){
+    moving=0;
+    if(target!=END){
+        left=hx>=(spots[target].l+((spots[target].r-spots[target].l)>>1));
+        if(verb==SPEAK && ((target==CAPTAIN && !bag[COMPASS]) ||
+                          (target==HERMIT && happy && heard))){
+            chat=target;
+            mode=CHAT;
+        } else if(pending!=NONE){
+            line=act(pending);
+            updateObjects();
+        }
+    }
+    resetVerb();
+    draw();
+}
+static void walk(void){
+    if(hx!=dx){left=hx>dx;hx+=left?-1:1;}
+    if(hy!=dy) hy+=hy>dy?-1:1;
+    if(++stride==24) stride=0;
+    if(hx==dx && hy==dy) arrive();
+    else sprites();
+}
+static void sceneClick(void){
+    const Spot *s;
+    pending=NONE;
+    target=hover<END?hover:END;
+    if(target==END){
+        if(verb!=WALK){line="there's nothing there.";draw();return;}
+        dx=cx<6?6:cx>154?154:cx;
+        dy=cy<floors[room]?floors[room]:cy>bottoms[room]?bottoms[room]:cy;
+    } else {
+        s=spots+target;
+        dx=s->x;dy=s->y;
+        if(verb==WALK){
+            if(s->verb==GO) pending=GO;
+        } else if(verb==EXAMINE) pending=LOOK;
+        else if(verb==PICK && s->verb==TAKE) pending=TAKE;
+        else if(verb==SPEAK && s->verb==TALK) pending=TALK;
+        else if(verb==SHOVE && target==BOAT) pending=PUSH;
+        else if(verb==UNCORK && s->verb==GO) pending=GO;
+        else if(verb==USE || verb==GIVE){
+            if(!item){line="choose something from your pockets first.";draw();return;}
+            pending=item;
+        } else {
+            if(verb==CLOSE) line=s->verb==GO?"i'd rather keep my escape route open.":"it isn't open.";
+            else if(verb==PICK && target==CRAB) line="and lose a finger? i need those for chopping onions.";
+            else if(verb==SHOVE && target==PALM) line="the coconut clings on, mocking me.";
+            else if(verb==UNCORK && target==LOCK) line="i need the key.";
+            else line="i can't do that.";
+            resetVerb();draw();return;
+        }
+    }
+    moving=1;stride=0;
+}
+static void inventory(u8 i){
+    static char *descriptions[]={
+        "a long stick. ideal for reaching things.",
+        "a hairy little cannonball.",
+        "a green bottle, corked tight. there's a note inside!",
+        "a chunky cork. good for plugging things up.",
+        "", "a fishing rod. the hook is rusty.",
+        "a soggy left boot. something rattles inside.",
+        "a gold doubloon. my entire fortune.",
+        "application for departure. needs the senior resident's signature.",
+        "barnaby's mark. ready for pruitt.",
+        "a ship's biscuit. hard as a rock.",
+        "the key to the padlock on the beach.",
+        "two oars. one for each hand.",
+        "hardtack's compass. now i can steer through the fog."
+    };
+    if(verb==USE || verb==GIVE){
+        if(item!=i){item=i;line="now choose a target.";return;}
+    }
+    if((verb==UNCORK || verb==USE) && i==BOTTLE) line=act(OPEN);
+    else if(i==BOOT && !empty && (verb==UNCORK || verb==EXAMINE || verb==USE)) line=act(SEARCH);
+    else if(i==NOTE) line=act(READ);
+    else if(i==BOOT && empty) line="empty. just seawater and regret.";
+    else if(verb==CLOSE && i==BOTTLE) line="it's corked already.";
+    else line=descriptions[i-STICK];
+    resetVerb();
+}
+static void fire(void){
+    if(mode==TITLE){mode=PLAY;visit(BEACH);}
+    else if(mode==WON){
+        memset(bag,0,COUNT);memset(known,0,3);
+        down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
+        mode=TITLE;song=0;picture(BEACH);
+    } else if(mode==CHAT){
+        if(hover==NONE) return;
+        target=chat;mode=PLAY;
+        line=hover?"goodbye.":act(chat==HERMIT?ASK:rules?DUEL:TALK);
+    } else if(mode==BATTLE){
+        if(hover==NONE) return;
+        if(options[hover]!=roundNo) line="har har! my grandmother has better comebacks. and she's a ship's figurehead. come back when you've got some real ones!";
+        else if(++roundNo<3){seed=(seed+2)%6;draw();return;}
+        else {
+            bag[COMPASS]=1;
+            line="impossible... beaten by a cook?! take the compass. may it point you far, far away from me!";
+        }
+        mode=PLAY;song=3;
+    } else if(cy<120){sceneClick();return;}
+    else if(hover==NONE){ resetVerb();line=""; }
+    else if(hover>=POCKET) inventory(hover-POCKET);
+    else {verb=hover-BUTTON;item=0;line="";}
+    draw();
+}
+static void pointer(u8 j,u8 speed){
+    u8 old=hover;
+    if(j&1) cy=cy<speed?0:cy-speed;
+    if(j&2) cy=cy>199-speed?199:cy+speed;
+    if(j&4) cx=cx<speed?0:cx-speed;
+    if(j&8) cx=cx>159-speed?159:cx+speed;
+    hover=hit();
+    if(old!=hover){
+        if(mode==PLAY) sentence();
+        else {
+            if(old!=NONE) put(4+old,0,7," ");
+            if(hover!=NONE) put(4+hover,0,7,">");
+        }
+    }
+    sprites();
+}
+int main(void){
+    u8 old=31,j,last,held=0;
+    setup();
+    memcpy((void*)0xf300,hero,3072);
+    memcpy((void*)0xc400,hero+3072,512);
+    memcpy((void*)0xca00,icons,112);
+    picture(BEACH);
+    draw();
+    for(;;){
+        last=frame;
+        while(last==frame){}
+        j=~REG(0xdc00)&31;
+        if(moving) walk();
+        else {
+            if((j&15) && mode!=TITLE && mode!=WON){
+                if((j&15)!=(old&15)) held=0;
+                pointer(j,held<6?1:held<16?2:3);
+                if(held<16) ++held;
+            }
+            if((j&16) && !(old&16)) fire();
+        }
+        old=j;
+    }
+    return 0;
+}
