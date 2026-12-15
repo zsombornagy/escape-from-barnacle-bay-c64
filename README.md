@@ -2,7 +2,7 @@
 
 Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his secret chowder recipe. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
-![Earlier walking animation preview captured in VICE](docs/walk.gif)
+![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
 ## Play the cartridge edition
 
@@ -24,6 +24,8 @@ The [earlier single-load PRG](barnacle.prg) is also included. It has static scen
 
 [Compare the room artwork](docs/room-notes.md) · [Compare NPC sizes and outlines](docs/cast-options.png) · [Hear Hardtack in VICE](docs/hardtack.wav)
 
+The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and mouths follow the voiced syllables. When the chirps end, the speaker closes their mouth and the line stays on screen until you press fire.
+
 Dialogue uses short SID chirps with a different pitch range for each speaker. Fire interrupts the chatter. Two voices keep playing the score while the third follows the speech rhythm, then resumes the melody. The sample is a recording from the emulator. The cartridge synthesizes the sound live.
 
 ## How the cartridge works
@@ -34,7 +36,7 @@ This adaptation of [the original web game](https://zsombornagy.github.io/escape-
 
 The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and pushing the boat. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
 
-The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–13 hold the story. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress.
+The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–13 hold the story. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. They use no extra hardware sprites.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
@@ -58,4 +60,4 @@ For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs 
 x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.0.0.1:6522
 ```
 
-Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks sprite animation and screen RAM, and closes the emulator after replay. It contains spoilers.
+Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. It contains spoilers.
