@@ -11,11 +11,11 @@ palette = (
 rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)
 
 def original(room):
-    return Image.open(web/f'docs/images/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
+    return Image.open(web/f'docs/art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
 
 def picture(im):
-    pixels = np.array(im.resize((160,112),Image.Resampling.BOX),float)
-    pixels = pixels.reshape(14,8,40,4,3).transpose(0,2,1,3,4).reshape(560,32,3)
+    pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
+    pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
     # Choose three inks per cell by minimizing residual colour error.
     delta = (pixels[:,:,None,:]*1.05 - rgb)*[1,1.15,0.95]
     cost = (delta**2).sum(axis=3)
@@ -25,7 +25,7 @@ def picture(im):
     for code in range(1,4):
         ink = np.minimum(best[:,:,None],cost).sum(axis=1).argmin(axis=1)
         inks.append(ink.astype(np.uint8))
-        new = cost[np.arange(560),:,ink]
+        new = cost[np.arange(600),:,ink]
         codes[new<best] = code
         best = np.minimum(best,new)
     bitmap = codes.reshape(-1,4) @ np.array([64,16,4,1],np.uint8)
@@ -62,8 +62,8 @@ patches = bytearray()
 def patch(before, after):
     a,b = picture(before),picture(after)
     def cell(data,i):
-        return data[i*8:i*8+8]+bytes([data[4480+i],data[5040+i]])
-    changed = [i for i in range(560) if cell(a,i)!=cell(b,i)]
+        return data[i*8:i*8+8]+bytes([data[4800+i],data[5400+i]])
+    changed = [i for i in range(600) if cell(a,i)!=cell(b,i)]
     patches.append(len(changed))
     for i in changed:
         patches.extend(i.to_bytes(2,'little')+cell(b,i))
