@@ -27,10 +27,15 @@ def cmd(c):
         data+=chunk
     return data.decode('latin1')
 
+preview=None
 def step(key=0):
+    global preview
     if key:
         cmd(f'r a = ${255-key:02x}')
     assert 'Stop on' in cmd('x')
+    if preview is not None:
+        if preview%2==0: shot(f'walk{preview:03}')
+        preview+=1
 
 def screen():
     data=cmd('m c258 c3e7')
@@ -202,7 +207,14 @@ if os.getenv('CHECK_SPLIT'):
         cursor(80,56)
 
 
-action('walk','JUNGLE',expect='MOURNING')
+if os.getenv('PREVIEW'):
+    preview=0
+    click(*locations['JUNGLE'],'JUNGLE',True)
+    for _ in range(60): step()
+    preview=None
+    drain('MOURNING')
+else:
+    action('walk','JUNGLE',expect='MOURNING')
 view=action('talk','BARNABY',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
 shot('barnaby')
@@ -228,7 +240,16 @@ click(*buttons['look'])
 pocket('NOTE')
 drain('RUNNING AWAY')
 shot('beach2')
-action('walk','DOCKS')
+if os.getenv('PREVIEW'):
+    # Keep the pointer below both foreground objects during the crossing.
+    click(*buttons['walk'])
+    click(152,116,'DOCKS')
+    for i in range(92):
+        if i>=40: shot(f'depth{i:03}')
+        step()
+    drain()
+else:
+    action('walk','DOCKS')
 action('open','BARREL',expect='SMELL')
 action('close','BARREL')
 view=double_fire('PRUITT','DOCKMASTER')
