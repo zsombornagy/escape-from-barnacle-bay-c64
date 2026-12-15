@@ -226,6 +226,7 @@ top:
     beq restore
 play:
     jsr tick
+    jsr chatter
 restore:
     pla
     tay
@@ -315,6 +316,13 @@ read:
     cmp #1
     beq hold
     sta note
+    ; Keep track of the melody while the speaker borrows voice three.
+    cpx #14
+    bne playNote
+    sta melody
+    lda borrowed
+    bne hold
+playNote:
     lda waves,y
     sta $d404,x
     lda note
@@ -364,4 +372,85 @@ _showPanel:
     .endrepeat
     dex
     bpl :-
+    rts
+
+.export _syllables, _talking
+.bss
+_syllables: .res 32
+_talking: .res 1
+borrowed: .res 1
+melody: .res 1
+phase: .res 1
+
+.code
+; The main loop publishes a one-based cursor only after filling the phrase.
+; Zero pitch is a punctuation pause. $ff ends the line.
+chatter:
+    ldx _talking
+    beq quiet
+    cpx #1
+    bne advanceSpeech
+    stx borrowed
+    lda #$10
+    sta $d412
+    lda #$02
+    sta $d413
+    lda #$53
+    sta $d414
+    lda #$06
+    sta $d411
+    lda #0
+    sta $d40e
+    sta phase
+    inc _talking
+    rts
+advanceSpeech:
+    lda phase
+    beq chirp
+    dec phase
+    lda phase
+    cmp #1
+    bne doneSpeech
+    lda #$40
+    sta $d412
+doneSpeech:
+    rts
+chirp:
+    lda _syllables-2,x
+    cmp #$ff
+    beq finish
+    tax
+    beq pause
+    stx $d40f
+    lda #$41
+    sta $d412
+pause:
+    inc _talking
+    lda #4
+    sta phase
+    rts
+finish:
+    lda #0
+    sta _talking
+quiet:
+    lda borrowed
+    beq doneSpeech
+    lda #0
+    sta borrowed
+    lda #$10
+    sta $d412
+    lda #$29
+    sta $d413
+    lda #$97
+    sta $d414
+    lda melody
+    beq doneSpeech
+    asl
+    tay
+    lda freq-4,y
+    sta $d40e
+    lda freq-3,y
+    sta $d40f
+    lda #$11
+    sta $d412
     rts
