@@ -17,7 +17,7 @@ def picture(im):
     pixels = np.array(im.resize((160,112),Image.Resampling.BOX),float)
     pixels = pixels.reshape(14,8,40,4,3).transpose(0,2,1,3,4).reshape(560,32,3)
     # Choose three inks per cell by minimizing residual colour error.
-    delta = (pixels[:,:,None,:]*1.18 - rgb)*[1,1.15,0.95]
+    delta = (pixels[:,:,None,:]*1.05 - rgb)*[1,1.15,0.95]
     cost = (delta**2).sum(axis=3)
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
