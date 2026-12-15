@@ -1,10 +1,15 @@
-"""Drive the compiled PRG via VICE's text monitor, injecting port 2 reads."""
+"""Drive the banked cartridge via VICE's text monitor, injecting port 2 reads."""
 import re
 import socket
 from pathlib import Path
 
-prg = Path('engine.prg').read_bytes()
-pc = prg.index(bytes.fromhex('ad00dc49ff'))+2047+3
+# Find the port load in the three consecutive engine banks, exactly
+# where the cartridge bootstrap places them in RAM.
+crt = Path('barnacle.crt').read_bytes()
+assert crt[:16]==b'C64 CARTRIDGE   ' and crt[23]==5
+banks = [crt[i+16:i+8208] for i in range(64,len(crt),8208)]
+engine = b''.join(banks[1:4])
+pc = engine.index(bytes.fromhex('ad00dc49ff'))+0x0801+3
 s = socket.create_connection(('127.0.0.1',6522),timeout=5)
 s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
 
@@ -35,7 +40,7 @@ def screen():
 def shot(name):
     cmd(f'screenshot "/tmp/{name}.png" 2')
 
-cmd('delete')
+cmd('registers')
 cmd(f'break {pc:04x}')
 step()
 step()
@@ -69,14 +74,21 @@ def click(tx,ty,expected='',walk=False):
     step(16)
     step()
     if walk:
-        cmd('ignore 1 155')
+        if expected=='DRIFTWOOD':
+            # Verify distinct hardware sprite frames before arrival.
+            poses=set()
+            for _ in range(24):
+                step()
+                poses.add(cmd('m c3fa c3fa').split('>C:c3fa')[1].split()[0])
+            assert len(poses)>=5,poses
+        cmd('ignore 1 9b')
         step()
     return screen()
 
 buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
          'open':(7,180),'look':(36,180),'push':(65,180),
          'close':(7,196),'talk':(36,196),'walk':(65,196)}
-locations={'ROWBOAT':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
+locations={'BARREL':(100,77),'ROWBOAT':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
  'COCONUT':(120,106),'CRAB':(74,94),'BOTTLE':(81,95),'DOCKS':(152,83),
  'ROD':(110,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
  'HARDTACK':(36,60),'PARROT':(89,40),'BEACH':(5,94),'JUNGLE':(100,66),
@@ -119,6 +131,8 @@ click(*buttons['look'])
 pocket('NOTE')
 shot('beach2')
 action('walk','DOCKS')
+action('open','BARREL',expect='LID')
+action('close','BARREL',expect='BREATHE')
 action('pick','ROD')
 action('use','HARBOUR','ROD',expect='BOOT')
 action('talk','PRUITT',expect='FORM')
