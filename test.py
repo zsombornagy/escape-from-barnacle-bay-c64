@@ -211,6 +211,24 @@ def voice3():
     return bytes.fromhex(' '.join(data.split('>C:d410')[1].split()[:5]))
 step()
 assert voice3()[3:5]==bytes([2,83])
+# The tavern greeting animates Hardtack. Watch his mouth, blink,
+# Molly's blink and Polly's wing over a full eight-bit frame cycle.
+def bitmap(address):
+    return int(cmd(f'm {address:04x} {address:04x}').split(f'>C:{address:04x}')[1].split()[0],16)
+
+addresses=(0xe90b,0xe909,0xe880,0xe5ab)
+rest=[banks[6][a-0xe000] for a in addresses]
+samples=[]
+for i in range(270):
+    if os.getenv('PREVIEW') and i%2==0:
+        shot(f'pub{i:03}')
+    samples.append([bitmap(a) for a in addresses])
+    step()
+for j,a in enumerate(addresses):
+    values={row[j] for row in samples}
+    assert len(values)==2 and rest[j] in values,(hex(a),values,rest[j])
+assert all(row[0]==rest[0] for row in samples[-50:])
+assert 'LANDLUBBER' in str(screen())
 tap()
 assert voice3()[3:5]==bytes([0x29,0x97])
 locations['MOLLY']=(132,57)
