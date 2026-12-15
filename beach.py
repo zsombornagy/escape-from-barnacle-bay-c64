@@ -1,4 +1,5 @@
 """Two art directions for the opening beach, in VIC-II ink indices."""
+from depth import palm_center
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -100,7 +101,7 @@ def paint(im, style, change=None):
     d.line((99,69,101,68),8)
     # The palm is outlined against the jungle, with a banded trunk.
     for y in range(31,110):
-        x=132-max(0,y-57)**2//340
+        x=palm_center(y)
         d.line((x-2,y,x+2,y),0)
         d.line((x-1,y,x+1,y),9 if y%6 else 0)
         if y%6 not in (0,1): d.point((x-1,y),8)
