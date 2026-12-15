@@ -11,3 +11,8 @@ cp "$out/package/LICENSE" _site/data/
 cp site/* barnacle.crt LICENSE _site/
 # The loader's production path expects a bundle. Use unmodified sources in loader order.
 (cd _site/data && cat src/emulator.js src/nipplejs.js src/shaders.js src/storage.js src/gamepad.js src/GameManager.js src/socket.io.min.js src/compression.js > emulator.min.js && cp emulator.css emulator.min.css)
+# EmulatorJS otherwise reuses any same-size cartridge with the same filename.
+revision=$(sha256sum barnacle.crt | cut -c1-16)
+cp barnacle.crt "_site/barnacle-$revision.crt"
+sed -i "s/barnacle\.crt/barnacle-$revision.crt/g" _site/player.js
+sed -i "s/player\.js/player.js?v=$revision/;s/href=\"barnacle.crt\" download/href=\"barnacle-$revision.crt\" download=\"barnacle.crt\"/" _site/index.html
