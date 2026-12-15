@@ -1,0 +1,17 @@
+"""Rebuild both alternate beach cartridges without touching the main build."""
+from pathlib import Path
+import tempfile
+import shutil
+import subprocess
+import sys
+
+for name in ('twilight','afterglow'):
+    with tempfile.TemporaryDirectory() as tmp:
+        build=Path(tmp)
+        for src in ('Makefile','pack.py','beach.py','convert.py','cast.py','game.c','boot.s','hardware.s'):
+            shutil.copy(src,build)
+        shutil.copytree('data',build/'data')
+        (build/'_inbox').symlink_to(Path('_inbox').resolve(),target_is_directory=True)
+        subprocess.run([sys.executable,'convert.py','--beach',name],cwd=build,check=True)
+        subprocess.run(['make','barnacle.crt'],cwd=build,check=True)
+        shutil.copy(build/'barnacle.crt',name+'.crt')

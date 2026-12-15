@@ -14,3 +14,10 @@ assets:
 	node story.js
 
 .PHONY: assets
+
+.PHONY: beaches check
+beaches:
+	python3 variants.py
+
+check: barnacle.crt
+	python3 explore.py
