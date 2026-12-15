@@ -14,11 +14,6 @@ inks = {
         9:'5b2b17 723a1d 805e3a',8:'8b4c25 a6632f c27f3e 98553e',
         11:'695445 513c31',12:'86705f 80777f',2:'791912 9d261a',
         6:'322483 3c339e',7:'eabc72 dcc187 d89d53',1:'f0dbaa ffef91'},
-    'shop': {
-        0:'041821 072737 201f1a 3a2419 383024 1b1514 0b3a51 291c17',
-        6:'12576f 131859 241954 39216a',3:'1d7a8f 36a2aa',
-        9:'4e2e1c 683d20 56442e',8:'9f6431 834e27 bd7f3f',
-        7:'d59c53 bfa268 dac188 e9bc72',1:'efdcad f5da9c',2:'93291d 6c1d17'},
     'jungle': {
         0:'081d1d 0c2b20 05131a 121527 0d1147 39211d 051525 08233a 090d35 151141',
         5:'1c532d 2b6e37',13:'458e41',6:'13155a 1b1b70 242588 0c3753',
@@ -27,6 +22,10 @@ inks = {
 }
 
 def relight(im,room,rgb):
+    if room=='shop':
+        art=Image.new('L',(160,120))
+        shop(ImageDraw.Draw(art))
+        return rgb[np.asarray(art)]
     image=im.resize((160,120),Image.Resampling.NEAREST)
     mapping={tuple(bytes.fromhex(c)):i for i,colors in inks[room].items() for c in colors.split()}
     for _,color in image.getcolors(160*120):
@@ -63,16 +62,6 @@ def relight(im,room,rgb):
         d.line((102,66,158,66),8)
         for x in range(104,158,10):
             d.line((x,70,x,83),8)
-    elif room=='shop':
-        # Teal boards catch light along one edge.
-        for y in range(79):
-            for x in range(160):
-                if image.getpixel((x,y))==(18,87,111):
-                    d.point((x,y),3 if x%7==1 else 6)
-        d.line((82,61,142,61),7)
-        for x in (85,99,113,127):
-            d.rectangle((x,67,x+11,77),9,outline=8)
-            d.rectangle((x+5,71,x+6,72),7)
     elif room=='jungle':
         for y in range(120):
             for x in range(160):
@@ -90,3 +79,82 @@ def relight(im,room,rgb):
         for x in (35,39,41,44,47):
             d.line((x,64,x,66),0)
     return rgb[np.asarray(art)]
+
+def shop(d):
+    """Group props around the original click targets, leaving dark space behind Quibble."""
+    box,line,point=d.rectangle,d.line,d.point
+    box((0,0,159,119),0)
+    box((0,0,159,5),9)
+    line((0,6,159,6),8)
+    for x in (0,24,96,148):
+        box((x,7,x+2,87),6)
+    for x in (32,48,64):
+        line((x,63,x,87),6)
+    box((4,30,23,33),8)
+    # Recessed doorway and small four-pane window.
+    box((5,34,22,88),9,outline=8)
+    box((8,39,19,58),6,outline=0)
+    line((13,39,13,58),0)
+    line((8,48,19,48),0)
+    box((17,64,18,66),7)
+    point((10,43),1)
+    # Shelves, bottles, books and shrunken head.
+    for y in (28,44,60):
+        box((29,y,95,y+2),9)
+        line((29,y,95,y),8)
+    for x,y,c in [(33,27,5),(40,27,4),(89,27,8),(55,43,4),(61,43,5),
+                  (37,59,4),(50,59,5),(77,59,6)]:
+        box((x,y-6,x+4,y),c)
+        line((x+2,y-10,x+2,y-6),c)
+        line((x+1,y-5,x+1,y-3),15)
+    for x,y,c in [(32,43,2),(35,43,6),(38,43,5),(80,43,9),(83,43,8),(44,59,2)]:
+        box((x,y-9,x+1,y),c)
+        line((x,y-7,x+1,y-7),7)
+    # The head hangs from the middle shelf.
+    line((71,30,71,34),8)
+    box((68,34,74,40),15)
+    box((70,41,72,42),15)
+    for x in (69,72):
+        box((x,36,x+1,37),0)
+    line((70,40,72,40),0)
+    for x,y in [(46,43),(58,27),(63,59)]:
+        box((x,y-5,x+7,y),9,outline=8)
+        point((x+4,y-3),7)
+    for x in (80,83):
+        box((x,20,x+1,27),8)
+    line((50,7,50,12),8)
+    box((48,12,52,19),7)
+    box((49,13,51,17),1)
+    # Mounted swordfish against a plain wooden plaque.
+    box((102,12,139,28),9,outline=8)
+    d.polygon([(104,15),(110,19),(120,16),(122,12),(124,16),(128,19),
+               (125,22),(114,22),(110,20),(104,24)],14)
+    line((125,19,138,19),15)
+    line((114,22,125,22),3)
+    point((124,18),0)
+    # Perspective boards, woven rug and patterned border.
+    box((0,89,159,119),0)
+    for x in range(-120,300,32):
+        line((80+(x-80)//2,89,x,119),9)
+    for y in (96,108): line((0,y,159,y),9)
+    for pad,c in [(0,6),(2,8),(3,2)]:
+        d.polygon([(46+pad,96+pad),(104-pad,96+pad),(116-pad,115-pad),(34+pad,115-pad)],c)
+    d.polygon([(65,105),(75,101),(85,105),(75,110)],8)
+    line((71,105,79,105),7)
+    # Dark timber counter with a bright lip below the glass.
+    box((81,69,142,88),9)
+    box((79,68,144,70),8)
+    for x in (84,98,112,126):
+        box((x,74,x+11,84),9,outline=0)
+        box((x+5,78,x+6,79),7)
+    box((86,57,93,67),11,outline=3)
+    box((85,55,94,56),8)
+    for x,y in [(88,64),(91,61),(91,65)]:
+        box((x,y,x+1,y+1),7)
+    line((87,58,87,61),1)
+    box((121,57,142,67),0,outline=3)
+    line((123,59,123,62),1)
+    d.ellipse((126,59,131,66),7)
+    line((128,61,129,64),2)
+    box((135,59,141,64),15)
+    for x in (136,138,140): line((x,60,x,63),2)
