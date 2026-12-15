@@ -65,7 +65,7 @@ static const u8 first[]={LOCK,SHORE,CAPTAIN,EXIT,BACK,END};
 
 static char *verbs[]={"look","pick up","talk","walk","push","ask about hardtack",
  "boast battle","open bottle","search boot","read note","stick","coconut","bottle",
- "cork","note","rod","boot","doubloon","form 7-b","signed form","biscuit","key","oars","compass"};
+ "cork","note","rod","boot","doubloon","form 7-b","signed","biscuit","key","oars","compass"};
 static char *answers[]={
  "it was a garden hose. the hose won!",
  "they're trying so hard not to laugh!",
@@ -132,8 +132,8 @@ static void picture(u8 id){
     REG(0xd015)=0;
     loadRoom(id);
 }
-static u8 hidden(void){
-    switch(target){
+static u8 hidden(u8 spot){
+    switch(spot){
     case LOCK:return freeBoat;
     case TWIG:return bag[STICK];
     case NUT:return !down || bag[COCONUT] || gone;
@@ -165,8 +165,7 @@ static u8 hit(void){
     if(cy<120){
         for(i=first[room],s=spots+i;i<first[room+1];i++,s++){
             if(cx>=s->l && cx<=s->r && cy>=s->t && cy<=s->b){
-                target=i;
-                if(!hidden()) return i;
+                if(!hidden(i)) return i;
             }
         }
     } else if(cy>=156){
@@ -227,6 +226,19 @@ static void sentence(void){
     if(hover<END) put(0,col,1,spots[hover].name);
     else if(hover>=POCKET && hover!=NONE) put(0,col,1,verbs[hover-POCKET]);
 }
+static void highlight(u8 h,u8 on){
+    u8 i;
+    if(h==NONE || h<BUTTON) return;
+    if(h<POCKET){
+        i=h-BUTTON;
+        put(5+2*(i/3),columns[i%3],on?1:verb==i?7:13,labels[i]);
+    } else {
+        for(i=0;i<10;i++) if(slots[i]==h-POCKET){
+            put(5+(i>>1),i&1?32:22,on?1:item==slots[i]?7:15,verbs[slots[i]]);
+            break;
+        }
+    }
+}
 static void panel(void){
     u8 i,n=0,x,y;
     memset(slots,0,sizeof(slots));
@@ -242,6 +254,7 @@ static void panel(void){
     }
     say(line);
     hover=hit();
+    highlight(hover,1);
     sentence();
 }
 static void dialog(void){
@@ -249,7 +262,7 @@ static void dialog(void){
     count=0;
     if(mode==BATTLE){
         put(0,1,7,"boast battle  /  captain hardtack");
-        put(1,1,3,roundNo==0?"one":"another!");
+        put(1,1,3,roundNo==0?"round one":roundNo==1?"round two":"final round");
         for(i=0;i<6;i++){
             k=(seed+i)%6;
             if(k>=3 || known[k]) options[count++]=k;
@@ -515,7 +528,7 @@ static void inventory(u8 i){
     resetVerb();
 }
 static void fire(void){
-    if(mode==TITLE){mode=PLAY;visit(BEACH);}
+    if(mode==TITLE){mode=PLAY;cx=80;cy=56;visit(BEACH);}
     else if(mode==WON){
         memset(bag,0,COUNT);memset(known,0,3);
         barrelOpen=down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
@@ -547,7 +560,11 @@ static void pointer(u8 j,u8 speed){
     if(j&8) cx=cx>159-speed?159:cx+speed;
     hover=hit();
     if(old!=hover){
-        if(mode==PLAY) sentence();
+        if(mode==PLAY){
+            highlight(old,0);
+            highlight(hover,1);
+            if(!moving) sentence();
+        }
         else {
             if(old!=NONE) put(4+old,0,7," ");
             if(hover!=NONE) put(4+hover,0,7,">");
@@ -567,15 +584,19 @@ int main(void){
         last=frame;
         while(last==frame){}
         j=~REG(0xdc00)&31;
-        if(moving) walk();
-        else {
-            if((j&15) && mode!=TITLE && mode!=WON){
-                if((j&15)!=(old&15)) held=0;
-                pointer(j,held<6?1:held<16?2:3);
-                if(held<16) ++held;
-            }
-            if((j&16) && !(old&16)) fire();
+        if((j&15) && mode!=TITLE && mode!=WON){
+            if((j&15)!=(old&15)) held=0;
+            pointer(j,held<6?1:held<16?2:3);
+            if(held<16) ++held;
         }
+        if(moving){
+            if((j&16) && !(old&16)){
+                moving=0;
+                resetVerb();
+                sentence();
+                fire();
+            } else walk();
+        } else if((j&16) && !(old&16)) fire();
         old=j;
     }
     return 0;
