@@ -4,6 +4,7 @@ typedef unsigned char u8;
 #define SCREEN ((u8*)0xc000)
 #define COLOR ((u8*)0xd800)
 #define BASE 600
+#define NONE 255
 extern const u8 hero[], icons[], changes[];
 extern volatile u8 frame, song;
 void setup(void);
@@ -77,6 +78,34 @@ static char *answers[]={
 static u8 room,target,mode,count,options[COUNT],roundNo,seed;
 static u8 bag[COUNT],known[3],down,gone,fished,empty,happy,heard,rules,plug,freeBoat;
 static char *line;
+extern volatile u8 talking,syllables[];
+static u8 speaker=NONE;
+static void speak(const char *text){
+    u8 pitch,n=0,c,letters=0;
+    switch(speaker){
+        case CAPTAIN: pitch=14; break;
+        case HERMIT: pitch=18; break;
+        case CLERK: pitch=22; break;
+        case MERCHANT: pitch=28; break;
+        case MOLLY: pitch=34; break;
+        case BIRD: pitch=46; break;
+        default: pitch=25;
+    }
+    talking=0;
+    while(*text && n<31){
+        c=*text++;
+        if(c=='.' || c==',' || c=='!' || c=='?'){
+            if(n && syllables[n-1]) syllables[n++]=0;
+            letters=0;
+        } else if(c!=' '){
+            if(!letters) syllables[n++]=pitch+(c&7);
+            if(++letters==3) letters=0;
+        }
+    }
+    syllables[n]=255;
+    talking=1;
+    speaker=NONE;
+}
 static u8 *chars=SCREEN,*inks=COLOR;
 
 static void put(u8 row,u8 col,u8 ink,const char *s){
@@ -146,7 +175,6 @@ static u8 hidden(u8 spot){
     return 0;
 }
 enum { GIVE, PICK, USE, UNCORK, EXAMINE, SHOVE, CLOSE, SPEAK, WALK };
-#define NONE 255
 #define BUTTON 40
 #define POCKET 50
 static char *labels[]={"give","pick up","use","open","look at","push","close","talk to","walk to"};
@@ -214,6 +242,7 @@ static void visit(u8 id){
     line="";
     if(id==PUB){
         heard=1;
+        speaker=CAPTAIN;
         line="hardtack: who dares face me in a boast battle? the prize is my compass!";
     }
 }
@@ -267,6 +296,7 @@ static void panel(void){
     highlight(hover,1);
     sentence();
 }
+static char *dialogue;
 static void dialog(void){
     u8 i,k;
     count=0;
@@ -279,13 +309,15 @@ static void dialog(void){
         }
         for(i=0;i<count;i++) put(4+i,2,13,answers[options[i]]);
         /* The two lines of each boast fit above the six possible replies. */
-        put(2,1,1,roundNo==0?"i once wrestled a sea serpent with":
+        dialogue=roundNo==0?"i once wrestled a sea serpent with":
                   roundNo==1?"grown men tremble at the very sound":
-                             "my ship is the fastest vessel on");
+                             "my ship is the fastest vessel on";
+        put(2,1,1,dialogue);
         put(3,1,1,roundNo==0?"my bare hands!":roundNo==1?"of my name!":"the seven seas!");
     } else {
         put(0,1,7,spots[chat].name);
-        put(2,1,1,chat==HERMIT?"ah, the boot finder!":"what is it, cook?");
+        dialogue=chat==HERMIT?"ah, the boot finder!":"what is it, cook?";
+        put(2,1,1,dialogue);
         put(4,2,13,chat==HERMIT?"do you know captain hardtack?":
                     rules?"i challenge you!":"what's a boast battle?");
         put(5,2,13,"goodbye.");
@@ -316,6 +348,10 @@ static void draw(void){
     }
     showPanel();
     chars=SCREEN;inks=COLOR;
+    if(mode==CHAT || mode==BATTLE){
+        speaker=mode==CHAT?chat:CAPTAIN;
+        speak(dialogue);
+    } else if(mode==PLAY && speaker!=NONE) speak(line);
 }
 static char *act(u8 a){
     if(a==OPEN){
@@ -461,6 +497,9 @@ static void arrive(void){
             chat=target;
             mode=CHAT;
         } else if(pending!=NONE){
+            if(pending==TALK || (pending>=STICK && spots[target].verb==TALK))
+                speaker=target;
+            else if(target==POLE && pending==TAKE) speaker=CLERK;
             line=act(pending);
             updateObjects();
         }
@@ -557,6 +596,7 @@ static void fire(void){
     } else if(mode==CHAT){
         if(hover==NONE) return;
         target=chat;mode=PLAY;
+        if(!hover) speaker=chat;
         line=hover?"goodbye.":act(chat==HERMIT?ASK:rules?DUEL:TALK);
     } else if(mode==BATTLE){
         if(hover==NONE) return;
@@ -566,7 +606,7 @@ static void fire(void){
             bag[COMPASS]=1;
             line="impossible... beaten by a cook?! take the compass. may it point you far, far away from me!";
         }
-        mode=PLAY;song=3;
+        speaker=CAPTAIN;mode=PLAY;song=3;
     } else if(cy<120){sceneClick();return;}
     else if(hover==NONE){ resetVerb();line=""; }
     else if(hover>=POCKET) inventory(hover-POCKET);
@@ -579,6 +619,7 @@ static u8 tapped=NONE, tapFrame;
 static void press(void){
     static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,SHOVE};
     u8 previous=tapped;
+    talking=0;
     tapped=NONE;
     if(mode==PLAY && verb==WALK && hover!=NONE &&
        ((hover<END && spots[hover].verb!=GO) ||
