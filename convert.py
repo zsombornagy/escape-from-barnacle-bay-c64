@@ -1,5 +1,6 @@
 """Rebuild the VIC-II pictures and SID score from the supplied web edition."""
 from pathlib import Path
+from cast import characters
 import re
 import numpy as np
 from PIL import Image
@@ -13,12 +14,16 @@ rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)
 def original(room):
     return Image.open(web/f'docs/art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
 
-def picture(im):
+def picture(im,room,boot=False):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
     # Choose three inks per cell by minimizing residual colour error.
     delta = (pixels[:,:,None,:]*1.05 - rgb)*[1,1.15,0.95]
     cost = (delta**2).sum(axis=3)
+    # NPC silhouettes get first pick of the three available cell inks.
+    layer=characters(web,room,boot)
+    mask=layer>=0
+    cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
     inks = []
@@ -31,7 +36,7 @@ def picture(im):
     bitmap = codes.reshape(-1,4) @ np.array([64,16,4,1],np.uint8)
     return bitmap.tobytes() + (inks[0]*16+inks[1]).tobytes() + inks[2].tobytes()
 
-Path('data/rooms.bin').write_bytes(b''.join((picture(original(r)) for r in rooms)))
+Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
 source = (web/'js/game/music.js').read_text()
 notes = ['-','.']
 score = bytearray()
@@ -59,8 +64,8 @@ Path('data/freq.bin').write_bytes(b''.join(freq(n).to_bytes(2,'little') for n in
 # Store only changed 8x8 cells. The crab and bottle share a source crop
 # and a cell, so include the missing crab in the second change.
 patches = bytearray()
-def patch(before, after):
-    a,b = picture(before),picture(after)
+def patch(before, after, room="beach"):
+    a,b = picture(before,room),picture(after,room,boot=True)
     def cell(data,i):
         return data[i*8:i*8+8]+bytes([data[4800+i],data[5400+i]])
     changed = [i for i in range(600) if cell(a,i)!=cell(b,i)]
@@ -80,7 +85,7 @@ for room,num,x,y,width in [
     if width:
         art = art.crop((0,0,width,art.height))
     late.paste(art,(x,y))
-    patch(im,late)
+    patch(im,late,room)
 
 im = original('beach')
 fallen = im.copy()

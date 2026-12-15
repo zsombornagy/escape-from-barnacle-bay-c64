@@ -6,3 +6,4 @@
 boot.bin
 ocean.bin
 engine.prg
+__pycache__/
