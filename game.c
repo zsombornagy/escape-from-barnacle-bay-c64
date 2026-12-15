@@ -77,17 +77,8 @@ static u8 room,target,mode,count,bag[STATES];
 #define happy bag[F_happy]
 extern volatile u8 talking,syllables[];
 static u8 speaker=NONE;
-static void speak(const char *text){
-    u8 pitch,n=0,c,letters=0;
-    switch(speaker){
-        case CAPTAIN: pitch=14; break;
-        case HERMIT: pitch=18; break;
-        case CLERK: pitch=22; break;
-        case MERCHANT: pitch=28; break;
-        case MOLLY: pitch=34; break;
-        case BIRD: pitch=46; break;
-        default: pitch=25;
-    }
+static void animateLine(const char *text){
+    u8 n=0,c,letters=0;
     talking=0;
     while(*text && n<31){
         c=*text++;
@@ -95,7 +86,7 @@ static void speak(const char *text){
             if(n && syllables[n-1]) syllables[n++]=0;
             letters=0;
         } else if(c!=' '){
-            if(!letters) syllables[n++]=pitch+(c&7);
+            if(!letters) syllables[n++]=1;
             if(++letters==3) letters=0;
         }
     }
@@ -103,7 +94,7 @@ static void speak(const char *text){
     talking=1;
 }
 #include "data/poses.h"
-extern volatile u8 chirping;
+extern volatile u8 mouthOpen;
 static u8 pose;
 static void setPose(u8 nextPose){
     u8 changed=pose^nextPose;
@@ -135,7 +126,7 @@ static void setPose(u8 nextPose){
 }
 static void animate(void){
     u8 t=frame,p=0;
-    u8 voice=mode==SPEECH && chirping ? speaker : NONE;
+    u8 voice=mode==SPEECH && mouthOpen ? speaker : NONE;
     switch(room){
     case DOCK:
         if((u8)(t-48)<6) p=1;
@@ -453,7 +444,7 @@ static void resume(void){
     u8 op,key,k,n,changed=0;
     unsigned off;
     talking=0;
-    chirping=0;
+    mouthOpen=0;
     speaker=NONE;
     setPose(0);
     mode=PLAY;
@@ -495,7 +486,7 @@ static void resume(void){
     draw();
     if(mode==SPEECH){
         speaker=actors[who];
-        speak(speech);
+        if(speaker!=END) animateLine(speech);
     }
 }
 static void run(u8 obj,u8 v,u8 it){

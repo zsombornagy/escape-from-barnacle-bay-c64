@@ -210,7 +210,7 @@ def voice3():
     data=cmd('io d400')
     return bytes.fromhex(' '.join(data.split('>C:d410')[1].split()[:5]))
 step()
-assert voice3()[3:5]==bytes([2,83])
+assert voice3()[3:5]==bytes([0x29,0x97])
 # The tavern greeting animates Hardtack. Watch his mouth, blink,
 # Molly's blink and Polly's wing over a full eight-bit frame cycle.
 def bitmap(address):

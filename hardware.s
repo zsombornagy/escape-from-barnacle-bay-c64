@@ -242,7 +242,7 @@ top:
     beq restore
 play:
     jsr tick
-    jsr chatter
+    jsr moveMouth
 restore:
     pla
     tay
@@ -332,13 +332,6 @@ read:
     cmp #1
     beq hold
     sta note
-    ; Keep track of the melody while the speaker borrows voice three.
-    cpx #14
-    bne playNote
-    sta melody
-    lda borrowed
-    bne hold
-playNote:
     lda waves,y
     sta $d404,x
     lda note
@@ -390,89 +383,43 @@ _showPanel:
     bpl :-
     rts
 
-.export _syllables, _talking, _chirping
+.export _syllables, _talking, _mouthOpen
 .bss
 _syllables: .res 32
 _talking: .res 1
-_chirping: .res 1
-borrowed: .res 1
-melody: .res 1
+_mouthOpen: .res 1
 phase: .res 1
 
 .code
-; The main loop publishes a one-based cursor only after filling the phrase.
-; Zero pitch is a punctuation pause. $ff ends the line.
-chatter:
+; Animate silently at 50 Hz. Each syllable lasts five ticks, with
+; two closed ticks at the end. Punctuation holds the mouth closed.
+moveMouth:
     ldx _talking
-    beq quiet
+    beq doneMouth
     cpx #1
-    bne advanceSpeech
-    stx borrowed
-    lda #$10
-    sta $d412
-    lda #$02
-    sta $d413
-    lda #$53
-    sta $d414
-    lda #$06
-    sta $d411
-    lda #0
-    sta $d40e
-    sta phase
-    inc _talking
-    rts
-advanceSpeech:
-    lda phase
-    beq chirp
+    beq nextSyllable
     dec phase
+    beq nextSyllable
     lda phase
-    cmp #1
-    bne doneSpeech
+    cmp #2
+    bne doneMouth
     lda #0
-    sta _chirping
-    lda #$40
-    sta $d412
-doneSpeech:
+    sta _mouthOpen
+doneMouth:
     rts
-chirp:
-    lda _syllables-2,x
+nextSyllable:
+    lda _syllables-1,x
     cmp #$ff
-    beq finish
-    tax
-    beq pause
-    stx _chirping
-    stx $d40f
-    lda #$41
-    sta $d412
-pause:
+    beq finishMouth
+    sta _mouthOpen
     inc _talking
-    lda #4
+    lda #5
     sta phase
     rts
-finish:
+finishMouth:
     lda #0
     sta _talking
-quiet:
-    lda borrowed
-    beq doneSpeech
-    lda #0
-    sta borrowed
-    lda #$10
-    sta $d412
-    lda #$29
-    sta $d413
-    lda #$97
-    sta $d414
-    lda melody
-    beq doneSpeech
-    asl
-    tay
-    lda freq-4,y
-    sta $d40e
-    lda freq-3,y
-    sta $d40f
-    lda #$11
-    sta $d412
+    sta _mouthOpen
     rts
 
 ; Read one byte from the virtual story address in AX. Mask interrupts only
