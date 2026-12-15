@@ -390,10 +390,11 @@ _showPanel:
     bpl :-
     rts
 
-.export _syllables, _talking
+.export _syllables, _talking, _chirping
 .bss
 _syllables: .res 32
 _talking: .res 1
+_chirping: .res 1
 borrowed: .res 1
 melody: .res 1
 phase: .res 1
@@ -427,6 +428,8 @@ advanceSpeech:
     lda phase
     cmp #1
     bne doneSpeech
+    lda #0
+    sta _chirping
     lda #$40
     sta $d412
 doneSpeech:
@@ -437,6 +440,7 @@ chirp:
     beq finish
     tax
     beq pause
+    stx _chirping
     stx $d40f
     lda #$41
     sta $d412

@@ -101,7 +101,65 @@ static void speak(const char *text){
     }
     syllables[n]=255;
     talking=1;
-    speaker=NONE;
+}
+#include "data/poses.h"
+extern volatile u8 chirping;
+static u8 pose;
+static void setPose(u8 nextPose){
+    u8 changed=pose^nextPose;
+    if(!changed) return;
+    pose=nextPose;
+    switch(room){
+    case DOCK:
+        if(changed&1) pruittBlink();
+        if(changed&2) pruittTalk();
+        if(changed&4) gullWing();
+        if(changed&8) gullTalk();
+        break;
+    case PUB:
+        if(changed&1) captainBlink();
+        if(changed&2) captainTalk();
+        if(changed&4) mollyBlink();
+        if(changed&8) mollyTalk();
+        if(changed&16) wing();
+        if(changed&32) beak();
+        break;
+    case SHOP:
+        if(changed&1) quibbleBlink();
+        if(changed&2) quibbleTalk();
+        break;
+    case WOODS:
+        if(changed&1) barnabyBlink();
+        if(changed&2) barnabyTalk();
+    }
+}
+static void animate(void){
+    u8 t=frame,p=0;
+    u8 voice=mode==SPEECH && chirping ? speaker : NONE;
+    switch(room){
+    case DOCK:
+        if((u8)(t-48)<6) p=1;
+        if(voice==CLERK) p|=2;
+        if((u8)(t-142)<14 && speaker!=GULL) p|=4;
+        if(voice==GULL) p|=8;
+        break;
+    case PUB:
+        if((u8)(t-25)<6) p=1;
+        if(voice==CAPTAIN) p|=2;
+        if((u8)(t-176)<6) p|=4;
+        if(voice==MOLLY) p|=8;
+        if((u8)(t-85)<6 || (u8)(t-97)<6) p|=16;
+        if(voice==BIRD) p|=32;
+        break;
+    case SHOP:
+        if((u8)(t-72)<6) p=1;
+        if(voice==MERCHANT) p|=2;
+        break;
+    case WOODS:
+        if((u8)(t-113)<7) p=1;
+        if(voice==HERMIT) p|=2;
+    }
+    setPose(p);
 }
 static u8 *chars=SCREEN,*inks=COLOR;
 
@@ -144,6 +202,7 @@ static void patch(u8 index){
     }
 }
 static void updateObjects(void){
+    setPose(0);
     if(room==BEACH){
         if(freeBoat) patch(UNLOCK);
         if(plug) patch(PATCH_HULL);
@@ -160,6 +219,7 @@ static void updateObjects(void){
 static void picture(u8 id){
     REG(0xd015)=0;
     loadRoom(id);
+    pose=0;
 }
 static u8 hidden(u8 spot){
     switch(spot){
@@ -393,6 +453,9 @@ static void resume(void){
     u8 op,key,k,n,changed=0;
     unsigned off;
     talking=0;
+    chirping=0;
+    speaker=NONE;
+    setPose(0);
     mode=PLAY;
     for(;;){
         op=next();
@@ -550,6 +613,7 @@ int main(void){
     for(;;){
         last=frame;
         while(last==frame){}
+        animate();
         j=~REG(0xdc00)&31;
         if((j&15) && mode!=TITLE && mode!=WON && mode!=SPEECH){
             if((j&15)!=(old&15)) held=0;
