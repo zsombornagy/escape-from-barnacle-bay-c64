@@ -20,6 +20,7 @@ start: .res 2
 pos: .res 2
 voice: .res 1
 note: .res 1
+ntsc: .res 1
 
 .code
 _setup:
@@ -142,7 +143,28 @@ top:
     tya
     pha
     inc _frame
+    lda _frame
+    and #16
+    beq :+
+    lda #7
+    bne setcolor
+:
+    lda #1
+setcolor:
+    sta $d027
+    ; The score uses 50 ticks/sec. Skip one frame in six on NTSC.
+    lda $02a6
+    bne play
+    inc ntsc
+    lda ntsc
+    cmp #6
+    bne play
+    lda #0
+    sta ntsc
+    beq restore
+play:
     jsr tick
+restore:
     pla
     tay
     pla
@@ -169,21 +191,18 @@ find:
     ldy #0
 header:
     lda score,y
+    cpy #0
+    bne got_length
     sta speed
-    inc header+1
-    bne :+
-    inc header+2
-:
     iny
-    lda header+1
-    sta readlen+1
-    lda header+2
-    sta readlen+2
-readlen:
-    lda score
+    bne header
+got_length:
     sta length
-    inc header+1
-    bne :+
+    clc
+    lda header+1
+    adc #2
+    sta header+1
+    bcc :+
     inc header+2
 :
     cpx #0
