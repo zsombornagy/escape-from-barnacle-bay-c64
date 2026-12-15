@@ -275,7 +275,8 @@ static void sprites(void){
         REG(0xd004+i*2)=px;
         REG(0xd005+i*2)=9+hy+21*(i&1);
     }
-    REG(0xd015)=63;
+    /* Sprites 0 and 1 are the crosshair and shadow. */
+    REG(0xd015)=(mode==TITLE || mode==SPEECH)?60:63;
 }
 static void visit(u8 id){
     static const u8 start[]={56,8,66,15,8};
@@ -396,8 +397,8 @@ static void draw(void){
     inks=(u8*)0x7400;
     memset(chars+BASE,32,400);
     if(mode==TITLE || mode==WON){
-        REG(0xd015)=0;
         if(mode==TITLE){
+            sprites();
             put(0,8,7,"escape from barnacle bay");
             if(!titlePage){
                 wrap(TITLE_P1,2,1,1);
@@ -408,6 +409,7 @@ static void draw(void){
                 put(9,6,13,"joystick 2   *   fire to play");
             }
         } else {
+            REG(0xd015)=0;
             wrap(END_P1,0,1,1);
             wrap(END_P2,4,1,1);
             put(8,10,7,END_TAIL);
@@ -559,7 +561,7 @@ static void press(void){
     }
     if(mode==WON){
         memset(bag,0,sizeof(bag));memset(seen,0,sizeof(seen));
-        mode=TITLE;song=0;picture(BEACH);draw();return;
+        mode=TITLE;moving=0;visit(BEACH);song=0;draw();return;
     }
     if(mode==SPEECH){resume();return;}
     if(mode==CHAT || mode==BATTLE){
@@ -608,7 +610,8 @@ int main(void){
     u8 old=31,j,last,held=0;
     setup();
     memcpy((void*)0xca00,icons,112);
-    picture(BEACH);
+    visit(BEACH);
+    song=0;
     draw();
     for(;;){
         last=frame;

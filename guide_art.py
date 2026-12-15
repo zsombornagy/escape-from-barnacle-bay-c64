@@ -68,7 +68,7 @@ for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.
 screen=capture('starting')
 scene=room(bank(4))
-assert not ImageChops.difference(scene,capture('title').crop((0,0,320,120))).getbbox()
+assert capture('title').crop((0,0,320,120)) == capture('first').crop((0,0,320,120))
 combined=Image.new('RGB',(320,200))
 for name,pic,pos in [('room',scene,(0,0)),('body',hero(0,False),(100,69)),
                      ('detail',hero(0,True),(100,69)),('pointer',None,(0,0)),
@@ -84,6 +84,9 @@ for name,pic,pos in [('room',scene,(0,0)),('body',hero(0,False),(100,69)),
         layer.paste(pic,pos)
     layer.save(out/(name+'.png'))
     combined.paste(layer,(0,0),layer)
+still=Image.alpha_composite(Image.open(out/'room.png'),Image.open(out/'body.png'))
+still=Image.alpha_composite(still,Image.open(out/'detail.png'))
+assert still.convert('RGB').crop((0,0,320,120)) == capture('title').crop((0,0,320,120))
 diff=ImageChops.difference(combined,screen)
 assert not diff.getbbox(),diff.getbbox()
 
