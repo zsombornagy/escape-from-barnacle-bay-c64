@@ -279,3 +279,50 @@ static char *act(u8 a){
     }
     return a==LOOK?spots[target].name:"that won't work.";
 }
+static void fire(void){
+    u8 a;
+    if(mode==TITLE){mode=PLAY;visit(BEACH);return;}
+    if(mode==WON){
+        memset(bag,0,COUNT);memset(known,0,3);
+        down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
+        mode=TITLE;song=0;return;
+    }
+    a=options[choice];
+    choice=0;
+    if(mode==BATTLE){
+        if(a!=roundNo) line="har har! my grandmother has better comebacks. and she's a ship's figurehead. come back when you've got some real ones!";
+        else if(++roundNo<3){seed=(seed+2)%6;return;}
+        else {
+            bag[COMPASS]=1;
+            line="impossible... beaten by a cook?! take the compass. may it point you far, far away from me!";
+        }
+        mode=PLAY;song=3;
+    } else {
+        line=act(a);
+        if(hidden()) move(1);
+    }
+}
+int main(void){
+    u8 old=31,j,last;
+    setup();
+    picture(BEACH);
+    draw();
+    for(;;){
+        last=frame;
+        while(last==frame){}
+        j=~REG(0xdc00)&31;
+        if(j && !old){
+            if(j&16) fire();
+            else if(mode==PLAY && (j&12)){
+                move(j&8);
+                line="up/down to browse actions. fire to select.";
+            } else if(mode==PLAY || mode==BATTLE){
+                if(j&10) choice=(choice+1)%count;
+                else choice=choice?choice-1:count-1;
+            }
+            draw();
+        }
+        old=j;
+    }
+    return 0;
+}
