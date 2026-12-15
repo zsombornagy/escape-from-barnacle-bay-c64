@@ -18,6 +18,12 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 
 The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and fire confirms. Its source is at commit `63d673d`.
 
+## Art and sound
+
+[Compare the room artwork](docs/room-notes.md) · [See the enlarged cast](docs/cast.png) · [Hear Hardtack in VICE](docs/hardtack.wav)
+
+Dialogue uses short SID chirps with a different pitch range for each speaker. Fire interrupts the chatter. Two voices keep playing the score while the third follows the speech rhythm, then resumes the melody. The sample is a recording from the emulator. The cartridge synthesizes the sound live.
+
 ## How the cartridge works
 
 This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) keeps its five locations, puzzle chain and three-round Boast Battle. Dialogue is condensed. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
