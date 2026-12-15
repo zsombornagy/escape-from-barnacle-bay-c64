@@ -51,7 +51,19 @@ cmd('registers')
 cmd(f'break {pc:04x}')
 step()
 step()
+def card(key,rows):
+    import json
+    prefix='#define '+key+' '
+    line=next(s for s in Path('data/story.h').read_text().splitlines() if s.startswith(prefix))
+    expected=json.loads(line[len(prefix):]).upper()
+    assert ' '.join(s for s in rows if s)==expected,(key,rows,expected)
+
 assert "ESCAPE" in screen()[0]
+card('TITLE_P1',screen()[2:9])
+step(16)
+step()
+card('TITLE_SUB',screen()[1:3])
+card('TITLE_P2',screen()[4:9])
 step()
 step(16)
 step()
@@ -75,11 +87,11 @@ def drain(expect=''):
 # Wait beyond the former timeout, then hold fire through the next line.
 first=screen()
 for _ in range(160): step()
-assert screen()==first and "NARRATOR" in first[0] and "FENNIMORE PIKE" in str(first)
+assert screen()==first and first[0]=="FENNIMORE PIKE" and first[2]=="UGH... MY HEAD... WHERE IS EVERYONE?"
 step(16)
 second=screen()
 for _ in range(320): step(16)
-assert screen()==second and "NARRATOR" in second[0] and "TOW ROPE" in str(second)
+assert screen()==second and second[0]=="FENNIMORE PIKE" and "TOW ROPE" in str(second)
 step()
 initial=drain('CHOWDER')
 assert not any(initial[1:5]),initial
@@ -118,7 +130,7 @@ def click(tx,ty,expected='',walk=False):
             assert len(poses)>=5,poses
         for _ in range(165):
             view=screen()
-            if 'FIRE >' in view[9] or 'YOU ESCAPED' in ' '.join(view): break
+            if 'FIRE >' in view[9] or 'FIRE TO PLAY AGAIN' in view[9]: break
             step()
     return screen()
 
@@ -315,7 +327,9 @@ action('walk','BEACH')
 action('use','ROWBOAT','CORK')
 action('use','PADLOCK','KEY')
 view=action('push','ROWBOAT',expect='DAMP')
-assert 'YOU ESCAPED' in str(view)
+card('END_P1',view[:4])
+card('END_P2',view[4:8])
+card('END_TAIL',view[8:9])
 tap()
 assert 'ESCAPE' in screen()[0]
 s.sendall(b'quit\n')
