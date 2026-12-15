@@ -7,3 +7,6 @@ boot.bin
 ocean.bin
 engine.prg
 __pycache__/
+
+/twilight.crt
+/afterglow.crt

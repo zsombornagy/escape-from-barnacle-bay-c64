@@ -8,7 +8,7 @@ Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his sec
 
 Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
 
-The main cartridge now opens on the **Twilight** beach. [twilight.crt](twilight.crt) is the same build. [Afterglow](afterglow.crt) has a warmer sunset and the same story. [Compare the beach designs](docs/beaches.png).
+The main cartridge opens on the **Twilight** beach. [Compare the beach designs](docs/beaches.png). The optional Afterglow build has a warmer sunset and the same story.
 
 Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
 
@@ -44,7 +44,7 @@ Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The gen
 
 ### Check for dead ends
 
-Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` for the alternatives. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
+Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
 Each edition passed with 4,863,564 actions and replies across 53,640 reachable decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
 
