@@ -31,7 +31,8 @@ def screen():
     data=cmd('m c258 c3e7')
     cells=[]
     for row in data.splitlines():
-        if row.startswith('>C:'):
+        if '>C:' in row:
+            row=row[row.index('>C:'):]
             cells.extend(bytes.fromhex(row[9:60]))
     assert len(cells)==400,(len(cells),data[:120])
     return [''.join(chr(c+64 if c<32 else c) for c in cells[i:i+40]).strip()
@@ -48,7 +49,8 @@ assert "ESCAPE" in screen()[0]
 step(16)
 step()
 x,y=80,56
-assert not any(screen()[1:5])
+initial=screen()
+assert not any(initial[1:5]),initial
 
 def cursor(tx,ty):
     global x,y
@@ -137,9 +139,18 @@ step()
 step(16)
 step()
 step()
-assert not any(screen()[1:5])
+initial=screen()
+assert not any(initial[1:5]),initial
+for _ in range(26): step()
 double_fire('ROWBOAT','HOLE')
 double_fire('PADLOCK','LOCKED')
+# A bare walk clears the last reply immediately and keeps the verbs intact.
+verbs=screen()[5:]
+click(60,112)
+for _ in range(52):
+    view=screen()
+    assert not any(view[1:5]) and view[5:]==verbs,view
+    step()
 action('pick','DRIFTWOOD',expect='STICK')
 action('use','PALM','STICK',expect='THWACK')
 double_fire('COCONUT','DENTED')
