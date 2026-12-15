@@ -20,6 +20,9 @@ def original(room):
 
 def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
+    if room!="beach":
+        from lighting import relight
+        pixels=relight(im,room,rgb)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
     # Choose three inks per cell by minimizing residual colour error.
     delta = (pixels[:,:,None,:]*1.05 - rgb)*[1,1.15,0.95]
