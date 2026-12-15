@@ -79,4 +79,4 @@ for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
     out.paste(render(decode(i)),(680,y+31))
     out.paste(render(study(im)),(1340,y+31))
 label(20,1836,'Both C64 columns use the same VICE PAL palette and cell limits. The study is a preview only.',16)
-out.save('docs/rooms.png')
+out.save('room-study.png')
