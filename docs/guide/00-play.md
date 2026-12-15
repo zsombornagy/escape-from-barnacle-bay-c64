@@ -1,11 +1,11 @@
 # Escape from *Barnacle Bay*
 
-One stranded cook. One leaky rowboat. And a dockmaster who insists on paperwork.
+Fennimore Pike needs a seaworthy boat to leave Barnacle Bay. The dockmaster needs him to fill out a form.
 
 ## How to play
 
-Press **Play cartridge**, then use Space or Fire to turn the story page and start the game. Move the crosshair with the arrow keys or touch pad. Fire selects a verb, an object or a reply. Each line waits for a new press.
+Select **Play cartridge**. Press Space or Fire to advance the title cards and dialogue. Use the arrow keys or touch pad to move the crosshair. Press Fire to select a verb, object or reply.
 
-Walk to a path to change rooms. Double-tap Fire in Walk mode to talk, pick up a loose item or examine scenery. For **Give** or **Use**, select the verb, an inventory item and a target. Progress lasts until you close or reload the page.
+Select **Walk to** and a path to change rooms. Double-tap Fire in Walk mode to talk to a character, pick up a loose item or examine scenery. For **Give** or **Use**, select the verb, an inventory item and a target. Reloading the page resets the game.
 
-On a Commodore 64, copy the CRT to a Kung Fu Flash SD card. Connect a joystick to port 2 with the machine off, power up and launch the cartridge.
+On a Commodore 64, copy the CRT to a Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in port 2. Power up and select the CRT.

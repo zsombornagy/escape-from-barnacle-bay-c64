@@ -1,46 +1,48 @@
-## Five rooms, five color problems
+## Room graphics and color conversion
 
-The left side of each comparison shows the web artwork. The right side decodes the corresponding room directly from the cartridge, before adding the player and cursor. The black space above and below the shorter C64 picture keeps the two views at the same width.
+The web game renders each room at 320 × 150. The C64 version uses 160 × 120 double-width pixels. The more restrictive limit was color. Each 4 × 8 block of multicolor pixels shares one global background color and three local colors. This game uses black as the background throughout.
+
+The comparisons pair the original web artwork on the left with the room bitmap decoded from the cartridge on the right. Both use the same display width. The C64 pictures include the residents of each room, who form part of the bitmap.
 
 ### Beach · bank 4
 
 ![Sunset, reflected light and the palm canopy in both versions](images/beach.png)
 
-The web scene has 320 × 150 pixels. The C64 scene has 160 × 120 pixels, each twice as wide as it is tall. An automatic reduction turned the canopy gray and scattered bright dots across the water. For Twilight, the converter draws the sky in bands, places the stars individually and builds the reflection from short horizontal strokes. The original shoreline still determines where the sand meets the water.
+The first palette conversion turned much of the canopy gray and scattered bright pixels across the water. In the Twilight version, `beach.py` draws the sky in horizontal bands and places the stars at fixed coordinates. Short strokes of decreasing width form the reflection below the sun. The shoreline follows the original artwork.
 
 ### Docks · bank 5
 
 ![The tavern, shop and dockmaster under the crescent moon](images/dock.png)
 
-Yellow windows lead the eye to the entrances. The doors are redrawn at their final size so their outlines survive the reduction. Pruitt and the gull share the background. Taking the fishing rod replaces only the cells around the rod.
+At half the horizontal resolution, the door frames merged with the walls. The converter redraws both entrances at their final size and reserves yellow for the lit windows and signs. The fishing rod occupies a small group of cells that the game replaces when the player takes it.
 
 ### Rusty Anchor · bank 6
 
 ![Hardtack, Polly and Molly in the tavern](images/tavern.png)
 
-The tavern has three animated residents. Their hats, faces and clothing get first choice of the local colors. Gray plaster behind Hardtack helps separate his black hat from the wooden beams. The bar is drawn in front of Molly's lower body by cropping her artwork at the countertop.
+Hardtack's face and the wall behind him compete for the same three local colors. The converter multiplies the color error for character pixels by 64 when it selects the palette for each cell. It also clips Molly's artwork at the counter so the bar covers the lower half of her body.
 
 ### Quibble's Curios · bank 7
 
 ![The web shop and the hand-drawn C64 shop](images/shop.png)
 
-Closely spaced bottles and reflections merged into bright stripes in the first conversion. The final shop is drawn directly in C64 colors. Empty wall space frames Quibble. The mounted swordfish, shrunken head, biscuit jar and glass case still sit inside their original interaction areas.
+In the first conversion, the bottles, wall boards and reflections produced bright vertical stripes. The final shop uses a separate drawing routine with C64 palette indices. It groups the bottles on darker shelves and leaves the wall behind Quibble mostly black. The swordfish, shrunken head, biscuit jar and glass case retain their original interaction areas.
 
 ### Jungle · bank 8
 
 ![Barnaby and his hut framed by trees and vines](images/jungle.png)
 
-A few green clusters describe the canopy. Darkness does most of the work between the leaves. Barnaby's white beard and the hut window stand out against it. A second version of Barnaby's feet can replace the first without reloading the room.
+The jungle uses a separate mapping for foliage and night sky. A short band of alternating black and blue pixels softens the transition at the horizon. Barnaby has two source images. The build compares the converted versions cell by cell to isolate the changes needed when he gets his boot back.
 
-### How 6,000 bytes hold a room
+### Bitmap storage
 
-A single 8 × 8 display cell contains four wide pixels across and eight rows down. Two bits select one of four colors. Black is shared throughout the scene. The other three colors can change from cell to cell.
+The 40 × 15 grid contains 600 cells. Each cell needs eight bytes of pixel data and two bytes of color information.
 
-| What the chip reads | Calculation | Bytes |
+| Data | Encoding | Bytes per room |
 | --- | --- | ---: |
-| Bitmap patterns | 40 columns × 15 rows × 8 bytes | 4,800 |
-| Two colors packed into each screen byte | 40 × 15 | 600 |
-| One local color per cell in color RAM | 40 × 15 | 600 |
-| **Total** | **600 cells** | **6,000** |
+| Bitmap | Four two-bit pixels per byte, eight rows per cell | 4,800 |
+| Screen RAM | Two four-bit color indices per cell | 600 |
+| Color RAM | One four-bit index stored in a byte per cell | 600 |
+| **Total** | | **6,000** |
 
-For example, the byte `00011011` splits into `00 01 10 11`. It draws black, the high and low screen-byte colors, then the color RAM ink. The same byte can draw a green leaf in one cell and a brown plank in the next.
+For example, the bitmap byte `00011011` encodes four adjacent pixels. Reading from left to right, the VIC-II selects the background color, the upper and lower halves of the screen byte, then the color RAM entry.

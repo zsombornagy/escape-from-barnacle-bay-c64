@@ -1,23 +1,19 @@
 ## From browser game to C64 cartridge
 
-Claude built the original web game. Codex built the Commodore 64 version. The browser player above runs the same 128 KiB cartridge you can load on a real C64.
+Claude built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/). Codex built the Commodore 64 port in C and 6502 assembly. The port uses the original JavaScript at build time to compile the dialogue and puzzle logic. The C64 runs the compiled scripts from a 128 KiB cartridge. The player on this page runs the same cartridge in VICE.
 
-[Play the original web game ↗](https://zsombornagy.github.io/escape-from-barnacle-bay/)
+### Display layout
 
-### What makes up one frame?
-
-Look at the white apron, the cook's face and the little yellow crosshair. Each has a different job in the graphics hardware. This is the first playable frame, after Fennimore finishes speaking.
+The VIC-II video chip switches display modes partway down the screen. The upper 120 lines use a multicolor bitmap for the scenery. The lower 80 use character mode, which fits 40 columns of text across the screen. The game can update a verb, inventory slot or line of dialogue by writing character codes and colors.
 
 ![The beach, Fennimore, the crosshair and the controls in a single frame](images/screen.png)
 
-The **VIC-II**, the C64's video chip, reads a bitmap for the top 120 lines and characters for the bottom 80. The cook and the pointer are sprites. The chip draws them over the scene at coordinates the game supplies. The NPCs live in the room bitmap.
+The layer viewer reconstructs the first playable frame. The scenery comes from cartridge bank 4 and Fennimore's sprites from bank 9. The text panel comes from a VICE capture. The illustration tool checks the composite against all 320 × 200 pixels of that capture.
 
-The diagram combines the room from cartridge bank 4, sprite data from bank 9, the pointer pattern and a text panel captured in VICE. The illustration generator checks every one of the 64,000 displayed pixels against the emulator screenshot.
+### Raster timing
 
-### Why there was a flickering line
+An early build had a thin flicker at the lower right of the scene. The interrupt sometimes changed the video memory address while the VIC-II was still fetching the last row of the bitmap. Moving the cursor across the boundary changed the timing because the chip also needed memory cycles to fetch the cursor sprites.
 
-Switching from scenery to text a few cycles early made the chip read the wrong data at the right edge of the final picture line. The error moved as the interrupt timing varied. The pointer could change the timing too, because fetching its sprite data takes bus cycles.
+The interrupt now starts on raster line 167 and loads the text settings into CPU registers in advance. On line 170, a timed delay lets the final bitmap fetch complete. Three consecutive writes select the font address in `$D018`, enable text mode in `$D011` and disable multicolor mode in `$D016`. The first text row begins on line 171.
 
-The interrupt in `hardware.s` starts at raster line 167. It prepares the text settings, waits for line 170, then delays the switch until the final bitmap fetch. The order of the writes matters. First comes the font address in `$D018`, then text mode in `$D011`, then single-color characters in `$D016`. Line 171 starts the panel.
-
-The optional scanlines in the browser are a separate CSS effect. They darken every third display line without changing the cartridge.
+The browser's **CRT scanlines** option darkens every third CSS pixel row. It has no effect on VIC-II timing.
