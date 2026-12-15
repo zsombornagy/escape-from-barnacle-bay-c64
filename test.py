@@ -16,7 +16,11 @@ s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
 def cmd(c):
     s.sendall((c+'\n').encode())
     data=b''
-    while (c.startswith('m ') and b'>C:' not in data) or (c=='x' and b'Stop on' not in data) or not re.search(rb'\(C:\$....\) $',data):
+    # On connection VICE can send a prompt before the first command's
+    # response. Match the response as well as the final prompt.
+    marker={'registers':b'.;', 'break':b'BREAK:', 'x':b'#1 (Stop on',
+            'm':b'>C:', 'io':b'>C:d410'}.get(c.split()[0],b'')
+    while marker not in data or not re.search(rb'\(C:\$....\) $',data):
         chunk=s.recv(8192)
         assert chunk
         data+=chunk
