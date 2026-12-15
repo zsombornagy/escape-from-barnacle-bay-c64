@@ -28,11 +28,9 @@ The [earlier single-load PRG](barnacle.prg) is also included. It has static scen
 
 ## Art and sound
 
-[Compare the room artwork](docs/room-notes.md) · [Compare NPC sizes and outlines](docs/cast-options.png) · [Hear Hardtack in VICE](docs/hardtack.wav)
+[Compare the room artwork](docs/room-notes.md) · [Compare NPC sizes and outlines](docs/cast-options.png)
 
-The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and mouths follow the voiced syllables. When the chirps end, the speaker closes their mouth and the line stays on screen until you press fire.
-
-Dialogue uses short SID chirps with a different pitch range for each speaker. Fire interrupts the chatter. Two voices keep playing the score while the third follows the speech rhythm, then resumes the melody. The sample is a recording from the emulator. The cartridge synthesizes the sound live.
+The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and the speakers silently mouth their lines. All three SID voices keep playing the score during dialogue.
 
 ## How the cartridge works
 
