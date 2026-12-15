@@ -1,8 +1,8 @@
 # Barnacle Bay room comparison
 
-![Web original, previous C64 and current Twilight rooms](twilight-rooms.png)
+![Web original, previous C64 and early Twilight rooms](twilight-rooms.png)
 
-The right column shows the current cartridge’s room banks in the VICE PAL palette. The docks have a crescent moon and distinct doorways. The tavern uses warmer wood and a red rug. The [simplified shop](shop.png) uses a dark wall, smaller groups of shelf objects and a cyan glass case to separate the merchandise from Quibble. Green vines and a darker sky frame the hut in the jungle.
+See the [room guide](guide/02-rooms.md) for the latest comparisons. The right column here shows an earlier cartridge’s room banks in the VICE PAL palette. The docks have a crescent moon and distinct doorways. The tavern uses warmer wood and a red rug. The [simplified shop](shop.png) uses a dark wall, smaller groups of shelf objects and a cyan glass case to separate the merchandise from Quibble. Green vines and a darker sky frame the hut in the jungle.
 
 ![NPC size and border study using the previous backgrounds](cast-options.png)
 

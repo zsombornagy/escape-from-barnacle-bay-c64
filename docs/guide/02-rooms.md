@@ -32,7 +32,9 @@ In the first conversion, the bottles, wall boards and reflections produced brigh
 
 ![Barnaby and his hut framed by trees and vines](images/jungle.png)
 
-The jungle uses a separate mapping for foliage and night sky. A short band of alternating black and blue pixels softens the transition at the horizon. Barnaby has two source images. The build compares the converted versions cell by cell to isolate the changes needed when he gets his boot back.
+`jungle.py` draws the room directly on a 160 × 120 grid. The gap between the trunks leaves a strip of blue sky behind Barnaby’s white hair. In an earlier conversion, the sky just above his head turned pink. His face and the sky shared a cell, and the converter had used the last available color for skin. The new drawing places the hairline and the sky boundary with those cell limits in mind.
+
+The build compares two versions of Barnaby cell by cell to isolate the changes needed when he gets his boot back.
 
 ### Bitmap storage
 

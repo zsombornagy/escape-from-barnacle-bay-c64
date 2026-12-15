@@ -22,6 +22,10 @@ The tavern needs three characters to animate independently, with only two hardwa
 
 A blink takes two operations with the same XOR mask. The first changes the eye pixels and the second restores them. Mouth movements follow the length and punctuation of a line, so the speaker can return to the idle pose while the text stays on screen.
 
+![The crab snaps its claws in turn and blinks beside the bottle](images/crab.gif)
+
+The crab has three XOR masks, one for each pincer and one for both eyes. An eight-bit frame counter sets the timing. At 50 Hz the sequence repeats about every five seconds. When Fennimore hands over the coconut, the engine clears any active masks before replacing the crab’s cells with sand.
+
 ### Persistent changes to a room
 
 ![The few cells replaced to move the coconut from the palm to the ground](images/patch.png)
