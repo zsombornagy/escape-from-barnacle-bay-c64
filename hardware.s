@@ -461,3 +461,48 @@ fetchByte:
     cli
     ldx #0
     rts
+
+; Clip the current four-sprite pose into unused slots 26-29 ($c680-$c77f).
+; Each row index selects three keep bytes shared by the white and color planes.
+.export _clipHero, _depthRows, _heroPage
+.segment "RODATA"
+_depthRows: .incbin "data/depth.bin"
+keep = _depthRows + 38*74
+.bss
+_heroPage: .res 1
+.code
+_clipHero:
+    sta maskRow+1
+    stx maskRow+2
+    lda _heroPage
+    .repeat 3, col
+    sta whites+2+col*18
+    sta whites+11+col*18
+    .endrepeat
+    ldx #0
+maskRow:
+    ldy $ffff
+whites:
+    .repeat 3, col
+    lda $ff00+col,x
+    and keep+col*256,y
+    sta $c680+col,x
+    lda $ff80+col,x
+    and keep+col*256,y
+    sta $c700+col,x
+    .endrepeat
+    .assert *-whites = 54, error, "sprite read offsets changed"
+    inc maskRow+1
+    bne :+
+    inc maskRow+2
+:
+    inx
+    inx
+    inx
+    cpx #63
+    bne :+
+    inx
+:
+    cpx #127
+    bne maskRow
+    rts

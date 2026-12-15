@@ -258,6 +258,23 @@ static u8 hit(void){
     }
     return NONE;
 }
+extern const u8 depthRows[];
+extern u8 heroPage;
+void __fastcall__ clipHero(const u8 *rows);
+
+static u8 heroBase(void){
+    static u8 oldX=NONE,oldY,oldBase;
+    u8 base=(left?7:0)+(moving?1+stride/4:0);
+    base=base<12?204+4*base:16+4*(base-12);
+    if(room!=BEACH || hx<117 || hy>109 || (hx>140 && hy>105)) return base;
+    /* Pointer movement also calls sprites(). Reuse the clipped pose. */
+    if(hx!=oldX || hy!=oldY || base!=oldBase){
+        oldX=hx;oldY=hy;oldBase=base;
+        heroPage=0xc0+(base>>2);
+        clipHero(depthRows+74u*(hx-117)+(hy-78));
+    }
+    return 26;
+}
 static void sprites(void){
     u8 i,base,msb=0;
     unsigned px=16+2u*cx;
@@ -268,8 +285,7 @@ static void sprites(void){
     px=12+2u*hx;
     if(px>=256) msb|=60;
     REG(0xd010)=msb;
-    base=(left?7:0)+(moving?1+stride/4:0);
-    base=base<12?204+4*base:16+4*(base-12);
+    base=heroBase();
     for(i=0;i<4;i++){
         SCREEN[1018+i]=base+i;
         REG(0xd004+i*2)=px;
@@ -281,7 +297,7 @@ static void sprites(void){
 static void visit(u8 id){
     static const u8 start[]={56,8,66,15,8};
     hx=start[id];hy=bottoms[id]-6;
-    if(id==BEACH && room==DOCK) hx=150;
+    if(id==BEACH && room==DOCK){hx=150;hy=102;}
     if(id==BEACH && room==WOODS){hx=102;hy=81;}
     if(id==DOCK && room==PUB) hx=29;
     if(id==DOCK && room==SHOP) hx=85;
