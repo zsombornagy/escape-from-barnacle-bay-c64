@@ -1,10 +1,8 @@
-## Testing the escape
+## Testing and browser deployment
 
-A successful playthrough answers one question. Can someone win? An adventure also needs a second check. Can someone *still* win after trying things in an unexpected order?
+### Detecting dead ends
 
-### Searching for dead ends
-
-The story checker reads the scripts from the packaged CRT. Starting from the intro, it tries actions, inventory combinations and conversation replies. It records the decisions that lead from one state to another, then searches backwards from victory. Any reachable state missing from that reverse search is a dead end.
+`explore.py` reads the scripts from the packaged CRT and builds a graph of reachable game states. Each edge represents a player action or dialogue choice. A second traversal starts at victory and follows the edges backwards. Any state the first traversal reached but the second missed leaves the player unable to finish.
 
 | Story check | Result for this build |
 | --- | ---: |
@@ -12,16 +10,16 @@ The story checker reads the scripts from the packaged CRT. Starting from the int
 | Reachable decision states | 53,640 |
 | States with no path to victory | 0 |
 
-The search groups equivalent outcomes and ignores cosmetic variations such as rotating greetings. It cannot tell whether an object is hard to see, a joystick press is missed or a scanline flickers.
+The counts group equivalent outcomes and exclude cosmetic variations such as rotating greetings. The search covers story logic. Input timing and rendering require separate tests.
 
-### Playing through the emulator
+### PAL and NTSC tests
 
-A second test drives VICE by supplying joystick values immediately after the game reads port 2. It inspects screen memory, sprite pointers and changing bitmap bytes. It checks dialogue choices, losing and retrying the battle, reaching the ending and starting again.
+`test.py` sets a breakpoint in VICE immediately after the game reads port 2. It supplies joystick values and checks the resulting screen memory. The playthrough includes a lost battle, a successful retry and a restart after the ending.
 
 The display test compares a strip of pixels across 390 frames on each video standard. It moves the cursor across the split because sprite fetches can change the timing. Both PAL and NTSC runs passed in VICE. Physical C64 testing is still outstanding.
 
-### Playing this page
+### GitHub Pages
 
-The browser loads the EmulatorJS interface and downloads the VICE core from npm when you choose Play. It checks the archive's SHA-256 digest before loading the emulator. Keyboard and touch input act as a joystick on port 2.
+GitHub Actions generates this page from Markdown on each push to the main branch. The browser loads the EmulatorJS interface and downloads the VICE core from npm when you choose Play. It checks the archive's SHA-256 digest before loading the emulator. Keyboard and touch input act as a joystick on port 2.
 
-The cartridge filename contains a digest of its contents. Updates often leave the ROM exactly the same size, so length alone would let a cached copy survive a new release. The download link serves those same bytes under the familiar name `barnacle.crt`.
+EmulatorJS can reuse a cached ROM if the filename and byte count match. Every build of this cartridge has the same size, so the site includes a hash of the CRT in its URL. The download link saves the file as `barnacle.crt`. The footer identifies the Git commit used to build the page.
