@@ -10,13 +10,10 @@ static void pruittTalk(void){
 static void gullTalk(void){
     REG(0xe76f) ^= 0x3e;
 }
-static void gullPreen(void){
-    REG(0xe776) ^= 0xf0;
-    REG(0xe777) ^= 0xf0;
-    REG(0xe8b0) ^= 0xa0;
-    REG(0xe8b1) ^= 0x90;
-    REG(0xe8b2) ^= 0xf0;
-    REG(0xe8b3) ^= 0x0c;
+static void gullWing(void){
+    REG(0xe8b1) ^= 0x05;
+    REG(0xe8b2) ^= 0x0f;
+    REG(0xe8b4) ^= 0x08;
 }
 static void captainBlink(void){
     REG(0xe909) ^= 0x15;
