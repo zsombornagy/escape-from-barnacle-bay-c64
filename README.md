@@ -11,6 +11,7 @@ Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the co
 Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
 
 - **Walk to** is the default. Click the ground to move, or a path or doorway to travel. Click again to redirect Fennimore.
+- **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or push the rowboat. In your pockets, double-tap the bottle to open it or the boot to search it.
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
 - Click a line of dialogue to answer. In a Boast Battle, the replies you have learned appear alongside the bad ones.
