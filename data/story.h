@@ -43,3 +43,10 @@
 #define OP_BOUT 10
 #define OP_WIN 11
 #define OP_MUSIC 12
+#define TITLE_P1 "Fennimore Pike, cook of the good ship Gilded Gull, dozed off in the dinghy she was towing. In the night the rope came loose, and when he woke up he had drifted ashore and the crew had sailed on without him - taking his secret chowder recipe with them."
+#define TITLE_P2 "Now he's stranded on Barnacle Bay with nothing but an apron and his wits. Mostly the apron."
+#define TITLE_SUB "A swashbuckling adventure in three soggy acts"
+#define END_P1 "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for the Gilded Gull and his stolen chowder recipe."
+#define END_P2 "Back on Barnacle Bay, Captain Hardtack is still composing new boasts. Barnaby's feet are warm. The crab is very happy with its coconut."
+#define END_TAIL "The end... or is it?"
+#define CAST_NAMES "Fennimore Pike","Old Barnaby","Captain Hardtack","Dockmaster Pruitt","Mr Quibble","Molly","Polly","the seagull"

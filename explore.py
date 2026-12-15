@@ -9,7 +9,7 @@ rom=Path(sys.argv[1] if len(sys.argv)>1 else 'barnacle.crt').read_bytes()
 assert rom[:16]==b'C64 CARTRIDGE   ' and rom[23]==5
 banks=[rom[i+16:i+8208] for i in range(64,len(rom),8208)]
 story=b''.join(banks[10:])
-defines={line.split()[1]:int(line.split()[2]) for line in Path('data/story.h').read_text().splitlines() if line.startswith('#define')}
+defines={line.split()[1]:int(line.split()[2]) for line in Path('data/story.h').read_text().splitlines() if line.startswith('#define') and line.split()[2].isdigit()}
 def bit(name): return 1<<defines['F_'+name]
 items=range(10,24)
 rooms=[range(0,10),range(10,18),range(18,26),range(26,33),range(33,37)]
@@ -33,8 +33,7 @@ def decode(pc):
     op=story[pc];p=pc+1
     if op in (0,11):return op,()
     if op==1:
-        # Speaker 8 is the cartridge narrator and has no conversation menu.
-        assert story[p]<=8 and lines(word(p+1),1)<=7
+        assert story[p]<8 and lines(word(p+1),1)<=7
         return op,(p+3,)
     if op==2:return op,(1<<story[p],word(p+1),word(p+3))
     if op==3:return op,(1<<story[p],story[p+1],p+2)

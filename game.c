@@ -341,8 +341,9 @@ static void panel(void){
     sentence();
 }
 static char speech[256];
-static char *names[]={"fennimore","barnaby","hardtack","pruitt","quibble","molly","polly","gull","narrator"};
-static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL,END};
+static u8 titlePage;
+static char *names[]={CAST_NAMES};
+static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
 static u8 who,seen[SEEN],randomByte=1;
 static unsigned pc,options[8],labelsAt[8];
 extern u8 __fastcall__ storyByte(unsigned address);
@@ -396,15 +397,21 @@ static void draw(void){
     memset(chars+BASE,32,400);
     if(mode==TITLE || mode==WON){
         REG(0xd015)=0;
-        put(0,8,7,"escape from barnacle bay");
         if(mode==TITLE){
-            put(2,2,3,"fennimore pike, cook, gilded gull");
-            wrap("a ship's cook, a deserted beach and a boat that leaks. fennimore has his apron and his wits. mostly the apron.",4,1,1);
-            put(9,6,13,"joystick 2   *   fire to play");
+            put(0,8,7,"escape from barnacle bay");
+            if(!titlePage){
+                wrap(TITLE_P1,2,1,1);
+                put(9,24,13,"fire for more");
+            } else {
+                wrap(TITLE_SUB,1,1,3);
+                wrap(TITLE_P2,4,1,1);
+                put(9,6,13,"joystick 2   *   fire to play");
+            }
         } else {
-            put(2,3,3,"you escaped!  the end... or is it?");
-            wrap("compass aglow, i row into the fog after the gilded gull and my chowder recipe. barnaby's feet are warm. the crab is very happy with its coconut.",4,1,1);
-            put(9,9,13,"fire to play again");
+            wrap(END_P1,0,1,1);
+            wrap(END_P2,4,1,1);
+            put(8,10,7,END_TAIL);
+            put(9,11,13,"fire to play again");
         }
     } else {
         if(mode==PLAY) panel(); else dialog();
@@ -545,6 +552,8 @@ static void press(void){
     randomByte+=frame;
     if(!randomByte) randomByte=1;
     if(mode==TITLE){
+        if(!titlePage){titlePage=1;draw();return;}
+        titlePage=0;
         cx=80;cy=56;visit(BEACH);
         entry(INTRO);resume();return;
     }
