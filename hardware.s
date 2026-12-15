@@ -36,26 +36,45 @@ note: .res 1
 ntsc: .res 1
 
 .code
- ; Fetch one scene into the staging area below the software stack.
+; Transfer the selected bank straight to VIC memory. Writes to $e000
+; reach RAM beneath the KERNAL. The final 64 bytes of bitmap padding
+; stop immediately before the first sprite. Overlap the last screen
+; and color pages so the text rows and sprite pointers stay intact.
 _loadRoom:
     sei
     clc
     adc #4
     sta $de00
+    lda #0
+    sta $d011
     lda #$37
     sta $01
     ldx #0
 fetch:
-    .repeat 24,i
+    .repeat 19,i
     lda $8000+256*i,x
-    sta $6000+256*i,x
+    sta $e000+256*i,x
     .endrepeat
+    .repeat 2,i
+    lda $92c0+256*i,x
+    sta $c000+256*i,x
+    lda $9518+256*i,x
+    sta $d800+256*i,x
+    .endrepeat
+    lda $9418,x
+    sta $c158,x
+    lda $9670,x
+    sta $d958,x
     inx
     beq :+
     jmp fetch
 :
     lda #$35
     sta $01
+    lda #252
+    sta $d012
+    lda #1
+    sta $d019
     cli
     rts
 

@@ -114,12 +114,8 @@ static void updateObjects(void){
     if(room==WOODS && happy) patch(WARM_FEET);
 }
 static void picture(u8 id){
-    const u8 *src=(const u8*)0x6000;
     REG(0xd015)=0;
     loadRoom(id);
-    memcpy((void*)0xe000,src,4800);
-    memcpy(SCREEN,src+4800,600);
-    memcpy(COLOR,src+5400,600);
 }
 static u8 hidden(void){
     switch(target){
