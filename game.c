@@ -552,6 +552,37 @@ static void fire(void){
     else {verb=hover-BUTTON;item=0;line="";}
     draw();
 }
+/* A second press can upgrade a walk even after a short walk has ended.
+   Check expiry every frame so a wrapped frame counter cannot revive it. */
+static u8 tapped=NONE, tapFrame;
+static void press(void){
+    static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,SHOVE};
+    u8 previous=tapped;
+    tapped=NONE;
+    if(mode==PLAY && verb==WALK && hover!=NONE &&
+       ((hover<END && spots[hover].verb!=GO) ||
+        hover==POCKET+BOTTLE || hover==POCKET+BOOT)){
+        if(previous==hover){
+            if(hover<END){
+                verb=primary[spots[hover].verb];
+                sentence();
+                if(moving){
+                    pending=spots[hover].verb;
+                    return;
+                }
+            } else verb=UNCORK;
+        } else {
+            tapped=hover;
+            tapFrame=frame;
+        }
+    }
+    if(moving){
+        moving=0;
+        resetVerb();
+        sentence();
+    }
+    fire();
+}
 static void pointer(u8 j,u8 speed){
     u8 old=hover;
     if(j&1) cy=cy<speed?0:cy-speed;
@@ -589,14 +620,10 @@ int main(void){
             pointer(j,held<6?1:held<16?2:3);
             if(held<16) ++held;
         }
-        if(moving){
-            if((j&16) && !(old&16)){
-                moving=0;
-                resetVerb();
-                sentence();
-                fire();
-            } else walk();
-        } else if((j&16) && !(old&16)) fire();
+        if(tapped!=NONE && (u8)(frame-tapFrame)>(REG(0x02a6)?20:24))
+            tapped=NONE;
+        if((j&16) && !(old&16)) press();
+        else if(moving) walk();
         old=j;
     }
     return 0;
