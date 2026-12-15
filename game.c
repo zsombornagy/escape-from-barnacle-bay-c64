@@ -131,3 +131,57 @@ static void menu(void){
             if(bag[i] && i!=BOTTLE && i!=NOTE) options[count++]=i;
     }
 }
+static void draw(void){
+    u8 a,i,x;
+    unsigned px;
+    memset(SCREEN+BASE,32,440);
+    REG(0xd015)=0;
+    if(mode==TITLE || mode==WON){
+        put(1,8,7,"escape from barnacle bay");
+        if(mode==TITLE){
+            put(3,2,3,"fennimore pike, cook, gilded gull");
+            say("i dozed off in our dinghy. the rope came loose. my crew sailed off with my secret chowder recipe! i've got my apron and my wits. mostly the apron.");
+            put(10,6,13,"joystick 2   *   fire to play");
+        } else {
+            put(3,5,3,"you escaped!  the end... or is it?");
+            say("compass aglow, i row into the fog after the gilded gull and my chowder recipe. barnaby's feet are warm. the crab is very happy with its coconut.");
+            put(10,9,13,"fire to play again");
+        }
+        return;
+    }
+    menu();
+    a=options[choice];
+    if(mode==BATTLE){
+        put(0,1,7,"boast battle   /   captain hardtack");
+        put(2,1,3,"<");
+        put(2,2,13,answers[a]);
+        put(2,38,3,">");
+        say(boasts[roundNo]);
+        put(9,1,7,"* * *");
+        put(9,1+2*roundNo,13,"+");
+        put(9,11,3,"choose a reply, then fire");
+        return;
+    }
+    px=20+2u*spots[target].x;
+    REG(0xd000)=px;
+    REG(0xd010)=px>>8;
+    REG(0xd001)=43+spots[target].y;
+    REG(0xd015)=1;
+    put(0,1,7,places[room]);
+    put(0,16,3,"<");
+    put(0,18,1,spots[target].name);
+    put(0,38,3,">");
+    put(2,1,3,"+/-");
+    if(a>=STICK) put(2,5,13,spots[target].verb==TALK?"give":"use");
+    put(2,a>=STICK?10:5,13,verbs[a]);
+    put(2,31,7,"[fire]");
+    say(line);
+    put(8,1,3,"bag");
+    x=6;
+    a=8;
+    for(i=STICK;i<COUNT;i++) if(bag[i]){
+        if(x+strlen(verbs[i])>39){ x=6; ++a; }
+        put(a,x,15,verbs[i]);
+        x+=strlen(verbs[i])+2;
+    }
+}
