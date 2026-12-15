@@ -10,6 +10,20 @@ Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his sec
 
 GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
 
+## Illustrated guide
+
+The [screen layers](docs/guide/01-screen.md), [five room comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
+
+To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. With Pillow, DejaVu Sans and the original source in `_inbox`, run the following in a second terminal.
+
+```sh
+shots=$(mktemp -d)
+PREVIEW=1 SHOTS="$shots" python3 test.py
+python3 guide_art.py "$shots"
+```
+
+The generator compares the assembled layers with a VICE screenshot and verifies the palm and sign against the beach bitmap during the crossing. The site build uses the checked-in pictures and needs neither VICE nor the original source.
+
 ## Play the cartridge edition
 
 Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
@@ -36,7 +50,7 @@ The preview combines two clips recorded in PAL VICE. The cast blinks, the birds 
 
 This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) keeps its five locations, puzzle chain and three-round Boast Battle. At build time, `story.js` runs the web game’s JavaScript handlers and compiles their branches into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
-![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/dialogue.png)
+![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
 The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and pushing the boat. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
 
