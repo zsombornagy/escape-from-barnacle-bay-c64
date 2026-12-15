@@ -74,6 +74,8 @@ const env={
 };
 const actions=read('engine/actions').split('function respond')[1].split('function act(')[0];
 const duel=read('game/boast-battle')
+    // Branch probes exit early. Run the battle cleanup only on actual returns.
+    .replace('try{await duel();}finally{dueling=false;}','await duel();dueling=false;')
     .replace(".filter(k=>flags()['know_'+k])","").replace('.slice(0,3)','')
     .replaceAll('dueling=true;','dueling=true;music(1);')
     .replaceAll('dueling=false;','dueling=false;music(0);');
@@ -82,14 +84,16 @@ const sources=[...people.map(p=>read('game/cast/'+p)),read('game/items'),read('g
     'function respond'+actions,'return {perform,performOnItem,GAME,COMEBACK,LAME};'];
 const web=new Function(...Object.keys(env),'let GAME;\n'+sources.join('\n'))(...Object.values(env));
 const replies=[...Object.values(web.COMEBACK),...web.LAME];
-async function compile(fn,inputs={},skip=0){
+async function compile(fn,inputs={},previous=[]){
+    const skip=previous.length;
     state={...inputs};stream=[];round=0;
     let options;
     try{options=await fn()}
     catch(e){
         if(!(e instanceof Branch))throw e;
-        const prefix=stream.slice(skip),n=stream.length;
-        const branch=v=>compile(fn,{...inputs,[e.key]:v},n);
+        assert.deepEqual(stream.slice(0,skip),previous);
+        const prefix=stream.slice(skip),past=stream;
+        const branch=v=>compile(fn,{...inputs,[e.key]:v},past);
         if(typeof e.key==='number'){
             const no=await branch(false),yes=await branch(true);
             return store([...prefix,TEST,e.key,...word(no),...word(yes)]);
@@ -98,6 +102,7 @@ async function compile(fn,inputs={},skip=0){
         for(let i=0;i<8;i++)data.push(...word(text(replies[i])),...word(await branch(i)));
         return store(data);
     }
+    assert.deepEqual(stream.slice(0,skip),previous);
     const data=stream.slice(skip);
     if(Array.isArray(options)){
         data.push(MENU,options.length);
