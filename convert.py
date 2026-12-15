@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 parser=argparse.ArgumentParser()
-parser.add_argument('--beach',choices=['twilight','afterglow'])
+parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
 style=parser.parse_args().beach
 web = Path('_inbox/escape-from-barnacle-bay')
 rooms = ['beach','dock','tavern','shop','jungle']
@@ -28,7 +28,7 @@ def picture(im,room,boot=False,change=None):
     layer=characters(web,room,boot)
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
-    if style and room=='beach':
+    if style!='classic' and room=='beach':
         from beach import paint
         art=paint(im,style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
         cost=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
