@@ -48,6 +48,7 @@ assert "ESCAPE" in screen()[0]
 step(16)
 step()
 x,y=80,56
+assert not any(screen()[1:5])
 
 def cursor(tx,ty):
     global x,y
@@ -119,14 +120,35 @@ def answer(text):
             return
     raise AssertionError((text,screen()))
 
-action('push','ROWBOAT',expect='HOLE')
+def double_fire(name,expect):
+    click(*locations[name],name)
+    step(16)
+    step()
+    cmd('ignore 1 9b')
+    step()
+    view=screen()
+    assert expect in ' '.join(view[1:5]),view
+    print('double fire',name,expect)
+
+# A held button and two widely spaced presses must only walk.
+cursor(*locations['ROWBOAT'])
+for _ in range(30): step(16)
+step()
+step(16)
+step()
+step()
+assert not any(screen()[1:5])
+double_fire('ROWBOAT','HOLE')
+double_fire('PADLOCK','LOCKED')
 action('pick','DRIFTWOOD',expect='STICK')
 action('use','PALM','STICK',expect='THWACK')
-action('pick','COCONUT')
+double_fire('COCONUT','DENTED')
 action('give','CRAB','COCONUT')
 action('pick','BOTTLE')
-click(*buttons['open'])
 pocket('BOTTLE')
+step(16)
+step()
+assert 'CORK' in ' '.join(screen()[1:5])
 click(*buttons['look'])
 pocket('NOTE')
 shot('beach2')
@@ -135,7 +157,7 @@ action('open','BARREL',expect='LID')
 action('close','BARREL',expect='BREATHE')
 action('pick','ROD')
 action('use','HARBOUR','ROD',expect='BOOT')
-action('talk','PRUITT',expect='FORM')
+double_fire('PRUITT','FORM')
 shot('dock2')
 action('walk','RUSTY')
 action('talk','HARDTACK')
