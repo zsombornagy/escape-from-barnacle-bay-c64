@@ -5,8 +5,11 @@ barnacle.crt: boot.bin engine.prg data/rooms.bin data/hero.bin data/story.bin pa
 boot.bin: boot.s
 	cl65 -t none -o $@ boot.s
 
-engine.prg: game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
+engine.prg: data/poses.h game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
 	cl65 -t c64 -Oirs -Wl -D,__HIMEM__=32768,-D,__STACKSIZE__=1024 -m game.map -Ln game.lbl -o $@ game.c hardware.s
+
+data/poses.h: animate.py data/rooms.bin
+	python3 animate.py
 
 assets:
 	python3 convert.py
