@@ -35,11 +35,25 @@ def picture(im,room,boot=False,change=None):
         from beach import paint
         art=paint(im,style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
         cost=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
+    # For indexed art, a compromise color can waste a slot and turn the sky
+    # behind a face pink. Restrict candidates to inks present in that cell.
+    candidates = None
+    if room=='jungle' or (room=='beach' and style!='classic'):
+        wanted=cost.argmin(axis=2)
+        candidates=np.zeros((600,16),bool)
+        candidates[np.arange(600)[:,None],wanted]=True
+        candidates[:,0]=True
+        if room=='beach':
+            # Leave the rest of the approved beach conversion unchanged.
+            y,x=divmod(np.arange(600),40)
+            candidates[(y<10)|(y>12)|(x<16)|(x>19)]=True
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
     inks = []
     for code in range(1,4):
-        ink = np.minimum(best[:,:,None],cost).sum(axis=1).argmin(axis=1)
+        error = np.minimum(best[:,:,None],cost).sum(axis=1)
+        if candidates is not None: error[~candidates]=np.inf
+        ink = error.argmin(axis=1)
         inks.append(ink.astype(np.uint8))
         new = cost[np.arange(600),:,ink]
         codes[new<best] = code
