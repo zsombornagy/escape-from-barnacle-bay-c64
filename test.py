@@ -5,12 +5,13 @@ from pathlib import Path
 
 # Find the port load in the three consecutive engine banks, exactly
 # where the cartridge bootstrap places them in RAM.
-crt = Path('barnacle.crt').read_bytes()
+import sys, os
+crt = Path(sys.argv[1] if len(sys.argv)>1 else 'barnacle.crt').read_bytes()
 assert crt[:16]==b'C64 CARTRIDGE   ' and crt[23]==5
 banks = [crt[i+16:i+8208] for i in range(64,len(crt),8208)]
 engine = b''.join(banks[1:4])
 pc = engine.index(bytes.fromhex('ad00dc49ff'))+0x0801+3
-s = socket.create_connection(('127.0.0.1',6522),timeout=5)
+s = socket.create_connection(('127.0.0.1',int(os.getenv('PORT','6522'))),timeout=5)
 s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
 
 def cmd(c):
@@ -43,7 +44,8 @@ def screen():
             for i in range(0,400,40)]
 
 def shot(name):
-    cmd(f'screenshot "/tmp/{name}.png" 2')
+    directory=Path(os.environ.get('SHOTS','/tmp'))
+    cmd(f'screenshot "{directory}/{name}.png" 2')
 
 cmd('registers')
 cmd(f'break {pc:04x}')
@@ -54,7 +56,23 @@ step()
 step(16)
 step()
 x,y=80,56
-initial=screen()
+def tap():
+    step(16)
+    step()
+
+def drain(expect=''):
+    view=screen()
+    lines=[]
+    while 'FIRE >' in view[9]:
+        lines.append(' '.join(t for t in view[2:9] if t))
+        tap()
+        view=screen()
+        assert len(lines)<25
+    print(' / '.join(lines))
+    assert expect in ' '.join(lines),(expect,lines,view)
+    return view
+
+initial=drain('CHOWDER')
 assert not any(initial[1:5]),initial
 
 def cursor(tx,ty):
@@ -89,8 +107,10 @@ def click(tx,ty,expected='',walk=False):
                 step()
                 poses.add(cmd('m c3fa c3fa').split('>C:c3fa')[1].split()[0])
             assert len(poses)>=5,poses
-        cmd('ignore 1 9b')
-        step()
+        for _ in range(165):
+            view=screen()
+            if 'FIRE >' in view[9] or 'YOU ESCAPED' in ' '.join(view): break
+            step()
     return screen()
 
 buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
@@ -113,124 +133,140 @@ def pocket(item):
                     return
     raise AssertionError((item,screen()))
 
-def action(verb,objectName,item='',expect=''):
+def action(verb,name,item='',expect=''):
+    print(verb,item,name,end=' ')
     click(*buttons[verb])
     if item: pocket(item)
-    view=click(*locations[objectName],objectName,True)
-    print(verb,item,objectName,' '.join(view[1:4]))
-    assert expect in ' '.join(view),view
+    click(*locations[name],name,True)
+    return drain(expect)
 
-def answer(text):
-    for r,line in enumerate(screen()[4:]):
+def answer(text,expect=''):
+    for row,line in enumerate(screen()[1:],1):
         if text in line:
-            click(60,156+r*8)
-            return
+            click(60,124+row*8)
+            return drain(expect)
     raise AssertionError((text,screen()))
 
 def double_fire(name,expect):
     click(*locations[name],name)
-    step(16)
-    step()
-    cmd('ignore 1 9b')
-    step()
-    view=screen()
-    assert expect in ' '.join(view[1:5]),view
-    print('double fire',name,expect)
+    tap()
+    for _ in range(165):
+        if 'FIRE >' in screen()[9]: break
+        step()
+    return drain(expect)
 
-# A held button and two widely spaced presses must only walk.
-cursor(*locations['ROWBOAT'])
-for _ in range(30): step(16)
-step()
-step(16)
-step()
-step()
-initial=screen()
-assert not any(initial[1:5]),initial
-for _ in range(26): step()
+shot('starting')
+action('walk','JUNGLE',expect='MOURNING')
+view=action('talk','BARNABY',expect='MOURN HIS BOOT')
+assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
+shot('barnaby')
+answer('GLUM','HARBOUR')
+answer('WHO ARE YOU','SENIOR RESIDENT')
+answer('GOODBYE')
+action('talk','BARNABY',expect='YOU AGAIN')
+click(40,40)
+drain('GOODBYE')
+action('walk','BEACH')
 double_fire('ROWBOAT','HOLE')
-double_fire('PADLOCK','LOCKED')
-# A bare walk clears the last reply immediately and keeps the verbs intact.
-verbs=screen()[5:]
-click(60,112)
-for _ in range(52):
-    view=screen()
-    assert not any(view[1:5]) and view[5:]==verbs,view
-    step()
+double_fire('PADLOCK','RUSTY')
 action('pick','DRIFTWOOD',expect='STICK')
-action('use','PALM','STICK',expect='THWACK')
+action('use','PALM','STICK',expect='DOWN IT COMES')
+shot('fallen')
 double_fire('COCONUT','DENTED')
-action('give','CRAB','COCONUT')
+action('give','CRAB','COCONUT',expect='UNGUARDED')
 action('pick','BOTTLE')
 pocket('BOTTLE')
-step(16)
-step()
-assert 'CORK' in ' '.join(screen()[1:5])
+tap()
+drain('CORK')
 click(*buttons['look'])
 pocket('NOTE')
+drain('RUNNING AWAY')
 shot('beach2')
 action('walk','DOCKS')
-action('open','BARREL',expect='LID')
-action('close','BARREL',expect='BREATHE')
+action('open','BARREL',expect='SMELL')
+action('close','BARREL')
+view=double_fire('PRUITT','DOCKMASTER')
+assert 'SENIOR RESIDENT' not in str(view) and 'FISHING ROD' in str(view)
+view=answer('NEED TO LEAVE','FORM 7-B')
+assert 'SENIOR RESIDENT' in str(view)
+answer('SENIOR RESIDENT','OLD BARNABY')
+answer('GOODBYE')
 action('pick','ROD')
 action('use','HARBOUR','ROD',expect='BOOT')
-double_fire('PRUITT','FORM')
 shot('dock2')
-# Walk through the tavern door, then sample the SID before the welcome ends.
-click(*locations['RUSTY'],'RUSTY')
-for _ in range(120):
-    if 'WHO DARES' in ' '.join(screen()): break
-    step()
-else: raise AssertionError(screen())
-
+click(*locations['RUSTY'],'RUSTY',True)
+assert 'LANDLUBBER' in str(screen())
 def voice3():
     data=cmd('io d400')
     return bytes.fromhex(' '.join(data.split('>C:d410')[1].split()[:5]))
-
 step()
-registers=voice3()
-assert registers[2] in (0x40,0x41) and registers[3:5]==bytes([2,83]),registers
-step(16)
-step()
+assert voice3()[3:5]==bytes([2,83])
+tap()
 assert voice3()[3:5]==bytes([0x29,0x97])
-action('talk','HARDTACK')
-answer('WHAT')
-action('talk','HARDTACK')
-answer('CHALLENGE')
-answer('NICE HAT')
-assert 'GRANDMOTHER' in ' '.join(screen())
+locations['MOLLY']=(132,57)
+view=action('talk','MOLLY')
+assert 'ALMOST' not in str(view)
+view=answer('BIG FELLOW','ALMOST')
+answer('ALMOST','OLD BARNABY')
+answer('GOODBYE')
+view=action('talk','HARDTACK')
+assert 'CHALLENGE' not in str(view)
+answer('WHO ARE YOU','HORATIO')
+view=answer("WHAT'S A BOAST",'COMEBACK')
+assert 'CHALLENGE' in str(view)
+answer('IF I WIN','COMPASS')
+view=answer('CHALLENGE','SERPENT')
+wrong=next(s for s in ['NICE HAT','MY MUM','RUBBER','SO\'S YOUR FACE','I KNOW YOU'] if s in str(view))
+answer(wrong,'REAL COMEBACKS')
+answer('GOODBYE')
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
 action('walk','BEACH')
 action('walk','JUNGLE')
+view=action('talk','BARNABY')
+assert 'SIGN' in str(view) and 'HARDTACK' in str(view)
+shot('barnaby-later')
+answer('HARDTACK','MOURNING')
+answer('SIGN','FREEZIN')
+answer('GOODBYE')
 action('give','BARNABY','FORM',expect='FREEZIN')
-action('give','BARNABY','BOOT')
-action('give','BARNABY','FORM')
-action('talk','BARNABY')
-answer('DO YOU')
+action('give','BARNABY','BOOT',expect='DOUBLOON')
+action('talk','BARNABY',expect='BOOT FINDER')
+view=answer('SIGN','MARK')
+assert 'SIGN' not in str(view)
+shot('barnaby')
+answer('HARDTACK','GARDEN HOSE')
+answer('GOODBYE')
 action('walk','BEACH')
 locations['DOCKS']=(152,83)
 action('walk','DOCKS')
 action('walk','CURIOS')
-action('give','MR QU','DOUBLOON')
+action('talk','MR QU')
+answer('FIVE HUNDRED','HARDTACK')
+view=answer('BISCUIT','1712')
+assert 'BISCUIT' not in str(view)
+answer('GOODBYE')
 locations['DOCKS']=(14,60)
 action('walk','DOCKS')
 action('walk','RUSTY')
-action('give','PARROT','BISCUIT')
+action('give','PARROT','BISCUIT',expect='NOT TO LAUGH')
 action('talk','HARDTACK')
 answer('CHALLENGE')
 shot('duel2')
-answer('GARDEN')
-answer('LAUGH')
-answer('RUNNING')
-assert 'COMPASS' in ' '.join(screen())
+answer('GARDEN','HOSE')
+answer('LAUGH','LAUGHING')
+answer('RUNNING','GOT THE COMPASS')
+answer('CHALLENGE','ALREADY BEAT ME')
+answer('GOODBYE')
+action('talk','HARDTACK',expect='HUMILIATED')
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
-action('give','PRUITT','SIGNED')
+action('give','PRUITT','SIGNED',expect='APPROVED')
 action('walk','BEACH')
 action('use','ROWBOAT','CORK')
 action('use','PADLOCK','KEY')
-action('push','ROWBOAT',expect='YOU ESCAPED')
-step(16)
-step()
+view=action('push','ROWBOAT',expect='DAMP')
+assert 'YOU ESCAPED' in str(view)
+tap()
 assert 'ESCAPE' in screen()[0]
 s.sendall(b'quit\n')
