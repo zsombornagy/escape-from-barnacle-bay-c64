@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape from Barnacle Bay • Commodore 64</title>
+<link rel="icon" href="fenn.png">
+<link rel="stylesheet" href="style.css">
+<body>
+<header><a href="https://zsombornagy.github.io/escape-from-barnacle-bay/"><img src="fenn.png" alt=""> Zsombor Nagy</a><a href="barnacle.crt" download>↓ Download CRT</a></header>
+<main>
+<section>
+<div class="intro">
+<small>Commodore 64 edition</small>
+<h1>Escape from<br><em>Barnacle Bay</em></h1>
+<p>One stranded cook. One leaky rowboat. And a crew that sailed off with your secret chowder recipe.</p>
+<p class="keys"><kbd>← ↑ ↓ →</kbd> Move cursor<br><kbd>Space</kbd> Fire or advance dialogue</p>
+</div>
+<div>
+<div id="screen">
+<div id="game"></div>
+<div id="cover"><img src="twilight.png" alt="Sunset over Barnacle Bay"><button id="play">▶ Play cartridge</button><span id="status" role="status">Runs in your browser with sound</span></div>
+</div>
+<div id="touch" hidden><div id="pad" aria-label="Joystick">✚</div><button id="fire">Fire</button></div>
+<div class="bar"><span>Joystick 2 &nbsp; / &nbsp; PAL</span><label><input id="crt" type="checkbox"> CRT scanlines</label></div>
+</div>
+</section>
+<details><summary>How to play</summary>
+<p>Press fire on the title screen. Move the crosshair with the arrow keys or touch pad. Tap fire to walk or select a verb and a target. Double-tap fire in Walk mode to talk, pick up an object or examine scenery. For Give and Use, choose an item first.</p>
+<p>Every line waits for fire. Pick a reply with the cursor. Progress lasts until you close or reload this page.</p>
+</details>
+<article>
+<small>Behind the port</small>
+<h2>One island, two machines</h2>
+<p>I rebuilt my browser adventure as a 128 KiB Ocean cartridge. Five rooms fit into five switchable banks. Six hardware sprites draw Fennimore and the cursor, while tiny bitmap changes let the islanders blink and talk. The SID chip plays the score and lends one voice to the dialogue.</p>
+<div class="pair"><figure><img src="original.png" alt="Original beach at dusk"><figcaption>Web original · 320 × 150</figcaption></figure><figure><img src="twilight.png" alt="Pixel art sunset on the C64"><figcaption>C64 · 160 × 120 multicolor</figcaption></figure></div>
+<p><a href="https://zsombornagy.github.io/escape-from-barnacle-bay/">Play the web original ↗</a></p>
+</article>
+<footer>© Zsombor Nagy · <a href="LICENSE">Game license</a> · <a href="https://github.com/zsombornagy/escape-from-barnacle-bay-c64">GitHub (private)</a><br>
+Powered by <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a> (<a href="data/LICENSE">GPL</a>) and <a href="https://github.com/EmulatorJS/vice-libretro">VICE</a>. Playing downloads the emulator core from npm.</footer>
+</main>
+<script src="player.js"></script>
+</body></html>
