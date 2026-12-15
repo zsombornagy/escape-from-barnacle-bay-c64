@@ -3,7 +3,7 @@ import re
 import socket
 from pathlib import Path
 
-prg = Path('barnacle.prg').read_bytes()
+prg = Path('engine.prg').read_bytes()
 pc = prg.index(bytes.fromhex('ad00dc49ff'))+2047+3
 s = socket.create_connection(('127.0.0.1',6522),timeout=5)
 s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
@@ -11,7 +11,7 @@ s.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
 def cmd(c):
     s.sendall((c+'\n').encode())
     data=b''
-    while (c=='x' and b'Stop on' not in data) or not re.search(rb'\(C:\$....\) $',data):
+    while (c.startswith('m ') and b'>C:' not in data) or (c=='x' and b'Stop on' not in data) or not re.search(rb'\(C:\$....\) $',data):
         chunk=s.recv(8192)
         assert chunk
         data+=chunk
@@ -23,81 +23,146 @@ def step(key=0):
     assert 'Stop on' in cmd('x')
 
 def screen():
-    data=cmd('m c230 c3e7')
+    data=cmd('m c258 c3e7')
     cells=[]
     for row in data.splitlines():
         if row.startswith('>C:'):
             cells.extend(bytes.fromhex(row[9:60]))
-    assert len(cells)==440,(len(cells),data[:120])
+    assert len(cells)==400,(len(cells),data[:120])
     return [''.join(chr(c+64 if c<32 else c) for c in cells[i:i+40]).strip()
-            for i in range(0,440,40)]
+            for i in range(0,400,40)]
 
-def press(key):
-    step(key)
-    step()
-    return screen()
-
-def select(target,action,expect=''):
-    view=screen()
-    for _ in range(15):
-        if target in view[0]: break
-        view=press(8)
-    else: raise AssertionError((target,view))
-    for _ in range(18):
-        if action in ' '.join(view[2].split()): break
-        view=press(2)
-    else: raise AssertionError((action,view))
-    view=press(16)
-    print(target,action,' '.join(view[5:8]))
-    assert expect in ' '.join(view),view
+def shot(name):
+    cmd(f'screenshot "/tmp/{name}.png" 2')
 
 cmd('delete')
 cmd(f'break {pc:04x}')
 step()
 step()
-assert 'ESCAPE' in screen()[1]
-press(16)
-select('ROWBOAT','PUSH','HOLE')
-select('DRIFTWOOD','PICK')
-select('PALM','USE STICK')
-select('COCONUT','PICK')
-select('CRAB','USE COCONUT')
-select('BOTTLE','PICK')
-select('PALM','OPEN BOTTLE')
-select('PALM','READ NOTE')
-select('DOCKS','WALK')
-select('FISHING','PICK')
-select('HARBOUR','USE ROD')
-select('PRUITT','TALK')
-select('ANCHOR','WALK')
-select('HARDTACK','TALK')
-select('HARDTACK','BOAST')
-select('BOAST','NICE HAT','GRANDMOTHER')
-select('DOCKS','WALK')
-select('BEACH','WALK')
-select('JUNGLE','WALK')
-select('BARNABY','GIVE FORM','FREEZIN')
-select('BARNABY','GIVE BOOT')
-select('BARNABY','GIVE FORM')
-select('BARNABY','ASK')
-select('BEACH','WALK')
-select('DOCKS','WALK')
-select('CURIOS','WALK')
-select('MR QU','GIVE DOUBLOON')
-select('DOCKS','WALK')
-select('ANCHOR','WALK')
-select('PARROT','GIVE BISCUIT')
-select('HARDTACK','BOAST')
-select('BOAST','GARDEN')
-select('BOAST','LAUGH')
-select('BOAST','RUNNING','COMPASS')
-select('DOCKS','WALK')
-select('PRUITT','GIVE SIGNED')
-select('BEACH','WALK')
-select('ROWBOAT','USE CORK')
-select('PADLOCK','USE KEY')
-select('ROWBOAT','PUSH','YOU ESCAPED')
-assert 'PLAY' in press(16)[10]
-assert 'PADLOCK' in press(16)[0]
-cmd('delete')
-s.sendall(b'x\n')
+assert "ESCAPE" in screen()[0]
+step(16)
+step()
+x,y=80,56
+
+def cursor(tx,ty):
+    global x,y
+    held=prev=0
+    while (tx,ty)!=(x,y):
+        key=(8 if tx>x else 4 if tx<x else 0)|(2 if ty>y else 1 if ty<y else 0)
+        if key!=prev: held=0
+        speed=1 if held<6 else 2 if held<16 else 3
+        if (tx!=x and abs(tx-x)<speed) or (ty!=y and abs(ty-y)<speed):
+            step()
+            held=0
+            speed=1
+        step(key)
+        x+=speed*((tx>x)-(tx<x))
+        y+=speed*((ty>y)-(ty<y))
+        prev=key
+        held+=1
+    step()
+
+def click(tx,ty,expected='',walk=False):
+    cursor(tx,ty)
+    view=screen()
+    assert expected in view[0],(tx,ty,expected,view)
+    step(16)
+    step()
+    if walk:
+        cmd('ignore 1 155')
+        step()
+    return screen()
+
+buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
+         'open':(7,180),'look':(36,180),'push':(65,180),
+         'close':(7,196),'talk':(36,196),'walk':(65,196)}
+locations={'ROWBOAT':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
+ 'COCONUT':(120,106),'CRAB':(74,94),'BOTTLE':(81,95),'DOCKS':(152,83),
+ 'ROD':(110,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
+ 'HARDTACK':(36,60),'PARROT':(89,40),'BEACH':(5,94),'JUNGLE':(100,66),
+ 'BARNABY':(90,70),'CURIOS':(85,62),'MR QU':(110,56),'PADLOCK':(4,91)}
+
+def pocket(item):
+    for row,text in enumerate(screen()[5:]):
+        if item in text:
+            for col in (87,126):
+                cursor(col,164+8*row)
+                if item in screen()[0]:
+                    step(16)
+                    step()
+                    return
+    raise AssertionError((item,screen()))
+
+def action(verb,objectName,item='',expect=''):
+    click(*buttons[verb])
+    if item: pocket(item)
+    view=click(*locations[objectName],objectName,True)
+    print(verb,item,objectName,' '.join(view[1:4]))
+    assert expect in ' '.join(view),view
+
+def answer(text):
+    for r,line in enumerate(screen()[4:]):
+        if text in line:
+            click(60,156+r*8)
+            return
+    raise AssertionError((text,screen()))
+
+action('push','ROWBOAT',expect='HOLE')
+action('pick','DRIFTWOOD',expect='STICK')
+action('use','PALM','STICK',expect='THWACK')
+action('pick','COCONUT')
+action('give','CRAB','COCONUT')
+action('pick','BOTTLE')
+click(*buttons['open'])
+pocket('BOTTLE')
+click(*buttons['look'])
+pocket('NOTE')
+shot('beach2')
+action('walk','DOCKS')
+action('pick','ROD')
+action('use','HARBOUR','ROD',expect='BOOT')
+action('talk','PRUITT',expect='FORM')
+shot('dock2')
+action('walk','RUSTY')
+action('talk','HARDTACK')
+answer('WHAT')
+action('talk','HARDTACK')
+answer('CHALLENGE')
+answer('NICE HAT')
+assert 'GRANDMOTHER' in ' '.join(screen())
+locations['DOCKS']=(66,60)
+action('walk','DOCKS')
+action('walk','BEACH')
+action('walk','JUNGLE')
+action('give','BARNABY','FORM',expect='FREEZIN')
+action('give','BARNABY','BOOT')
+action('give','BARNABY','FORM')
+action('talk','BARNABY')
+answer('DO YOU')
+action('walk','BEACH')
+locations['DOCKS']=(152,83)
+action('walk','DOCKS')
+action('walk','CURIOS')
+action('give','MR QU','DOUBLOON')
+locations['DOCKS']=(14,60)
+action('walk','DOCKS')
+action('walk','RUSTY')
+action('give','PARROT','BISCUIT')
+action('talk','HARDTACK')
+answer('CHALLENGE')
+shot('duel2')
+answer('GARDEN')
+answer('LAUGH')
+answer('RUNNING')
+assert 'COMPASS' in ' '.join(screen())
+locations['DOCKS']=(66,60)
+action('walk','DOCKS')
+action('give','PRUITT','SIGNED')
+action('walk','BEACH')
+action('use','ROWBOAT','CORK')
+action('use','PADLOCK','KEY')
+action('push','ROWBOAT',expect='YOU ESCAPED')
+step(16)
+step()
+assert 'ESCAPE' in screen()[0]
+s.sendall(b'quit\n')
