@@ -101,6 +101,11 @@ static void setPose(u8 nextPose){
     if(!changed) return;
     pose=nextPose;
     switch(room){
+    case BEACH:
+        if(changed&1) crabLeft();
+        if(changed&2) crabRight();
+        if(changed&4) crabBlink();
+        break;
     case DOCK:
         if(changed&1) pruittBlink();
         if(changed&2) pruittTalk();
@@ -128,6 +133,13 @@ static void animate(void){
     u8 t=frame,p=0;
     u8 voice=mode==SPEECH && mouthOpen ? speaker : NONE;
     switch(room){
+    case BEACH:
+        if(mode==PLAY && !gone){
+            if((u8)(t-36)<8 || (u8)(t-52)<8) p=1;
+            if((u8)(t-65)<10 || (u8)(t-190)<8) p|=2;
+            if((u8)(t-122)<6) p|=4;
+        }
+        break;
     case DOCK:
         if((u8)(t-48)<6) p=1;
         if(voice==CLERK) p|=2;
