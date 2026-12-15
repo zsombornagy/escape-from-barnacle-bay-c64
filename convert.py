@@ -2,9 +2,13 @@
 from pathlib import Path
 from cast import characters
 import re
+import argparse
 import numpy as np
 from PIL import Image
 
+parser=argparse.ArgumentParser()
+parser.add_argument('--beach',choices=['twilight','afterglow'])
+style=parser.parse_args().beach
 web = Path('_inbox/escape-from-barnacle-bay')
 rooms = ['beach','dock','tavern','shop','jungle']
 palette = (
@@ -14,7 +18,7 @@ rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)
 def original(room):
     return Image.open(web/f'docs/art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
 
-def picture(im,room,boot=False):
+def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
     # Choose three inks per cell by minimizing residual colour error.
@@ -24,6 +28,10 @@ def picture(im,room,boot=False):
     layer=characters(web,room,boot)
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
+    if style and room=='beach':
+        from beach import paint
+        art=paint(im,style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
+        cost=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
     inks = []
@@ -64,8 +72,8 @@ Path('data/freq.bin').write_bytes(b''.join(freq(n).to_bytes(2,'little') for n in
 # Store only changed 8x8 cells. The crab and bottle share a source crop
 # and a cell, so include the missing crab in the second change.
 patches = bytearray()
-def patch(before, after, room="beach"):
-    a,b = picture(before,room),picture(after,room,boot=True)
+def patch(before, after, room="beach",change=None):
+    a,b = picture(before,room,change="fallen" if change=="picked" else None),picture(after,room,boot=True,change=change)
     def cell(data,i):
         return data[i*8:i*8+8]+bytes([data[4800+i],data[5400+i]])
     changed = [i for i in range(600) if cell(a,i)!=cell(b,i)]
@@ -73,11 +81,11 @@ def patch(before, after, room="beach"):
     for i in changed:
         patches.extend(i.to_bytes(2,'little')+cell(b,i))
 
-for room,num,x,y,width in [
-    ('beach',1,0,102,None), ('beach',2,52,104,None),
-    ('beach',3,133,105,26), ('beach',3,133,105,None),
-    ('beach',4,186,128,None), ('beach',5,254,34,None),
-    ('dock',1,206,62,None), ('jungle',1,168,105,None)]:
+for room,num,x,y,width,change in [
+    ('beach',1,0,102,None,'unlocked'), ('beach',2,52,104,None,'plugged'),
+    ('beach',3,133,105,26,'fed'), ('beach',3,133,105,None,'bottle'),
+    ('beach',4,186,128,None,'stick'), ('beach',5,254,34,None,'bare'),
+    ('dock',1,206,62,None,None), ('jungle',1,168,105,None,None)]:
     im = original(room)
     late = im.copy()
     art = Image.open(web/f'docs/art/change-{room}-{num}-late.png').convert('RGB')
@@ -85,12 +93,12 @@ for room,num,x,y,width in [
     if width:
         art = art.crop((0,0,width,art.height))
     late.paste(art,(x,y))
-    patch(im,late,room)
+    patch(im,late,room,change)
 
 im = original('beach')
 fallen = im.copy()
 nut = Image.open(web/'docs/art/object-beach-coconut.png').convert('RGB')
 fallen.paste(nut.resize((27,24),Image.Resampling.NEAREST).crop((8,8,18,18)),(235,127))
-patch(im,fallen)
-patch(fallen,im)
+patch(im,fallen,change='fallen')
+patch(fallen,im,change='picked')
 Path('data/changes.bin').write_bytes(patches)
