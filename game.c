@@ -7,6 +7,7 @@ typedef unsigned char u8;
 extern const u8 hero[], icons[], changes[];
 extern volatile u8 frame, song;
 void setup(void);
+void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
 enum { BEACH, DOCK, PUB, SHOP, WOODS };
@@ -76,12 +77,13 @@ static char *answers[]={
 static u8 room,target,mode,count,options[COUNT],roundNo,seed;
 static u8 bag[COUNT],known[3],down,gone,fished,empty,happy,heard,rules,plug,freeBoat;
 static char *line;
+static u8 *chars=SCREEN,*inks=COLOR;
 
 static void put(u8 row,u8 col,u8 ink,const char *s){
     unsigned p=BASE+40*row+col;
     while (*s && p<1000){
-        SCREEN[p]=*s++ & 63;
-        COLOR[p++]=ink;
+        chars[p]=*s++ & 63;
+        inks[p++]=ink;
     }
 }
 static void say(char *s){
@@ -217,7 +219,10 @@ static void visit(u8 id){
 }
 static void sentence(void){
     u8 col=1;
-    memset(SCREEN+BASE,32,40);
+    u8 direct=chars==SCREEN;
+    chars=(u8*)0x7000;
+    inks=(u8*)0x7400;
+    memset(chars+BASE,32,40);
     put(0,col,3,labels[verb]);col+=strlen(labels[verb])+1;
     if(item){
         put(0,col,7,verbs[item]);col+=strlen(verbs[item])+1;
@@ -225,6 +230,11 @@ static void sentence(void){
     }
     if(hover<END) put(0,col,1,spots[hover].name);
     else if(hover>=POCKET && hover!=NONE) put(0,col,1,verbs[hover-POCKET]);
+    if(direct){
+        memcpy(SCREEN+BASE,chars+BASE,40);
+        memcpy(COLOR+BASE,inks+BASE,40);
+        chars=SCREEN;inks=COLOR;
+    }
 }
 static void highlight(u8 h,u8 on){
     u8 i;
@@ -247,8 +257,8 @@ static void panel(void){
     for(i=STICK;i<COUNT;i++) if(bag[i]){
         slots[n]=i;
         x=n&1?31:21;y=5+(n>>1);
-        SCREEN[BASE+40*y+x]=64+i-STICK;
-        COLOR[BASE+40*y+x]=7;
+        chars[BASE+40*y+x]=64+i-STICK;
+        inks[BASE+40*y+x]=7;
         put(y,x+1,item==i?7:15,verbs[i]);
         ++n;
     }
@@ -285,7 +295,9 @@ static void dialog(void){
     if(hover!=NONE) put(4+hover,0,7,">");
 }
 static void draw(void){
-    memset(SCREEN+BASE,32,400);
+    chars=(u8*)0x7000;
+    inks=(u8*)0x7400;
+    memset(chars+BASE,32,400);
     if(mode==TITLE || mode==WON){
         REG(0xd015)=0;
         put(0,8,7,"escape from barnacle bay");
@@ -298,10 +310,12 @@ static void draw(void){
             say("compass aglow, i row into the fog after the gilded gull and my chowder recipe. barnaby's feet are warm. the crab is very happy with its coconut.");
             put(9,9,13,"fire to play again");
         }
-        return;
+    } else {
+        if(mode==PLAY) panel(); else dialog();
+        sprites();
     }
-    if(mode==PLAY) panel(); else dialog();
-    sprites();
+    showPanel();
+    chars=SCREEN;inks=COLOR;
 }
 static char *act(u8 a){
     if(a==OPEN){
@@ -452,7 +466,10 @@ static void arrive(void){
         }
     }
     resetVerb();
-    draw();
+    if(pending==NONE){
+        if(hover!=target && !(hover==NONE && target==END)) sentence();
+        sprites();
+    } else draw();
 }
 static void walk(void){
     if(hx!=dx){left=hx>dx;hx+=left?-1:1;}
@@ -497,6 +514,10 @@ static void sceneClick(void){
             else line="i can't do that.";
             resetVerb();draw();return;
         }
+    }
+    if(*line){
+        line="";
+        memset(SCREEN+BASE+40,32,160);
     }
     moving=1;stride=0;
 }

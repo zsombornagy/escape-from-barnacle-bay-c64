@@ -345,3 +345,23 @@ hold:
     inc pos+1
 :
     rts
+
+; Present all ten rows after the frame interrupt. Even with sprite DMA
+; the 800 bytes finish copying before the VIC fetches the next text row.
+.export _showPanel
+_showPanel:
+    lda _frame
+:
+    cmp _frame
+    beq :-
+    ldx #99
+:
+    .repeat 4,i
+    lda $7000+600+100*i,x
+    sta $c000+600+100*i,x
+    lda $7400+600+100*i,x
+    sta $d800+600+100*i,x
+    .endrepeat
+    dex
+    bpl :-
+    rts
