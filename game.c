@@ -209,7 +209,7 @@ static void visit(u8 id){
     song=id+1;
     picture(id);
     updateObjects();
-    line="choose a verb, then click in the scene. use or give? pick an item first.";
+    line="";
     if(id==PUB){
         heard=1;
         line="hardtack: who dares face me in a boast battle? the prize is my compass!";
@@ -480,7 +480,7 @@ static void sceneClick(void){
         else if(verb==SHOVE && target==BOAT) pending=PUSH;
         else if(verb==UNCORK && s->verb==GO) pending=GO;
         else if(verb==USE || verb==GIVE){
-            if(!item){line="choose something from your pockets first.";draw();return;}
+            if(!item){line="";draw();return;}
             pending=item;
         } else {
             if((verb==UNCORK || verb==CLOSE) && target==BARREL){
@@ -517,7 +517,7 @@ static void inventory(u8 i){
         "hardtack's compass. now i can steer through the fog."
     };
     if(verb==USE || verb==GIVE){
-        if(item!=i){item=i;line="now choose a target.";return;}
+        if(item!=i){item=i;line="";return;}
     }
     if((verb==UNCORK || verb==USE) && i==BOTTLE) line=act(OPEN);
     else if(i==BOOT && !empty && (verb==UNCORK || verb==EXAMINE || verb==USE)) line=act(SEARCH);
