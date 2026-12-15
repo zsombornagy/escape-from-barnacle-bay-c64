@@ -11,8 +11,10 @@ void __fastcall__ loadRoom(u8 id);
 
 enum { BEACH, DOCK, PUB, SHOP, WOODS };
 enum { LOCK, BOAT, SEA, CRAB, GLASS, TWIG, FOREST, NUT, PALM, PORT,
-       SHORE, BAR, STORE, WATER, POLE, CLERK, CAPTAIN, OUT, BIRD, MOLLY,
-       EXIT, MERCHANT, BACK, HERMIT, END };
+       SHORE, BAR, STORE, WATER, POLE, CLERK, BARREL, GULL,
+       CAPTAIN, OUT, BIRD, MOLLY, DARTS, GROG, COUNTER, TABLE,
+       EXIT, MERCHANT, HEAD, FISH, JAR, CASE, SHELVES,
+       BACK, HERMIT, HUT, SIGN, END };
 enum { LOOK, TAKE, TALK, GO, PUSH, ASK, DUEL, OPEN, SEARCH, READ,
        STICK, COCONUT, BOTTLE, CORK, NOTE, ROD, BOOT, COIN, FORM, SIGNED,
        BISCUIT, KEY, OARS, COMPASS, COUNT };
@@ -37,14 +39,27 @@ static const Spot spots[] = {
  {"harbour",0,102,159,119,75,100,LOOK},
  {"fishing rod",103,49,114,86,102,90,TAKE},
  {"pruitt",115,39,146,82,113,92,TALK},
+ {"barrel",97,68,106,88,97,90,LOOK},
+ {"seagull",149,38,159,61,143,93,LOOK},
  {"hardtack",27,48,45,86,56,98,TALK},
  {"docks",56,32,77,87,66,93,GO},
  {"parrot",80,27,94,51,84,93,TALK},
  {"molly",124,42,141,74,121,93,TALK},
+ {"dartboard",14,26,27,46,22,102,LOOK},
+ {"grog",105,19,159,52,120,93,LOOK},
+ {"counter",101,67,159,91,120,93,LOOK},
+ {"table",14,78,50,98,56,98,LOOK},
  {"docks",4,32,23,91,15,94,GO},
  {"mr quibble",105,46,121,75,96,94,TALK},
+ {"shrunken head",67,33,76,46,70,94,LOOK},
+ {"swordfish",101,11,142,42,120,94,LOOK},
+ {"biscuit jar",83,53,96,72,90,94,LOOK},
+ {"glass case",122,54,144,72,127,94,LOOK},
+ {"shelves",29,10,96,62,60,94,LOOK},
  {"beach",0,71,11,119,6,99,GO},
- {"barnaby",82,52,98,98,75,98,TALK}
+ {"barnaby",82,52,98,98,75,98,TALK},
+ {"hut",100,17,152,83,125,87,LOOK},
+ {"sign",31,50,55,85,43,90,LOOK}
 };
 static const u8 first[]={LOCK,SHORE,CAPTAIN,EXIT,BACK,END};
 
@@ -130,12 +145,13 @@ static u8 hidden(void){
 }
 enum { GIVE, PICK, USE, UNCORK, EXAMINE, SHOVE, CLOSE, SPEAK, WALK };
 #define NONE 255
-#define BUTTON 32
-#define POCKET 48
+#define BUTTON 40
+#define POCKET 50
 static char *labels[]={"give","pick up","use","open","look at","push","close","talk to","walk to"};
 static const u8 columns[]={0,6,14};
 static const u8 floors[]={78,83,91,91,86}, bottoms[]={116,100,116,116,116};
 static u8 cx=80,cy=56,hx,hy,dx,dy,left,stride,moving;
+static u8 barrelOpen;
 static u8 verb=WALK,item,hover=NONE,slots[10],pending,chat;
 
 static u8 hit(void){
@@ -294,6 +310,19 @@ static char *act(u8 a){
     }
     if(a==LOOK){
         switch(target){
+        case BARREL:return barrelOpen?"the fish are staring at me. professionally, i find that hurtful.":"a barrel of salted fish. as a cook, i disapprove of the salting.";
+        case GULL:return "it's looking at me like i owe it money.";
+        case DARTS:return "someone pinned a portrait of hardtack to the bullseye.";
+        case GROG:return "grog, grog, extra-strong grog, and something labelled 'do not'.";
+        case COUNTER:return "a sticky bar counter. my shoes are sticking to the floor in sympathy.";
+        case TABLE:return "hardtack is the best, in his own hand. someone added 'at talking'.";
+        case HEAD:return "did it just wink at me?";
+        case FISH:return "the plaque reads 'the one that got away... eventually.'";
+        case JAR:return "ship's biscuits. hard enough to dent the jar.";
+        case CASE:return "a fine brass compass. five hundred doubloons?!";
+        case SHELVES:return "spoons, bent spoons, very bent spoons. one says 'possibly cursed'. half price.";
+        case HUT:return "a hut made of driftwood and stubbornness. one sock drying on the roof.";
+        case SIGN:return "keep out!! the second exclamation mark feels personal.";
         case CAPTAIN:return "a big hat. an even bigger opinion of himself.";
         case MOLLY:return "she runs the rusty anchor. even the captain calls her ma'am.";
         case BIRD:return "a scruffy parrot. he keeps looking at my pockets.";
@@ -441,7 +470,14 @@ static void sceneClick(void){
             if(!item){line="choose something from your pockets first.";draw();return;}
             pending=item;
         } else {
-            if(verb==CLOSE) line=s->verb==GO?"i'd rather keep my escape route open.":"it isn't open.";
+            if((verb==UNCORK || verb==CLOSE) && target==BARREL){
+                barrelOpen=verb==UNCORK;
+                line=barrelOpen?"i lift the lid. the smell nearly lifts me.":"lid down. i can breathe again!";
+            }
+            else if(verb==PICK && target==JAR) line="quibble: one doubloon a biscuit. no doubloon, no biscuit.";
+            else if(verb==UNCORK && target==CASE) line="locked. and quibble is watching me like a hawk.";
+            else if(verb==UNCORK && target==GLASS) line="i'd better pick it up first.";
+            else if(verb==CLOSE) line=s->verb==GO?"i'd rather keep my escape route open.":"it isn't open.";
             else if(verb==PICK && target==CRAB) line="and lose a finger? i need those for chopping onions.";
             else if(verb==SHOVE && target==PALM) line="the coconut clings on, mocking me.";
             else if(verb==UNCORK && target==LOCK) line="i need the key.";
@@ -482,7 +518,7 @@ static void fire(void){
     if(mode==TITLE){mode=PLAY;visit(BEACH);}
     else if(mode==WON){
         memset(bag,0,COUNT);memset(known,0,3);
-        down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
+        barrelOpen=down=gone=fished=empty=happy=heard=rules=plug=freeBoat=0;
         mode=TITLE;song=0;picture(BEACH);
     } else if(mode==CHAT){
         if(hover==NONE) return;
