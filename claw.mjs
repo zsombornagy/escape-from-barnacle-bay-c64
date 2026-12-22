@@ -38,6 +38,6 @@ export function clawDemo() {
   return `<figure class="claw" id="claw-demo">
     <div aria-live="polite">${rest}${snap.replace('class="claw-frame"','class="claw-frame" hidden')}</div>
     <figcaption><button type="button" aria-pressed="false">Move the claw</button>
-    <p>The outline marks four pixels. The number under the picture is the byte at memory address <code>$ED0D</code>. Watch its first two bits when you press the button. Press again to put them back.</p></figcaption>
+    <p>The outline marks four pixels. The number under the picture is the byte at memory address <code>$ED0D</code>. Each press of the button flips the first two bits between <code>00</code> and <code>11</code>.</p></figcaption>
   </figure>`;
 }

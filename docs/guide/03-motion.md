@@ -1,8 +1,8 @@
 ## How many sprites does it take to draw a cook?
 
-Watch Fennimore walk away from the water. As he moves, the sea and sand reappear behind him. The program never has to put those parts of the beach back. They were there all along.
+As Fennimore walks away from the water, the sea and sand reappear behind him. The program can leave the entire beach untouched.
 
-A **sprite** is a small picture the VIC-II can place over the background at a position of your choosing. Leave a pixel transparent and the beach shows through. Move the sprite and the chip combines it with a different part of the beach on the next pass.
+The VIC-II draws Fennimore with **sprites**, small pictures it places over the background. The beach shows through wherever a sprite is transparent. When the sprite moves, the chip combines it with a different part of the beach on the next pass.
 
 The catch is the size. One sprite covers 24 × 21 screen dots. Fennimore is 42 dots tall. Two sprites stacked vertically would be exactly the right height. So why does he need four?
 
@@ -12,13 +12,13 @@ The catch is the size. One sprite covers 24 × 21 screen dots. Fennimore is 42 d
 
 The figure on the left uses two multicolor sprites. Just as in the beach bitmap, each pair of bits describes a wide pixel. This time one of the four choices means transparent. Two more are colors shared by the multicolor sprites, black and pink. That leaves one color to choose independently for each half of the cook. The shirt gets blue and the trousers get brown.
 
-We’ve used every choice and he still needs a white hat and apron. The middle picture shows the other two sprites. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. Lay it over the first pair and you get the figure on the right. You can separate the two pairs in the beach viewer above.
+We’ve used every choice and he still needs a white hat and apron. The middle picture shows the other two sprites. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. The figure on the right shows how the two pairs fit together. These are the **Body** and **White detail** layers in the beach viewer.
 
 ### What changes when he takes a step?
 
 ![The six walking frames in right-facing order](images/stride.png)
 
-A sprite row is 24 bits wide, which takes three bytes. Multiply by 21 rows and you get 63 bytes. The chip expects each pattern to begin on a 64-byte boundary, so one byte goes unused. A complete pose takes 4 × 64 = 256 bytes.
+A sprite row is 24 bits wide, which takes three bytes. At 21 rows per sprite, that comes to 63 bytes. The chip expects each pattern to begin on a 64-byte boundary, so one byte goes unused. A complete pose takes 4 × 64 = 256 bytes.
 
 There are six walking poses and one standing pose. The build tool `sprites.py` makes a second set facing the other way. That costs 14 × 256 = 3,584 bytes, but the C64 never has to reverse a picture while Fennimore walks.
 
@@ -28,9 +28,9 @@ Every four movement updates the game changes four numbers starting at `$C3FA`. T
 
 ![Fennimore walks across the beach and Hardtack greets him in the tavern](../walk.gif)
 
-Watch the moment when Hardtack speaks. His mouth moves, Molly blinks and Polly flaps a wing. How many sprites are left for the three of them?
+In the tavern, Hardtack’s lips move as he speaks, Molly blinks and Polly flaps a wing. How many sprites are left for the three of them?
 
-The VIC-II has eight slots. Fennimore takes four. The crosshair and its shadow take two more whenever the player can point at something. That leaves two slots. Look closely at where they went.
+The VIC-II has eight slots. Fennimore takes four. The crosshair and its shadow take two more whenever the player can point at something. That leaves two slots for three characters.
 
 ![The five character portraits with the detail sprites in place](images/faces.png)
 
@@ -46,7 +46,7 @@ Polly’s wing is part of the bitmap. To move it, the processor edits a handful 
 
 ![The crab snaps its claws in turn and blinks beside the bottle](images/crab.gif)
 
-Remember the row of four pixels that started with `00 11 01 01`? Here is what the processor does to that row.
+We can follow the change in the same four pixels of the claw we decoded earlier.
 
 | Operation | Bits | Byte |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Remember the row of four pixels that started with `00 11 01 01`? Here is what th
 | Flip the two bits marked with ones | `11 00 00 00` | `$C0` |
 | Write the result | `11 11 01 01` | `$F5` |
 
-The instruction is called exclusive OR, usually written **XOR**. A one in the mask flips the corresponding bit. A zero leaves it alone. Flip the same bits a second time and you get the original picture back. The C64 instruction is called `EOR`.
+The instruction is called exclusive OR, usually written **XOR**. A one in the mask flips the corresponding bit. A zero leaves it alone. Flipping the same bits a second time restores the original picture. The C64 instruction is called `EOR`.
 
 That’s why the same instruction can open the claw and close it again. The whole movement changes four bytes, including the one shown here. The other claw and the eyes have their own masks. A counter advances once per frame and wraps around after 256 frames, so on a PAL machine the sequence repeats about every five seconds. Before removing the crab, the engine undoes any active gesture. Otherwise a final blink could put two eyes back on the empty beach.
 
@@ -70,7 +70,7 @@ It saves that fact in a flag, a value that can be true or false. When you return
 
 ![Fennimore passing behind the palm trunk and the sign on his way to the docks](images/crossing.gif)
 
-Now watch the white apron where it meets the trunk. The palm is painted into the same flat picture as the sea. How can one part of that picture cover Fennimore while the rest stays behind him?
+As Fennimore passes the palm tree, part of his white apron disappears behind the trunk. The palm is painted into the same flat picture as the sea. How can one part of that picture cover Fennimore while the rest stays behind him?
 
 The game looks at his feet to decide which side of the tree he’s on. When he’s behind it, the engine makes a temporary copy of his pose with a trunk-shaped gap. The real tree shows through the gap.
 

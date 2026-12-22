@@ -1,10 +1,10 @@
 ## Four colors at a time
 
-Count the colors on the beach. There are already more than four before you get to the crab. Where does the four-color limit apply?
+Between the sky, the palm leaves and the sand, the beach already uses more than four colors. So where does the four-color limit apply?
 
 ![Sunset, reflected light and the palm canopy in both versions](images/beach.png)
 
-Imagine laying a grid of 40 columns and 15 rows over the picture on the right. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. Each of these squares, called a **cell**, has its own set of colors.
+The VIC-II divides the picture on the right into a grid of 40 columns and 15 rows. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. Each of these squares, called a **cell**, has its own set of colors.
 
 One color is common to the entire bitmap. I chose black. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
@@ -14,7 +14,7 @@ One color is common to the entire bitmap. I chose black. Each cell can have thre
 
 A byte consists of eight bits. Each bit can be zero or one, so two bits together give four possible combinations. That’s where the limit of four colors comes from. A single hexadecimal digit represents four bits, which gives us a convenient way to write a whole byte in two digits.
 
-Look at the claw on the left. One short stretch of it is stored as the number `$35`, or `00 11 01 01` in binary. Each pair of bits selects one color. To find out which colors, the chip needs two more pieces of information about the cell.
+A row of four pixels in the claw on the left is stored as the number `$35`, or `00 11 01 01` in binary. Each pair of bits selects one color. To find out which colors, the chip needs two more pieces of information about the cell.
 
 | Bits | Where the chip looks | Color in this cell |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Look at the claw on the left. One short stretch of it is stored as the number `$
 | `10` | Second half of the same byte | White (1) |
 | `11` | Color RAM | Red (2) |
 
-Read the pairs from left to right and you get **black, red, orange, orange**. Change the first pair to `11` and the red part of the claw grows by one wide pixel. The same change in a cell near the moon could produce a completely different color.
+From left to right, the pairs give us **black, red, orange, orange**. If we change the first pair to `11`, the red part of the claw grows by one wide pixel. The same change in a cell near the moon could produce a completely different color.
 
 The chip reads this byte from the working copy of the beach in RAM. The original picture stays on the cartridge.
 
@@ -62,7 +62,7 @@ At the docks, a door frame could shrink to the same color as the wall. That matt
 
 ![Hardtack, Polly and Molly in the tavern](images/tavern.png)
 
-Look at the edge of the counter in front of Molly. Her picture stops there. She never walks away from the bar, so the cartridge has no need to store the part of her costume hidden by the wood. Fennimore can walk in front of the same counter, which rules out that shortcut for him.
+Molly’s picture ends exactly where the counter begins. She never walks away from the bar, so the cartridge has no need to store the part of her costume hidden by the wood. Fennimore can walk in front of the same counter, which rules out that shortcut for him.
 
 ### Quibble’s shelves
 
@@ -76,4 +76,4 @@ The first shop conversion preserved a little of every bottle, shelf and reflecti
 
 On the island, the forest texture nearly swallowed the path. I reduced the green highlights and drew a yellow trail through the trees. The important part of the drawing is the fork. All three paths in `paths.json` start there.
 
-Suppose Fennimore is halfway to the docks and you select the jungle. The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.
+What happens if we select the jungle when Fennimore is halfway to the docks? The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.
