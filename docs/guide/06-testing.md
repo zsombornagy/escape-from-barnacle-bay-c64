@@ -1,14 +1,14 @@
 ## Can you get stuck?
 
-Suppose you catch the boot and immediately give it to Barnaby. Later you discover you needed the coin inside. Have you just made the game impossible to finish?
+What if we give the boot to Barnaby as soon as we catch it, then discover we needed the coin inside? Can we still finish the game?
 
-You could play through once, remember to search the boot and never notice a problem. To test the other order, you’d have to play through again. Now consider every other pair of things you can do out of order.
+A playthrough where we search the boot first tells us nothing about the other order. Even this small puzzle needs a second test, and the boot is only one of the items we can give away.
 
 ### Starting at the ending
 
 The program `explore.py` reads the same instructions the adventure runs from the cartridge. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
 
-Start with Fennimore on the beach. Try each available action and draw an arrow to the state it produces. Whenever an arrow leads somewhere new, add that state to the list of places to explore. If two routes lead to exactly the same state, the program only has to explore it once. Otherwise the simple act of walking to the docks and back could keep the search busy forever.
+The search starts with Fennimore on the beach. We can picture each action as an arrow from the current state to the one it produces. The program tries every available action and adds each new state to its list of places to explore. If two routes lead to exactly the same state, the program only has to explore it once. Otherwise the simple act of walking to the docks and back could keep the search busy forever.
 
 Finding the ending proves there’s at least one way to win. To find dead ends, the program starts a second search at victory and follows the arrows **backwards**. Every state it reaches this way has a route to the ending. Any state reached on the first pass and missed on the second is a place the player can get stuck.
 

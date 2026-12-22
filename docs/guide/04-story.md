@@ -1,6 +1,6 @@
 ## What happens when you press Fire?
 
-With **Walk to** selected, point at a character and tap Fire once. Fennimore starts moving straight away. Tap again quickly and he’ll go over and talk. How can the game respond to the first tap before it knows whether a second one is coming?
+With **Walk to** selected and the cursor over a character, a single tap of Fire sets Fennimore walking straight away. A quick second tap tells him to talk when he gets there. How can the game respond to the first tap before it knows whether a second one is coming?
 
 The first tap sets a destination and records the target and the time. A second tap on the same target can change what Fennimore will do when he arrives. The game gives you 20 frames on a PAL machine or 24 on NTSC. At roughly 50 and 60 frames per second respectively, both give you about four tenths of a second.
 
@@ -8,7 +8,7 @@ The first tap sets a destination and records the target and the time. A second t
 
 The processor reads a byte at `$DC00`. Five bits report up, down, left, right and Fire. Pressing a switch connects its line to ground, so a pressed button reads as zero. The game flips those bits to make a one mean pressed.
 
-A short tap moves the cursor by one unit. Hold the same direction and it speeds up to two units after six updates and three after sixteen. The slower start helps you point at something as narrow as the fishing rod.
+A short tap moves the cursor by one unit. If we hold the same direction, the cursor speeds up to two units after six updates and three after sixteen. The slower start helps you point at something as narrow as the fishing rod.
 
 ### Why the keyboard needs a turn
 
@@ -18,7 +18,7 @@ A short tap moves the cursor by one unit. Hold the same direction and it speeds 
 | A · Open | S · Look at | D · Push |
 | Z · Close | X · Talk to | C · Walk to |
 
-The keys follow the layout of the verb panel. Press E for **Use**, select an item, then point at its target and press Fire.
+The keys follow the layout of the verb panel. For example, E selects **Use**. We can then pick an item and press Fire over its target.
 
 Inside the C64, each key connects a row wire to a column wire. To find out which key is down, the game pulls one row low and checks which column follows it. The complication is that the joystick in port 2 shares the row wires.
 
@@ -28,7 +28,7 @@ The chip that handles both is called CIA 1. Its direction register at `$DC02` le
 
 ![Fourteen pocket icons decoded from the cartridge's character data](images/icons.png)
 
-Look at the little picture beside each item in the inventory. The panel is in character mode, so how did the game put pictures there?
+Each item in the inventory has a little picture beside its name. How does the game draw those pictures in character mode?
 
 The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Fourteen pictures cost 14 × 8 = 112 bytes. Printing the rod beside its name takes one character position.
 
@@ -40,7 +40,7 @@ The character generator will draw any eight rows of bits you give it. The build 
 
 Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press Fire. Behind each line is a short program. You can follow one of them by using the fishing rod on the harbor water.
 
-The C64 project stores the story in editable JSON files. In `actions.json`, find `dock/water` and then `use rod`. That gives you the name `s112`. Look it up in `scripts.json` and you’ll find a single question. Has the boot already been caught?
+The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s112`. If we follow that reference into `scripts.json`, we find a single question. Has the boot already been caught?
 
 | Question | If no | If yes |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The C64 project stores the story in editable JSON files. In `actions.json`, find
 | Has seaweed been caught? | Catch seaweed | Check for the fork |
 | Has the fork been caught? | Catch the bent fork | Bring up the boot |
 
-The order matters. Imagine giving the boot away and then fishing again. Your inventory says you have no boot. The record of previous catches still says you caught it, so you get more seaweed. The game needs both facts.
+The order matters. Once we give the boot away, it disappears from the inventory. The game still remembers the catch, so the next time we go fishing Fennimore gets more seaweed. The game needs both facts.
 
 ### Six bytes for a question
 
@@ -69,7 +69,7 @@ Those last two pairs look backwards because the C64 stores the low byte of an ad
 
 The same kind of test decides whether you can ask Barnaby to sign a form. Having the form adds one question. Hearing about Hardtack adds another. After each answer the game checks the conditions again and hides topics you’ve already covered in this conversation.
 
-Come back later and you can ask an old question again. Barnaby sometimes points this out. The compiler stores identical lines of text only once, so the game can compare the address of his first answer with the one it remembered. If the answer has changed, he gets straight to the new information.
+When we return later, the old questions are available again. Barnaby sometimes points this out. The compiler stores identical lines of text only once, so the game can compare the address of his first answer with the one it remembered. If the answer has changed, he gets straight to the new information.
 
 ### Hardtack’s Boast Battle
 

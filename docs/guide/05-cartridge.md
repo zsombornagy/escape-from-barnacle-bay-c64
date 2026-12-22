@@ -16,7 +16,7 @@ The story starts in bank 10. Here’s the calculation the routine `_storyByte` i
 | Skip one bank from bank 10 | Select bank 11 |
 | Count `$0D72` bytes from the start of the window | `$8000 + $0D72 = $8D72` |
 
-Read `$8D72` now and you get `$53`, the character code for S. The next two bytes are `$45` and `$41`, E and A. The engine keeps reading until it encounters a zero, the end of the line.
+A read from `$8D72` now returns `$53`, the character code for S. The next two bytes are `$45` and `$41`, E and A. The engine keeps reading until it encounters a zero, the end of the line.
 
 What if a sentence runs off the end of the window? There’s an example on the beach. Fennimore says “Nobody’s ever run off with my food before.” The word **BEFORE** straddles a bank boundary. Bank 10 ends with BE. Bank 11 starts with FORE. Since the routine does the calculation for each byte, the text renderer never needs to know where the break fell.
 
@@ -45,7 +45,7 @@ Each room bank also holds two 64-byte facial detail patterns just after the pict
 
 ### Keeping the music in time
 
-Try leaving Fennimore halfway through a sentence. His mouth comes to rest and the words stay on screen. The music carries on. Waiting for Fire only pauses the story interpreter.
+If we wait for Fennimore to finish speaking, his mouth comes to rest. The words stay on screen and the music carries on. Waiting for Fire only pauses the story interpreter.
 
 At raster line 252, the same interrupt routine that handles the screen split prepares the display for the next frame and gives the music player a turn. A tune in `music.json` has a time per step. For example, the title tune uses 0.3 seconds. At 50 updates per second that gives the player 15 ticks before it advances to the next step.
 
