@@ -13,11 +13,11 @@ CAST = {
     'jungle':[('barnaby',90,95,49,12,43,True,(8,10,1))]
 }
 
-def characters(web,room,boot=False):
+def characters(content,room,boot=False):
     layer=np.full((120,160),-1)
     for name,x,y,h,w,height,flip,inks in CAST.get(room,[]):
         file='barnaby-booted' if name=='barnaby' and boot else name
-        im=Image.open(web/f'art/sprites/{file}.png').convert('RGBA')
+        im=Image.open(content/f'sprites/{file}.png').convert('RGBA')
         if flip: im=ImageOps.mirror(im)
         im=im.crop((0,0,im.width,h)).resize((w,height),Image.Resampling.NEAREST)
         for j in range(height):

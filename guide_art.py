@@ -62,7 +62,7 @@ def sheet(images,labels,width,height):
     return im
 
 for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
-    web=Image.open(f'_inbox/escape-from-barnacle-bay/docs/art/room-{name}.png').convert('RGB')
+    web=Image.open(f'content/art/room-{name}.png').convert('RGB')
     sheet([web,enlarge(room(bank(i+4)),2)],['Web original','Commodore 64'],660,310).save(out/(name+'.png'))
 
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.

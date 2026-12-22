@@ -73,7 +73,7 @@ for x,title in zip((20,680,1340),('Web original   ·   320 × 150','Cartridge   
     label(x,69,title,23,'#8ce3c6')
 for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
     y=112+i*345
-    im=Image.open(f'_inbox/escape-from-barnacle-bay/docs/art/room-{name}.png').convert('RGB')
+    im=Image.open(f'content/art/room-{name}.png').convert('RGB')
     label(20,y,name.capitalize(),20)
     out.paste(im,(20,y+31))
     out.paste(render(decode(i)),(680,y+31))

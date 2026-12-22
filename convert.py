@@ -1,7 +1,7 @@
-"""Rebuild the VIC-II pictures and SID score from the supplied web edition."""
+"""Rebuild the VIC-II pictures and SID score from the project art and score."""
 from pathlib import Path
 from cast import characters
-import re
+import json
 import argparse
 import numpy as np
 from PIL import Image
@@ -9,18 +9,18 @@ from PIL import Image
 parser=argparse.ArgumentParser()
 parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
 style=parser.parse_args().beach
-web = Path('_inbox/escape-from-barnacle-bay')
+content = Path('content')
 rooms = ['beach','dock','tavern','shop','jungle']
 palette = (
     '000000 ffffff 883932 67b6bd 8b3f96 55a049 40318d bfce72 8b5429 574200 b86962 505050 787878 94e089 7869c4 9f9f9f'.split())
 rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)
 
 def original(room):
-    return Image.open(web/f'docs/art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
+    return Image.open(content/f'art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
 
 def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
-    if room!="beach":
+    if room not in ("beach","island"):
         from lighting import relight
         pixels=relight(im,room,rgb)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
@@ -28,7 +28,7 @@ def picture(im,room,boot=False,change=None):
     delta = (pixels[:,:,None,:]*1.05 - rgb)*[1,1.15,0.95]
     cost = (delta**2).sum(axis=3)
     # NPC silhouettes get first pick of the three available cell inks.
-    layer=characters(web,room,boot)
+    layer=characters(content,room,boot)
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
     if room=='beach':
@@ -68,13 +68,14 @@ def picture(im,room,boot=False,change=None):
     return bitmap.tobytes() + (inks[0]*16+inks[1]).tobytes() + inks[2].tobytes()
 
 Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
-source = (web/'js/game/music.js').read_text()
+Path('data/island.bin').write_bytes(picture(original('island'),'island'))
+songs = json.loads((content/'music.json').read_text())
 notes = ['-','.']
 score = bytearray()
 for name in ['title',*rooms,'battle','ending']:
-    step,body = re.search(name+r':\{step:([\d.]+)(.*?)\]\}',source,re.S).groups()
-    parts = [s.replace('|',' ').split() for inst,s in re.findall(r"inst:'(\w+)'.*?notes:\"([^\"]+)\"",body)
-             if inst not in ('drum','choir')]
+    step = songs[name]['step']
+    parts = [track['notes'].replace('|',' ').split() for track in songs[name]['tracks']
+             if track['instrument'] not in ('drum','choir')]
     if len(parts)==2:
         parts.append([n.split('+')[0] for n in parts[1]])
         parts[1] = [n.split('+')[-1] if '+' in n else '-' for n in parts[1]]
@@ -111,7 +112,7 @@ for room,num,x,y,width,change in [
     ('dock',1,206,62,None,None), ('jungle',1,168,105,None,None)]:
     im = original(room)
     late = im.copy()
-    art = Image.open(web/f'docs/art/change-{room}-{num}-late.png').convert('RGB')
+    art = Image.open(content/f'art/change-{room}-{num}-late.png').convert('RGB')
     art = art.resize((art.width//4,art.height//4),Image.Resampling.NEAREST)
     if width:
         art = art.crop((0,0,width,art.height))
@@ -120,7 +121,7 @@ for room,num,x,y,width,change in [
 
 im = original('beach')
 fallen = im.copy()
-nut = Image.open(web/'docs/art/object-beach-coconut.png').convert('RGB')
+nut = Image.open(content/'art/object-beach-coconut.png').convert('RGB')
 fallen.paste(nut.resize((27,24),Image.Resampling.NEAREST).crop((8,8,18,18)),(235,127))
 patch(im,fallen,change='fallen')
 patch(fallen,im,change='picked')

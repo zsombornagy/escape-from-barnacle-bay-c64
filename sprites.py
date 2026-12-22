@@ -1,11 +1,11 @@
 """Reassemble the web walk cycle, then layer high-res white over multicolor."""
 from PIL import Image, ImageOps
 from pathlib import Path
-import re, json
+import json
 
-web=Path('_inbox/escape-from-barnacle-bay')
+content=Path('content')
 def sprite(name):
-    return Image.open(web/f'art/sprites/fennimore{name}.png').convert('RGBA')
+    return Image.open(content/f'sprites/fennimore{name}.png').convert('RGBA')
 
 poses=[]
 for frame in range(7):
@@ -39,12 +39,11 @@ def encode(im):
 Path('data/hero.bin').write_bytes(b''.join(encode(im) for im in poses+list(map(ImageOps.mirror,poses))))
 
 # One custom character per pocket icon, preserving the original silhouettes.
-source=(web/'js/game/items.js').read_text()
+items=json.loads((content/'items.json').read_text())
 icons=bytearray()
 for item in 'stick coconut bottle cork note rod boot coin form sform biscuit key oars compass'.split():
-    body=source.split("defineItem('"+item+"'")[1].split('icon:')[1].split(']]')[0]+']]'
     im=Image.new('L',(14,14))
-    for x,y,w,h,color in json.loads(body.replace("'",'"')):
+    for x,y,w,h,color in items[item]['icon']:
         im.paste(255,(x,y,x+w,y+h))
     icons+=im.resize((8,8),Image.Resampling.BOX).point(lambda p:255 if p>85 else 0).convert('1').tobytes()
 Path('data/icons.bin').write_bytes(icons)

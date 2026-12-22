@@ -11,7 +11,7 @@ for name in ('twilight','afterglow'):
         for src in ('Makefile','pack.py','beach.py','depth.py','convert.py','cast.py','lighting.py','jungle.py','animate.py','game.c','boot.s','hardware.s'):
             shutil.copy(src,build)
         shutil.copytree('data',build/'data')
-        (build/'_inbox').symlink_to(Path('_inbox').resolve(),target_is_directory=True)
+        (build/'content').symlink_to(Path('content').resolve(),target_is_directory=True)
         subprocess.run([sys.executable,'convert.py','--beach',name],cwd=build,check=True)
         subprocess.run(['make','barnacle.crt'],cwd=build,check=True)
         shutil.copy(build/'barnacle.crt',name+'.crt')

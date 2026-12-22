@@ -1,0 +1,170 @@
+{
+  "title": {
+    "step": 0.3,
+    "tracks": [
+      {
+        "instrument": "drone",
+        "notes": "d2 . . . . . | . . . . . . | . . . . . . | . . . . . . | c2 . . . . . | . . . . . . | a#1 . . . . . | a1 . . . . . | d2 . . . . . | . . . . . . | . . . . . . | . . . . . . | g1 . . . . . | . . . . . . | a1 . . . . . | . . . . . ."
+      },
+      {
+        "instrument": "choir",
+        "notes": "d3+a3+f4 . . . . . | . . . . . . | d3+b3+f4 . . . . . | . . . . . . | c3+g3+e4 . . . . . | . . . . . . | a#2+f3+d4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f4 . . . . . | . . . . . . | f3+a3+c4 . . . . . | . . . . . . | g2+d3+b3 . . . . . | . . . . . . | a2+e3+a3 . . . . . | a2+e3+c#4 . . . . ."
+      },
+      {
+        "instrument": "lute",
+        "notes": "d3 a3 d4 f4 d4 a3 | d3 a3 d4 e4 d4 a3 | d3 b3 d4 f4 d4 b3 | d3 b3 d4 g4 d4 b3 | c3 g3 c4 e4 c4 g3 | c3 g3 c4 d4 c4 g3 | a#2 f3 a#3 d4 a#3 f3 | a2 e3 a3 c#4 e4 c#4 | d3 a3 d4 f4 d4 a3 | d3 a3 d4 e4 d4 a3 | f3 c4 f4 a4 f4 c4 | f3 c4 f4 g4 f4 c4 | g2 d3 g3 b3 g3 d3 | g2 d3 g3 a3 g3 d3 | a2 e3 a3 c4 a3 e3 | a2 e3 a3 c#4 - -"
+      },
+      {
+        "instrument": "whistle",
+        "notes": "- - - - - - | - - - - - - | - - - - - - | - - - - - - | e5 . . . d5 c5 | g4 . . . . . | f4 . . a4 . d5 | c#5 . . . . . | d5 . . a5 . . | g5 . f5 e5 . . | f5 . . c5 . . | a4 . . . . . | b4 . . d5 . g5 | f5 . e5 d5 . b4 | c5 . . b4 . a4 | a4 . . . . ."
+      },
+      {
+        "instrument": "drum",
+        "notes": "- - - - - - | - - - - - - | d - - - - - | d - - - - - | d - - t - - | d - - t - - | d - - t - - | d - - t t t | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - s t - s | d - - d - -"
+      }
+    ]
+  },
+  "beach": {
+    "step": 0.42,
+    "tracks": [
+      {
+        "instrument": "drone",
+        "notes": "a1 . . . . . . . | . . . . . . . . | g1 . . . . . . . | . . . . . . . . | f1 . . . . . . . | . . . . . . . . | e1 . . . . . . . | . . . . . . . ."
+      },
+      {
+        "instrument": "choir",
+        "notes": "a3+e4+b4 . . . . . . . | . . . . . . . . | g3+d4+a4 . . . . . . . | . . . . . . . . | f3+c4+b4 . . . . . . . | . . . . . . . . | e3+b3+f#4 . . . . . . . | e3+b3+g#4 . . . . . . ."
+      },
+      {
+        "instrument": "lute",
+        "notes": "a3 - e4 - b4 - c5 - | - - - e4 - - - - | g3 - d4 - a4 - b4 - | - - - - - - - - | f3 - c4 - a4 - b4 - | - - - c5 - - - - | e3 - b3 - f#4 - a4 - | g#4 - - - - - - -"
+      },
+      {
+        "instrument": "whistle",
+        "notes": "- - - - - - - - | - - - - e5 . f#5 . | d5 . . . . . - - | - - - - - - - - | - - - - - - - - | - - - - c5 . b4 . | f#4 . . . a4 . . . | g#4 . . . . . - -"
+      }
+    ]
+  },
+  "dock": {
+    "step": 0.32,
+    "tracks": [
+      {
+        "instrument": "bass",
+        "notes": "e2 . . b2 . . | e2 . . b2 . . | c2 . . g2 . . | b1 . . f#2 . . | e2 . . b2 . . | d2 . . a2 . . | c2 . . g2 . . | b1 . . . . . | a1 . . e2 . . | e2 . . b2 . . | f2 . . c3 . . | b1 . . f#2 . ."
+      },
+      {
+        "instrument": "lute",
+        "notes": "- - g3+b3 - - g3+b3 | - - g3+b3 - - g3+b3 | - - e3+g3 - - e3+g3 | - - d#3+a3 - - d#3+a3 | - - g3+b3 - - g3+b3 | - - f#3+a3 - - f#3+a3 | - - e3+g3 - - e3+g3 | - - d#3+f#3 - - d#3+f#3 | - - c4+e3 - - c4+e3 | - - g3+b3 - - g3+b3 | - - a3+c4 - - a3+c4 | - - d#3+a3 - - -"
+      },
+      {
+        "instrument": "squeeze",
+        "notes": "b4 . . . g4 e4 | f#4 g4 . . . . | e5 . . d5 c5 . | b4 . . . . . | - - - e4 g4 b4 | a4 . . . f#4 d4 | e4 . g4 c5 . . | b4 . . . - - | c5 . . e5 . a5 | g5 . f#5 e5 . . | f5 . e5 c5 . a4 | b4 . . . . ."
+      }
+    ]
+  },
+  "tavern": {
+    "step": 0.19,
+    "tracks": [
+      {
+        "instrument": "bass",
+        "notes": "g2 . . d2 . . | g2 . . d2 . . | f2 . . c2 . . | g2 . . d2 . . | d#2 . . a#1 . . | f2 . . c2 . . | d2 . . a1 . . | g2 . . g2 d2 . | g2 . . d2 . . | c2 . . g2 . . | d#2 . . a#1 . . | d2 . . a1 . ."
+      },
+      {
+        "instrument": "lute",
+        "notes": "- a#3+d4 a#3+d4 - a#3+d4 a#3+d4 | - a#3+d4 a#3+d4 - a#3+d4 a#3+d4 | - a3+c4 a3+c4 - a3+c4 a3+c4 | - a#3+d4 a#3+d4 - a#3+d4 a#3+d4 | - g3+a#3 g3+a#3 - g3+a#3 g3+a#3 | - a3+c4 a3+c4 - a3+c4 a3+c4 | - f#3+c4 f#3+c4 - f#3+c4 f#3+c4 | - a#3+d4 a#3+d4 - - - | - a#3+d4 a#3+d4 - a#3+d4 a#3+d4 | - g3+c4 g3+c4 - g3+c4 g3+c4 | - g3+a#3 g3+a#3 - g3+a#3 g3+a#3 | - f#3+c4 f#3+c4 - f#3+c4 -"
+      },
+      {
+        "instrument": "squeeze",
+        "notes": "d5 . d5 g5 . a5 | a#5 a5 g5 d5 . . | c5 . f5 a5 g5 f5 | g5 . . d5 . . | d#5 . g5 a#5 . g5 | a5 g5 f5 c5 . d#5 | d5 c5 a4 f#4 a4 c5 | a#4 . g4 g4 - - | - - d5 g5 a5 a#5 | c6 . g5 d#5 . c5 | a#4 d5 d#5 g5 f5 d#5 | d5 . . f#5 . ."
+      },
+      {
+        "instrument": "drum",
+        "notes": "d - s w - s | d - s w - s | d - s w - s | d - s w s s | d - s w - s | d - s w - s | d - s w - s | d - s d t t | d - s w - s | d - s w - s | d - s w - s | d - t t - -"
+      }
+    ]
+  },
+  "shop": {
+    "step": 0.4,
+    "tracks": [
+      {
+        "instrument": "drone",
+        "notes": "e2 . . . . . . . | . . . . . . . . | f2 . . . . . . . | e2 . . . . . . . | d2 . . . . . . . | . . . . . . . . | f2 . . . . . . . | e2 . . . . . . ."
+      },
+      {
+        "instrument": "bell",
+        "notes": "e5 - - b5 - - g#5 - | f5 - - - e5 - - - | f5 - c6 - - a5 - - | g#5 - - - - - - - | d5 - - a5 - - f5 - | e5 - d5 - - - - - | f5 - - g#5 - - b5 - | e5 - - - - - - -"
+      },
+      {
+        "instrument": "marimba",
+        "notes": "- - e3 - - - f3 - | - - - g#3 - - - - | - - f3 - - - a3 - | - - - g#3 - f3 - e3 | - - d3 - - - f3 - | - - - a3 - - - - | - - f3 - - - b3 - | - - - g#3 - - - -"
+      },
+      {
+        "instrument": "drum",
+        "notes": "w - - - w - - - | w - - - w - - - | w - - - w - - - | w - - - w - - - | w - - - w - - - | w - - - w - - - | w - - - w - - - | w - - - w - w -"
+      }
+    ]
+  },
+  "jungle": {
+    "step": 0.36,
+    "tracks": [
+      {
+        "instrument": "drone",
+        "notes": "a1 . . . . . . . | . . . . . . . . | d#2 . . . . . . . | e2 . . . . . . . | a1 . . . . . . . | . . . . . . . . | f2 . . . . . . . | e2 . . . . . . ."
+      },
+      {
+        "instrument": "marimba",
+        "notes": "a3 - c4 - e4 - - - | - - d#4 - e4 - - - | - - a3 - d#4 - - - | e4 - - - - - b3 - | a3 - c4 - e4 - a4 - | - g4 - e4 - - - - | f4 - - c4 - b3 - - | e3 - - - - - - -"
+      },
+      {
+        "instrument": "whistle",
+        "notes": "- - - - - - - - | - - - - - - - - | d#5 . . . e5 . . . | b4 . . . . . - - | - - - - - - - - | - - - - - - - - | c5 . . b4 . . g#4 . | a4 . . . . . - -"
+      },
+      {
+        "instrument": "drum",
+        "notes": "d - - t - - t - | d - s - - t - - | d - - t - - t - | d - s - t - t - | d - - t - - t - | d - s - - t - - | d - - t - - t - | d - s s t - - -"
+      }
+    ]
+  },
+  "battle": {
+    "step": 0.17,
+    "tracks": [
+      {
+        "instrument": "bass",
+        "notes": "d2 - d2 d3 - d2 | d2 - d2 d3 - c3 | a#1 - a#1 a#2 - a#1 | a1 - a1 a2 - c#3 | d2 - d2 d3 - d2 | f2 - f2 f3 - f2 | g2 - g2 a#1 - a#1 | a1 - a1 a2 a2 a2"
+      },
+      {
+        "instrument": "squeeze",
+        "notes": "d4+f4 - - d4+f4 - - | e4+g4 - f4+a4 . - - | d4+f4 - - d4+f4 - - | c#4+e4 . . . - - | d5 e5 f5 a5 . f5 | c5 . f5 a5 g5 f5 | a#4 d5 g5 f5 d5 a#4 | c#5 . e5 a5 . ."
+      },
+      {
+        "instrument": "drum",
+        "notes": "d - t d s t | d - t d t t | d - t d s t | d - t d t t | d - t d s t | d - t d t t | d - t d s t | d t t d d d"
+      }
+    ]
+  },
+  "ending": {
+    "step": 0.24,
+    "tracks": [
+      {
+        "instrument": "bass",
+        "notes": "d2 . . a2 . . | g2 . . d2 . . | d2 . . a2 . . | a1 . . e2 . . | d2 . . a2 . . | b1 . . f#2 . . | g2 . . a2 . . | d2 . . . . . "
+      },
+      {
+        "instrument": "choir",
+        "notes": "d3+a3+f#4 . . . . . | g3+b3+d4 . . . . . | d3+a3+f#4 . . . . . | a2+e3+c#4 . . . . . | d3+a3+f#4 . . . . . | b2+f#3+d4 . . . . . | g3+b3+d4 . . a2+e3+c#4 . . | d3+a3+f#4 . . . . ."
+      },
+      {
+        "instrument": "squeeze",
+        "notes": "a4 . d5 f#5 . a5 | b5 . a5 g5 . d5 | f#5 . e5 d5 . a4 | e5 . . . . . | a4 . d5 f#5 . a5 | b5 . c#6 d6 . f#5 | g5 . b5 a5 . c#5 | d5 . . . . ."
+      },
+      {
+        "instrument": "lute",
+        "notes": "d3 a3 d4 f#4 d4 a3 | g3 b3 d4 g4 d4 b3 | d3 a3 d4 f#4 d4 a3 | a2 e3 a3 c#4 a3 e3 | d3 a3 d4 f#4 d4 a3 | b2 f#3 b3 d4 b3 f#3 | g3 b3 d4 a3 c#4 e4 | d4 a3 f#3 d3 - -"
+      },
+      {
+        "instrument": "drum",
+        "notes": "d - s t - s | d - s t - s | d - s t - s | d - s t t t | d - s t - s | d - s t - s | d - s t - s | d - - - - -"
+      }
+    ]
+  }
+}
