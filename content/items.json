@@ -1,6 +1,7 @@
 {
   "stick": {
     "name": "driftwood stick",
+    "label": "stick",
     "icon": [
       [
         2,
@@ -44,15 +45,11 @@
         1,
         "#8a6a3a"
       ]
-    ],
-    "look": [
-      "A sturdy piece of driftwood. Good for reaching things. And poking things.",
-      "Still a stick. I've grown rather fond of it.",
-      "If I ever open a restaurant, this stick gets a table by the window."
     ]
   },
   "coconut": {
     "name": "coconut",
+    "label": "coconut",
     "icon": [
       [
         4,
@@ -96,19 +93,11 @@
         1,
         "#1a0e06"
       ]
-    ],
-    "look": [
-      "A hard, hairy coconut.",
-      "It's like a tiny, furious cannonball.",
-      "Somewhere on this island, someone wants this more than I do."
-    ],
-    "open": "Without a machete? I'd break a tooth. Or a hand.",
-    "useAlone": "I'm not hungry enough to fight a coconut.",
-    "close": "It's never been more closed. That's the trouble with coconuts."
+    ]
   },
   "bottle": {
     "name": "bottle",
-    "main": "open",
+    "label": "bottle",
     "icon": [
       [
         6,
@@ -145,16 +134,11 @@
         2,
         "#8fe0b0"
       ]
-    ],
-    "look": [
-      "A green bottle, corked tight. There's a rolled-up note inside!",
-      "The note's still in there, waving at me through the glass.",
-      "A message in a bottle. Either a treasure map or someone's shopping list."
-    ],
-    "close": "It's corked tighter than my old head chef's wallet."
+    ]
   },
   "cork": {
     "name": "cork",
+    "label": "cork",
     "icon": [
       [
         4,
@@ -184,15 +168,11 @@
         1,
         "#8a6030"
       ]
-    ],
-    "look": [
-      "A chunky cork. Good for plugging things up.",
-      "It smells faintly of vinegar. Somebody's wine went off.",
-      "A cork without a bottle. Like a lid without a pan. Tragic, really."
     ]
   },
   "note": {
     "name": "soggy note",
+    "label": "note",
     "icon": [
       [
         3,
@@ -229,12 +209,11 @@
         2,
         "#b8a880"
       ]
-    ],
-    "useAlone": "It's a note. I read it, I don't use it.",
-    "open": "It's already unrolled."
+    ]
   },
   "rod": {
     "name": "fishing rod",
+    "label": "rod",
     "icon": [
       [
         2,
@@ -292,16 +271,11 @@
         1,
         "#ddd"
       ]
-    ],
-    "look": [
-      "A fishing rod. Never caught a fish, apparently. Only junk.",
-      "The line's tangled, the hook's rusty and the reel squeaks. Perfect.",
-      "Thirty years of junk. Maybe I'll be the one to land a fish. Or more junk."
-    ],
-    "useAlone": "I need to use it WITH some water."
+    ]
   },
   "boot": {
     "name": "soggy boot",
+    "label": "boot",
     "icon": [
       [
         4,
@@ -331,11 +305,11 @@
         1,
         "#24140a"
       ]
-    ],
-    "close": "Boots don't have lids. I've wished this one did."
+    ]
   },
   "coin": {
     "name": "gold doubloon",
+    "label": "doubloon",
     "icon": [
       [
         4,
@@ -372,16 +346,11 @@
         2,
         "#fff4b0"
       ]
-    ],
-    "look": [
-      "A gold doubloon. My entire fortune.",
-      "I bit it. Definitely gold. Definitely tasted of boot.",
-      "One doubloon. Enough for a very small treat. Or one very hard biscuit."
-    ],
-    "useAlone": "There's nothing to spend it on in my pocket."
+    ]
   },
   "biscuit": {
     "name": "ship's biscuit",
+    "label": "biscuit",
     "icon": [
       [
         3,
@@ -432,16 +401,11 @@
         1,
         "#8a6a3a"
       ]
-    ],
-    "look": [
-      "A ship's biscuit. Hard enough to stop a cannonball.",
-      "I tapped it on my head. My head lost.",
-      "No human could eat this. A beak, on the other hand..."
-    ],
-    "useAlone": "I'd break my teeth. And I have standards."
+    ]
   },
   "form": {
     "name": "Form 7-B",
+    "label": "form 7-b",
     "icon": [
       [
         3,
@@ -478,15 +442,11 @@
         1,
         "#555"
       ]
-    ],
-    "look": [
-      "Form 7-B: Application for Departure. Requires the signature of the island's most senior resident.",
-      "There's a box for 'reason for leaving'. I'd write 'everything', but it's a very small box.",
-      "'Most senior resident.' Someone very old, then. Probably somewhere out of the way."
     ]
   },
   "sform": {
     "name": "signed Form 7-B",
+    "label": "signed",
     "icon": [
       [
         3,
@@ -537,15 +497,11 @@
         3,
         "#c03020"
       ]
-    ],
-    "look": [
-      "Form 7-B, signed by old Barnaby. It's mostly a muddy thumbprint, but it counts.",
-      "I hold it up to the light. Yes. Still mostly thumb.",
-      "A signed form! Pruitt is going to be thrilled. Or as thrilled as Pruitt gets."
     ]
   },
   "key": {
     "name": "brass key",
+    "label": "key",
     "icon": [
       [
         2,
@@ -582,15 +538,11 @@
         2,
         "#d9b43a"
       ]
-    ],
-    "look": [
-      "A brass key. For the padlock on my dinghy.",
-      "It smells of Pruitt's booth. Ink and disappointment.",
-      "Small key, big freedom. Like the key to the larder."
     ]
   },
   "oars": {
     "name": "oars",
+    "label": "oars",
     "icon": [
       [
         2,
@@ -655,15 +607,11 @@
         2,
         "#8a6a3a"
       ]
-    ],
-    "look": [
-      "A pair of oars. Essential rowing equipment, I'm told.",
-      "Two oars. One for each side, if I've got this right.",
-      "How they fit in my pocket, I'll never know. Best not to ask."
     ]
   },
   "compass": {
     "name": "compass",
+    "label": "compass",
     "icon": [
       [
         4,
@@ -700,12 +648,6 @@
         3,
         "#33405a"
       ]
-    ],
-    "look": [
-      "Captain Hardtack's enchanted compass. It glows faintly and points straight through any fog.",
-      "It's humming. Or I'm humming. I'm very happy, so it's hard to tell.",
-      "It points out to sea, and the sea points home. Roughly."
-    ],
-    "useAlone": "It points... that way. Out to sea. Where the boat is."
+    ]
   }
 }

@@ -55,4 +55,5 @@
 #define END_P1 "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for the Gilded Gull and a few words with her crew."
 #define END_P2 "Back on Barnacle Bay, Captain Hardtack is still composing new boasts. Barnaby's feet are warm. The crab is very happy with its coconut."
 #define END_TAIL "The end... or is it?"
+#define ITEM_LABELS "stick","coconut","bottle","cork","note","rod","boot","doubloon","form 7-b","signed","biscuit","key","oars","compass"
 #define CAST_NAMES "Fennimore Pike","Old Barnaby","Captain Hardtack","Dockmaster Pruitt","Mr Quibble","Molly","Polly","the seagull"

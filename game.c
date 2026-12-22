@@ -23,8 +23,7 @@ typedef struct { char *name; u8 l,t,r,b,x,y,verb; } Spot;
 #include "data/world.h"
 
 static char *verbs[]={"look","pick up","talk","walk","push","ask about hardtack",
- "boast battle","open bottle","search boot","read note","stick","coconut","bottle",
- "cork","note","rod","boot","doubloon","form 7-b","signed","biscuit","key","oars","compass"};
+ "boast battle","open bottle","search boot","read note",ITEM_LABELS};
 static u8 room,target,mode,count,bag[STATES];
 #define freeBoat bag[F_unchained]
 #define plug bag[F_plugged]
