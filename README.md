@@ -30,7 +30,12 @@ Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the co
 
 The main cartridge opens on the **Twilight** beach. [Compare the beach designs](docs/beaches.png). The optional Afterglow build has a warmer sunset and the same story.
 
-Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
+Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click. The keyboard shortcuts follow the verb grid.
+
+| Q · Give | W · Pick up | E · Use |
+| --- | --- | --- |
+| A · Open | S · Look at | D · Push |
+| Z · Close | X · Talk to | C · Walk to |
 
 - **Walk to** is the default. Click the ground to move, or a doorway to enter a building. Paths lead to the island map. Select the beach, docks or jungle to follow the trail. Click again to redirect Fennimore.
 - **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or use the dinghy. In your pockets, double-tap the bottle to open it or the boot to search it.
@@ -54,7 +59,7 @@ This adaptation of [the original web game](https://zsombornagy.github.io/escape-
 
 The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and using the dinghy. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
 
-The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. They use no extra hardware sprites.
+The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
