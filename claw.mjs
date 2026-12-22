@@ -35,7 +35,7 @@ export function clawDemo() {
   const snap=frame();
   if(!rest.includes('00 11 01 01') || !snap.includes('11 11 01 01') ||
      room[4800+417]!==0x81 || room[5400+417]!==2) throw Error('Update the claw example');
-  return `<figure class="claw">
+  return `<figure class="claw" id="claw-demo">
     <div aria-live="polite">${rest}${snap.replace('class="claw-frame"','class="claw-frame" hidden')}</div>
     <figcaption><button type="button" aria-pressed="false">Move the claw</button>
     <p>The outline marks four pixels. The number under the picture is the byte at memory address <code>$ED0D</code>. Watch its first two bits when you press the button. Press again to put them back.</p></figcaption>

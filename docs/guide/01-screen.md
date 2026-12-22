@@ -6,7 +6,7 @@ Look at the steps along the edge of the palm leaves. Now look at the diagonal st
 
 ![The beach, Fennimore, the crosshair and the controls in a single frame](images/screen.png)
 
-In the [online layer viewer](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/#guide-01-screen), try switching off **Scenery**. Fennimore and the cursor stay where they are. Switch off **White detail** and watch what happens to his hat. We’ll come back to those layers when we count how many moving objects the chip can draw.
+In the [online layer viewer](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/#guide-screen), try switching off **Scenery**. Fennimore and the cursor stay where they are. Switch off **White detail** and watch what happens to his hat. We’ll come back to those layers when we count how many moving objects the chip can draw.
 
 ### Why use two modes?
 
