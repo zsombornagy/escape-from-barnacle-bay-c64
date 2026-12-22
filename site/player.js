@@ -35,7 +35,15 @@ async function play() {
 
 const el = id => document.getElementById(id);
 function ready() {
-  el('game').focus({preventScroll:true});
+  const game=el('game');
+  window.addEventListener('keydown', event=>{
+    const active=document.pointerLockElement || document.activeElement;
+    if (!game.contains(active) || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (active.closest('input,textarea,select,button,[contenteditable]')) return;
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(event.code))
+      event.preventDefault();
+  },true);
+  game.focus({preventScroll:true});
   if (navigator.maxTouchPoints) el('touch').hidden=false;
 }
 el('play').onclick=async () => {
