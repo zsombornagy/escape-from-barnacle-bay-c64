@@ -1,30 +1,54 @@
-## Cartridge banking and memory layout
+## Where the word “seaweed” lives
 
-The 128 KiB cartridge uses the Ocean format, named after the publisher. It divides the ROM into sixteen 8 KiB banks. Writing a bank number to `$DE00` maps that bank into the processor’s address space at `$8000–$9FFF`.
+On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2D72` for that line. If you open a C64 memory monitor and look at `$2D72`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
+
+Why keep two ways of numbering the bytes? The C64’s processor can address 65,536 different locations. The cartridge alone holds 131,072 bytes. And we still need room for the game’s working memory and all those registers that control the picture and sound.
+
+### One window into sixteen banks
+
+The Ocean cartridge format takes its name from the game publisher. It divides the cartridge into sixteen equal sections called **banks**. Each bank holds 8,192 bytes, or 8 KiB. Only one bank at a time appears in the window from `$8000` to `$9FFF`. Writing a bank number to `$DE00` changes which bytes appear there.
+
+The story starts in bank 10. Here’s the calculation the routine `_storyByte` in `hardware.s` makes to find our first letter.
+
+| Step | Result |
+| --- | --- |
+| Start at story offset `$2D72` | One whole bank (`$2000` bytes) and `$0D72` bytes left over |
+| Skip one bank from bank 10 | Select bank 11 |
+| Count `$0D72` bytes from the start of the window | `$8000 + $0D72 = $8D72` |
+
+Read `$8D72` now and you get `$53`, the character code for S. The next two bytes are `$45` and `$41`, E and A. The engine keeps reading until it encounters a zero, the end of the line.
+
+What if a sentence runs off the end of the window? There’s an example on the beach. Fennimore says “Nobody’s ever run off with my food before.” The word **BEFORE** straddles a bank boundary. Bank 10 ends with BE. Bank 11 starts with FORE. Since the routine does the calculation for each byte, the text renderer never needs to know where the break fell.
+
+### Where everything else goes
 
 | Banks | Contents | When the game reads them |
 | --- | --- | --- |
-| 0 | CBM80 startup code | Power on |
+| 0 | Startup code | Power on |
 | 1–3 | Game engine, music and graphics patches | Copied into RAM on startup |
 | 4–8 | Five room pictures and facial detail sprites | On entry to a room |
 | 9 | Both directions of the walk cycle | Copied into sprite memory once |
 | 10–14 | Story instructions, menus and text | As each script executes |
-| 15 | Island map | When leaving the beach, docks or jungle |
+| 15 | Island map | When entering the map |
 
-### Startup and video memory
+There’s a problem with the very first bank switch. The C64 starts by running code in bank 0. If that code selects bank 1, where will the processor find its next instruction?
 
-The startup code runs from bank 0. Switching banks would replace the code currently executing, so the loader first copies its loop to the cassette buffer in RAM at `$033C`. From there it copies banks 1–3 to `$0801` and jumps to the engine entry point at `$080D`.
+Before changing banks, the startup routine copies a small loop into RAM at `$033C`. That space normally buffers data from a cassette drive. A cartridge game can borrow it. The processor jumps there and can now change banks as often as it likes without losing the loop. It copies banks 1–3 into RAM starting at `$0801` and jumps to the game at `$080D`.
 
-The VIC-II reads its picture from the upper 16 KiB of RAM. Screen data begins at `$C000`, the copied font at `$C800` and the bitmap at `$E000`. The bitmap uses only 4,800 bytes, leaving space for sprite data above it. Twelve poses fit at `$F300–$FEFF`. The last two fit at `$C400–$C5FF`, keeping the interrupt vectors intact.
+### Why the beach stays visible while you read
 
-Each room bank reserves 128 bytes after the 6,000-byte picture for two sprite patterns. The loader copies them to `$C780` and `$C7C0`. The island map reuses the second slot for the small figure on the trail.
+The beach has its own bank, yet it stays on screen when the game selects a bank full of dialogue. By then the video chip has its own copy of the picture in RAM. The processor can read another part of the cartridge while the VIC-II continues drawing the beach.
 
-### Script addressing
+The VIC-II sees a 16 KiB region at the top of RAM. Screen data begins at `$C000`, the copied font at `$C800` and the bitmap at `$E000`. The beach uses only 4,800 bitmap bytes. Twelve poses fit above it at `$F300–$FEFF`. The other two fit at `$C400–$C5FF`, leaving the interrupt vectors at the very top of memory untouched.
 
-A script address counts bytes from the start of bank 10. For address `$2012`, the routine selects bank 11 and reads `$8012`. The interpreter can read a string one byte at a time across banks without loading the complete script into RAM.
+Each room bank also holds two 64-byte facial detail patterns just after the picture. The loader puts them at `$C780` and `$C7C0`. On the island nobody needs a close-up, so the little walking figure borrows the second slot.
 
-### SID playback
+### Keeping the music in time
 
-The converter reads the tracks in `music.json` and writes note numbers, a beat count and a tempo for each tune. The interrupt advances the arrangement at 50 ticks per second. On NTSC it skips one music tick in six. The frequency table is tuned for PAL.
+Try leaving Fennimore halfway through a sentence. His mouth comes to rest and the words stay on screen. The music carries on. Waiting for Fire only pauses the story interpreter.
 
-Two SID voices use triangle waves and the third uses a pulse wave. An earlier build reassigned a voice to synthetic speech during dialogue. The current version keeps the melody playing and uses the same 50 Hz clock for silent mouth animation.
+At raster line 252, the same interrupt routine that handles the screen split prepares the display for the next frame and gives the music player a turn. A tune in `music.json` has a time per step. For example, the title tune uses 0.3 seconds. At 50 updates per second that gives the player 15 ticks before it advances to the next step.
+
+An NTSC machine draws about 60 frames per second. Advancing on every frame would shorten those 15 ticks to about a quarter of a second. Skipping one update in six brings the tempo back to about 50 ticks per second. The pitch table is still tuned for PAL.
+
+The SID sound chip has three voices. Two play triangle waves and the third plays a pulse wave. An early version borrowed a voice to make speech sounds. Now all three stay with the music, and the mouth animation shares the player’s clock.
