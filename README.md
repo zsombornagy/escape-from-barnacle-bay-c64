@@ -14,6 +14,8 @@ GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local pre
 
 The [screen layers](docs/guide/01-screen.md), [room and island comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
 
+The [face comparison](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) shows the original artwork, the cartridge portraits and the palette studies. Run `python3 face_preview.py` after rebuilding the CRT to refresh `site/portraits.png`.
+
 To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. With Pillow and DejaVu Sans installed, run the following in a second terminal.
 
 ```sh

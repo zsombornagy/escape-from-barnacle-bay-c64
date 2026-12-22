@@ -36,9 +36,11 @@ The VIC-II has eight slots. Fennimore takes four. The crosshair and its shadow t
 
 The color in each face belongs to the room bitmap. The pupils, lips and rims of Quibble’s glasses sit on a separate single-color sprite. The difference between a one-dot line and a two-dot line is enough to keep an eyebrow from joining an eye. Hardtack and Molly each use one of the last two slots. Fennimore has higher priority, so he covers those details when he walks past.
 
-The [face test page](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
-
 That leaves Polly with no sprite at all.
+
+Fennimore’s mouth moves too. His face travels with him, so the game changes two wide pixels in the sprite that draws his upper body. Both pixels are pink when his mouth is closed. Changing their bit pairs from `11` to `01` turns them black. The game makes the same change in the left-facing and right-facing poses.
+
+The [face test page](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
 
 ### Moving a wing with a few changed bits
 
