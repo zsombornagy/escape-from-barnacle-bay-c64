@@ -16,7 +16,6 @@ button[aria-pressed=true] { background:#91e4d1; color:#101222 }
 main { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:14px; margin:16px 0 }
 section { border-radius:10px; background:#21263e; overflow:hidden }
 h2 { font-size:17px; margin:8px 14px }
-small { font:13px system-ui; color:#c6cce3; margin-left:8px }
 .row { display:grid; grid-template-columns:repeat(3,1fr); background:#414965 }
 figure { margin:0; text-align:center; font:14px/2 system-ui; border-right:1px solid #303853 }
 figure:last-child { border:0 }
@@ -45,13 +44,13 @@ const portraits = [];
 for (const [i,name] of ['Fennimore','Pruitt','Hardtack','Molly','Quibble','Barnaby'].entries()) {
   const card = document.createElement('section');
   card.style.setProperty('--y', i*20+'%');
-  card.innerHTML = '<h2>'+name+(i ? '' : '<small>Static in game</small>')+'</h2><div class="row"></div>';
+  card.innerHTML = '<h2>'+name+'</h2><div class="row"></div>';
   for (const [column,label] of [[0,'Web'],[1,'C64'],[4,'Study']]) {
     const figure = document.createElement('figure');
     figure.innerHTML = '<div class="face"></div><figcaption>'+label+'</figcaption>';
     figure.style.setProperty('--x',column*25+'%');
     card.lastChild.append(figure);
-    if (i && column===1) portraits.push(figure);
+    if (column===1) portraits.push(figure);
   }
   document.querySelector('main').append(card);
 }

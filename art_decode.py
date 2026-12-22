@@ -23,13 +23,16 @@ def room(data):
                 im.putpixel((8*(cell%40)+x,8*(cell//40)+y),pal[ink])
     return im
 
-def hero(frame,detail):
+def hero(frame,detail,changes=()):
     im=Image.new('RGBA',(24,42))
     start=frame*256+(0 if detail else 128)
+    pattern=bytearray(bank(9)[start:start+128])
+    for offset,mask in changes:
+        pattern[offset]^=mask
     for y in range(42):
-        row=start+y//21*64+y%21*3
+        row=y//21*64+y%21*3
         for x in range(24):
-            b=bank(9)[row+x//8]
+            b=pattern[row+x//8]
             if detail:
                 ink=(b>>(7-x%8))&1
             else:

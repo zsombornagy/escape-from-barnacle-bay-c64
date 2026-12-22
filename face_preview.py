@@ -1,7 +1,7 @@
 """Run python face_preview.py after building barnacle.crt to refresh site/faces.html."""
 from PIL import Image, ImageOps
 from art_decode import bank, hero, pal, room
-from faces import faces, plane
+from faces import faces, plane, chef_mouth
 
 # Columns are web, cartridge at rest, speaking, blinking and a palette study.
 sheet = Image.new('RGBA', (32 * 5, 24 * 6))
@@ -29,8 +29,9 @@ def reference(index, name):
     put(index, 4, study)
 
 reference(0, 'fennimore')
-chef = Image.alpha_composite(hero(0, False), hero(0, True)).crop((0,0,24,17))
 for column in range(1,4):
+    body = hero(0, False, chef_mouth() if column == 2 else ())
+    chef = Image.alpha_composite(body, hero(0, True)).crop((0,0,24,17))
     put(0, column, chef.crop(chef.getbbox()))
 
 index = 1
