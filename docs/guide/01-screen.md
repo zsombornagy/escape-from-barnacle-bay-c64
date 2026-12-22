@@ -1,6 +1,8 @@
 ## From browser game to C64 cartridge
 
-Claude built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/). Codex built the Commodore 64 port in C and 6502 assembly. The C64 project stores the dialogue and puzzle rules in JSON. A Python compiler turns them into instructions for the game engine. The C64 runs the compiled scripts from a 128 KiB cartridge. The player on this page runs the same cartridge in VICE.
+I built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. For the Commodore 64 port, I used OpenAI’s GPT-6.3 Astra in Codex to write the C and 6502 assembly code.
+
+The C64 project stores the dialogue and puzzle rules in JSON. A Python compiler turns them into instructions for the game engine. The C64 runs the compiled scripts from a 128 KiB cartridge. The player on this page runs the same cartridge in VICE.
 
 ### Display layout
 
