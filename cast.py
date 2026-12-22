@@ -41,7 +41,14 @@ def characters(content,room,boot=False):
                 elif name=='hardtack' and r>=90 and g<32:
                     ink=2
                 layer[j+y-height,i+x-w//2]=ink
+        # Clear the scaled source heads before drawing the narrower profiles.
+        if name=='hardtack':
+            layer[48:65,27:45]=-1
+        if name=='quibble':
+            layer[47:61,107:120]=-1
         if name=='pruitt':
+            layer[48:62,123:136]=-1
+            layer[53:61,120:124]=7
             layer[63,131]=7
         if name=='barnaby':
             # Side lighting keeps the back, trousers and boots visible in shade.
