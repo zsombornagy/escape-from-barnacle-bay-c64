@@ -6,11 +6,11 @@
 
 | Story check | Result for this build |
 | --- | ---: |
-| Actions and replies considered | 4,863,564 |
-| Reachable decision states | 53,640 |
+| Actions and replies considered | 91,230,714 |
+| Reachable decision states | 982,000 |
 | States with no path to victory | 0 |
 
-The counts group equivalent outcomes and exclude cosmetic variations such as rotating greetings. The search covers story logic. Input timing and rendering require separate tests.
+The search groups equivalent outcomes. It allows a topic to be selected again without leaving and reopening a conversation. The VICE playthrough checks topic removal and repeated greetings separately. The search covers story logic. Input timing and rendering require separate tests.
 
 ### PAL and NTSC tests
 

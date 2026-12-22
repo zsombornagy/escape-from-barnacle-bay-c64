@@ -8,8 +8,8 @@ The 128 KiB cartridge uses the Ocean format, named after the publisher. It divid
 | 1–3 | Game engine, music and graphics patches | Copied into RAM on startup |
 | 4–8 | Five room pictures | On entry to a room |
 | 9 | Both directions of the walk cycle | Copied into sprite memory once |
-| 10–13 | Story instructions, menus and text | As each script executes |
-| 14–15 | Spare space | Unused in this build |
+| 10–14 | Story instructions, menus and text | As each script executes |
+| 15 | Island map | When leaving the beach, docks or jungle |
 
 ### Startup and video memory
 
@@ -23,6 +23,6 @@ A script address counts bytes from the start of bank 10. For address `$2012`, th
 
 ### SID playback
 
-The converter reads the web game's score and writes note numbers, a beat count and a tempo for each tune. The interrupt advances the arrangement at 50 ticks per second. On NTSC it skips one music tick in six. The frequency table is tuned for PAL.
+The converter reads the tracks in `music.json` and writes note numbers, a beat count and a tempo for each tune. The interrupt advances the arrangement at 50 ticks per second. On NTSC it skips one music tick in six. The frequency table is tuned for PAL.
 
 Two SID voices use triangle waves and the third uses a pulse wave. An earlier build reassigned a voice to synthetic speech during dialogue. The current version keeps the melody playing and uses the same 50 Hz clock for silent mouth animation.

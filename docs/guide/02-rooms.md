@@ -36,6 +36,12 @@ In the first conversion, the bottles, wall boards and reflections produced brigh
 
 The build compares two versions of Barnaby cell by cell to isolate the changes needed when he gets his boot back.
 
+### Island map · bank 15
+
+![The island and its three routes in the web game and the cartridge](images/island.png)
+
+The first conversion lost much of the trail in the forest texture. The final image uses fewer green highlights and a yellow line through the trees. The converter draws that line from the coordinates in `paths.json`. The engine moves a single small sprite along the same points. If you change destinations halfway to the docks, Fennimore can turn back at his current position and take the other path at the fork.
+
 ### Bitmap storage
 
 The 40 × 15 grid contains 600 cells. Each cell needs eight bytes of pixel data and two bytes of color information.
