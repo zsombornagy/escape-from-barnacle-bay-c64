@@ -1,0 +1,54 @@
+{
+  "beach": {
+    "LOCK": {"target": "beach/padlock", "label": "padlock", "bounds": [0, 81, 9, 101], "stand": [12, 101], "primary": "LOOK"},
+    "BOAT": {"target": "beach/dinghy", "label": "dinghy", "bounds": [7, 77, 52, 99], "stand": [54, 99], "primary": "MAIN_USE"},
+    "SEA": {"target": "beach/sea", "label": "sea", "bounds": [0, 43, 86, 76], "stand": [55, 80], "primary": "LOOK"},
+    "CRAB": {"target": "beach/crab", "label": "crab", "bounds": [68, 85, 78, 102], "stand": [64, 104], "primary": "LOOK"},
+    "GLASS": {"target": "beach/bottle", "label": "bottle", "bounds": [79, 87, 85, 105], "stand": [70, 104], "primary": "TAKE"},
+    "TWIG": {"target": "beach/driftwood stick", "label": "driftwood", "bounds": [92, 102, 110, 115], "stand": [100, 114], "primary": "TAKE"},
+    "FOREST": {"target": "beach/jungle path", "label": "jungle path", "bounds": [91, 48, 113, 80], "stand": [102, 79], "primary": "GO"},
+    "NUT": {"target": "beach/coconut", "label": "coconut", "bounds": [116, 100, 125, 114], "stand": [113, 109], "primary": "TAKE"},
+    "PALM": {"target": "beach/palm tree", "label": "palm tree", "bounds": [119, 19, 142, 113], "stand": [117, 109], "primary": "LOOK"},
+    "PORT": {"target": "beach/path to the docks", "label": "docks", "bounds": [148, 0, 159, 119], "stand": [154, 102], "primary": "GO"}
+  },
+  "dock": {
+    "SHORE": {"target": "dock/path to the beach", "label": "beach", "bounds": [0, 0, 7, 119], "stand": [6, 91], "primary": "GO"},
+    "BAR": {"target": "dock/Rusty Anchor tavern", "label": "rusty anchor", "bounds": [19, 28, 39, 82], "stand": [29, 85], "primary": "GO"},
+    "STORE": {"target": "dock/Quibble's Curios", "label": "quibble's curios", "bounds": [76, 44, 94, 83], "stand": [85, 85], "primary": "GO"},
+    "WATER": {"target": "dock/water", "label": "harbour", "bounds": [0, 102, 159, 119], "stand": [75, 100], "primary": "LOOK"},
+    "POLE": {"target": "dock/fishing rod", "label": "fishing rod", "bounds": [103, 49, 114, 86], "stand": [102, 90], "primary": "TAKE"},
+    "CLERK": {"target": "dock/Dockmaster Pruitt", "label": "pruitt", "bounds": [115, 39, 146, 82], "stand": [113, 92], "primary": "TALK"},
+    "BARREL": {"target": "dock/barrel", "label": "barrel", "bounds": [97, 68, 106, 88], "stand": [97, 90], "primary": "LOOK"},
+    "GULL": {"target": "dock/seagull", "label": "seagull", "bounds": [149, 38, 159, 61], "stand": [143, 93], "primary": "LOOK"}
+  },
+  "tavern": {
+    "CAPTAIN": {"target": "tavern/Captain Hardtack", "label": "hardtack", "bounds": [25, 43, 47, 86], "stand": [56, 98], "primary": "TALK"},
+    "OUT": {"target": "tavern/door", "label": "docks", "bounds": [56, 32, 77, 87], "stand": [66, 93], "primary": "GO"},
+    "BIRD": {"target": "tavern/parrot", "label": "parrot", "bounds": [80, 27, 94, 51], "stand": [84, 93], "primary": "TALK"},
+    "MOLLY": {"target": "tavern/Molly", "label": "molly", "bounds": [123, 38, 141, 74], "stand": [121, 93], "primary": "TALK"},
+    "DARTS": {"target": "tavern/dartboard", "label": "dartboard", "bounds": [14, 26, 27, 46], "stand": [22, 102], "primary": "LOOK"},
+    "GROG": {"target": "tavern/shelf of bottles", "label": "grog", "bounds": [105, 19, 159, 52], "stand": [120, 93], "primary": "LOOK"},
+    "COUNTER": {"target": "tavern/bar counter", "label": "counter", "bounds": [101, 67, 159, 91], "stand": [120, 93], "primary": "LOOK"},
+    "TABLE": {"target": "tavern/table", "label": "table", "bounds": [14, 78, 50, 98], "stand": [56, 98], "primary": "LOOK"}
+  },
+  "shop": {
+    "EXIT": {"target": "shop/door", "label": "docks", "bounds": [4, 32, 23, 91], "stand": [15, 94], "primary": "GO"},
+    "MERCHANT": {"target": "shop/Mr Quibble", "label": "mr quibble", "bounds": [104, 43, 121, 75], "stand": [96, 94], "primary": "TALK"},
+    "HEAD": {"target": "shop/shelves", "label": "shelves", "bounds": [67, 33, 76, 46], "stand": [70, 94], "primary": "LOOK"},
+    "FISH": {"target": "shop/stuffed swordfish", "label": "swordfish", "bounds": [101, 11, 142, 42], "stand": [120, 94], "primary": "LOOK"},
+    "JAR": {"target": "shop/biscuit jar", "label": "biscuit jar", "bounds": [83, 53, 96, 72], "stand": [90, 94], "primary": "LOOK"},
+    "CASE": {"target": "shop/glass case", "label": "glass case", "bounds": [122, 54, 144, 72], "stand": [127, 94], "primary": "LOOK"},
+    "SHELVES": {"target": "shop/shelves", "label": "shelves", "bounds": [29, 10, 96, 62], "stand": [60, 94], "primary": "LOOK"}
+  },
+  "jungle": {
+    "BACK": {"target": "jungle/path to the beach", "label": "beach", "bounds": [0, 0, 7, 119], "stand": [6, 99], "primary": "GO"},
+    "HERMIT": {"target": "jungle/old hermit", "label": "barnaby", "bounds": [82, 46, 98, 98], "stand": [75, 98], "primary": "TALK"},
+    "HUT": {"target": "jungle/hut", "label": "hut", "bounds": [100, 17, 152, 83], "stand": [125, 87], "primary": "LOOK"},
+    "SIGN": {"target": "jungle/sign", "label": "sign", "bounds": [31, 50, 55, 85], "stand": [43, 90], "primary": "LOOK"}
+  },
+  "island": {
+    "MAP_BEACH": {"target": "island/the beach", "label": "beach", "bounds": [16, 59, 42, 93], "stand": [33, 77], "primary": "GO"},
+    "MAP_DOCK": {"target": "island/the docks", "label": "docks", "bounds": [101, 35, 133, 78], "stand": [119, 65], "primary": "GO"},
+    "MAP_JUNGLE": {"target": "island/the jungle", "label": "jungle", "bounds": [73, 9, 96, 44], "stand": [80, 40], "primary": "GO"}
+  }
+}

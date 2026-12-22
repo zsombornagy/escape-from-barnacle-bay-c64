@@ -13,11 +13,6 @@ void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
 enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND };
-enum { LOCK, BOAT, SEA, CRAB, GLASS, TWIG, FOREST, NUT, PALM, PORT,
-       SHORE, BAR, STORE, WATER, POLE, CLERK, BARREL, GULL,
-       CAPTAIN, OUT, BIRD, MOLLY, DARTS, GROG, COUNTER, TABLE,
-       EXIT, MERCHANT, HEAD, FISH, JAR, CASE, SHELVES,
-       BACK, HERMIT, HUT, SIGN, MAP_BEACH, MAP_DOCK, MAP_JUNGLE, END };
 enum { LOOK, TAKE, TALK, GO, MAIN_USE, ASK, DUEL, OPEN, SEARCH, READ,
        STICK, COCONUT, BOTTLE, CORK, NOTE, ROD, BOOT, COIN, FORM, SIGNED,
        BISCUIT, KEY, OARS, COMPASS, COUNT };
@@ -25,49 +20,7 @@ enum { TITLE, PLAY, BATTLE, WON, CHAT, SPEECH };
 /* Horizontal coordinates in double pixels, vertical in raster lines.
    Bounds followed by the point where Fennimore stands to interact. */
 typedef struct { char *name; u8 l,t,r,b,x,y,verb; } Spot;
-static const Spot spots[] = {
- {"padlock",0,81,9,101,12,101,LOOK},
- {"dinghy",7,77,52,99,54,99,MAIN_USE},
- {"sea",0,43,86,76,55,80,LOOK},
- {"crab",68,85,78,102,64,104,LOOK},
- {"bottle",79,87,85,105,70,104,TAKE},
- {"driftwood",92,102,110,115,100,114,TAKE},
- {"jungle path",91,48,113,80,102,79,GO},
- {"coconut",116,100,125,114,113,109,TAKE},
- {"palm tree",119,19,142,113,117,109,LOOK},
- {"docks",148,0,159,119,154,102,GO},
- {"beach",0,0,7,119,6,91,GO},
- {"rusty anchor",19,28,39,82,29,85,GO},
- {"quibble's curios",76,44,94,83,85,85,GO},
- {"harbour",0,102,159,119,75,100,LOOK},
- {"fishing rod",103,49,114,86,102,90,TAKE},
- {"pruitt",115,39,146,82,113,92,TALK},
- {"barrel",97,68,106,88,97,90,LOOK},
- {"seagull",149,38,159,61,143,93,LOOK},
- {"hardtack",25,43,47,86,56,98,TALK},
- {"docks",56,32,77,87,66,93,GO},
- {"parrot",80,27,94,51,84,93,TALK},
- {"molly",123,38,141,74,121,93,TALK},
- {"dartboard",14,26,27,46,22,102,LOOK},
- {"grog",105,19,159,52,120,93,LOOK},
- {"counter",101,67,159,91,120,93,LOOK},
- {"table",14,78,50,98,56,98,LOOK},
- {"docks",4,32,23,91,15,94,GO},
- {"mr quibble",104,43,121,75,96,94,TALK},
- {"shrunken head",67,33,76,46,70,94,LOOK},
- {"swordfish",101,11,142,42,120,94,LOOK},
- {"biscuit jar",83,53,96,72,90,94,LOOK},
- {"glass case",122,54,144,72,127,94,LOOK},
- {"shelves",29,10,96,62,60,94,LOOK},
- {"beach",0,0,7,119,6,99,GO},
- {"barnaby",82,46,98,98,75,98,TALK},
- {"hut",100,17,152,83,125,87,LOOK},
- {"sign",31,50,55,85,43,90,LOOK},
- {"beach",16,59,42,93,33,77,GO},
- {"docks",101,35,133,78,119,65,GO},
- {"jungle",73,9,96,44,80,40,GO}
-};
-static const u8 first[]={LOCK,SHORE,CAPTAIN,EXIT,BACK,MAP_BEACH,END};
+#include "data/world.h"
 
 static char *verbs[]={"look","pick up","talk","walk","push","ask about hardtack",
  "boast battle","open bottle","search boot","read note","stick","coconut","bottle",
@@ -316,6 +269,11 @@ static void sprites(void){
     /* Sprites 0 and 1 are the crosshair and shadow. */
     REG(0xd015)=(mode==TITLE || mode==SPEECH)?60:63;
 }
+static u8 arm,distance;
+static void mapPosition(void){
+    const u8 *point=routes[arm]+2*distance;
+    hx=point[0];hy=point[1];
+}
 static void visit(u8 id){
     static const u8 start[]={56,8,66,15,8,33};
     /* One small white figure in sprite slot 31 for the island map. */
@@ -328,8 +286,9 @@ static void visit(u8 id){
         memset((void*)0xc7c0,0,64);
         memcpy((void*)0xc7c0,marker,sizeof(marker));
         origin=room;
-        hx=room==DOCK?119:room==WOODS?80:33;
-        hy=room==DOCK?65:room==WOODS?40:77;
+        arm=room==DOCK?1:room==WOODS?2:0;
+        distance=lengths[arm];
+        mapPosition();
     }
     if(room==ISLAND) room=origin;
     if(id==BEACH && room==DOCK){hx=150;hy=102;}
@@ -354,6 +313,8 @@ static void sentence(void){
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
     }
     if(hover<END) put(0,col,1,spots[hover].name);
+    else if(room==ISLAND && hover==NONE && verb==WALK)
+        put(0,col,1,"beach, docks or jungle");
     else if(hover>=POCKET && hover!=NONE) put(0,col,1,verbs[hover-POCKET]);
     if(direct){
         memcpy(SCREEN+BASE,chars+BASE,40);
@@ -583,6 +544,16 @@ static void arrive(void){
     sprites();
 }
 static void walk(void){
+    if(room==ISLAND){
+        u8 to=target-MAP_BEACH;
+        if(!distance) arm=to;
+        if(arm!=to) --distance;
+        else if(distance<lengths[to]) ++distance;
+        mapPosition();
+        if(arm==to && distance==lengths[to]) arrive();
+        else sprites();
+        return;
+    }
     if(hx!=dx){left=hx>dx;hx+=left?-1:1;}
     if(hy!=dy) hy+=hy>dy?-1:1;
     if(++stride==24) stride=0;
@@ -640,7 +611,7 @@ static void press(void){
     }
     if(verb==WALK && hover<END && spots[hover].verb!=GO){
         if(previous==hover){
-            verb=primary[spots[hover].verb];sentence();
+            verb=(hover==GLASS && !gone)?EXAMINE:primary[spots[hover].verb];sentence();
             if(moving){if(verb==EXAMINE) arrive();return;}
         } else {tapped=hover;tapFrame=frame;}
     }

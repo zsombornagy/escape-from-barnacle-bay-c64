@@ -6,9 +6,9 @@ def read(name):
     return json.loads(Path(f'content/{name}.json').read_text())
 
 game, actions, scripts = map(read, ('game', 'actions', 'scripts'))
-rooms = list(game['scene'])
+from world import rooms, targets as hotspots
 people, items = game['people'], game['items']
-targets = sum(game['scene'].values(), []) + ['item/'+item for item in items]
+targets = hotspots + ['item/'+item for item in items]
 commands = game['verbs'] + [v+' '+item for v in ('give','use') for item in items]
 ops = 'stop say test set turn greet random enter menu return bout win music again'.split()
 entries = []
