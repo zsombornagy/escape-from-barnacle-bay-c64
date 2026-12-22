@@ -36,6 +36,8 @@ async function play() {
 const el = id => document.getElementById(id);
 function ready() {
   const game=el('game');
+  // Pass the keyboard matrix to VICE alongside the mapped port 2 controls.
+  window.EJS_emulator.gameManager.setKeyboardEnabled(true);
   window.addEventListener('keydown', event=>{
     const active=document.pointerLockElement || document.activeElement;
     if (!game.contains(active) || event.ctrlKey || event.metaKey || event.altKey) return;
