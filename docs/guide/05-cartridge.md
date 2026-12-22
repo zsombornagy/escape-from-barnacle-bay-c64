@@ -41,7 +41,7 @@ The beach has its own bank, yet it stays on screen when the game selects a bank 
 
 The VIC-II sees a 16 KiB region at the top of RAM. Screen data begins at `$C000`, the copied font at `$C800` and the bitmap at `$E000`. The beach uses only 4,800 bitmap bytes. Twelve poses fit above it at `$F300–$FEFF`. The other two fit at `$C400–$C5FF`, leaving the interrupt vectors at the very top of memory untouched.
 
-Each room bank also holds two 64-byte facial detail patterns just after the picture. The loader puts them at `$C780` and `$C7C0`. On the island nobody needs a close-up, so the little walking figure borrows the second slot.
+Each room bank also holds two 64-byte facial detail patterns just after the picture. The loader puts them at `$C780` and `$C7C0`. On the island, Fennimore uses both locations. One sprite draws his white hat and apron over a multicolor sprite carrying his face, blue shirt and shoes. Each step replaces both patterns.
 
 ### Keeping the music in time
 
