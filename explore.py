@@ -12,7 +12,7 @@ story=b''.join(banks[10:])
 defines={line.split()[1]:int(line.split()[2]) for line in Path('data/story.h').read_text().splitlines() if line.startswith('#define') and line.split()[2].isdigit()}
 def bit(name): return 1<<defines['F_'+name]
 items=range(10,24)
-rooms=[range(0,10),range(10,18),range(18,26),range(26,33),range(33,37)]
+rooms=[range(0,10),range(10,18),range(18,26),range(26,33),range(33,37),range(37,40)]
 mask=sum(1<<i for i in items)
 known=[bit('know_c'+str(i)) for i in (1,2,3)]
 def word(p): return story[p]+256*story[p+1]
@@ -37,8 +37,9 @@ def decode(pc):
         return op,(p+3,)
     if op==2:return op,(1<<story[p],word(p+1),word(p+3))
     if op==3:return op,(1<<story[p],story[p+1],p+2)
-    if op in (4,5,6):
-        assert story[p]<8 and story[p+1]<defines['SEEN']
+    if op==13:p+=3  # question ID and previous answer pointer precede counter
+    if op in (4,5,6,13):
+        assert (op==13 or story[p]<8) and story[p+1]<defines['SEEN']
         n=story[p+2]
         for j in range(n):assert lines(word(p+3+j*2),1)<=7
         return op,(p+3+2*n,)
@@ -74,14 +75,14 @@ def actions(room,bag,visible):
     assert len(active)<=10
     # Compile identical outcomes only once for this inventory and room.
     calls=Counter()
-    for obj in [*rooms[room],*(37+i-10 for i in active)]:
-        if obj<37 and not (visible>>obj)&1: continue
+    for obj in [*rooms[room],*(40+i-10 for i in active)]:
+        if obj<40 and not (visible>>obj)&1: continue
         base=obj*defines['STRIDE']
         for v in range(9):
-            if obj>=37 and v==0:continue # Give selects an item
+            if obj>=40 and v==0:continue # Give selects an item
             calls[entry(base+v)]+=1
         for i in active:
-            if obj==37+i-10:continue # deselect
+            if obj==40+i-10:continue # deselect
             for v in (9,23):calls[entry(base+v+i-10)]+=1
     return tuple(calls.items())
 
@@ -91,7 +92,7 @@ def available(room,s,menu):
         # Each of the five decoys can occur in the shuffled set of three.
         # All have the same loss path, and learned replies always appear.
         return [(p,1) for i,p in enumerate(choices) if op==8 or i>=3 or s&known[i]]
-    visible=(1<<37)-1
+    visible=(1<<40)-1
     for obj,b in hidden:
         if s&b:visible &= ~(1<<obj)
     if not s&bit('cocoDown'):visible &= ~(1<<7)

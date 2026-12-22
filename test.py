@@ -65,13 +65,6 @@ def card(key,rows):
 
 assert "ESCAPE" in screen()[0]
 shot('title')
-card('TITLE_P1',screen()[2:9])
-step(16)
-step()
-card('TITLE_SUB',screen()[1:3])
-shot('title2')
-card('TITLE_P2',screen()[4:9])
-step()
 step(16)
 step()
 x,y=80,56
@@ -101,7 +94,7 @@ second=screen()
 for _ in range(320): step(16)
 assert screen()==second and second[0]=="FENNIMORE PIKE" and "TOW ROPE" in str(second)
 step()
-initial=drain('CHOWDER')
+initial=drain('OFF THIS ISLAND')
 assert not any(initial[1:5]),initial
 
 def cursor(tx,ty):
@@ -145,7 +138,7 @@ def click(tx,ty,expected='',walk=False):
 buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
          'open':(7,180),'look':(36,180),'push':(65,180),
          'close':(7,196),'talk':(36,196),'walk':(65,196)}
-locations={'BARREL':(100,77),'ROWBOAT':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
+locations={'BARREL':(100,77),'DINGHY':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
  'COCONUT':(120,106),'CRAB':(74,94),'BOTTLE':(81,95),'DOCKS':(152,83),
  'ROD':(110,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
  'HARDTACK':(36,60),'PARROT':(89,40),'BEACH':(5,94),'JUNGLE':(100,66),
@@ -233,31 +226,40 @@ if os.getenv('CHECK_SPLIT'):
         cursor(80,56)
 
 
+def island(name,expect=''):
+    click(*{'BEACH':(33,77),'JUNGLE':(80,40),'DOCKS':(119,65)}[name],name,True)
+    return drain(expect)
+
 if os.getenv('PREVIEW'):
     preview=0
     click(*locations['JUNGLE'],'JUNGLE',True)
     for _ in range(60): step()
     preview=None
-    drain('MOURNING')
+    drain()
 else:
-    action('walk','JUNGLE',expect='MOURNING')
+    action('walk','JUNGLE')
+shot('island')
+island('JUNGLE','MOURNING')
 view=action('talk','BARNABY',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
 shot('barnaby')
 answer('GLUM','HARBOUR')
-answer('WHO ARE YOU','SENIOR RESIDENT')
-answer('GOODBYE')
+view=answer('WHO ARE YOU','SENIOR RESIDENT')
+assert 'WHO ARE YOU' not in str(view)
+assert 'WALK TO' in view[0]  # Goodbye was the only remaining option.
 action('talk','BARNABY',expect='YOU AGAIN')
+answer('WHO ARE YOU','BEETLES')
 click(40,40)
 drain('GOODBYE')
 action('walk','BEACH')
-double_fire('ROWBOAT','HOLE')
+island('BEACH')
+double_fire('DINGHY','HOLE')
 double_fire('PADLOCK','RUSTY')
 action('pick','DRIFTWOOD',expect='STICK')
-action('use','PALM','STICK',expect='DOWN IT COMES')
+action('use','PALM','STICK',expect='ON MY FOOT')
 shot('fallen')
 double_fire('COCONUT','DENTED')
-action('give','CRAB','COCONUT',expect='UNGUARDED')
+action('give','CRAB','COCONUT',expect='GUARDING THE BOTTLE')
 crab_cycle(False)
 shot('fed')
 action('pick','BOTTLE')
@@ -278,6 +280,7 @@ if os.getenv('PREVIEW'):
     drain()
 else:
     action('walk','DOCKS')
+island('DOCKS')
 action('open','BARREL',expect='SMELL')
 action('close','BARREL')
 view=double_fire('PRUITT','DOCKMASTER')
@@ -287,7 +290,8 @@ assert 'SENIOR RESIDENT' in str(view)
 answer('SENIOR RESIDENT','OLD BARNABY')
 answer('GOODBYE')
 action('pick','ROD')
-action('use','HARBOUR','ROD',expect='BOOT')
+for catch in ('SEAWEED','BENT FORK','BOOT','MORE SEAWEED'):
+    action('use','HARBOUR','ROD',expect=catch)
 shot('dock2')
 click(*locations['RUSTY'],'RUSTY',True)
 assert 'LANDLUBBER' in str(screen())
@@ -328,11 +332,13 @@ answer('IF I WIN','COMPASS')
 view=answer('CHALLENGE','SERPENT')
 wrong=next(s for s in ['NICE HAT','MY MUM','RUBBER','SO\'S YOUR FACE','I KNOW YOU'] if s in str(view))
 answer(wrong,'REAL COMEBACKS')
-answer('GOODBYE')
+assert 'WALK TO' in screen()[0]
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
 action('walk','BEACH')
+island('BEACH')
 action('walk','JUNGLE')
+island('JUNGLE')
 view=action('talk','BARNABY')
 assert 'SIGN' in str(view) and 'HARDTACK' in str(view)
 shot('barnaby-later')
@@ -348,10 +354,13 @@ shot('barnaby-signed')
 answer('HARDTACK','GARDEN HOSE')
 answer('GOODBYE')
 action('walk','BEACH')
+island('BEACH')
 locations['DOCKS']=(152,83)
 action('walk','DOCKS')
+island('DOCKS')
 action('walk','CURIOS')
 action('talk','MR QU')
+answer('WHAT DO YOU SELL','CURIOS')
 answer('FIVE HUNDRED','HARDTACK')
 view=answer('BISCUIT','1712')
 assert 'BISCUIT' not in str(view)
@@ -366,16 +375,16 @@ shot('duel2')
 answer('GARDEN','HOSE')
 answer('LAUGH','LAUGHING')
 answer('RUNNING','GOT THE COMPASS')
-answer('CHALLENGE','ALREADY BEAT ME')
 answer('GOODBYE')
 action('talk','HARDTACK',expect='HUMILIATED')
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
 action('give','PRUITT','SIGNED',expect='APPROVED')
 action('walk','BEACH')
-action('use','ROWBOAT','CORK')
+island('BEACH')
+action('use','DINGHY','CORK')
 action('use','PADLOCK','KEY')
-view=action('push','ROWBOAT',expect='DAMP')
+view=action('push','DINGHY',expect='DAMP')
 shot('end')
 card('END_P1',view[:4])
 card('END_P2',view[4:8])
