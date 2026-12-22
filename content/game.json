@@ -1,0 +1,312 @@
+{
+  "scene": {
+    "beach": [
+      "beach/padlock",
+      "beach/dinghy",
+      "beach/sea",
+      "beach/crab",
+      "beach/bottle",
+      "beach/driftwood stick",
+      "beach/jungle path",
+      "beach/coconut",
+      "beach/palm tree",
+      "beach/path to the docks"
+    ],
+    "dock": [
+      "dock/path to the beach",
+      "dock/Rusty Anchor tavern",
+      "dock/Quibble's Curios",
+      "dock/water",
+      "dock/fishing rod",
+      "dock/Dockmaster Pruitt",
+      "dock/barrel",
+      "dock/seagull"
+    ],
+    "tavern": [
+      "tavern/Captain Hardtack",
+      "tavern/door",
+      "tavern/parrot",
+      "tavern/Molly",
+      "tavern/dartboard",
+      "tavern/shelf of bottles",
+      "tavern/bar counter",
+      "tavern/table"
+    ],
+    "shop": [
+      "shop/door",
+      "shop/Mr Quibble",
+      "shop/shelves",
+      "shop/stuffed swordfish",
+      "shop/biscuit jar",
+      "shop/glass case",
+      "shop/shelves"
+    ],
+    "jungle": [
+      "jungle/path to the beach",
+      "jungle/old hermit",
+      "jungle/hut",
+      "jungle/sign"
+    ],
+    "island": [
+      "island/the beach",
+      "island/the docks",
+      "island/the jungle"
+    ]
+  },
+  "verbs": [
+    "give",
+    "pick",
+    "use",
+    "open",
+    "look",
+    "push",
+    "close",
+    "talk",
+    "walk"
+  ],
+  "items": [
+    "stick",
+    "coconut",
+    "bottle",
+    "cork",
+    "note",
+    "rod",
+    "boot",
+    "coin",
+    "form",
+    "sform",
+    "biscuit",
+    "key",
+    "oars",
+    "compass"
+  ],
+  "people": [
+    "fennimore",
+    "barnaby",
+    "hardtack",
+    "pruitt",
+    "quibble",
+    "molly",
+    "parrot",
+    "seagull"
+  ],
+  "cast": {
+    "fennimore": {
+      "name": "Fennimore Pike",
+      "colour": "#ffffff",
+      "eye": [
+        11,
+        15
+      ],
+      "mouth": [
+        11,
+        18,
+        2
+      ],
+      "walk": {
+        "hip": 47,
+        "top": 36,
+        "legs": "fennimore-legs",
+        "body": "fennimore-walk"
+      },
+      "poses": {
+        "sprite": "fennimore-poses",
+        "w": 43,
+        "frames": {
+          "half": {
+            "n": 0,
+            "head": [
+              0,
+              0
+            ],
+            "hand": [
+              18,
+              34
+            ]
+          },
+          "reach": {
+            "n": 1,
+            "head": [
+              0,
+              0
+            ],
+            "hand": [
+              24,
+              28
+            ]
+          },
+          "up": {
+            "n": 2,
+            "head": [
+              0,
+              0
+            ],
+            "hand": [
+              22,
+              18
+            ]
+          },
+          "bend": {
+            "n": 3,
+            "head": [
+              2,
+              5
+            ],
+            "hand": [
+              20,
+              41
+            ]
+          },
+          "kneel": {
+            "n": 4,
+            "head": [
+              4,
+              12
+            ],
+            "hand": [
+              24,
+              53
+            ]
+          }
+        }
+      }
+    },
+    "barnaby": {
+      "name": "Old Barnaby",
+      "colour": "#8fd3ff",
+      "eye": [
+        17,
+        4,
+        2
+      ],
+      "mouth": [
+        18,
+        9,
+        2
+      ],
+      "again": [
+        "Didn't I tell ye this already? Or was that the beetles?",
+        "Clean yer ears out, lad.",
+        "Again? And they say MY memory's bad.",
+        "Ye've a head like a sieve, lad. I'd know. I've got one too.",
+        "Fine. Sit. Not on me log.",
+        "Once more, then I'm chargin' ye a beetle."
+      ]
+    },
+    "hardtack": {
+      "name": "Captain Hardtack",
+      "colour": "#ff8a6a",
+      "mouth": [
+        20,
+        14,
+        3,
+        "#c4c2ca"
+      ],
+      "again": [
+        "HAR! Can't get enough of me, can you?",
+        "I never tire of telling this!",
+        "Listen properly this time, cook!",
+        "Again? A man of fine taste in stories!",
+        "HAR! An encore! I'll allow it.",
+        "I'll tell it slower, for the slow."
+      ]
+    },
+    "pruitt": {
+      "name": "Dockmaster Pruitt",
+      "colour": "#fff290",
+      "speechHeight": 66,
+      "eye": [
+        13,
+        7
+      ],
+      "mouth": [
+        13,
+        11,
+        2,
+        "#3c0806",
+        1
+      ],
+      "again": [
+        "I refer you to my previous answer.",
+        "Asked and answered. But very well.",
+        "I shall say this once. Again.",
+        "That was answered in triplicate. Here is a fourth copy.",
+        "For the record, and for the record's record...",
+        "Repetitions are normally a separate form. I'll waive it."
+      ]
+    },
+    "quibble": {
+      "name": "Mr Quibble",
+      "colour": "#d8a0ff",
+      "mouth": [
+        17,
+        9,
+        2
+      ],
+      "again": [
+        "As I told you before, my good man...",
+        "Repeating myself is free. Today.",
+        "Ah, that question again. A classic.",
+        "A repeat performance! Normally I charge for those.",
+        "A second-hand answer, then. Slightly used. No refunds.",
+        "Once more, with feeling. No discount."
+      ]
+    },
+    "molly": {
+      "name": "Molly",
+      "colour": "#f4a8f4",
+      "eye": [
+        14,
+        8
+      ],
+      "mouth": [
+        13,
+        11,
+        2,
+        "#3c0806",
+        2
+      ],
+      "again": [
+        "You weren't listening, were you, love?",
+        "Same answer as last time, sweetheart.",
+        "One more time, then.",
+        "Didn't stick the first time, love?",
+        "I'll go slow. Grog does that to people.",
+        "You're worse than the regulars, sweetheart."
+      ]
+    },
+    "parrot": {
+      "name": "Polly",
+      "colour": "#a4ff8c",
+      "eye": [
+        15,
+        1
+      ],
+      "mouth": [
+        16,
+        4,
+        2,
+        "#26222e",
+        1
+      ]
+    },
+    "seagull": {
+      "name": "the seagull",
+      "colour": "#e4e2e8"
+    }
+  },
+  "cards": {
+    "END_P1": "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for the Gilded Gull and a few words with her crew.",
+    "END_P2": "Back on Barnacle Bay, Captain Hardtack is still composing new boasts. Barnaby's feet are warm. The crab is very happy with its coconut.",
+    "END_TAIL": "The end... or is it?"
+  },
+  "intro": "s252",
+  "conversations": {
+    "barnaby": "s279",
+    "hardtack": "s305",
+    "pruitt": "s324",
+    "quibble": "s339",
+    "molly": "s347"
+  },
+  "source": "escape-from-barnacle-bay 2026.12.22-5 (a3ba200b6922115ba117a80f7cd18555d9c5356d)"
+}

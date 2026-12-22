@@ -1,0 +1,4633 @@
+{
+  "s0": [
+    [
+      "say",
+      "fennimore",
+      "Give what? I should pick something from my pockets first."
+    ]
+  ],
+  "s1": [
+    [
+      "say",
+      "fennimore",
+      "It's attached to a chain, attached to a rock. The rock wins."
+    ]
+  ],
+  "s2": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I can't use that by itself.",
+        "Use it how, exactly?"
+      ]
+    ]
+  ],
+  "s3": [
+    [
+      "say",
+      "fennimore",
+      "It's locked. Funnily enough, that's what padlocks do."
+    ]
+  ],
+  "s4": [
+    [
+      "turn",
+      "fennimore",
+      "beach/padlock/look",
+      [
+        "A rusty padlock, chaining my dinghy to a rock. Someone's very attached to my boat.",
+        "One night on this island, and somebody's already locked up my boat. Charming.",
+        "A padlock only wants one thing in life. A key."
+      ]
+    ]
+  ],
+  "s5": [
+    [
+      "turn",
+      "fennimore",
+      "beach/padlock/look",
+      [
+        "A rusty padlock, chaining my dinghy to a rock. Impounded, Pruitt calls it.",
+        "One night on this island, and somebody's already locked up my boat. Charming.",
+        "A padlock only wants one thing in life. A key."
+      ]
+    ]
+  ],
+  "s6": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s4",
+      "s5"
+    ]
+  ],
+  "s7": [
+    [
+      "test",
+      "flag:heardImpound",
+      "s6",
+      "s5"
+    ]
+  ],
+  "s8": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "It won't budge.",
+        "Pushing it achieves nothing. Story of my life.",
+        "I push. It doesn't. We're at an impasse.",
+        "I've kneaded dough with more give than this.",
+        "It's pushing back. Politely, but firmly.",
+        "I'd push harder, but I'm saving my strength for complaining."
+      ]
+    ]
+  ],
+  "s9": [
+    [
+      "say",
+      "fennimore",
+      "It's already closed. That's my whole problem with it."
+    ]
+  ],
+  "s10": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I don't think it's much of a talker.",
+        "Talking to objects. The island is getting to me."
+      ]
+    ]
+  ],
+  "s11": [],
+  "s12": [
+    [
+      "say",
+      "fennimore",
+      "I'd rather keep it."
+    ]
+  ],
+  "s13": [
+    [
+      "say",
+      "fennimore",
+      "I poke at the lock. The lock is unimpressed."
+    ]
+  ],
+  "s14": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "That doesn't work.",
+        "I don't see how those go together.",
+        "That would be silly. Even for me."
+      ]
+    ]
+  ],
+  "s15": [
+    [
+      "set",
+      "has:key",
+      false
+    ],
+    [
+      "set",
+      "flag:unchained",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Regulation 14, I could kiss you."
+    ]
+  ],
+  "s16": [
+    [
+      "say",
+      "fennimore",
+      "It's already unlocked."
+    ]
+  ],
+  "s17": [
+    [
+      "test",
+      "flag:unchained",
+      "s15",
+      "s16"
+    ]
+  ],
+  "s18": [
+    [
+      "say",
+      "fennimore",
+      "It's a bit big for my pockets."
+    ]
+  ],
+  "s19": [
+    [
+      "say",
+      "fennimore",
+      "There's a hole in the hull. I'd sink before I got my socks wet."
+    ]
+  ],
+  "s20": [
+    [
+      "say",
+      "fennimore",
+      "It's chained to that rock. Somebody really doesn't want me taking my own boat."
+    ]
+  ],
+  "s21": [
+    [
+      "say",
+      "fennimore",
+      "It's chained to that rock. Pruitt really doesn't want me stealing my own boat."
+    ]
+  ],
+  "s22": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s20",
+      "s21"
+    ]
+  ],
+  "s23": [
+    [
+      "test",
+      "flag:heardImpound",
+      "s22",
+      "s21"
+    ]
+  ],
+  "s24": [
+    [
+      "say",
+      "fennimore",
+      "I can't row without oars. I tried paddling with my hands once. Never again."
+    ]
+  ],
+  "s25": [
+    [
+      "say",
+      "fennimore",
+      "In that fog I'd just row in circles. I need some way to find my way."
+    ]
+  ],
+  "s26": [
+    [
+      "say",
+      "fennimore",
+      "Hole plugged. Chain off. Oars ready. Compass glowing."
+    ],
+    [
+      "say",
+      "fennimore",
+      "Barnacle Bay... it's been damp."
+    ],
+    [
+      "set",
+      "flag:launched",
+      true
+    ],
+    [
+      "win"
+    ]
+  ],
+  "s27": [
+    [
+      "test",
+      "has:compass",
+      "s25",
+      "s26"
+    ]
+  ],
+  "s28": [
+    [
+      "test",
+      "has:oars",
+      "s24",
+      "s27"
+    ]
+  ],
+  "s29": [
+    [
+      "test",
+      "flag:unchained",
+      "s23",
+      "s28"
+    ]
+  ],
+  "s30": [
+    [
+      "test",
+      "flag:plugged",
+      "s19",
+      "s29"
+    ]
+  ],
+  "s31": [
+    [
+      "say",
+      "fennimore",
+      "It's a boat, not a cupboard."
+    ]
+  ],
+  "s32": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Someone's chained it to a rock with a padlock. While I slept!"
+    ]
+  ],
+  "s33": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Pruitt's chained it to a rock with a padlock."
+    ]
+  ],
+  "s34": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s32",
+      "s33"
+    ]
+  ],
+  "s35": [
+    [
+      "test",
+      "flag:heardImpound",
+      "s34",
+      "s33"
+    ]
+  ],
+  "s36": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Free as a bird."
+    ]
+  ],
+  "s37": [
+    [
+      "test",
+      "flag:unchained",
+      "s35",
+      "s36"
+    ]
+  ],
+  "s38": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Someone's chained it to a rock with a padlock. While I slept!"
+    ]
+  ],
+  "s39": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Pruitt's chained it to a rock with a padlock."
+    ]
+  ],
+  "s40": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s38",
+      "s39"
+    ]
+  ],
+  "s41": [
+    [
+      "test",
+      "flag:heardImpound",
+      "s40",
+      "s39"
+    ]
+  ],
+  "s42": [
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Free as a bird."
+    ]
+  ],
+  "s43": [
+    [
+      "test",
+      "flag:unchained",
+      "s41",
+      "s42"
+    ]
+  ],
+  "s44": [
+    [
+      "test",
+      "flag:plugged",
+      "s37",
+      "s43"
+    ]
+  ],
+  "s45": [
+    [
+      "say",
+      "fennimore",
+      "It's an open boat. That's why everything in it is wet."
+    ]
+  ],
+  "s46": [
+    [
+      "say",
+      "fennimore",
+      "'Will you carry me away from here?' The boat creaks. Promising."
+    ]
+  ],
+  "s47": [
+    [
+      "say",
+      "fennimore",
+      "Row with a stick? Bold. Stupid, but bold."
+    ]
+  ],
+  "s48": [
+    [
+      "set",
+      "has:cork",
+      false
+    ],
+    [
+      "set",
+      "flag:plugged",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "A perfect fit! Well... a fit."
+    ]
+  ],
+  "s49": [
+    [
+      "say",
+      "fennimore",
+      "It's already plugged."
+    ]
+  ],
+  "s50": [
+    [
+      "test",
+      "flag:plugged",
+      "s48",
+      "s49"
+    ]
+  ],
+  "s51": [
+    [
+      "say",
+      "fennimore",
+      "Fishing won't get me off this island."
+    ]
+  ],
+  "s52": [
+    [
+      "say",
+      "fennimore",
+      "I tried carrying the sea once. Very damp. Zero stars."
+    ]
+  ],
+  "s53": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "That doesn't open.",
+        "I can't open that."
+      ]
+    ]
+  ],
+  "s54": [
+    [
+      "turn",
+      "fennimore",
+      "beach/sea/look",
+      [
+        "The sea. Past the reef sits a wall of fog so thick you could spread it on toast. Out there I'd row in circles without something to steer by.",
+        "Waves. More waves. The sea isn't big on variety."
+      ]
+    ]
+  ],
+  "s55": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "That doesn't close.",
+        "It's not open."
+      ]
+    ]
+  ],
+  "s56": [
+    [
+      "say",
+      "fennimore",
+      "'Hello, sea.' The sea says 'shhhhh'. Rude."
+    ]
+  ],
+  "s57": [
+    [
+      "say",
+      "fennimore",
+      "Nothing bites in these shallows. I'd need deeper water."
+    ]
+  ],
+  "s58": [
+    [
+      "say",
+      "fennimore",
+      "And lose a finger? I need those for chopping onions."
+    ]
+  ],
+  "s59": [
+    [
+      "turn",
+      "fennimore",
+      "beach/crab/look",
+      [
+        "A big grumpy crab guarding that bottle like it's the crown jewels. It keeps glancing hungrily up at the palm tree.",
+        "It's still staring up at that palm tree. Dreaming of something round and hairy.",
+        "They say a crab can hold a grudge for a whole tide."
+      ]
+    ]
+  ],
+  "s60": [
+    [
+      "say",
+      "fennimore",
+      "I nudge it with my shoe. It nudges my shoe with its claw. Hard."
+    ]
+  ],
+  "s61": [
+    [
+      "say",
+      "fennimore",
+      "It closes its claw. Slowly. While looking at my fingers."
+    ]
+  ],
+  "s62": [
+    [
+      "say",
+      "fennimore",
+      "'Excuse me, may I have that bottle?' The crab clacks its claws. That's crab for 'no'."
+    ]
+  ],
+  "s63": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I don't think they want that.",
+        "They don't seem interested."
+      ]
+    ]
+  ],
+  "s64": [
+    [
+      "set",
+      "has:coconut",
+      false
+    ],
+    [
+      "say",
+      "fennimore",
+      "Here you go, little fellow. Coconut?"
+    ],
+    [
+      "set",
+      "flag:crabGone",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Nobody's ever run off with my food before. Usually they run from it."
+    ],
+    [
+      "say",
+      "fennimore",
+      "And nobody's guarding the bottle."
+    ]
+  ],
+  "s65": [
+    [
+      "say",
+      "fennimore",
+      "I poke the crab. The crab pokes back. Harder."
+    ]
+  ],
+  "s66": [
+    [
+      "say",
+      "fennimore",
+      "I reach for it and the crab snaps at my fingers. YEOWCH! Not while that thing's on guard."
+    ]
+  ],
+  "s67": [
+    [
+      "set",
+      "flag:bottle",
+      true
+    ],
+    [
+      "set",
+      "has:bottle",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Got it!"
+    ]
+  ],
+  "s68": [
+    [
+      "test",
+      "flag:crabGone",
+      "s66",
+      "s67"
+    ]
+  ],
+  "s69": [
+    [
+      "say",
+      "fennimore",
+      "Not with that crab watching."
+    ]
+  ],
+  "s70": [
+    [
+      "say",
+      "fennimore",
+      "I'd better pick it up first."
+    ]
+  ],
+  "s71": [
+    [
+      "test",
+      "flag:crabGone",
+      "s69",
+      "s70"
+    ]
+  ],
+  "s72": [
+    [
+      "turn",
+      "fennimore",
+      "beach/bottle/look",
+      [
+        "A green bottle, corked tight. There's something rolled up inside!",
+        "The note inside is rolled up tight. Secrets always are.",
+        "Just sitting there in the sand, like a prize at the fair."
+      ]
+    ]
+  ],
+  "s73": [
+    [
+      "say",
+      "fennimore",
+      "It's corked tighter than my old head chef's wallet."
+    ]
+  ],
+  "s74": [
+    [
+      "set",
+      "flag:stick",
+      true
+    ],
+    [
+      "set",
+      "has:stick",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "A good stick. Every adventurer needs a good stick."
+    ]
+  ],
+  "s75": [
+    [
+      "turn",
+      "fennimore",
+      "beach/driftwood stick/look",
+      [
+        "A long piece of driftwood. Sturdy, too.",
+        "Whatever tree it came from, it's had quite a journey.",
+        "It's practically begging to be picked up."
+      ]
+    ]
+  ],
+  "s76": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I don't think I can pick that up.",
+        "Nah.",
+        "It's not going anywhere, and neither am I with it."
+      ]
+    ]
+  ],
+  "s77": [
+    [
+      "enter",
+      "island"
+    ]
+  ],
+  "s78": [
+    [
+      "turn",
+      "fennimore",
+      "beach/jungle path/look",
+      [
+        "A muddy path winding into the jungle. Something up there smells of old socks and grumpiness.",
+        "The sock smell is getting stronger. Or I'm getting braver.",
+        "Every jungle has a path. This one also has a smell."
+      ]
+    ]
+  ],
+  "s79": [
+    [
+      "set",
+      "flag:coco",
+      true
+    ],
+    [
+      "set",
+      "has:coconut",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "One coconut, slightly dented by my foot."
+    ]
+  ],
+  "s80": [
+    [
+      "turn",
+      "fennimore",
+      "beach/coconut/look",
+      [
+        "A hard, hairy coconut.",
+        "It survived the fall better than my foot did.",
+        "Fresh coconut. If I had a kitchen, I'd make a curry."
+      ]
+    ]
+  ],
+  "s81": [
+    [
+      "say",
+      "fennimore",
+      "I'm a cook, not a lumberjack."
+    ]
+  ],
+  "s82": [
+    [
+      "say",
+      "fennimore",
+      "I tried climbing it. My knees filed a formal complaint."
+    ]
+  ],
+  "s83": [
+    [
+      "turn",
+      "fennimore",
+      "palm",
+      [
+        "A tall palm tree. A single coconut dangles at the top, well out of my reach.",
+        "That coconut is just hanging there. Smugly.",
+        "If only I had something long enough to give it a whack."
+      ]
+    ]
+  ],
+  "s84": [
+    [
+      "turn",
+      "fennimore",
+      "palm-bare",
+      [
+        "A palm tree, now tragically coconut-free.",
+        "Without its coconut it looks a bit embarrassed.",
+        "I'll come back next season. With a hat."
+      ]
+    ]
+  ],
+  "s85": [
+    [
+      "test",
+      "flag:cocoDown",
+      "s83",
+      "s84"
+    ]
+  ],
+  "s86": [
+    [
+      "say",
+      "fennimore",
+      "I shake the trunk. The coconut clings on, mocking me."
+    ]
+  ],
+  "s87": [
+    [
+      "say",
+      "fennimore",
+      "I shake it. Nothing else falls. Except my dignity."
+    ]
+  ],
+  "s88": [
+    [
+      "test",
+      "flag:cocoDown",
+      "s86",
+      "s87"
+    ]
+  ],
+  "s89": [
+    [
+      "say",
+      "fennimore",
+      "I can't close a tree. I can barely close a jar of pickles."
+    ]
+  ],
+  "s90": [
+    [
+      "say",
+      "fennimore",
+      "'Nice tree.' It rustles. I'll take that as a thank you."
+    ]
+  ],
+  "s91": [
+    [
+      "set",
+      "flag:cocoDown",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Ow! Right on my foot."
+    ]
+  ],
+  "s92": [
+    [
+      "say",
+      "fennimore",
+      "No more coconuts up there."
+    ]
+  ],
+  "s93": [
+    [
+      "test",
+      "flag:cocoDown",
+      "s91",
+      "s92"
+    ]
+  ],
+  "s94": [
+    [
+      "turn",
+      "fennimore",
+      "beach/path to the docks/look",
+      [
+        "The sign says DOCKS. Civilisation! Sort of.",
+        "I can hear gulls and people over there. Mostly gulls.",
+        "The docks. Where ships come and go. Mostly go, in my experience."
+      ]
+    ]
+  ],
+  "s95": [
+    [
+      "turn",
+      "fennimore",
+      "dock/path to the beach/look",
+      [
+        "Back to the beach where I was so rudely abandoned.",
+        "Sand, a boat and a crab. All waiting for me back there.",
+        "The beach. My first home on this island. I don't miss it."
+      ]
+    ]
+  ],
+  "s96": [
+    [
+      "set",
+      "flag:heardBattle",
+      true
+    ],
+    [
+      "set",
+      "flag:seenTav",
+      true
+    ],
+    [
+      "say",
+      "hardtack",
+      "HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!"
+    ]
+  ],
+  "s97": [
+    [
+      "enter",
+      "tavern"
+    ],
+    [
+      "test",
+      "flag:seenTav",
+      "s96",
+      "s11"
+    ]
+  ],
+  "s98": [
+    [
+      "turn",
+      "fennimore",
+      "dock/Rusty Anchor tavern/look",
+      [
+        "The Rusty Anchor. It smells of grog, fish and bad decisions.",
+        "Someone inside is laughing very loudly at their own joke.",
+        "A tavern. Where a cook goes to see how not to do it."
+      ]
+    ]
+  ],
+  "s99": [
+    [
+      "set",
+      "flag:at-the-door",
+      true
+    ],
+    [
+      "set",
+      "flag:hi-quibble",
+      true
+    ],
+    [
+      "greet",
+      "quibble",
+      "hi-quibble",
+      [
+        "A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't.",
+        "Back so soon? I knew you couldn't resist.",
+        "Ah, my favourite browser. Buying anything today?",
+        "Welcome back! Prices have gone up. Only slightly. Out of habit."
+      ]
+    ]
+  ],
+  "s100": [
+    [
+      "set",
+      "flag:at-the-door",
+      false
+    ]
+  ],
+  "s101": [
+    [
+      "enter",
+      "shop"
+    ],
+    [
+      "test",
+      "flag:hi-quibble",
+      "s99",
+      "s100"
+    ]
+  ],
+  "s102": [
+    [
+      "turn",
+      "fennimore",
+      "dock/Quibble's Curios/look",
+      [
+        "Quibble's Curios. 'Oddities, Necessities, Absolutely No Refunds.'",
+        "Through the window I can see a lot of clutter and one very shiny thing.",
+        "A shop! For a cook, shopping is basically sightseeing."
+      ]
+    ]
+  ],
+  "s103": [
+    [
+      "say",
+      "fennimore",
+      "It slips through my fingers."
+    ]
+  ],
+  "s104": [
+    [
+      "turn",
+      "fennimore",
+      "dock/water/look",
+      [
+        "Deep, dark harbour water. People have been dropping things in there for centuries.",
+        "Something glints down there. Probably a fish. Possibly a fork.",
+        "Murky as my old head chef's soup. Slightly better smell."
+      ]
+    ]
+  ],
+  "s105": [
+    [
+      "say",
+      "fennimore",
+      "'Hello down there!' Nothing. Not even a mermaid."
+    ]
+  ],
+  "s106": [
+    [
+      "set",
+      "flag:seaweed",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Seaweed. The harbour's idea of a salad. There must be something better down there."
+    ]
+  ],
+  "s107": [
+    [
+      "set",
+      "flag:fork",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "A bent fork. Pruitt was right: only junk. One more try."
+    ]
+  ],
+  "s108": [
+    [
+      "say",
+      "fennimore",
+      "Something's biting! It's heavy! It's..."
+    ],
+    [
+      "set",
+      "flag:boot",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "...a boot. A soggy old left boot. Thrilling."
+    ],
+    [
+      "set",
+      "has:boot",
+      true
+    ]
+  ],
+  "s109": [
+    [
+      "test",
+      "flag:fork",
+      "s107",
+      "s108"
+    ]
+  ],
+  "s110": [
+    [
+      "test",
+      "flag:seaweed",
+      "s106",
+      "s109"
+    ]
+  ],
+  "s111": [
+    [
+      "say",
+      "fennimore",
+      "More seaweed. I think the harbour's run out of junk."
+    ]
+  ],
+  "s112": [
+    [
+      "test",
+      "flag:boot",
+      "s110",
+      "s111"
+    ]
+  ],
+  "s113": [
+    [
+      "set",
+      "flag:rod",
+      true
+    ],
+    [
+      "set",
+      "has:rod",
+      true
+    ],
+    [
+      "say",
+      "pruitt",
+      "Take it if you like. Thirty years, never caught a single fish. Only junk."
+    ]
+  ],
+  "s114": [
+    [
+      "turn",
+      "fennimore",
+      "dock/fishing rod/look",
+      [
+        "A fishing rod, leaning against the barrel.",
+        "It's seen better days. And worse fish.",
+        "Thirty years of trying, by the look of it. Patience is a virtue. So is bait."
+      ]
+    ]
+  ],
+  "s115": [
+    [
+      "say",
+      "fennimore",
+      "He's bolted into that booth, I think. Spiritually."
+    ]
+  ],
+  "s116": [
+    [
+      "turn",
+      "fennimore",
+      "dock/Dockmaster Pruitt/look",
+      [
+        "Dockmaster Pruitt. He has the look of a man who has stamped ten thousand forms and loved every single one.",
+        "He's lining up his rubber stamps by size. Then by colour. Then by size again.",
+        "He just stamped his own sandwich. Approved, apparently."
+      ]
+    ]
+  ],
+  "s117": [
+    [
+      "say",
+      "pruitt",
+      "A closing request? That needs Form 12-C. We are out of Form 12-C."
+    ]
+  ],
+  "s118": [
+    [
+      "greet",
+      "pruitt",
+      "hi-pruitt",
+      [
+        "Dockmaster's office. State your business. Clearly, and in order.",
+        "You again. Have you filled anything in since last time?",
+        "Back already? The queue starts here. You are the queue.",
+        "Dockmaster's office. Please keep your hands where my stamps can see them."
+      ]
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s119": [
+    [
+      "greet",
+      "pruitt",
+      "hi-pruitt-after",
+      [
+        "You have your key. You have your oars. Why do you still have me?",
+        "Is this a complaint? Complaints need Form 12-C. We're out of 12-C.",
+        "Still here? The tide waits for no one. Neither do I, ideally."
+      ]
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s120": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s118",
+      "s119"
+    ]
+  ],
+  "s121": [
+    [
+      "say",
+      "pruitt",
+      "Is that a BRIBE? Sir, this is a regulated dock!"
+    ]
+  ],
+  "s122": [
+    [
+      "say",
+      "pruitt",
+      "It isn't signed. Senior resident. Old Barnaby. In the jungle. Chop chop."
+    ]
+  ],
+  "s123": [
+    [
+      "set",
+      "has:sform",
+      false
+    ],
+    [
+      "say",
+      "pruitt",
+      "Form 7-B... signed by the senior resident... let me see..."
+    ],
+    [
+      "say",
+      "pruitt",
+      "Approved!"
+    ],
+    [
+      "set",
+      "flag:keyGiven",
+      true
+    ],
+    [
+      "set",
+      "has:key",
+      true
+    ],
+    [
+      "set",
+      "has:oars",
+      true
+    ],
+    [
+      "say",
+      "pruitt",
+      "Here's the key to the padlock, and the boat's oars. Regulation 14 says they travel together."
+    ],
+    [
+      "say",
+      "pruitt",
+      "Bon voyage. Please do not come back."
+    ]
+  ],
+  "s124": [
+    [
+      "say",
+      "pruitt",
+      "No take-backs. Regulation 9."
+    ]
+  ],
+  "s125": [
+    [
+      "say",
+      "fennimore",
+      "Too heavy, too smelly."
+    ]
+  ],
+  "s126": [
+    [
+      "say",
+      "fennimore",
+      "The smell alone could knock out a seagull."
+    ]
+  ],
+  "s127": [
+    [
+      "turn",
+      "fennimore",
+      "dock/barrel/look",
+      [
+        "A barrel of salted fish. As a professional cook, I disapprove of the salting.",
+        "The fish are staring at me. Professionally, I find that hurtful.",
+        "Salt, fish, more salt. Not a complicated recipe."
+      ]
+    ]
+  ],
+  "s128": [
+    [
+      "say",
+      "fennimore",
+      "I press the lid down. The smell gets out anyway. It's very determined."
+    ]
+  ],
+  "s129": [
+    [
+      "say",
+      "fennimore",
+      "It's not that kind of bird."
+    ]
+  ],
+  "s130": [
+    [
+      "turn",
+      "fennimore",
+      "dock/seagull/look",
+      [
+        "A seagull. It's looking at me like I owe it money.",
+        "It hasn't blinked once. I think it's planning something.",
+        "If I look away, I just know it'll steal something. Possibly my shoe."
+      ]
+    ]
+  ],
+  "s131": [
+    [
+      "say",
+      "fennimore",
+      "I'm not picking a fight with a seagull. They hold grudges."
+    ]
+  ],
+  "s132": [
+    [
+      "say",
+      "fennimore",
+      "Close its beak? It would close it on me first."
+    ]
+  ],
+  "s133": [
+    [
+      "say",
+      "fennimore",
+      "Hello, gull."
+    ],
+    [
+      "say",
+      "seagull",
+      "SKRAW!"
+    ],
+    [
+      "say",
+      "fennimore",
+      "...Charming."
+    ]
+  ],
+  "s134": [
+    [
+      "say",
+      "fennimore",
+      "He weighs more than my whole boat."
+    ]
+  ],
+  "s135": [
+    [
+      "turn",
+      "fennimore",
+      "hard",
+      [
+        "Captain Hardtack. Big hat, big beard, even bigger ego.",
+        "He's telling everyone how wonderful he is. Nobody asked.",
+        "His hat could house a small family. His ego, a large one."
+      ]
+    ]
+  ],
+  "s136": [
+    [
+      "turn",
+      "fennimore",
+      "hard-won",
+      [
+        "Captain Hardtack, sulking into his grog.",
+        "He's pretending to study the ceiling. Very hard.",
+        "Every so often he glares at me and mutters 'cook'."
+      ]
+    ]
+  ],
+  "s137": [
+    [
+      "test",
+      "flag:won",
+      "s135",
+      "s136"
+    ]
+  ],
+  "s138": [
+    [
+      "say",
+      "fennimore",
+      "If only that mouth came with a lid."
+    ],
+    [
+      "say",
+      "hardtack",
+      "Nobody shuts THIS mouth, cook! HAR!"
+    ]
+  ],
+  "s139": [
+    [
+      "greet",
+      "hardtack",
+      "hi-hardtack",
+      [
+        "Come to admire me up close, cook? Understandable.",
+        "Back for more, landlubber? HAR!",
+        "Speak up, cook! A legend hasn't got all day.",
+        "Ah, my number one admirer returns!"
+      ]
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s140": [
+    [
+      "say",
+      "hardtack",
+      "Leave me alone, cook. I'm composing new boasts."
+    ],
+    [
+      "say",
+      "hardtack",
+      "...What rhymes with 'humiliated'?"
+    ]
+  ],
+  "s141": [
+    [
+      "test",
+      "flag:won",
+      "s139",
+      "s140"
+    ]
+  ],
+  "s142": [
+    [
+      "say",
+      "hardtack",
+      "I don't take bribes, cook. I take VICTORIES! HAR!"
+    ]
+  ],
+  "s143": [
+    [
+      "enter",
+      "dock"
+    ]
+  ],
+  "s144": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/door/look",
+      [
+        "The door back out to the dock.",
+        "Still a door. Still leads to the dock.",
+        "The way out. For when it all gets a bit much."
+      ]
+    ]
+  ],
+  "s145": [
+    [
+      "say",
+      "fennimore",
+      "It's Molly's parrot. And it bites."
+    ]
+  ],
+  "s146": [
+    [
+      "turn",
+      "fennimore",
+      "parrot",
+      [
+        "A scruffy green parrot. Its eyes keep darting to my pockets.",
+        "It's watching me the way I watch a pie cooling on a windowsill.",
+        "Hungry little thing. That beak was made for crunching."
+      ]
+    ]
+  ],
+  "s147": [
+    [
+      "turn",
+      "fennimore",
+      "parrot-fed",
+      [
+        "A scruffy green parrot, crunching happily.",
+        "Still crunching. That biscuit might last it a week.",
+        "Crumbs everywhere. A bird after my own heart."
+      ]
+    ]
+  ],
+  "s148": [
+    [
+      "test",
+      "flag:fed",
+      "s146",
+      "s147"
+    ]
+  ],
+  "s149": [
+    [
+      "say",
+      "fennimore",
+      "Shut its beak? It'd only bite me, then shout CRACKER about it."
+    ]
+  ],
+  "s150": [
+    [
+      "say",
+      "fennimore",
+      "Hello, pretty bird."
+    ],
+    [
+      "say",
+      "parrot",
+      "SQUAWK! CRACKER! CRACKER! SQUAWK!"
+    ]
+  ],
+  "s151": [
+    [
+      "say",
+      "parrot",
+      "SQUAWK! 'Men tremble at my name!' 'They're trying not to laugh!' HAHAHA!"
+    ]
+  ],
+  "s152": [
+    [
+      "test",
+      "flag:fed",
+      "s150",
+      "s151"
+    ]
+  ],
+  "s153": [
+    [
+      "set",
+      "has:biscuit",
+      false
+    ],
+    [
+      "set",
+      "flag:fed",
+      true
+    ],
+    [
+      "say",
+      "parrot",
+      "SQUAWK! CRUNCH CRUNCH CRUNCH!"
+    ],
+    [
+      "say",
+      "parrot",
+      "SQUAWK! 'Grown men tremble at the very sound of my name!'"
+    ],
+    [
+      "say",
+      "parrot",
+      "SQUAWK! 'That's because they're trying so hard not to laugh!' HAHAHAHA!"
+    ],
+    [
+      "set",
+      "flag:know_c2",
+      true
+    ],
+    [
+      "say",
+      "molly",
+      "Ha! She's been squawking that one since old Barnaby said it to Hardtack. He went purple as a plum."
+    ],
+    [
+      "say",
+      "hardtack",
+      "Shut that bird up, Molly!"
+    ]
+  ],
+  "s154": [
+    [
+      "say",
+      "fennimore",
+      "Absolutely not."
+    ]
+  ],
+  "s155": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/Molly/look",
+      [
+        "Molly, the bartender. She looks like she could arm-wrestle a kraken and win.",
+        "She's polishing a tankard with a rag that looks dirtier than the tankard.",
+        "She's raised an eyebrow at me. Just the one. It's enough."
+      ]
+    ]
+  ],
+  "s156": [
+    [
+      "say",
+      "molly",
+      "We close when the last pirate falls over, love. Usually about Tuesday."
+    ]
+  ],
+  "s157": [
+    [
+      "greet",
+      "molly",
+      "hi-molly",
+      [
+        "Evening, love. You look like something the tide dragged in.",
+        "Back again? Grog's still terrible, if that's what you're after.",
+        "What is it this time, sweetheart?",
+        "Pull up a stool. Mind the sticky bit. It's all the sticky bit."
+      ]
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s158": [
+    [
+      "say",
+      "molly",
+      "Keep your doubloon, love. I've no grog left that's fit to drink anyway."
+    ]
+  ],
+  "s159": [
+    [
+      "say",
+      "fennimore",
+      "Hardtack's sitting right there. Better not."
+    ]
+  ],
+  "s160": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/dartboard/look",
+      [
+        "A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.",
+        "Judging by the holes, the drawing gets more hits than the rest of the board.",
+        "Someone's been practising. A lot. With feeling."
+      ]
+    ]
+  ],
+  "s161": [
+    [
+      "say",
+      "molly",
+      "Hands off the merchandise, sweetheart."
+    ]
+  ],
+  "s162": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/shelf of bottles/look",
+      [
+        "Grog, grog, extra-strong grog, and something labelled 'DO NOT'.",
+        "I'm curious about the one labelled 'DO NOT'. Which is exactly how they get you.",
+        "That one bottle is bubbling. On its own. On a shelf."
+      ]
+    ]
+  ],
+  "s163": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/bar counter/look",
+      [
+        "A sticky bar counter. My shoes are making little kissing noises.",
+        "Under all the stickiness there's lovely old wood. Like finding a carrot under the mud.",
+        "Rings from about ten thousand tankards. A historical record, of sorts."
+      ]
+    ]
+  ],
+  "s164": [
+    [
+      "say",
+      "fennimore",
+      "It's nailed down. Probably for good reason."
+    ]
+  ],
+  "s165": [
+    [
+      "turn",
+      "fennimore",
+      "tavern/table/look",
+      [
+        "A table covered in grog rings and carved initials. One just says 'HARDTACK IS THE BEST'. I wonder who carved that.",
+        "Underneath, someone has added 'AT TALKING' in very small letters.",
+        "Three knife marks, two burns and something that might be a tooth."
+      ]
+    ]
+  ],
+  "s166": [
+    [
+      "turn",
+      "fennimore",
+      "shop/door/look",
+      [
+        "The door back out to the dock.",
+        "Still a door. Still leads to the dock.",
+        "The way out. For when it all gets a bit much."
+      ]
+    ]
+  ],
+  "s167": [
+    [
+      "say",
+      "fennimore",
+      "I don't think he's for sale."
+    ]
+  ],
+  "s168": [
+    [
+      "turn",
+      "fennimore",
+      "shop/Mr Quibble/look",
+      [
+        "Mr Quibble, the shopkeeper. He's polishing a spoon with unsettling intensity.",
+        "He's moved on to a different spoon. The intensity remains.",
+        "He catches me looking and smiles. I check my pockets."
+      ]
+    ]
+  ],
+  "s169": [
+    [
+      "set",
+      "flag:at-the-door",
+      false
+    ],
+    [
+      "set",
+      "flag:hi-quibble",
+      true
+    ],
+    [
+      "greet",
+      "quibble",
+      "hi-quibble",
+      [
+        "A customer! Welcome to Quibble's Curios. Everything's for sale, except what isn't.",
+        "Back so soon? I knew you couldn't resist.",
+        "Ah, my favourite browser. Buying anything today?",
+        "Welcome back! Prices have gone up. Only slightly. Out of habit."
+      ]
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s170": [
+    [
+      "set",
+      "flag:at-the-door",
+      false
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s171": [
+    [
+      "test",
+      "flag:at-the-door",
+      "s169",
+      "s170"
+    ]
+  ],
+  "s172": [
+    [
+      "say",
+      "quibble",
+      "No doubloon, no biscuit."
+    ]
+  ],
+  "s173": [
+    [
+      "set",
+      "has:coin",
+      false
+    ],
+    [
+      "set",
+      "has:biscuit",
+      true
+    ],
+    [
+      "set",
+      "flag:bought",
+      true
+    ],
+    [
+      "say",
+      "quibble",
+      "A doubloon! Splendid. One ship's biscuit, freshly baked in... let me see... 1712."
+    ]
+  ],
+  "s174": [
+    [
+      "test",
+      "has:coin",
+      "s172",
+      "s173"
+    ]
+  ],
+  "s175": [
+    [
+      "set",
+      "flag:shelfTurn",
+      true
+    ],
+    [
+      "say",
+      "quibble",
+      "Ah ah ah! Touch it, you bought it."
+    ]
+  ],
+  "s176": [
+    [
+      "set",
+      "flag:shelfTurn",
+      false
+    ],
+    [
+      "say",
+      "fennimore",
+      "What about the shrunken head?"
+    ],
+    [
+      "say",
+      "quibble",
+      "That's not for sale. He's... family."
+    ]
+  ],
+  "s177": [
+    [
+      "test",
+      "flag:shelfTurn",
+      "s175",
+      "s176"
+    ]
+  ],
+  "s178": [
+    [
+      "turn",
+      "fennimore",
+      "shop/shelves/look",
+      [
+        "Shelves crammed with junk. Spoons, bent spoons, very bent spoons...",
+        "A shrunken head. Did it just wink at me? I'm choosing not to think about that.",
+        "There's a ship in a bottle. Finally, one that can't leave without me.",
+        "There's an eye in a jar. It's watching the till.",
+        "A skull with a candle on its head. I've worked for chefs like that.",
+        "The shrunken head definitely winked that time."
+      ]
+    ]
+  ],
+  "s179": [
+    [
+      "turn",
+      "fennimore",
+      "shop/stuffed swordfish/look",
+      [
+        "A stuffed swordfish. The plaque says 'THE ONE THAT GOT AWAY... EVENTUALLY.'",
+        "It has the face of a fish who knew exactly what it was doing.",
+        "If it got away, how did it end up on the wall? I have questions."
+      ]
+    ]
+  ],
+  "s180": [
+    [
+      "set",
+      "flag:seenBiscuits",
+      true
+    ],
+    [
+      "say",
+      "quibble",
+      "One doubloon a biscuit, my good man. No doubloon, no biscuit."
+    ]
+  ],
+  "s181": [
+    [
+      "say",
+      "quibble",
+      "Doubloon first, fingers second!"
+    ]
+  ],
+  "s182": [
+    [
+      "set",
+      "flag:seenBiscuits",
+      true
+    ],
+    [
+      "turn",
+      "fennimore",
+      "shop/biscuit jar/look",
+      [
+        "A jar of ship's biscuits. Hard as cannonballs, but they keep for decades.",
+        "Each biscuit has a date stamped on it. Some of them are older than me.",
+        "One doubloon a biscuit. Daylight robbery, in a jar."
+      ]
+    ]
+  ],
+  "s183": [
+    [
+      "say",
+      "quibble",
+      "Already closed, my good man. Biscuits get ideas if you leave them out."
+    ]
+  ],
+  "s184": [
+    [
+      "say",
+      "fennimore",
+      "It's locked. And Quibble is watching me like a hawk."
+    ]
+  ],
+  "s185": [
+    [
+      "say",
+      "fennimore",
+      "Locked. Of course it's locked."
+    ]
+  ],
+  "s186": [
+    [
+      "set",
+      "flag:seenCompass",
+      true
+    ],
+    [
+      "turn",
+      "fennimore",
+      "shop/glass case/look",
+      [
+        "A fine brass compass in a locked glass case. The price tag says 500 doubloons. Five. Hundred.",
+        "The needle doesn't wobble at all. It knows exactly where it's going. Lucky compass.",
+        "Five hundred doubloons. I have, at best, one."
+      ]
+    ]
+  ],
+  "s187": [
+    [
+      "say",
+      "fennimore",
+      "It's closed, locked and glared at. Quibble's glare is the strongest part."
+    ]
+  ],
+  "s188": [
+    [
+      "turn",
+      "fennimore",
+      "jungle/path to the beach/look",
+      [
+        "The path back down to the beach.",
+        "Downhill all the way. My favourite kind of path.",
+        "Back to the sand, the sea and the crab."
+      ]
+    ]
+  ],
+  "s189": [
+    [
+      "say",
+      "fennimore",
+      "He's ninety-seven. I'm not carrying him anywhere."
+    ]
+  ],
+  "s190": [
+    [
+      "turn",
+      "fennimore",
+      "barn",
+      [
+        "An old hermit with a beard down to his belt. He's only wearing one boot. His other foot looks very cold.",
+        "He keeps rubbing his bare foot and sighing at the sea.",
+        "He's grumbling to a beetle about the cold. The beetle seems sympathetic."
+      ]
+    ]
+  ],
+  "s191": [
+    [
+      "turn",
+      "fennimore",
+      "barn-happy",
+      [
+        "Old Barnaby, happily wiggling his toes inside both boots.",
+        "He's dancing a little jig. Slowly. Very slowly.",
+        "He keeps looking down at his boots and grinning. Three teeth, all very happy."
+      ]
+    ]
+  ],
+  "s192": [
+    [
+      "test",
+      "flag:happy",
+      "s190",
+      "s191"
+    ]
+  ],
+  "s193": [
+    [
+      "greet",
+      "barnaby",
+      "hi-barnaby",
+      [
+        "What now? Can't a man mourn his boot in peace?",
+        "You again? Me boot's still gone, if that's what you're wonderin'.",
+        "Go away. Or stay. But be quiet about it.",
+        "Who's that? Oh. You. The noisy one."
+      ]
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s194": [
+    [
+      "greet",
+      "barnaby",
+      "hi-barnaby-after",
+      [
+        "Ah, the boot finder! Come closer, lad. Mind the beetles.",
+        "Me feet have never been warmer! What can I do for you, lad?",
+        "Hello again, lad! Have I told you about me boots? Both of 'em?"
+      ]
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s195": [
+    [
+      "test",
+      "flag:happy",
+      "s193",
+      "s194"
+    ]
+  ],
+  "s196": [
+    [
+      "set",
+      "flag:bootEmpty",
+      true
+    ],
+    [
+      "set",
+      "has:coin",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "Eh? There's a doubloon rattlin' around in here. Not mine. Here, take it."
+    ],
+    [
+      "say",
+      "barnaby",
+      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed an old man's heart. Well. Mainly his foot."
+    ]
+  ],
+  "s197": [
+    [
+      "say",
+      "barnaby",
+      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed an old man's heart. Well. Mainly his foot."
+    ]
+  ],
+  "s198": [
+    [
+      "set",
+      "has:boot",
+      false
+    ],
+    [
+      "say",
+      "barnaby",
+      "Me BOOT! Me beautiful left boot!"
+    ],
+    [
+      "set",
+      "flag:happy",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "I fished it out of the harbour."
+    ],
+    [
+      "test",
+      "flag:bootEmpty",
+      "s196",
+      "s197"
+    ]
+  ],
+  "s199": [
+    [
+      "say",
+      "barnaby",
+      "Money? What would I spend it on? Bark?"
+    ]
+  ],
+  "s200": [
+    [
+      "say",
+      "barnaby",
+      "Sign? Paperwork? With me left foot freezin'? Not a chance."
+    ],
+    [
+      "say",
+      "barnaby",
+      "Bring me a bit of comfort first, then we'll talk."
+    ]
+  ],
+  "s201": [
+    [
+      "say",
+      "barnaby",
+      "Senior resident's signature, is it? Gimme that."
+    ],
+    [
+      "set",
+      "has:form",
+      false
+    ],
+    [
+      "set",
+      "has:sform",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "*scribble* *smudge* *lick* There. That's me mark."
+    ]
+  ],
+  "s202": [
+    [
+      "test",
+      "flag:happy",
+      "s200",
+      "s201"
+    ]
+  ],
+  "s203": [
+    [
+      "say",
+      "barnaby",
+      "Already signed it, didn't I? Me memory's not THAT bad. Who are you again?"
+    ]
+  ],
+  "s204": [
+    [
+      "say",
+      "barnaby",
+      "I've only got three teeth left. I'm not risking them on that."
+    ]
+  ],
+  "s205": [
+    [
+      "say",
+      "barnaby",
+      "Oi! Private property!"
+    ]
+  ],
+  "s206": [
+    [
+      "turn",
+      "fennimore",
+      "jungle/hut/look",
+      [
+        "A ramshackle hut made of driftwood and stubbornness.",
+        "There's a sock drying on the roof. Just the one.",
+        "Held together with vines, seaweed and sheer bad temper."
+      ]
+    ]
+  ],
+  "s207": [
+    [
+      "say",
+      "fennimore",
+      "It wobbles alarmingly. I'd better stop."
+    ]
+  ],
+  "s208": [
+    [
+      "say",
+      "barnaby",
+      "Leave me door alone! It's only held on by habit."
+    ]
+  ],
+  "s209": [
+    [
+      "turn",
+      "fennimore",
+      "jungle/sign/look",
+      [
+        "The sign reads: KEEP OUT!! The second exclamation mark feels personal.",
+        "Underneath, in smaller letters: 'THIS MEANS YOU'.",
+        "Someone's added 'OR ELSE' in charcoal. Then crossed it out. Then written it again."
+      ]
+    ]
+  ],
+  "s210": [
+    [
+      "enter",
+      "beach"
+    ]
+  ],
+  "s211": [
+    [
+      "turn",
+      "fennimore",
+      "island/the beach/look",
+      [
+        "The beach. My first home on this island. I don't miss it."
+      ]
+    ]
+  ],
+  "s212": [
+    [
+      "turn",
+      "fennimore",
+      "island/the docks/look",
+      [
+        "I can hear gulls and people over there. Mostly gulls.",
+        "The docks. Where ships come and go. Mostly go, in my experience."
+      ]
+    ]
+  ],
+  "s213": [
+    [
+      "set",
+      "flag:seenJun",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "Who's there?! Can't you read the sign? Go away! I'm in mourning!"
+    ]
+  ],
+  "s214": [
+    [
+      "enter",
+      "jungle"
+    ],
+    [
+      "test",
+      "flag:seenJun",
+      "s213",
+      "s11"
+    ]
+  ],
+  "s215": [
+    [
+      "turn",
+      "fennimore",
+      "island/the jungle/look",
+      [
+        "Every jungle has a path. This one also has a smell."
+      ]
+    ]
+  ],
+  "s216": [
+    [
+      "turn",
+      "fennimore",
+      "item/stick/look",
+      [
+        "A sturdy piece of driftwood. Good for reaching things. And poking things.",
+        "Still a stick. I've grown rather fond of it.",
+        "If I ever open a restaurant, this stick gets a table by the window."
+      ]
+    ]
+  ],
+  "s217": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I already have it."
+      ]
+    ]
+  ],
+  "s218": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "It doesn't open."
+      ]
+    ]
+  ],
+  "s219": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "I push it around my pocket. Fun."
+      ]
+    ]
+  ],
+  "s220": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "It's not open."
+      ]
+    ]
+  ],
+  "s221": [
+    [
+      "random",
+      "fennimore",
+      null,
+      [
+        "It's not much of a conversationalist."
+      ]
+    ]
+  ],
+  "s222": [
+    [
+      "say",
+      "fennimore",
+      "Give it to my own pocket? I'm generous, but not that generous."
+    ]
+  ],
+  "s223": [
+    [
+      "turn",
+      "fennimore",
+      "item/coconut/look",
+      [
+        "A hard, hairy coconut.",
+        "It's like a tiny, furious cannonball.",
+        "Somewhere on this island, someone wants this more than I do."
+      ]
+    ]
+  ],
+  "s224": [
+    [
+      "say",
+      "fennimore",
+      "I'm not hungry enough to fight a coconut."
+    ]
+  ],
+  "s225": [
+    [
+      "say",
+      "fennimore",
+      "Without a machete? I'd break a tooth. Or a hand."
+    ]
+  ],
+  "s226": [
+    [
+      "say",
+      "fennimore",
+      "It's never been more closed. That's the trouble with coconuts."
+    ]
+  ],
+  "s227": [
+    [
+      "turn",
+      "fennimore",
+      "item/bottle/look",
+      [
+        "A green bottle, corked tight. There's a rolled-up note inside!",
+        "The note's still in there, waving at me through the glass.",
+        "A message in a bottle. Either a treasure map or someone's shopping list."
+      ]
+    ]
+  ],
+  "s228": [
+    [
+      "set",
+      "has:bottle",
+      false
+    ],
+    [
+      "set",
+      "has:cork",
+      true
+    ],
+    [
+      "set",
+      "has:note",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "I pull out the cork and shake the note free."
+    ]
+  ],
+  "s229": [
+    [
+      "turn",
+      "fennimore",
+      "item/cork/look",
+      [
+        "A chunky cork. Good for plugging things up.",
+        "It smells faintly of vinegar. Somebody's wine went off.",
+        "A cork without a bottle. Like a lid without a pan. Tragic, really."
+      ]
+    ]
+  ],
+  "s230": [
+    [
+      "say",
+      "fennimore",
+      "It's a torn page: 'BOASTING FOR BEGINNERS, Lesson 3.'"
+    ],
+    [
+      "say",
+      "fennimore",
+      "'Should a braggart crow about how fast his ship is, simply reply: Pity it spends all its time running away.'"
+    ],
+    [
+      "set",
+      "flag:know_c3",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "The rest of the book is presumably fish food."
+    ]
+  ],
+  "s231": [
+    [
+      "say",
+      "fennimore",
+      "It's a note. I read it, I don't use it."
+    ]
+  ],
+  "s232": [
+    [
+      "say",
+      "fennimore",
+      "It's already unrolled."
+    ]
+  ],
+  "s233": [
+    [
+      "turn",
+      "fennimore",
+      "item/rod/look",
+      [
+        "A fishing rod. Never caught a fish, apparently. Only junk.",
+        "The line's tangled, the hook's rusty and the reel squeaks. Perfect.",
+        "Thirty years of junk. Maybe I'll be the one to land a fish. Or more junk."
+      ]
+    ]
+  ],
+  "s234": [
+    [
+      "say",
+      "fennimore",
+      "I need to use it WITH some water."
+    ]
+  ],
+  "s235": [
+    [
+      "turn",
+      "fennimore",
+      "boot",
+      [
+        "A soggy old left boot. Something rattles around inside it.",
+        "It rattles again when I shake it. Either treasure or a very small crab.",
+        "Still rattling. Curiosity is getting the better of me."
+      ]
+    ]
+  ],
+  "s236": [
+    [
+      "turn",
+      "fennimore",
+      "boot-empty",
+      [
+        "A soggy, empty old boot. A left one, if that matters to anyone.",
+        "It squelches. I'd rather it didn't.",
+        "Somewhere out there is a cold right foot that misses this."
+      ]
+    ]
+  ],
+  "s237": [
+    [
+      "test",
+      "flag:bootEmpty",
+      "s235",
+      "s236"
+    ]
+  ],
+  "s238": [
+    [
+      "set",
+      "flag:bootEmpty",
+      true
+    ],
+    [
+      "set",
+      "has:coin",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "I tip the boot upside down. Out falls a gold doubloon! The ocean pays dividends."
+    ]
+  ],
+  "s239": [
+    [
+      "say",
+      "fennimore",
+      "Empty. Just seawater and regret."
+    ]
+  ],
+  "s240": [
+    [
+      "test",
+      "flag:bootEmpty",
+      "s238",
+      "s239"
+    ]
+  ],
+  "s241": [
+    [
+      "say",
+      "fennimore",
+      "Boots don't have lids. I've wished this one did."
+    ]
+  ],
+  "s242": [
+    [
+      "turn",
+      "fennimore",
+      "item/coin/look",
+      [
+        "A gold doubloon. My entire fortune.",
+        "I bit it. Definitely gold. Definitely tasted of boot.",
+        "One doubloon. Enough for a very small treat. Or one very hard biscuit."
+      ]
+    ]
+  ],
+  "s243": [
+    [
+      "say",
+      "fennimore",
+      "There's nothing to spend it on in my pocket."
+    ]
+  ],
+  "s244": [
+    [
+      "turn",
+      "fennimore",
+      "item/form/look",
+      [
+        "Form 7-B: Application for Departure. Requires the signature of the island's most senior resident.",
+        "There's a box for 'reason for leaving'. I'd write 'everything', but it's a very small box.",
+        "'Most senior resident.' Someone very old, then. Probably somewhere out of the way."
+      ]
+    ]
+  ],
+  "s245": [
+    [
+      "turn",
+      "fennimore",
+      "item/sform/look",
+      [
+        "Form 7-B, signed by old Barnaby. It's mostly a muddy thumbprint, but it counts.",
+        "I hold it up to the light. Yes. Still mostly thumb.",
+        "A signed form! Pruitt is going to be thrilled. Or as thrilled as Pruitt gets."
+      ]
+    ]
+  ],
+  "s246": [
+    [
+      "turn",
+      "fennimore",
+      "item/biscuit/look",
+      [
+        "A ship's biscuit. Hard enough to stop a cannonball.",
+        "I tapped it on my head. My head lost.",
+        "No human could eat this. A beak, on the other hand..."
+      ]
+    ]
+  ],
+  "s247": [
+    [
+      "say",
+      "fennimore",
+      "I'd break my teeth. And I have standards."
+    ]
+  ],
+  "s248": [
+    [
+      "turn",
+      "fennimore",
+      "item/key/look",
+      [
+        "A brass key. For the padlock on my dinghy.",
+        "It smells of Pruitt's booth. Ink and disappointment.",
+        "Small key, big freedom. Like the key to the larder."
+      ]
+    ]
+  ],
+  "s249": [
+    [
+      "turn",
+      "fennimore",
+      "item/oars/look",
+      [
+        "A pair of oars. Essential rowing equipment, I'm told.",
+        "Two oars. One for each side, if I've got this right.",
+        "How they fit in my pocket, I'll never know. Best not to ask."
+      ]
+    ]
+  ],
+  "s250": [
+    [
+      "turn",
+      "fennimore",
+      "item/compass/look",
+      [
+        "Captain Hardtack's enchanted compass. It glows faintly and points straight through any fog.",
+        "It's humming. Or I'm humming. I'm very happy, so it's hard to tell.",
+        "It points out to sea, and the sea points home. Roughly."
+      ]
+    ]
+  ],
+  "s251": [
+    [
+      "say",
+      "fennimore",
+      "It points... that way. Out to sea. Where the boat is."
+    ]
+  ],
+  "s252": [
+    [
+      "say",
+      "fennimore",
+      "Ugh... my head... where is everyone?"
+    ],
+    [
+      "say",
+      "fennimore",
+      "The Gilded Gull is GONE! I dozed off in the dinghy, and the tow rope must have come loose!"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Right. I need to get off this island."
+    ]
+  ],
+  "s253": [
+    [
+      "say",
+      "barnaby",
+      "Now go away."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s254": [
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s255": [
+    [
+      "say",
+      "fennimore",
+      "Who are you?"
+    ],
+    [
+      "again",
+      "barnaby",
+      "Who are you?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Barnaby. Hermit. Senior resident of this island, ninety-seven years and countin'."
+    ],
+    [
+      "test",
+      "flag:happy",
+      "s253",
+      "s254"
+    ]
+  ],
+  "s256": [
+    [
+      "again",
+      "barnaby",
+      "Why so glum?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Lost me left boot, didn't I. Blew clean off me foot into the harbour during the great storm."
+    ],
+    [
+      "say",
+      "barnaby",
+      "Best boot I ever had. Me foot's been cold for three years."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s257": [
+    [
+      "again",
+      "barnaby",
+      "Why so glum?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Glum? Me? Not since I got me boot back!"
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s258": [
+    [
+      "say",
+      "fennimore",
+      "Why so glum?"
+    ],
+    [
+      "test",
+      "flag:happy",
+      "s256",
+      "s257"
+    ]
+  ],
+  "s259": [
+    [
+      "say",
+      "fennimore",
+      "Goodbye."
+    ]
+  ],
+  "s260": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s261": [
+    [
+      "say",
+      "barnaby",
+      "Hardtack? Bah. Can't talk. I'm in mourning. For me boot."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s262": [
+    [
+      "say",
+      "barnaby",
+      "Know him? I'm the only man who ever beat him!"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Is he still tellin' everyone he wrestled a sea serpent with his bare hands?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "I was there, lad. It was a garden hose. Next time he brags about it, you tell him:"
+    ],
+    [
+      "say",
+      "barnaby",
+      "'I heard about that. It was a garden hose, and the hose won.'"
+    ],
+    [
+      "set",
+      "flag:know_c1",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "Hee hee! He hates that one."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s263": [
+    [
+      "say",
+      "fennimore",
+      "Do you know Captain Hardtack?"
+    ],
+    [
+      "test",
+      "flag:happy",
+      "s261",
+      "s262"
+    ]
+  ],
+  "s264": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Do you know Captain Hardtack?",
+          "s263"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s265": [
+    [
+      "again",
+      "barnaby",
+      "Do you know Captain Hardtack?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Hardtack? Bah. Can't talk. I'm in mourning. For me boot."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s266": [
+    [
+      "again",
+      "barnaby",
+      "Do you know Captain Hardtack?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Know him? I'm the only man who ever beat him!"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Is he still tellin' everyone he wrestled a sea serpent with his bare hands?"
+    ],
+    [
+      "say",
+      "barnaby",
+      "I was there, lad. It was a garden hose. Next time he brags about it, you tell him:"
+    ],
+    [
+      "say",
+      "barnaby",
+      "'I heard about that. It was a garden hose, and the hose won.'"
+    ],
+    [
+      "set",
+      "flag:know_c1",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "Hee hee! He hates that one."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s267": [
+    [
+      "say",
+      "fennimore",
+      "Do you know Captain Hardtack?"
+    ],
+    [
+      "test",
+      "flag:happy",
+      "s265",
+      "s266"
+    ]
+  ],
+  "s268": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Do you know Captain Hardtack?",
+          "s267"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s269": [
+    [
+      "test",
+      "flag:happy",
+      "s264",
+      "s268"
+    ]
+  ],
+  "s270": [
+    [
+      "test",
+      "flag:heardBattle",
+      "s260",
+      "s269"
+    ]
+  ],
+  "s271": [
+    [
+      "say",
+      "barnaby",
+      "Sign? Paperwork? With me left foot freezin'? Not a chance."
+    ],
+    [
+      "say",
+      "barnaby",
+      "Bring me a bit of comfort first, then we'll talk."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s272": [
+    [
+      "say",
+      "barnaby",
+      "Senior resident's signature, is it? Gimme that."
+    ],
+    [
+      "set",
+      "has:form",
+      false
+    ],
+    [
+      "set",
+      "has:sform",
+      true
+    ],
+    [
+      "say",
+      "barnaby",
+      "*scribble* *smudge* *lick* There. That's me mark."
+    ],
+    [
+      "return",
+      "barnaby"
+    ]
+  ],
+  "s273": [
+    [
+      "say",
+      "fennimore",
+      "Would you sign this form for me?"
+    ],
+    [
+      "test",
+      "flag:happy",
+      "s271",
+      "s272"
+    ]
+  ],
+  "s274": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Would you sign this form for me?",
+          "s273"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s275": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Would you sign this form for me?",
+          "s273"
+        ],
+        [
+          "Do you know Captain Hardtack?",
+          "s263"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s276": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s255"
+        ],
+        [
+          "Why so glum?",
+          "s258"
+        ],
+        [
+          "Would you sign this form for me?",
+          "s273"
+        ],
+        [
+          "Do you know Captain Hardtack?",
+          "s267"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s277": [
+    [
+      "test",
+      "flag:happy",
+      "s275",
+      "s276"
+    ]
+  ],
+  "s278": [
+    [
+      "test",
+      "flag:heardBattle",
+      "s274",
+      "s277"
+    ]
+  ],
+  "s279": [
+    [
+      "test",
+      "has:form",
+      "s270",
+      "s278"
+    ]
+  ],
+  "s280": [
+    [
+      "say",
+      "fennimore",
+      "Who are you?"
+    ],
+    [
+      "set",
+      "flag:heardBattle",
+      true
+    ],
+    [
+      "again",
+      "hardtack",
+      "Who are you?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "Captain Horatio Hardtack! Terror of the tides! Undefeated champion of the Boast Battle! HAR!"
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s281": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s282": [
+    [
+      "say",
+      "fennimore",
+      "What do I get if I win?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "IF you win? HAR! Then you get my enchanted compass. Cuts through any fog like a knife through butter."
+    ],
+    [
+      "say",
+      "hardtack",
+      "But you won't."
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s283": [
+    [
+      "say",
+      "fennimore",
+      "I heard about that. It was a garden hose, and the hose won."
+    ],
+    [
+      "say",
+      "hardtack",
+      "HA! That doesn't even answer my boast! Were you even listening?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s284": [
+    [
+      "say",
+      "fennimore",
+      "That's because they're trying so hard not to laugh."
+    ],
+    [
+      "say",
+      "hardtack",
+      "HA! That doesn't even answer my boast! Were you even listening?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s285": [
+    [
+      "say",
+      "fennimore",
+      "Pity it spends all its time running away."
+    ],
+    [
+      "say",
+      "hardtack",
+      "It's not running away! It's... strategically retreating!"
+    ],
+    [
+      "set",
+      "flag:won",
+      true
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "say",
+      "hardtack",
+      "Impossible... beaten... by a COOK?!"
+    ],
+    [
+      "say",
+      "molly",
+      "Ha! About time someone took you down a peg, Horatio."
+    ],
+    [
+      "say",
+      "hardtack",
+      "Bah! A deal's a deal. Take the compass. May it point you far, FAR away from me."
+    ],
+    [
+      "set",
+      "has:compass",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "Got the compass!"
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s286": [
+    [
+      "say",
+      "fennimore",
+      "Oh yeah? Well... so's your face!"
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s287": [
+    [
+      "say",
+      "fennimore",
+      "I'm rubber, you're glue!"
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s288": [
+    [
+      "say",
+      "fennimore",
+      "...Nice hat, though."
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s289": [
+    [
+      "say",
+      "fennimore",
+      "I know you are, but what am I?"
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s290": [
+    [
+      "say",
+      "fennimore",
+      "My mum says I'm very brave."
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s291": [
+    [
+      "say",
+      "fennimore",
+      "That's because they're trying so hard not to laugh."
+    ],
+    [
+      "say",
+      "hardtack",
+      "Grrr... they're NOT laughing. Are they laughing?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "My ship is the fastest vessel on the seven seas!"
+    ],
+    [
+      "bout",
+      2,
+      [
+        [
+          "I heard about that. It was a garden hose, and the hose won.",
+          "s283"
+        ],
+        [
+          "That's because they're trying so hard not to laugh.",
+          "s284"
+        ],
+        [
+          "Pity it spends all its time running away.",
+          "s285"
+        ],
+        [
+          "Oh yeah? Well... so's your face!",
+          "s286"
+        ],
+        [
+          "I'm rubber, you're glue!",
+          "s287"
+        ],
+        [
+          "...Nice hat, though.",
+          "s288"
+        ],
+        [
+          "I know you are, but what am I?",
+          "s289"
+        ],
+        [
+          "My mum says I'm very brave.",
+          "s290"
+        ]
+      ]
+    ]
+  ],
+  "s292": [
+    [
+      "say",
+      "fennimore",
+      "Pity it spends all its time running away."
+    ],
+    [
+      "say",
+      "hardtack",
+      "HA! That doesn't even answer my boast! Were you even listening?"
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s293": [
+    [
+      "say",
+      "fennimore",
+      "I heard about that. It was a garden hose, and the hose won."
+    ],
+    [
+      "say",
+      "hardtack",
+      "WHAT?! Who told you about the hose?!"
+    ],
+    [
+      "say",
+      "hardtack",
+      "Grown men tremble at the very sound of my name!"
+    ],
+    [
+      "bout",
+      1,
+      [
+        [
+          "I heard about that. It was a garden hose, and the hose won.",
+          "s283"
+        ],
+        [
+          "That's because they're trying so hard not to laugh.",
+          "s291"
+        ],
+        [
+          "Pity it spends all its time running away.",
+          "s292"
+        ],
+        [
+          "Oh yeah? Well... so's your face!",
+          "s286"
+        ],
+        [
+          "I'm rubber, you're glue!",
+          "s287"
+        ],
+        [
+          "...Nice hat, though.",
+          "s288"
+        ],
+        [
+          "I know you are, but what am I?",
+          "s289"
+        ],
+        [
+          "My mum says I'm very brave.",
+          "s290"
+        ]
+      ]
+    ]
+  ],
+  "s294": [
+    [
+      "say",
+      "fennimore",
+      "I challenge you to a Boast Battle!"
+    ],
+    [
+      "music",
+      1
+    ],
+    [
+      "say",
+      "hardtack",
+      "HAR! A challenger! Prepare to be out-bragged, cook!"
+    ],
+    [
+      "say",
+      "hardtack",
+      "I once wrestled a sea serpent with my bare hands!"
+    ],
+    [
+      "bout",
+      0,
+      [
+        [
+          "I heard about that. It was a garden hose, and the hose won.",
+          "s293"
+        ],
+        [
+          "That's because they're trying so hard not to laugh.",
+          "s284"
+        ],
+        [
+          "Pity it spends all its time running away.",
+          "s292"
+        ],
+        [
+          "Oh yeah? Well... so's your face!",
+          "s286"
+        ],
+        [
+          "I'm rubber, you're glue!",
+          "s287"
+        ],
+        [
+          "...Nice hat, though.",
+          "s288"
+        ],
+        [
+          "I know you are, but what am I?",
+          "s289"
+        ],
+        [
+          "My mum says I'm very brave.",
+          "s290"
+        ]
+      ]
+    ]
+  ],
+  "s295": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "What do I get if I win?",
+          "s282"
+        ],
+        [
+          "I challenge you to a Boast Battle!",
+          "s294"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s296": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "I challenge you to a Boast Battle!",
+          "s294"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s297": [
+    [
+      "test",
+      "flag:won",
+      "s295",
+      "s296"
+    ]
+  ],
+  "s298": [
+    [
+      "test",
+      "flag:knowBattle",
+      "s281",
+      "s297"
+    ]
+  ],
+  "s299": [
+    [
+      "say",
+      "fennimore",
+      "What's a Boast Battle?"
+    ],
+    [
+      "set",
+      "flag:knowBattle",
+      true
+    ],
+    [
+      "again",
+      "hardtack",
+      "What's a Boast Battle?",
+      [
+        "Listen properly this time, cook!"
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "I make a boast. You answer with a comeback that cuts me down to size."
+    ],
+    [
+      "say",
+      "hardtack",
+      "Answer all three of my boasts and you win. Fumble even one and you lose. Simple!"
+    ],
+    [
+      "return",
+      "hardtack"
+    ]
+  ],
+  "s300": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "What's a Boast Battle?",
+          "s299"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s301": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "What's a Boast Battle?",
+          "s299"
+        ],
+        [
+          "What do I get if I win?",
+          "s282"
+        ],
+        [
+          "I challenge you to a Boast Battle!",
+          "s294"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s302": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s280"
+        ],
+        [
+          "What's a Boast Battle?",
+          "s299"
+        ],
+        [
+          "I challenge you to a Boast Battle!",
+          "s294"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s303": [
+    [
+      "test",
+      "flag:won",
+      "s301",
+      "s302"
+    ]
+  ],
+  "s304": [
+    [
+      "test",
+      "flag:knowBattle",
+      "s300",
+      "s303"
+    ]
+  ],
+  "s305": [
+    [
+      "test",
+      "flag:heardBattle",
+      "s298",
+      "s304"
+    ]
+  ],
+  "s306": [
+    [
+      "say",
+      "fennimore",
+      "Who are you?"
+    ],
+    [
+      "again",
+      "pruitt",
+      "Who are you?"
+    ],
+    [
+      "say",
+      "pruitt",
+      "Augustus Pruitt, Dockmaster of Barnacle Bay. Nothing leaves this harbour without the proper paperwork."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s307": [
+    [
+      "again",
+      "pruitt",
+      "I need to leave this island."
+    ],
+    [
+      "say",
+      "pruitt",
+      "Leaving? Then you'll need Form 7-B: Application for Departure."
+    ],
+    [
+      "set",
+      "flag:gotForm",
+      true
+    ],
+    [
+      "set",
+      "has:form",
+      true
+    ],
+    [
+      "say",
+      "pruitt",
+      "Here. It must be countersigned by the island's most senior resident. Bring it back to me and I'll stamp it."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s308": [
+    [
+      "again",
+      "pruitt",
+      "I need to leave this island."
+    ],
+    [
+      "say",
+      "pruitt",
+      "Bring me Form 7-B, signed by the senior resident. Regulations are regulations."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s309": [
+    [
+      "test",
+      "flag:gotForm",
+      "s307",
+      "s308"
+    ]
+  ],
+  "s310": [
+    [
+      "again",
+      "pruitt",
+      "I need to leave this island."
+    ],
+    [
+      "say",
+      "pruitt",
+      "You have your key and your oars. Off you go. Shoo."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s311": [
+    [
+      "say",
+      "fennimore",
+      "I need to leave this island."
+    ],
+    [
+      "test",
+      "flag:keyGiven",
+      "s309",
+      "s310"
+    ]
+  ],
+  "s312": [
+    [
+      "again",
+      "pruitt",
+      "That's my dinghy on the beach! I want it back.",
+      [
+        "I refer you to my previous answer."
+      ]
+    ],
+    [
+      "say",
+      "pruitt",
+      "Unregistered vessel. Landed without a permit at three in the morning. Impounded."
+    ],
+    [
+      "set",
+      "flag:heardImpound",
+      true
+    ],
+    [
+      "say",
+      "fennimore",
+      "I was ASLEEP at three in the morning!"
+    ],
+    [
+      "say",
+      "pruitt",
+      "Sleeping at the oars. That's a separate form."
+    ],
+    [
+      "say",
+      "pruitt",
+      "The padlock key and the oars stay with me until I see a properly signed Form 7-B."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s313": [
+    [
+      "again",
+      "pruitt",
+      "That's my dinghy on the beach! I want it back.",
+      [
+        "I refer you to my previous answer."
+      ]
+    ],
+    [
+      "say",
+      "pruitt",
+      "It's all yours. Please leave."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s314": [
+    [
+      "say",
+      "fennimore",
+      "That's my dinghy on the beach! I want it back."
+    ],
+    [
+      "test",
+      "flag:keyGiven",
+      "s312",
+      "s313"
+    ]
+  ],
+  "s315": [
+    [
+      "say",
+      "fennimore",
+      "Is that your fishing rod?"
+    ],
+    [
+      "again",
+      "pruitt",
+      "Is that your fishing rod?"
+    ],
+    [
+      "say",
+      "pruitt",
+      "It is. Thirty years, never caught a fish. Only junk. Help yourself."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s316": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s306"
+        ],
+        [
+          "I need to leave this island.",
+          "s311"
+        ],
+        [
+          "That's my dinghy on the beach! I want it back.",
+          "s314"
+        ],
+        [
+          "Is that your fishing rod?",
+          "s315"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s317": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s306"
+        ],
+        [
+          "I need to leave this island.",
+          "s311"
+        ],
+        [
+          "That's my dinghy on the beach! I want it back.",
+          "s314"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s318": [
+    [
+      "test",
+      "flag:rod",
+      "s316",
+      "s317"
+    ]
+  ],
+  "s319": [
+    [
+      "say",
+      "fennimore",
+      "Who's the most senior resident?"
+    ],
+    [
+      "again",
+      "pruitt",
+      "Who's the most senior resident?"
+    ],
+    [
+      "say",
+      "pruitt",
+      "Old Barnaby. Lives in the jungle up past the beach. He's ninety-seven. I have ninety-seven overdue birthday forms to prove it."
+    ],
+    [
+      "return",
+      "pruitt"
+    ]
+  ],
+  "s320": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s306"
+        ],
+        [
+          "I need to leave this island.",
+          "s311"
+        ],
+        [
+          "Who's the most senior resident?",
+          "s319"
+        ],
+        [
+          "That's my dinghy on the beach! I want it back.",
+          "s314"
+        ],
+        [
+          "Is that your fishing rod?",
+          "s315"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s321": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s306"
+        ],
+        [
+          "I need to leave this island.",
+          "s311"
+        ],
+        [
+          "Who's the most senior resident?",
+          "s319"
+        ],
+        [
+          "That's my dinghy on the beach! I want it back.",
+          "s314"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s322": [
+    [
+      "test",
+      "flag:rod",
+      "s320",
+      "s321"
+    ]
+  ],
+  "s323": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s322",
+      "s318"
+    ]
+  ],
+  "s324": [
+    [
+      "test",
+      "flag:gotForm",
+      "s318",
+      "s323"
+    ]
+  ],
+  "s325": [
+    [
+      "say",
+      "fennimore",
+      "What do you sell?"
+    ],
+    [
+      "set",
+      "flag:seenCompass",
+      true
+    ],
+    [
+      "set",
+      "flag:seenBiscuits",
+      true
+    ],
+    [
+      "again",
+      "quibble",
+      "What do you sell?"
+    ],
+    [
+      "say",
+      "quibble",
+      "Curios! Oddities! Necessities! Ship's biscuits, one doubloon each. And that magnificent compass: five hundred."
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s326": [
+    [
+      "say",
+      "fennimore",
+      "Do you buy things?"
+    ],
+    [
+      "again",
+      "quibble",
+      "Do you buy things?"
+    ],
+    [
+      "say",
+      "quibble",
+      "Only treasure. And nothing you're carrying is treasure. I can tell by the smell."
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s327": [
+    [
+      "menu",
+      [
+        [
+          "What do you sell?",
+          "s325"
+        ],
+        [
+          "Do you buy things?",
+          "s326"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s328": [
+    [
+      "again",
+      "quibble",
+      "Can I have a biscuit?"
+    ],
+    [
+      "say",
+      "quibble",
+      "Free biscuits? Ha! One doubloon."
+    ],
+    [
+      "say",
+      "quibble",
+      "People are always dropping valuables off that dock. Maybe the sea will make you rich."
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s329": [
+    [
+      "say",
+      "fennimore",
+      "Here's a doubloon."
+    ],
+    [
+      "set",
+      "has:coin",
+      false
+    ],
+    [
+      "set",
+      "has:biscuit",
+      true
+    ],
+    [
+      "set",
+      "flag:bought",
+      true
+    ],
+    [
+      "again",
+      "quibble",
+      "Can I have a biscuit?"
+    ],
+    [
+      "say",
+      "quibble",
+      "A doubloon! Splendid. One ship's biscuit, freshly baked in... let me see... 1712."
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s330": [
+    [
+      "say",
+      "fennimore",
+      "Can I have a biscuit?"
+    ],
+    [
+      "test",
+      "has:coin",
+      "s328",
+      "s329"
+    ]
+  ],
+  "s331": [
+    [
+      "menu",
+      [
+        [
+          "What do you sell?",
+          "s325"
+        ],
+        [
+          "Can I have a biscuit?",
+          "s330"
+        ],
+        [
+          "Do you buy things?",
+          "s326"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s332": [
+    [
+      "test",
+      "flag:bought",
+      "s331",
+      "s327"
+    ]
+  ],
+  "s333": [
+    [
+      "test",
+      "flag:seenBiscuits",
+      "s327",
+      "s332"
+    ]
+  ],
+  "s334": [
+    [
+      "say",
+      "fennimore",
+      "Five hundred doubloons for a compass?!"
+    ],
+    [
+      "set",
+      "flag:heardBattle",
+      true
+    ],
+    [
+      "again",
+      "quibble",
+      "Five hundred doubloons for a compass?!",
+      [
+        "As I told you before, my good man..."
+      ]
+    ],
+    [
+      "say",
+      "quibble",
+      "It's a very good compass. If you're short, Captain Hardtack wagers his own compass on his Boast Battles."
+    ],
+    [
+      "say",
+      "quibble",
+      "Nobody's ever won it, of course. Ha!"
+    ],
+    [
+      "return",
+      "quibble"
+    ]
+  ],
+  "s335": [
+    [
+      "menu",
+      [
+        [
+          "What do you sell?",
+          "s325"
+        ],
+        [
+          "Five hundred doubloons for a compass?!",
+          "s334"
+        ],
+        [
+          "Do you buy things?",
+          "s326"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s336": [
+    [
+      "menu",
+      [
+        [
+          "What do you sell?",
+          "s325"
+        ],
+        [
+          "Five hundred doubloons for a compass?!",
+          "s334"
+        ],
+        [
+          "Can I have a biscuit?",
+          "s330"
+        ],
+        [
+          "Do you buy things?",
+          "s326"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s337": [
+    [
+      "test",
+      "flag:bought",
+      "s336",
+      "s335"
+    ]
+  ],
+  "s338": [
+    [
+      "test",
+      "flag:seenBiscuits",
+      "s335",
+      "s337"
+    ]
+  ],
+  "s339": [
+    [
+      "test",
+      "flag:seenCompass",
+      "s333",
+      "s338"
+    ]
+  ],
+  "s340": [
+    [
+      "say",
+      "fennimore",
+      "What's good here?"
+    ],
+    [
+      "again",
+      "molly",
+      "What's good here?"
+    ],
+    [
+      "say",
+      "molly",
+      "Grog. That's the menu. Grog."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s341": [
+    [
+      "say",
+      "fennimore",
+      "Who's the big fellow in the hat?"
+    ],
+    [
+      "set",
+      "flag:heardBattle",
+      true
+    ],
+    [
+      "set",
+      "flag:mollyHard",
+      true
+    ],
+    [
+      "again",
+      "molly",
+      "Who's the big fellow in the hat?"
+    ],
+    [
+      "say",
+      "molly",
+      "Captain Hardtack. Undefeated Boast Battle champion of Barnacle Bay."
+    ],
+    [
+      "say",
+      "molly",
+      "Well. ALMOST undefeated. Don't tell him I said that."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s342": [
+    [
+      "say",
+      "fennimore",
+      "Does your parrot talk?"
+    ],
+    [
+      "again",
+      "molly",
+      "Does your parrot talk?"
+    ],
+    [
+      "say",
+      "molly",
+      "Polly? Picked up every word ever said in this bar. But she won't say a thing on an empty stomach."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s343": [
+    [
+      "say",
+      "fennimore",
+      "I'm trying to get off this island."
+    ],
+    [
+      "again",
+      "molly",
+      "I'm trying to get off this island."
+    ],
+    [
+      "say",
+      "molly",
+      "Then you want Pruitt, out on the dock. Loves a bit of paperwork, that one. Loves it a bit too much."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s344": [
+    [
+      "menu",
+      [
+        [
+          "What's good here?",
+          "s340"
+        ],
+        [
+          "Who's the big fellow in the hat?",
+          "s341"
+        ],
+        [
+          "Does your parrot talk?",
+          "s342"
+        ],
+        [
+          "I'm trying to get off this island.",
+          "s343"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s345": [
+    [
+      "say",
+      "fennimore",
+      "Almost undefeated?"
+    ],
+    [
+      "again",
+      "molly",
+      "Almost undefeated?",
+      [
+        "One more time, then."
+      ]
+    ],
+    [
+      "say",
+      "molly",
+      "Only one person ever beat him: old Barnaby, the hermit up in the jungle."
+    ],
+    [
+      "say",
+      "molly",
+      "Mind you, Barnaby's been in a foul mood ever since he lost his boot in the big storm."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s346": [
+    [
+      "menu",
+      [
+        [
+          "What's good here?",
+          "s340"
+        ],
+        [
+          "Who's the big fellow in the hat?",
+          "s341"
+        ],
+        [
+          "Almost undefeated?",
+          "s345"
+        ],
+        [
+          "Does your parrot talk?",
+          "s342"
+        ],
+        [
+          "I'm trying to get off this island.",
+          "s343"
+        ],
+        [
+          "Goodbye.",
+          "s259"
+        ]
+      ]
+    ]
+  ],
+  "s347": [
+    [
+      "test",
+      "flag:mollyHard",
+      "s344",
+      "s346"
+    ]
+  ]
+}
