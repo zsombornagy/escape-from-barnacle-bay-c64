@@ -20,7 +20,20 @@ def original(room):
 
 def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
-    if room not in ("beach","island"):
+    if room=='island':
+        from world import paths, route
+        # Reserve a continuous ochre trail through a dark, low-detail forest.
+        r,g,b=pixels.transpose(2,0,1)
+        forest=(g>r+6)&(g>b)
+        highlights=forest & (g>69)
+        pixels[forest]=rgb[0]
+        pixels[highlights]=rgb[5]
+        trail=[point for points in paths.values() for point in route(points)]
+        for x,y in trail:
+            pixels[y-1:y+2,x]=rgb[0]
+        for x,y in trail:
+            pixels[y,x]=rgb[7]
+    elif room!='beach':
         from lighting import relight
         pixels=relight(im,room,rgb)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
