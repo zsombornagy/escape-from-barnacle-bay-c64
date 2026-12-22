@@ -12,13 +12,13 @@ void setup(void);
 void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
-enum { BEACH, DOCK, PUB, SHOP, WOODS };
+enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND };
 enum { LOCK, BOAT, SEA, CRAB, GLASS, TWIG, FOREST, NUT, PALM, PORT,
        SHORE, BAR, STORE, WATER, POLE, CLERK, BARREL, GULL,
        CAPTAIN, OUT, BIRD, MOLLY, DARTS, GROG, COUNTER, TABLE,
        EXIT, MERCHANT, HEAD, FISH, JAR, CASE, SHELVES,
-       BACK, HERMIT, HUT, SIGN, END };
-enum { LOOK, TAKE, TALK, GO, PUSH, ASK, DUEL, OPEN, SEARCH, READ,
+       BACK, HERMIT, HUT, SIGN, MAP_BEACH, MAP_DOCK, MAP_JUNGLE, END };
+enum { LOOK, TAKE, TALK, GO, MAIN_USE, ASK, DUEL, OPEN, SEARCH, READ,
        STICK, COCONUT, BOTTLE, CORK, NOTE, ROD, BOOT, COIN, FORM, SIGNED,
        BISCUIT, KEY, OARS, COMPASS, COUNT };
 enum { TITLE, PLAY, BATTLE, WON, CHAT, SPEECH };
@@ -27,7 +27,7 @@ enum { TITLE, PLAY, BATTLE, WON, CHAT, SPEECH };
 typedef struct { char *name; u8 l,t,r,b,x,y,verb; } Spot;
 static const Spot spots[] = {
  {"padlock",0,81,9,101,12,101,LOOK},
- {"rowboat",7,77,52,99,54,99,PUSH},
+ {"dinghy",7,77,52,99,54,99,MAIN_USE},
  {"sea",0,43,86,76,55,80,LOOK},
  {"crab",68,85,78,102,64,104,LOOK},
  {"bottle",79,87,85,105,70,104,TAKE},
@@ -35,8 +35,8 @@ static const Spot spots[] = {
  {"jungle path",91,48,113,80,102,79,GO},
  {"coconut",116,100,125,114,113,109,TAKE},
  {"palm tree",119,19,142,113,117,109,LOOK},
- {"docks",145,72,159,119,154,102,GO},
- {"beach",0,70,10,106,6,91,GO},
+ {"docks",148,0,159,119,154,102,GO},
+ {"beach",0,0,7,119,6,91,GO},
  {"rusty anchor",19,28,39,82,29,85,GO},
  {"quibble's curios",76,44,94,83,85,85,GO},
  {"harbour",0,102,159,119,75,100,LOOK},
@@ -59,12 +59,15 @@ static const Spot spots[] = {
  {"biscuit jar",83,53,96,72,90,94,LOOK},
  {"glass case",122,54,144,72,127,94,LOOK},
  {"shelves",29,10,96,62,60,94,LOOK},
- {"beach",0,71,11,119,6,99,GO},
+ {"beach",0,0,7,119,6,99,GO},
  {"barnaby",82,46,98,98,75,98,TALK},
  {"hut",100,17,152,83,125,87,LOOK},
- {"sign",31,50,55,85,43,90,LOOK}
+ {"sign",31,50,55,85,43,90,LOOK},
+ {"beach",16,59,42,93,33,77,GO},
+ {"docks",101,35,133,78,119,65,GO},
+ {"jungle",73,9,96,44,80,40,GO}
 };
-static const u8 first[]={LOCK,SHORE,CAPTAIN,EXIT,BACK,END};
+static const u8 first[]={LOCK,SHORE,CAPTAIN,EXIT,BACK,MAP_BEACH,END};
 
 static char *verbs[]={"look","pick up","talk","walk","push","ask about hardtack",
  "boast battle","open bottle","search boot","read note","stick","coconut","bottle",
@@ -221,7 +224,7 @@ static void updateObjects(void){
 }
 static void picture(u8 id){
     REG(0xd015)=0;
-    loadRoom(id);
+    loadRoom(id==ISLAND?11:id);
     pose=0;
 }
 static u8 hidden(u8 spot){
@@ -240,7 +243,7 @@ enum { GIVE, PICK, USE, UNCORK, EXAMINE, SHOVE, CLOSE, SPEAK, WALK };
 #define POCKET 50
 static char *labels[]={"give","pick up","use","open","look at","push","close","talk to","walk to"};
 static const u8 columns[]={0,6,14};
-static const u8 floors[]={78,83,91,91,86}, bottoms[]={116,100,116,116,116};
+static const u8 floors[]={78,83,91,91,86,40}, bottoms[]={116,100,116,116,116,77};
 static u8 cx=80,cy=56,hx,hy,dx,dy,left,stride,moving;
 static u8 drawAt[8],lastY[8];
 static u8 verb=WALK,item,hover=NONE,slots[10];
@@ -297,6 +300,13 @@ static void sprites(void){
     px=12+2u*hx;
     if(px>=256) msb|=60;
     REG(0xd010)=msb;
+    if(room==ISLAND){
+        SCREEN[1018]=31;
+        REG(0xd004)=20+2*hx;
+        REG(0xd005)=39+hy;
+        REG(0xd015)=mode==SPEECH?4:7;
+        return;
+    }
     base=heroBase();
     for(i=0;i<4;i++){
         SCREEN[1018+i]=base+i;
@@ -307,15 +317,28 @@ static void sprites(void){
     REG(0xd015)=(mode==TITLE || mode==SPEECH)?60:63;
 }
 static void visit(u8 id){
-    static const u8 start[]={56,8,66,15,8};
+    static const u8 start[]={56,8,66,15,8,33};
+    /* One small white figure in sprite slot 31 for the island map. */
+    static const u8 marker[30]={
+        60,0,0,126,0,0,60,0,0,24,0,0,126,0,0,90,0,0,24,0,0,36,0,0,36,0,0,102,0,0
+    };
+    static u8 origin;
     hx=start[id];hy=bottoms[id]-6;
+    if(id==ISLAND){
+        memset((void*)0xc7c0,0,64);
+        memcpy((void*)0xc7c0,marker,sizeof(marker));
+        origin=room;
+        hx=room==DOCK?119:room==WOODS?80:33;
+        hy=room==DOCK?65:room==WOODS?40:77;
+    }
+    if(room==ISLAND) room=origin;
     if(id==BEACH && room==DOCK){hx=150;hy=102;}
     if(id==BEACH && room==WOODS){hx=102;hy=81;}
     if(id==DOCK && room==PUB) hx=29;
     if(id==DOCK && room==SHOP) hx=85;
     room=id;
     left=hx>100;
-    song=id+1;
+    song=id==ISLAND?0:id+1;
     picture(id);
     updateObjects();
 }
@@ -370,7 +393,8 @@ static void panel(void){
     sentence();
 }
 static char speech[256];
-static u8 titlePage;
+static unsigned asked[8],lastAnswer[QUESTIONS];
+static u8 askedCount;
 static char *names[]={CAST_NAMES};
 static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
 static u8 who,seen[SEEN],randomByte=1;
@@ -428,14 +452,8 @@ static void draw(void){
         if(mode==TITLE){
             sprites();
             put(0,8,7,"escape from barnacle bay");
-            if(!titlePage){
-                wrap(TITLE_P1,2,1,1);
-                put(9,24,13,"fire for more");
-            } else {
-                wrap(TITLE_SUB,1,1,3);
-                wrap(TITLE_P2,4,1,1);
-                put(9,6,13,"joystick 2   *   fire to play");
-            }
+            put(5,11,3,"joystick in port 2");
+            put(7,14,13,"fire to play");
         } else {
             REG(0xd015)=0;
             wrap(END_P1,0,1,1);
@@ -466,8 +484,12 @@ static void choices(u8 battle){
         }
         shuffle(list,count);
     } else {
-        count=n;
-        for(i=0;i<count;i++) list[i]=i;
+        for(i=0;i<n;i++){
+            unsigned label=address();
+            for(k=0;k<askedCount;k++) if(asked[k]==label) break;
+            if(k==askedCount) list[count++]=i;
+            pc+=2;
+        }
     }
     for(i=0;i<count;i++){
         k=list[i];
@@ -502,8 +524,21 @@ static void resume(void){
             key=next();bag[key]=next();changed=1;
             continue;
         }
-        if(op==OP_MENU || op==OP_BOUT){choices(op==OP_BOUT);break;}
+        if(op==OP_MENU || op==OP_BOUT){
+            choices(op==OP_BOUT);
+            if(mode==CHAT && count==1){pc=options[0];continue;}
+            break;
+        }
         who=next();
+        if(op==OP_AGAIN){
+            key=next();off=address();
+            if(lastAnswer[key]!=off){
+                lastAnswer[key]=off;
+                ++pc;
+                n=next();pc+=2*n;
+                continue;
+            }
+        }
         if(op!=OP_SAY){
             key=next();n=next();
             if(op==OP_RANDOM) k=roll(n);
@@ -530,6 +565,7 @@ static void run(u8 obj,u8 v,u8 it){
     unsigned id=(unsigned)obj*STRIDE+v;
     if(it) id=(unsigned)obj*STRIDE+9+(v==GIVE?0:14)+it-STICK;
     resetVerb();
+    askedCount=0;
     entry(id);
     resume();
 }
@@ -555,6 +591,7 @@ static void walk(void){
 }
 static void sceneClick(void){
     target=hover<END?hover:END;
+    if(room==ISLAND && target==END){resetVerb();sentence();return;}
     if(target==END){
         resetVerb();sentence();
         dx=cx<6?6:cx>154?154:cx;
@@ -576,24 +613,24 @@ static void inventory(u8 i){
 }
 static u8 tapped=NONE, tapFrame;
 static void press(void){
-    static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,SHOVE};
+    static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,USE};
     u8 previous=tapped;
     tapped=NONE;
     randomByte+=frame;
     if(!randomByte) randomByte=1;
     if(mode==TITLE){
-        if(!titlePage){titlePage=1;draw();return;}
-        titlePage=0;
         cx=80;cy=56;visit(BEACH);
         entry(INTRO);resume();return;
     }
     if(mode==WON){
-        memset(bag,0,sizeof(bag));memset(seen,0,sizeof(seen));
+        memset(lastAnswer,0,sizeof(lastAnswer));memset(bag,0,sizeof(bag));memset(seen,0,sizeof(seen));
         mode=TITLE;moving=0;visit(BEACH);song=0;draw();return;
     }
     if(mode==SPEECH){resume();return;}
     if(mode==CHAT || mode==BATTLE){
         if(hover==NONE && mode==BATTLE) return;
+        if(mode==CHAT && hover!=NONE && hover<count-1 && askedCount<8)
+            asked[askedCount++]=labelsAt[hover];
         pc=options[hover==NONE?count-1:hover];resume();return;
     }
     if(delayed){
