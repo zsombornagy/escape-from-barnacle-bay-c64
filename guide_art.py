@@ -67,7 +67,7 @@ for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
 
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.
 screen=capture('starting')
-screen.crop((0,0,320,120)).save('site/twilight.png')
+capture('walk038').crop((0,0,320,120)).save('site/twilight.png')
 crab=[enlarge(capture(path.stem).crop((120,76,180,106)),10)
       for path in sorted(shots.glob('crab*.png'))]
 assert len(crab)==130, 'Record the PAL walkthrough with PREVIEW=1'

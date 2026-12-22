@@ -19,14 +19,15 @@ kbd{display:inline-block;text-align:center;width:78px;border:1px solid #686381;b
 #screen{position:relative;background:black;aspect-ratio:4/3;box-shadow:0 0 0 4px #48425e,0 12px 40px #0006}
 #game,#cover{position:absolute;inset:0;width:100%;height:100%}
 #cover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:black}
+.preview{width:100%;position:relative}
 #cover img{width:100%;display:block}
 button,#pad{font:bold 17px monospace;background:#ffcb6b;border:none;border-bottom:5px solid #b75a43;padding:14px 22px;cursor:pointer;color:#24172c;border-radius:5px}
 button:hover,#pad:active{background:#ffdf91}
 #status,footer{font:14px/1.7 monospace;color:#c4bcd7;text-align:center}
 .bar{margin:14px 0}
 input{accent-color:#8ce5cd}
-.scan canvas{filter:contrast(1.1) saturate(1.2)}
-.scan #game:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 3px);pointer-events:none}
+.scan canvas,.scan .preview img{filter:contrast(1.1) saturate(1.2)}
+.scan .preview:after,.scan #game:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0004 2px 3px);pointer-events:none}
 #game .ejs_virtualGamepad_parent{display:none!important}
 #touch{margin:18px 0}
 #pad,#fire{touch-action:none;user-select:none;-webkit-user-select:none;border-radius:50%;width:92px;height:92px;display:grid;place-items:center}

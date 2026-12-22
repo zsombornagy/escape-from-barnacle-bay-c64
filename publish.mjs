@@ -50,6 +50,7 @@ const page=read('site/index.html')
   .replace('{{chapters}}',()=>chapters.join('\n'))
   .replace('{{build}}',build)
   .replace('href="style.css"',`href="style.css?v=${build}"`)
+  .replace('src="twilight.png"',`src="twilight.png?v=${build}"`)
   .replace('src="player.js"',`src="player.js?v=${build}"`);
 if (page.includes('{{') || !page.includes('layer-room')) throw Error('Incomplete page');
 fs.writeFileSync('_site/index.html',page);
