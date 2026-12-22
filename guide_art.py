@@ -1,54 +1,17 @@
 """Render diagrams from the packaged CRT and unfiltered 384x272 PAL VICE captures."""
 from pathlib import Path
 from faces import faces
+from art_decode import bank, hero, pal, room
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 out = Path('docs/guide/images')
 out.mkdir(parents=True, exist_ok=True)
 shots = Path(sys.argv[1])
-cart = Path('barnacle.crt').read_bytes()
-pal = [bytes.fromhex(c) for c in (
-    '000000 ffffff af3c58 7ef3d6 aa40f5 62d532 2c3dec ffff46 '
-    'b7631e 775300 ee7b95 626262 949494 b7ff86 7385ff cdcdcd').split()]
-pal = [tuple(c) for c in pal]
-
-def bank(n):
-    start=64+n*8208+16
-    return cart[start:start+8192]
-
 def capture(name):
     im=Image.open(shots/(name+'.png')).convert('RGB')
     assert im.size==(384,272)
     return im.crop((32,35,352,235))
-
-def room(data):
-    im=Image.new('RGB',(320,120))
-    for cell in range(600):
-        c=data[4800+cell]
-        inks=[0,c>>4,c&15,data[5400+cell]]
-        for y,b in enumerate(data[cell*8:cell*8+8]):
-            for x in range(8):
-                ink=inks[(b>>(6-2*(x//2)))&3]
-                im.putpixel((8*(cell%40)+x,8*(cell//40)+y),pal[ink])
-    return im
-
-def hero(frame,detail):
-    im=Image.new('RGBA',(24,42))
-    start=frame*256+(0 if detail else 128)
-    for y in range(42):
-        row=start+y//21*64+y%21*3
-        for x in range(24):
-            b=bank(9)[row+x//8]
-            if detail:
-                ink=(b>>(7-x%8))&1
-            else:
-                code=(b>>(6-2*((x%8)//2)))&3
-                ink=[None,0,6 if y<21 else 9,10][code]
-                if ink is None: continue
-            if detail and not ink: continue
-            im.putpixel((x,y),pal[ink]+(255,))
-    return im
 
 def enlarge(im,n):
     return im.resize((im.width*n,im.height*n),Image.Resampling.NEAREST)
