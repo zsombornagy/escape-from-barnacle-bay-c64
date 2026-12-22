@@ -12,6 +12,8 @@ hero = Path("data/hero.bin").read_bytes()
 assert len(hero)==3584
 rom += hero.ljust(8192,b"\xff")
 story = Path("data/story.bin").read_bytes()
-assert len(story) <= 6*8192
-rom += story
+assert len(story) <= 5*8192
+island = Path("data/island.bin").read_bytes()
+assert len(island)==6000
+rom += story.ljust(5*8192,b"\xff")+island
 Path('ocean.bin').write_bytes(rom.ljust(131072,b'\xff'))
