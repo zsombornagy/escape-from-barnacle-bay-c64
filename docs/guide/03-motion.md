@@ -1,47 +1,77 @@
-## Sprite animation and depth
+## How many sprites does it take to draw a cook?
 
-Fennimore occupies four of the VIC-II's eight hardware sprites. Two vertically stacked multicolor sprites give him a 24 × 42 display area. The other two overlay the white details at full horizontal resolution.
+Watch Fennimore walk away from the water. As he moves, the sea and sand reappear behind him. The program never has to put those parts of the beach back. They were there all along.
+
+A **sprite** is a small picture the VIC-II can place over the background at a position of your choosing. Leave a pixel transparent and the beach shows through. Move the sprite and the chip combines it with a different part of the beach on the next pass.
+
+The catch is the size. One sprite covers 24 × 21 screen dots. Fennimore is 42 dots tall. Two sprites stacked vertically would be exactly the right height. So why does he need four?
 
 ![Fennimore's multicolor body, high-resolution white mask and combined pose](images/sprite.png)
 
-A multicolor sprite encodes each double-width pixel with two bits. One value is transparent. The two halves share black and pink, leaving one independent color per half. The upper half uses blue for the shirt and the lower half uses brown. The high-resolution overlay uses one bit per pixel, which keeps the edges of the hat and apron sharp.
+### The price of a white apron
 
-### Walk cycle
+The figure on the left uses two multicolor sprites. Just as in the beach bitmap, each pair of bits describes a wide pixel. This time one of the four choices means transparent. Two more are colors shared by the multicolor sprites, black and pink. That leaves one color to choose independently for each half of the cook. The shirt gets blue and the trousers get brown.
+
+We’ve used every choice and he still needs a white hat and apron. The middle picture shows the other two sprites. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. Lay it over the first pair and you get the figure on the right. You can separate the two pairs in the beach viewer above.
+
+### What changes when he takes a step?
 
 ![The six walking frames in right-facing order](images/stride.png)
 
-`sprites.py` combines the web game's separate body and leg strips and mirrors each pose before encoding it. The idle pose and six walking frames take 3,584 bytes for both directions. Each pose occupies 256 bytes, including one padding byte per sprite.
+A sprite row is 24 bits wide, which takes three bytes. Multiply by 21 rows and you get 63 bytes. The chip expects each pattern to begin on a 64-byte boundary, so one byte goes unused. A complete pose takes 4 × 64 = 256 bytes.
 
-The game normally advances the animation every four movement updates by changing four sprite pointers at `$C3FA`. Sprites 0 and 1 draw the crosshair and its shadow. The game disables both while the player reads a line of dialogue.
+There are six walking poses and one standing pose. The build tool `sprites.py` makes a second set facing the other way. That costs 14 × 256 = 3,584 bytes, but the C64 never has to reverse a picture while Fennimore walks.
 
-### Faces at full horizontal resolution
+Every four movement updates the game changes four numbers starting at `$C3FA`. These are **sprite pointers**. Each tells the chip which 64-byte pattern to read. Four one-byte writes change the whole pose.
 
-![The five character portraits with the detail sprites in place](images/faces.png)
-
-In the room bitmap, a dot for an eye is two pixels wide. Reducing the web artwork to that grid sometimes merged an eye with an eyebrow or dropped it entirely. Each head now has a hand-drawn color base. A single-color sprite adds the features that need finer spacing, including the rims of Quibble’s glasses.
-
-The tavern uses all eight sprite slots. Hardtack and Molly each use one for facial detail. Their sprites have lower priority than Fennimore and the cursor, so their eyes stay behind him as he walks past. Polly’s wing and beak still animate in the bitmap.
+### Counting to eight in the tavern
 
 ![Fennimore walks across the beach and Hardtack greets him in the tavern](../walk.gif)
 
-A blink takes two operations with the same XOR mask. The first changes the eye pixels and the second restores them. Mouth movements follow the length and punctuation of a line, so the speaker can return to the idle pose while the text stays on screen.
+Watch the moment when Hardtack speaks. His mouth moves, Molly blinks and Polly flaps a wing. How many sprites are left for the three of them?
+
+The VIC-II has eight slots. Fennimore takes four. The crosshair and its shadow take two more whenever the player can point at something. That leaves two slots. Look closely at where they went.
+
+![The five character portraits with the detail sprites in place](images/faces.png)
+
+The color in each face belongs to the room bitmap. The pupils, lips and rims of Quibble’s glasses sit on a separate single-color sprite. The difference between a one-dot line and a two-dot line is enough to keep an eyebrow from joining an eye. Hardtack and Molly each use one of the last two slots. Fennimore has higher priority, so he covers those details when he walks past.
+
+That leaves Polly with no sprite at all.
+
+### Moving a wing with a few changed bits
+
+Polly’s wing is part of the bitmap. To move it, the processor edits a handful of bytes in the picture itself. We can see exactly what that means by going back to the crab.
 
 ![The crab snaps its claws in turn and blinks beside the bottle](images/crab.gif)
 
-The crab has three XOR masks, one for each pincer and one for both eyes. An eight-bit frame counter sets the timing. At 50 Hz the sequence repeats about every five seconds. When Fennimore hands over the coconut, the engine clears any active masks before replacing the crab’s cells with sand.
+Remember the row of four pixels that started with `00 11 01 01`? Here is what the processor does to that row.
 
-### Persistent changes to a room
+| Operation | Bits | Byte |
+| --- | --- | --- |
+| Read the resting claw | `00 11 01 01` | `$35` |
+| Flip the two bits marked with ones | `11 00 00 00` | `$C0` |
+| Write the result | `11 11 01 01` | `$F5` |
+
+The instruction is called exclusive OR, usually written **XOR**. A one in the mask flips the corresponding bit. A zero leaves it alone. Flip the same bits a second time and you get the original picture back. The C64 instruction is called `EOR`.
+
+That’s why the same instruction can open the claw and close it again. The whole movement changes four bytes, including the one shown here. The other claw and the eyes have their own masks. A counter advances once per frame and wraps around after 256 frames, so on a PAL machine the sequence repeats about every five seconds. Before removing the crab, the engine undoes any active gesture. Otherwise a final blink could put two eyes back on the empty beach.
+
+### What if the change has to last?
 
 ![The few cells replaced to move the coconut from the palm to the ground](images/patch.png)
 
-The pink boxes mark the cells affected by the falling coconut. Each patch entry contains a two-byte cell number, eight bitmap bytes and two color bytes. On returning to the beach, the engine reloads the original room and applies the patches selected by the current puzzle flags.
+The pink boxes mark the parts of the picture that change when the coconut falls. The game has to remember where the coconut is even if you leave the beach and come back.
 
-### Foreground masking
+It saves that fact in a flag, a value that can be true or false. When you return, the engine loads the original beach and uses the flags to decide which patches to apply. Each patch entry gives the cell number in two bytes, followed by the ten bytes needed to draw that cell. A change to one cell costs twelve bytes. A second copy of the beach would cost 6,000.
+
+### Walking behind the palm
 
 ![Fennimore passing behind the palm trunk and the sign on his way to the docks](images/crossing.gif)
 
-The web renderer uses the vertical position of Fennimore's feet to determine whether he passes in front of the palm or behind it. The C64 version has the tree and sign in the background bitmap, so the engine has to clip the character when he passes behind either object.
+Now watch the white apron where it meets the trunk. The palm is painted into the same flat picture as the sea. How can one part of that picture cover Fennimore while the rest stays behind him?
 
-`depth.py` calculates a 24-bit visibility mask for each overlapping sprite row. Clearing adjacent bits in pairs removes one multicolor pixel and the two corresponding high-resolution pixels. Both layers can therefore use the same mask.
+The game looks at his feet to decide which side of the tree he’s on. When he’s behind it, the engine makes a temporary copy of his pose with a trunk-shaped gap. The real tree shows through the gap.
 
-A 6502 routine writes the clipped pose into four reserved sprite slots at `$C680–$C77F`. Once Fennimore clears the foreground, the engine switches the pointers back to the original frames.
+At build time `depth.py` works out which dots to keep in each 24-dot row. A zero in this mask clears a bit of the sprite. A one keeps it. Clearing two adjacent bits makes one wide pixel transparent in the color layer and removes two fine dots from the white layer. The same mask works for both.
+
+The processor puts the clipped pose in four spare pattern locations at `$C680–$C77F`. Those are extra pictures in RAM. The VIC-II still displays them through the same four sprite slots. As soon as Fennimore clears the trunk, the pointers go back to the ordinary walk cycle.

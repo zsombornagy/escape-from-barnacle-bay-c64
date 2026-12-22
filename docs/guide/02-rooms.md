@@ -4,13 +4,15 @@ Count the colors on the beach. There are already more than four before you get t
 
 ![Sunset, reflected light and the palm canopy in both versions](images/beach.png)
 
-Imagine laying a grid of 40 columns and 15 rows over the picture on the right. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. The C64 calls on a separate set of colors for each of these squares, or **cells**.
+Imagine laying a grid of 40 columns and 15 rows over the picture on the right. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. Each of these squares, called a **cell**, has its own set of colors.
 
-One color is common to the entire picture. I chose black. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
+One color is common to the entire bitmap. I chose black. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
 ### Reading one byte of the crab
 
 ![The beach crab opening and closing its claws beside the bottle](images/crab.gif)
+
+A byte consists of eight bits. Each bit can be zero or one, so two bits together give four possible combinations. That’s where the limit of four colors comes from. A single hexadecimal digit represents four bits, which gives us a convenient way to write a whole byte in two digits.
 
 Look at the claw on the left. One short stretch of it is stored as the number `$35`, or `00 11 01 01` in binary. Each pair of bits selects one color. To find out which colors, the chip needs two more pieces of information about the cell.
 
@@ -23,11 +25,13 @@ Look at the claw on the left. One short stretch of it is stored as the number `$
 
 Read the pairs from left to right and you get **black, red, orange, orange**. Change the first pair to `11` and the red part of the claw grows by one wide pixel. The same change in a cell near the moon could produce a completely different color.
 
+The chip reads this byte from the working copy of the beach in RAM. The original picture stays on the cartridge.
+
 <!-- claw-demo -->
 
 ### How much space does a room take?
 
-One byte describes a row of four pixels. Eight rows make a cell. All eight rows share the two color values stored for that cell, so a cell takes ten bytes. There are 40 × 15 = 600 cells.
+One byte describes a row of four pixels. Eight rows make a cell. All eight rows share the same two bytes of color information, so a cell takes ten bytes. There are 40 × 15 = 600 cells.
 
 | Part of the picture | Calculation | Bytes |
 | --- | --- | ---: |
