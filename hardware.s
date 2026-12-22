@@ -93,6 +93,8 @@ _setup:
     bit $dd0d
     lda #0
     sta $dc02
+    sta $dc03
+    sta $dc00
     sta $d011
     sta $d020
     sta $d021

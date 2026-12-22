@@ -592,6 +592,29 @@ static void inventory(u8 i){
     } else run(END+i-STICK,verb,0);
 }
 static u8 tapped=NONE, tapFrame;
+/* CIA 1 port A also reads joystick 2. Its output latch stays low.
+   Drive just one keyboard row at a time, then return all pins to inputs.
+   Ignore columns already pulled low by a joystick or another key. */
+static u8 verbKey(void){
+    u8 free=REG(0xdc01),a,b,q;
+    REG(0xdc02)=2;
+    a=~REG(0xdc01)&free;
+    REG(0xdc02)=4;
+    b=~REG(0xdc01)&free;
+    REG(0xdc02)=128;
+    q=~REG(0xdc01)&free;
+    REG(0xdc02)=0;
+    if(q&64) return GIVE;
+    if(a&2) return PICK;
+    if(a&64) return USE;
+    if(a&4) return UNCORK;
+    if(a&32) return EXAMINE;
+    if(b&4) return SHOVE;
+    if(a&16) return CLOSE;
+    if(b&128) return SPEAK;
+    if(b&16) return WALK;
+    return NONE;
+}
 static void press(void){
     static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,USE};
     u8 previous=tapped;
@@ -652,7 +675,7 @@ static void pointer(u8 j,u8 speed){
     sprites();
 }
 int main(void){
-    u8 old=31,j,last,held=0;
+    u8 old=31,j,last,held=0,key,previousKey=NONE;
     setup();
     memcpy((void*)0xca00,icons,112);
     visit(BEACH);
@@ -663,6 +686,14 @@ int main(void){
         while(last==frame){}
         animate();
         j=~REG(0xdc00)&31;
+        key=verbKey();
+        if(mode==PLAY && key!=NONE && key!=previousKey){
+            moving=delayed=item=0;
+            tapped=NONE;
+            verb=key;
+            draw();
+        }
+        previousKey=key;
         if((j&15) && mode!=TITLE && mode!=WON && mode!=SPEECH){
             if((j&15)!=(old&15)) held=0;
             pointer(j,held<6?1:held<16?2:3);
