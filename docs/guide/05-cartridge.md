@@ -51,4 +51,4 @@ At raster line 252, the same interrupt routine that handles the screen split pre
 
 An NTSC machine draws about 60 frames per second. Advancing on every frame would shorten those 15 ticks to about a quarter of a second. Skipping one update in six brings the tempo back to about 50 ticks per second. The pitch table is still tuned for PAL.
 
-The SID sound chip has three voices. Two play triangle waves and the third plays a pulse wave. An early version borrowed a voice to make speech sounds. Now all three stay with the music, and the mouth animation shares the player’s clock.
+The SID sound chip has three voices. Two play triangle waves and the third plays a pulse wave. All three play music throughout the dialogue. The mouth animation uses the same clock as the music player.

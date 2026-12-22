@@ -6,7 +6,7 @@ Between the sky, the palm leaves and the sand, the beach already uses more than 
 
 The VIC-II divides the picture on the right into a grid of 40 columns and 15 rows. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. Each of these squares, called a **cell**, has its own set of colors.
 
-One color is common to the entire bitmap. I chose black. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
+In Barnacle Bay, black is the one color shared by every cell in the bitmap. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
 ### Reading one byte of the crab
 
@@ -40,15 +40,13 @@ One byte describes a row of four pixels. Eight rows make a cell. All eight rows 
 | Color RAM | 600 four-bit numbers stored one per byte | 600 |
 | **Total** | **600 × 10** | **6,000** |
 
-This also explains a particularly odd fault in the jungle. A perfectly good blue sky turned pink just above Barnaby’s head.
-
 ### Barnaby’s hairline
 
 ![Barnaby and his hut framed by trees and vines](images/jungle.png)
 
-The original web game draws a 320 × 150 scene. Shrinking it to 160 × 120 leaves the converter with a second job. For each cell it has to decide which colors to keep. In one cell the sky and Barnaby’s skin competed for the last available color. Skin won, so the sky picked up the color of his face.
+The original web game draws a 320 × 150 scene. When we reduce it to 160 × 120, we also have to decide which colors to keep in each cell. Around Barnaby’s head, his skin, his white hair and the blue sky can take up all three available colors besides black.
 
-I redrew the jungle on the smaller grid in `jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
+We redrew the jungle on the smaller grid in `jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
 
 ### Doors at the docks
 
@@ -68,12 +66,12 @@ Molly’s picture ends exactly where the counter begins. She never walks away fr
 
 ![The web shop and the hand-drawn C64 shop](images/shop.png)
 
-The first shop conversion preserved a little of every bottle, shelf and reflection. Together they made a wall of bright stripes. I kept the merchandise in small groups and left the area behind Quibble dark. His white hair and the rim of the glass case are much easier to pick out against it.
+In the shop, we grouped the merchandise on the shelves and left the area behind Quibble dark. Against that background, his white hair and the rim of the glass case stand out.
 
 ### A picture Fennimore can follow
 
 ![The island and its three routes in the web game and the cartridge](images/island.png)
 
-On the island, the forest texture nearly swallowed the path. I reduced the green highlights and drew a yellow trail through the trees. The important part of the drawing is the fork. All three paths in `paths.json` start there.
+On the island, we kept the green highlights in the forest muted so the yellow trail stands out. The fork in the trail is also the starting point for all three paths in `paths.json`.
 
 What happens if we select the jungle when Fennimore is halfway to the docks? The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.

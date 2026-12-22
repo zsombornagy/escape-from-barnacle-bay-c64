@@ -12,4 +12,4 @@ On a Commodore 64, copy the CRT to a Kung Fu Flash SD card. With the computer of
 
 ## Behind the port
 
-I built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. For the Commodore 64 port, I used OpenAI’s GPT-6.3 Astra in Codex to write the C and 6502 assembly code.
+We built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. For the Commodore 64 port, we used OpenAI’s GPT-6.3 Astra in Codex to write the C and 6502 assembly code.
