@@ -87,7 +87,18 @@ def drain(expect=''):
 # Wait beyond the former timeout, then hold fire through the next line.
 shot('first')
 first=screen()
-for _ in range(160): step()
+# The first line is Fennimore's. Check both standing sprites, then skip
+# a line and verify that neither orientation retains the open mouth.
+def chef_lips():
+    return tuple(int(cmd(f'm {a:04x} {a:04x}').split(f'>C:{a:04x}')[1].split()[0],16)
+                 for a in (0xf3ab,0xfaab))
+closed=tuple(banks[9][i*256+0xab] for i in (0,7))
+opened=(closed[0]^2,closed[1]^128)
+poses_seen=set()
+for _ in range(160):
+    poses_seen.add(chef_lips())
+    step()
+assert poses_seen=={closed,opened},poses_seen
 assert screen()==first and first[0]=="FENNIMORE PIKE" and first[2]=="UGH... MY HEAD... WHERE IS EVERYONE?"
 step(16)
 second=screen()
@@ -95,6 +106,7 @@ for _ in range(320): step(16)
 assert screen()==second and second[0]=="FENNIMORE PIKE" and "TOW ROPE" in str(second)
 step()
 initial=drain('OFF THIS ISLAND')
+assert chef_lips()==closed
 assert not any(initial[1:5]),initial
 
 def cursor(tx,ty):
