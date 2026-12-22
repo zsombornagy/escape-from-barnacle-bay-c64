@@ -411,8 +411,8 @@ _mouthOpen: .res 1
 phase: .res 1
 
 .code
-; Animate silently at 50 Hz. Each syllable lasts five ticks, with
-; two closed ticks at the end. Punctuation holds the mouth closed.
+; Animate silently at 50 Hz. Each syllable lasts twelve ticks, with
+; six closed ticks at the end. Punctuation holds the mouth closed.
 moveMouth:
     ldx _talking
     beq doneMouth
@@ -421,7 +421,7 @@ moveMouth:
     dec phase
     beq nextSyllable
     lda phase
-    cmp #2
+    cmp #6
     bne doneMouth
     lda #0
     sta _mouthOpen
@@ -433,7 +433,7 @@ nextSyllable:
     beq finishMouth
     sta _mouthOpen
     inc _talking
-    lda #5
+    lda #12
     sta phase
     rts
 finishMouth:
