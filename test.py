@@ -195,9 +195,11 @@ def crab_cycle(present):
         assert rest in samples
         for i in range(3): assert len({r[i] for r in samples})==2
         # The layer diagram uses the unmodified room bank.
+        # VICE screenshots show the previous raster frame.
         for _ in range(260):
             step()
-            if tuple(bitmap(a) for a in cells)==rest: break
+            previous,row=row,tuple(bitmap(a) for a in cells)
+            if previous==row==rest: break
         else: raise AssertionError('Crab never returned to rest')
     else:
         assert len(samples)==1 and rest not in samples
@@ -358,6 +360,7 @@ locations['DOCKS']=(152,83)
 action('walk','DOCKS')
 island('DOCKS')
 action('walk','CURIOS',expect='WELCOME')
+shot('quibble')
 view=action('talk','MR QU')
 assert 'FIVE HUNDRED' not in str(view) and 'BISCUIT' not in str(view)
 answer('WHAT DO YOU SELL','CURIOS')
