@@ -1,7 +1,5 @@
 ## Why the picture changes halfway down
 
-I built the [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. For the Commodore 64 port, I used OpenAI’s GPT-6.3 Astra in Codex to write the C and 6502 assembly code.
-
 Look at the steps along the edge of the palm leaves. Now look at the diagonal strokes in the letter W in **Walk to**. The steps in the leaves are twice as wide. Both parts of the picture come from the same video chip, and the chip changes how it reads memory while it’s drawing the screen.
 
 ![The beach, Fennimore, the crosshair and the controls in a single frame](images/screen.png)

@@ -50,7 +50,7 @@ figure{margin:0}
 
 /* Chapters share the player grid’s outer edges. */
 nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;padding:32px 0}
-nav small{grid-column:1/-1}
+.overview{padding-top:32px}.overview p{margin:12px 0 0;line-height:1.65}
 article{padding:44px 0;scroll-margin-top:10px}
 article p{margin:1em 0;line-height:1.65;text-wrap:pretty}
 article h2{margin-top:0;margin-bottom:24px}

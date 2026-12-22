@@ -9,7 +9,7 @@ const guide = 'docs/guide/';
 const build = (process.env.GITHUB_SHA || execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'})).slice(0,7);
 const read = file => fs.readFileSync(file,'utf8');
 const parts = fs.readdirSync(guide).filter(f=>/^\d\d-.*\.md$/.test(f)).sort();
-const [intro,controls] = read(guide+parts.shift()).split('## How to play');
+const [intro,controls,overview] = read(guide+parts.shift()).split(/^## (?:How to play|Behind the port)$/m);
 const links = [];
 const layers = {room:'Scenery',body:'Body',detail:'White detail',pointer:'Cursor',panel:'Text panel'};
 
@@ -48,6 +48,7 @@ const chapters=parts.map(file=>{
 const page=read('site/index.html')
   .replace('{{intro}}',marked.parse(intro).replace(' <em>','<br><em>'))
   .replace('{{controls}}',marked.parse(controls))
+  .replace('{{overview}}',marked.parse(overview))
   .replace('{{links}}',links.join('\n'))
   .replace('{{chapters}}',()=>chapters.join('\n'))
   .replace('{{build}}',build)
