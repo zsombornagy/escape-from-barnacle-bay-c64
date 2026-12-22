@@ -1,6 +1,6 @@
 # Escape from Barnacle Bay • Commodore 64
 
-Fennimore Pike fell asleep in a dinghy. Now his ship has sailed off with his secret chowder recipe. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
+Fennimore Pike fell asleep in a dinghy. The tow rope came loose, and he woke up on the wrong island. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
@@ -12,9 +12,9 @@ GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local pre
 
 ## Illustrated guide
 
-The [screen layers](docs/guide/01-screen.md), [five room comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
+The [screen layers](docs/guide/01-screen.md), [room and island comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
 
-To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. With Pillow, DejaVu Sans and the original source in `_inbox`, run the following in a second terminal.
+To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. With Pillow and DejaVu Sans installed, run the following in a second terminal.
 
 ```sh
 shots=$(mktemp -d)
@@ -32,8 +32,8 @@ The main cartridge opens on the **Twilight** beach. [Compare the beach designs](
 
 Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click.
 
-- **Walk to** is the default. Click the ground to move, or a path or doorway to travel. Click again to redirect Fennimore.
-- **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or push the rowboat. In your pockets, double-tap the bottle to open it or the boot to search it.
+- **Walk to** is the default. Click the ground to move, or a doorway to enter a building. Paths lead to the island map. Select the beach, docks or jungle to follow the trail. Click again to redirect Fennimore.
+- **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or use the dinghy. In your pockets, double-tap the bottle to open it or the boot to search it.
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
 - Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
@@ -48,25 +48,25 @@ The preview combines two clips recorded in PAL VICE. The cast blinks, the birds 
 
 ## How the cartridge works
 
-This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) keeps its five locations, puzzle chain and three-round Boast Battle. At build time, `story.js` runs the web game’s JavaScript handlers and compiles their branches into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
+This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence and conversations from web release `2026.12.22-5`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
-The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and pushing the boat. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
+The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and using the dinghy. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
 
-The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–13 hold the story. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. They use no extra hardware sprites.
+The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. They use no extra hardware sprites.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
 ## Build and test
 
-Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To refresh them from the web source at `_inbox/escape-from-barnacle-bay/`, install Pillow, NumPy and Node.js 20, then run `make assets` followed by `make`. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
+Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, install Pillow and NumPy, then run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Check for dead ends
 
 Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
-Each edition passed with 4,863,564 actions and replies across 53,640 reachable decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
+The current story check covers 91,230,714 actions and replies across 982,000 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
 
 ### Play through in VICE
 
