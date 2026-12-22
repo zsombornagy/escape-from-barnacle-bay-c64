@@ -241,6 +241,8 @@ if os.getenv('PREVIEW'):
 else:
     action('walk','JUNGLE')
 shot('island')
+assert bitmap(0xc3fa)==30 and bitmap(0xc3fc)==31
+assert bitmap(0xc780+1) and bitmap(0xc7c0+6*3+1)
 island('JUNGLE','MOURNING')
 view=action('talk','BARNABY',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
@@ -308,7 +310,7 @@ assert voice3()[3:5]==bytes([0x29,0x97])
 addresses=(0xc7a5,0xc79a,0xc7d2,0xe5ab)
 rest=[banks[6][6000+a-0xc780 if a<0xe000 else a-0xe000] for a in addresses]
 samples=[]
-for i in range(270):
+for i in range(410):
     if os.getenv('PREVIEW') and i%2==0:
         shot(f'pub{i:03}')
     samples.append([bitmap(a) for a in addresses])
@@ -317,6 +319,9 @@ for j,a in enumerate(addresses):
     values={row[j] for row in samples}
     assert len(values)==2 and rest[j] in values,(hex(a),values,rest[j])
 assert all(row[0]==rest[0] for row in samples[-50:])
+# Openings in a continuous phrase must be at least 12 music ticks apart.
+starts=[i for i in range(1,len(samples)) if samples[i-1][0]==rest[0] and samples[i][0]!=rest[0]]
+assert len(starts)>5 and min(b-a for a,b in zip(starts,starts[1:]))>=11,starts
 assert 'LANDLUBBER' in str(screen())
 tap()
 assert voice3()[3:5]==bytes([0x29,0x97])
