@@ -1,5 +1,6 @@
 """Render diagrams from the packaged CRT and unfiltered 384x272 PAL VICE captures."""
 from pathlib import Path
+from faces import faces
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -61,9 +62,19 @@ def sheet(images,labels,width,height):
         pen.text((x,21),label,font=ImageFont.truetype('DejaVuSans.ttf',17),anchor='mm',fill='#8ce5cd')
     return im
 
+portraits=[]
 for i,name in enumerate(['beach','dock','tavern','shop','jungle','island']):
     web=Image.open(f'content/art/room-{name}.png').convert('RGB')
-    sheet([web,enlarge(room(bank(15 if name=='island' else i+4)),2)],['Web original','Commodore 64'],660,310).save(out/(name+'.png'))
+    data=bank(15 if name=='island' else i+4)
+    scene=room(data)
+    for slot,(actor,x,y,*_) in enumerate(faces.get(name,[])):
+        # Sprite 6 or 7, stored after the room's color RAM.
+        start=6000+64*slot
+        mask=Image.frombytes('1',(24,21),data[start:start+63])
+        scene.paste(pal[0],(x*2,y,x*2+24,y+21),mask)
+        portraits.append(enlarge(scene.crop((x*2-4,y-2,x*2+28,y+20)),7))
+    sheet([web,enlarge(scene,2)],['Web original','Commodore 64'],660,310).save(out/(name+'.png'))
+sheet(portraits,['Pruitt','Hardtack','Molly','Quibble','Barnaby'],234,160).save(out/'faces.png')
 
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.
 screen=capture('starting')

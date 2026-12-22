@@ -2,7 +2,7 @@
 
 The web game renders each room at 320 × 150. The C64 version uses 160 × 120 double-width pixels. The more restrictive limit was color. Each 4 × 8 block of multicolor pixels shares one global background color and three local colors. This game uses black as the background throughout.
 
-The comparisons pair the original web artwork on the left with the room bitmap decoded from the cartridge on the right. Both use the same display width. The C64 pictures include the residents of each room, who form part of the bitmap.
+The comparisons pair the original web artwork on the left with the room decoded from the cartridge on the right. Both use the same display width. The C64 pictures combine the room bitmap with the facial details drawn by hardware sprites.
 
 ### Beach · bank 4
 

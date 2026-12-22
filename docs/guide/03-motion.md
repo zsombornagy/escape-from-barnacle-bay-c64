@@ -12,11 +12,15 @@ A multicolor sprite encodes each double-width pixel with two bits. One value is 
 
 `sprites.py` combines the web game's separate body and leg strips and mirrors each pose before encoding it. The idle pose and six walking frames take 3,584 bytes for both directions. Each pose occupies 256 bytes, including one padding byte per sprite.
 
-The game normally advances the animation every four movement updates by changing four sprite pointers at `$C3FA`. The two remaining active sprites draw the crosshair and its shadow. The game disables both while the player reads a line of dialogue.
+The game normally advances the animation every four movement updates by changing four sprite pointers at `$C3FA`. Sprites 0 and 1 draw the crosshair and its shadow. The game disables both while the player reads a line of dialogue.
 
-### Bitmap animation
+### Faces at full horizontal resolution
 
-The tavern needs three characters to animate independently, with only two hardware sprites left. Their animation runs directly in the bitmap. At build time, `animate.py` reads each cell's palette and calculates the bits that change between the resting pose and each gesture.
+![The five character portraits with the detail sprites in place](images/faces.png)
+
+In the room bitmap, a dot for an eye is two pixels wide. Reducing the web artwork to that grid sometimes merged an eye with an eyebrow or dropped it entirely. Each head now has a hand-drawn color base. A single-color sprite adds the features that need finer spacing, including the rims of Quibble’s glasses.
+
+The tavern uses all eight sprite slots. Hardtack and Molly each use one for facial detail. Their sprites have lower priority than Fennimore and the cursor, so their eyes stay behind him as he walks past. Polly’s wing and beak still animate in the bitmap.
 
 ![Fennimore walks across the beach and Hardtack greets him in the tavern](../walk.gif)
 

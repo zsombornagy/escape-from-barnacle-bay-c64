@@ -6,7 +6,7 @@ The 128 KiB cartridge uses the Ocean format, named after the publisher. It divid
 | --- | --- | --- |
 | 0 | CBM80 startup code | Power on |
 | 1–3 | Game engine, music and graphics patches | Copied into RAM on startup |
-| 4–8 | Five room pictures | On entry to a room |
+| 4–8 | Five room pictures and facial detail sprites | On entry to a room |
 | 9 | Both directions of the walk cycle | Copied into sprite memory once |
 | 10–14 | Story instructions, menus and text | As each script executes |
 | 15 | Island map | When leaving the beach, docks or jungle |
@@ -16,6 +16,8 @@ The 128 KiB cartridge uses the Ocean format, named after the publisher. It divid
 The startup code runs from bank 0. Switching banks would replace the code currently executing, so the loader first copies its loop to the cassette buffer in RAM at `$033C`. From there it copies banks 1–3 to `$0801` and jumps to the engine entry point at `$080D`.
 
 The VIC-II reads its picture from the upper 16 KiB of RAM. Screen data begins at `$C000`, the copied font at `$C800` and the bitmap at `$E000`. The bitmap uses only 4,800 bytes, leaving space for sprite data above it. Twelve poses fit at `$F300–$FEFF`. The last two fit at `$C400–$C5FF`, keeping the interrupt vectors intact.
+
+Each room bank reserves 128 bytes after the 6,000-byte picture for two sprite patterns. The loader copies them to `$C780` and `$C7C0`. The island map reuses the second slot for the small figure on the trail.
 
 ### Script addressing
 
