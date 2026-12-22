@@ -61,9 +61,9 @@ def sheet(images,labels,width,height):
         pen.text((x,21),label,font=ImageFont.truetype('DejaVuSans.ttf',17),anchor='mm',fill='#8ce5cd')
     return im
 
-for i,name in enumerate(['beach','dock','tavern','shop','jungle']):
+for i,name in enumerate(['beach','dock','tavern','shop','jungle','island']):
     web=Image.open(f'content/art/room-{name}.png').convert('RGB')
-    sheet([web,enlarge(room(bank(i+4)),2)],['Web original','Commodore 64'],660,310).save(out/(name+'.png'))
+    sheet([web,enlarge(room(bank(15 if name=='island' else i+4)),2)],['Web original','Commodore 64'],660,310).save(out/(name+'.png'))
 
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.
 screen=capture('starting')
