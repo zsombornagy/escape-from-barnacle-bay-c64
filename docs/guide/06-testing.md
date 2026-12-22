@@ -28,13 +28,13 @@ A second program, `test.py`, runs the cartridge in VICE, a C64 emulator. It stop
 
 It reads the text back from screen memory to check the result. The playthrough also asks Barnaby the same question on two visits, loses a Boast Battle, wins a later one and restarts the game after the ending.
 
-### Did the flicker really go away?
+### How steady is the screen split?
 
-Screen memory can contain every correct letter while the video chip draws the wrong pixels for a fraction of a line. To check the fault at the bottom of the beach, the test has to look at the picture.
+Reading screen memory tells us which letters the game put in the panel. To check whether the VIC-II switches modes at the right moment, we need to see the pixels it actually draws.
 
-It moves the cursor to six heights on the left, above and below the boundary between the beach and the panel. At each height it captures 65 frames. Then it compares a strip four lines high on the right, where the picture should stay still. If moving the cursor changes even one pixel there, the check fails.
+The test moves the cursor to six heights on the left, above and below the boundary between the beach and the panel. At each height it captures 65 frames. Then it compares a strip four lines high on the right, where the picture should stay still. If moving the cursor changes even one pixel there, the check fails.
 
-That’s 390 frames on each video standard. The PAL and NTSC runs passed in VICE. I haven’t tested this build on a physical C64 yet.
+That’s 390 frames on each video standard. The PAL and NTSC runs passed in VICE. This build hasn’t been tested on a physical C64 yet.
 
 ### Which cartridge is running on this page?
 

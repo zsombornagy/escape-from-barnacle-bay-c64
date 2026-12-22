@@ -14,14 +14,14 @@ The verb panel uses character mode. Each position holds one byte, a number from 
 
 The beach gets the first 120 lines. The panel gets the remaining 80, enough for ten rows of eight-dot letters. That leaves a timing problem. When exactly should the chip change modes?
 
-### The flicker at the end of the beach
+### Switching modes between two lines
 
 A television picture is drawn from left to right, one horizontal line at a time. Each pass is called a raster line. The VIC-II counts the lines, including the border. In this game the first line of the picture is line 51, so the first line of text is 51 + 120 = 171.
 
-In an early build, a thin strip at the bottom right of the beach flickered when I moved the cursor. The cursor has its own graphics, and the VIC-II needs time to fetch them. During some of those fetches the processor has to wait. That was enough to upset the timing of the changeover. If the processor switches the memory address too early, the chip reads the last few bytes of the beach from the wrong place.
+That gives us a narrow window for the switch. The VIC-II still needs the beach bitmap while it reads the last few pixels of line 170. By the time it starts reading the letters on line 171, it needs the font. The cursor matters here too. The VIC-II fetches its graphics from memory, and some of those reads make the processor wait.
 
-The fix in `hardware.s` starts three lines early. On line 167 the VIC-II interrupts the game, giving a short routine control of the processor. The routine prepares the settings, waits for line 170, then spends 46 processor cycles on 23 `NOP` instructions. Each one deliberately does nothing for two cycles. Meanwhile the video chip keeps drawing.
+On line 167 the VIC-II interrupts the game to run a short routine in `hardware.s`. The routine prepares the settings, waits for line 170, then spends 46 processor cycles on 23 `NOP` instructions. Each one deliberately does nothing for two cycles. Meanwhile the video chip keeps drawing.
 
 Three consecutive writes to the chip finish the job. Writing to `$D018` selects the font, `$D011` switches to character mode and `$D016` turns off multicolor. The dollar sign marks a hexadecimal number, written with the digits 0–9 and the letters A–F. These addresses are registers, memory locations wired to controls on the chip. By the time the chip needs the first row of letters, the settings are in place.
 
-You can turn off **CRT scanlines** in the browser and the split still works. That switch only darkens every third row of the displayed image. The cartridge itself handles the timing.
+If we turn off **CRT scanlines** in the browser, the split stays in exactly the same place. That switch only darkens every third row of the displayed image. The cartridge itself handles the timing.
