@@ -1,6 +1,6 @@
 """Compile small, reversible NPC poses against each room's actual VIC-II inks."""
 from pathlib import Path
-from faces import faces, plane
+from faces import faces, plane, chef_mouth
 
 # Room bank index and horizontal strokes (x, y, VIC ink, width).
 poses = {
@@ -39,6 +39,12 @@ def generate():
         for offset,mask in sorted(masks.items()):
             lines.append(f'    REG(0x{0xe000+offset:04x}) ^= 0x{mask:02x};')
         lines.append('}')
+    # Both standing profiles. The body starts 128 bytes after the white layer.
+    lines.append('static void chefTalk(void){')
+    for left,base in [(False,0xf380),(True,0xfa80)]:
+        for offset,mask in chef_mouth(left):
+            lines.append(f'    REG(0x{base+offset:04x}) ^= 0x{mask:02x};')
+    lines.append('}')
     # XOR only the changing bits of the two high-resolution face sprites.
     for actors in faces.values():
         for slot,(name,x,y,rows,detail,eye,blink,lips,talk) in enumerate(actors):

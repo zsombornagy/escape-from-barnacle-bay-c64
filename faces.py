@@ -109,6 +109,13 @@ faces = {
     ],
 }
 
+def chef_mouth(left=False):
+    # Two double pixels change from pink (11) to black (01).
+    for x,y in [(12,13),(14,14)]:
+        if left:
+            x=22-x
+        yield y*3+x//8, 128>>(x%8)
+
 def draw_heads(layer,room):
     for _,x,y,rows,*_ in faces.get(room,[]):
         for j,row in enumerate(rows):

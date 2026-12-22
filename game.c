@@ -50,11 +50,17 @@ static void animateLine(const char *text){
 }
 #include "data/poses.h"
 extern volatile u8 mouthOpen;
+enum { CHEF_TALK=64 };
 static u8 pose;
+static u8 heroBase(void);
 static void setPose(u8 nextPose){
     u8 changed=pose^nextPose;
     if(!changed) return;
     pose=nextPose;
+    if(changed&CHEF_TALK){
+        chefTalk();
+        if(room==BEACH) heroBase(); /* Refresh a copy clipped by the palm. */
+    }
     switch(room){
     case BEACH:
         if(changed&1) crabLeft();
@@ -117,6 +123,7 @@ static void animate(void){
         if((u8)(t-113)<7) p=1;
         if(voice==HERMIT) p|=2;
     }
+    if(voice==END && room!=ISLAND) p|=CHEF_TALK;
     setPose(p);
 }
 static u8 *chars=SCREEN,*inks=COLOR;
@@ -238,12 +245,13 @@ extern u8 heroPage;
 void __fastcall__ clipHero(const u8 *rows);
 
 static u8 heroBase(void){
-    static u8 oldX=NONE,oldY,oldBase;
+    static u8 oldX=NONE,oldY,oldBase,oldMouth;
     u8 base=(left?7:0)+(moving?1+stride/4:0);
     base=base<12?204+4*base:16+4*(base-12);
     if(room!=BEACH || hx<117 || hy>109 || (hx>140 && hy>105)) return base;
     /* Pointer movement also calls sprites(). Reuse the clipped pose. */
-    if(hx!=oldX || hy!=oldY || base!=oldBase){
+    if(hx!=oldX || hy!=oldY || base!=oldBase || (pose&CHEF_TALK)!=oldMouth){
+        oldMouth=pose&CHEF_TALK;
         oldX=hx;oldY=hy;oldBase=base;
         heroPage=0xc0+(base>>2);
         clipHero(depthRows+74u*(hx-117)+(hy-78));
@@ -367,6 +375,7 @@ static char speech[256];
 static unsigned asked[8],lastAnswer[QUESTIONS];
 static u8 askedCount;
 static char *names[]={CAST_NAMES};
+/* Fennimore has no room hotspot. END represents his lines. */
 static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
 static u8 who,seen[SEEN],randomByte=1;
 static unsigned pc,options[8],labelsAt[8];
@@ -529,7 +538,7 @@ static void resume(void){
     draw();
     if(mode==SPEECH){
         speaker=actors[who];
-        if(speaker!=END) animateLine(speech);
+        animateLine(speech);
     }
 }
 static void run(u8 obj,u8 v,u8 it){
