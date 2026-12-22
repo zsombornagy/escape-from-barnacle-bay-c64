@@ -68,6 +68,13 @@ fetch:
     beq :+
     jmp fetch
 :
+    ; The two single-color face sprites follow the 6000-byte picture.
+    ldx #127
+faces:
+    lda $9770,x
+    sta $c780,x
+    dex
+    bpl faces
     lda #$35
     sta $01
     lda #252

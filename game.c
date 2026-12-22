@@ -174,9 +174,17 @@ static void updateObjects(void){
     if(room==DOCK && bag[ROD]) patch(NO_ROD);
     if(room==WOODS && happy) patch(WARM_FEET);
 }
+#include "data/faces.h"
+static u8 faceEnable,faceHigh;
 static void picture(u8 id){
+    const u8 *f=faceRegs[id];
+    u8 i;
     REG(0xd015)=0;
     loadRoom(id==ISLAND?11:id);
+    faceEnable=f[0];faceHigh=f[1];
+    for(i=0;i<4;i++) REG(0xd00c+i)=f[2+i];
+    SCREEN[1022]=30;SCREEN[1023]=31;
+    REG(0xd02d)=0;REG(0xd02e)=0;
     pose=0;
 }
 static u8 hidden(u8 spot){
@@ -251,7 +259,7 @@ static void sprites(void){
     REG(0xd027)=hover==NONE?1:7;
     px=12+2u*hx;
     if(px>=256) msb|=60;
-    REG(0xd010)=msb;
+    REG(0xd010)=msb|faceHigh;
     if(room==ISLAND){
         SCREEN[1018]=31;
         REG(0xd004)=20+2*hx;
@@ -266,7 +274,7 @@ static void sprites(void){
         REG(0xd005+i*2)=9+hy+21*(i&1);
     }
     /* Sprites 0 and 1 are the crosshair and shadow. */
-    REG(0xd015)=(mode==TITLE || mode==SPEECH)?60:63;
+    REG(0xd015)=faceEnable|((mode==TITLE || mode==SPEECH)?60:63);
 }
 static u8 arm,distance;
 static void mapPosition(void){
@@ -282,8 +290,6 @@ static void visit(u8 id){
     static u8 origin;
     hx=start[id];hy=bottoms[id]-6;
     if(id==ISLAND){
-        memset((void*)0xc7c0,0,64);
-        memcpy((void*)0xc7c0,marker,sizeof(marker));
         origin=room;
         arm=room==DOCK?1:room==WOODS?2:0;
         distance=lengths[arm];
@@ -298,6 +304,10 @@ static void visit(u8 id){
     left=hx>100;
     song=id==ISLAND?0:id+1;
     picture(id);
+    if(id==ISLAND){
+        memset((void*)0xc7c0,0,64);
+        memcpy((void*)0xc7c0,marker,sizeof(marker));
+    }
     updateObjects();
 }
 static void sentence(void){

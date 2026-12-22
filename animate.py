@@ -1,26 +1,17 @@
 """Compile small, reversible NPC poses against each room's actual VIC-II inks."""
 from pathlib import Path
+from faces import faces, plane
 
 # Room bank index and horizontal strokes (x, y, VIC ink, width).
 poses = {
     'crabLeft': (0, [(67,84,0,1),(68,85,2,1),(67,86,2,2)]),
     'crabRight': (0, [(78,84,0,1),(77,85,2,1),(77,86,2,2)]),
     'crabBlink': (0, [(71,86,0,1),(74,86,0,1)]),
-    'pruittBlink': (1, [(127,54,12,1),(126,55,0,2)]),
-    'pruittTalk': (1, [(126,58,0,2),(127,59,0,1)]),
     'gullTalk': (1, [(150,47,0,2),(149,47,8,1)]),
     'gullWing': (1, [(154,49,1,2),(154,50,1,2),(154,51,15,2),(154,52,6,2)]),
-    'captainBlink': (2, [(38,58,10,1),(37,57,0,3)]),
-    'captainTalk': (2, [(38,59,0,3),(37,60,10,3),(38,61,0,2)]),
-    'mollyBlink': (2, [(129,48,10,2),(129,49,0,2)]),
-    'mollyTalk': (2, [(129,51,0,3),(129,52,0,1),(131,52,0,1)]),
     'beak': (2, [(93,33,0,2),(93,34,7,2)]),
     'wing': (2, [(86,34,2,2),(85,35,2,3),(86,36,2,2),
                  (88,35,5,2),(88,36,5,1),(87,37,0,1),(88,38,5,1)]),
-    'quibbleBlink': (3, [(109,51,10,2),(109,52,0,2)]),
-    'quibbleTalk': (3, [(109,55,0,3),(109,56,0,1),(111,56,0,1)]),
-    'barnabyBlink': (4, [(86,57,10,1),(85,58,0,3)]),
-    'barnabyTalk': (4, [(85,62,0,2),(87,61,0,1)]),
 }
 
 def generate():
@@ -48,6 +39,16 @@ def generate():
         for offset,mask in sorted(masks.items()):
             lines.append(f'    REG(0x{0xe000+offset:04x}) ^= 0x{mask:02x};')
         lines.append('}')
+    # XOR only the changing bits of the two high-resolution face sprites.
+    for actors in faces.values():
+        for slot,(name,x,y,rows,detail,eye,blink,lips,talk) in enumerate(actors):
+            base=0xc780+64*slot
+            idle=plane(detail+eye+lips)
+            for suffix,pose in [('Blink',blink+lips),('Talk',eye+talk)]:
+                lines.append('static void '+name+suffix+'(void){')
+                for i,(a,b) in enumerate(zip(idle,plane(detail+pose))):
+                    if a!=b: lines.append(f'    REG(0x{base+i:04x}) ^= 0x{a^b:02x};')
+                lines.append('}')
     Path('data/poses.h').write_text('\n'.join(lines)+'\n')
 
 if __name__=='__main__':

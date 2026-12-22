@@ -303,8 +303,8 @@ step()
 assert voice3()[3:5]==bytes([0x29,0x97])
 # The tavern greeting animates Hardtack. Watch his mouth, blink,
 # Molly's blink and Polly's wing over a full eight-bit frame cycle.
-addresses=(0xe90b,0xe909,0xe880,0xe5ab)
-rest=[banks[6][a-0xe000] for a in addresses]
+addresses=(0xc7a5,0xc79a,0xc7d2,0xe5ab)
+rest=[banks[6][6000+a-0xc780 if a<0xe000 else a-0xe000] for a in addresses]
 samples=[]
 for i in range(270):
     if os.getenv('PREVIEW') and i%2==0:
