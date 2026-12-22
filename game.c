@@ -42,7 +42,7 @@ static void animateLine(const char *text){
             letters=0;
         } else if(c!=' '){
             if(!letters) syllables[n++]=1;
-            if(++letters==3) letters=0;
+            if(++letters==4) letters=0;
         }
     }
     syllables[n]=255;
@@ -250,6 +250,8 @@ static u8 heroBase(void){
     }
     return 26;
 }
+#include "data/mapchef.h"
+static u8 mapPose;
 static void sprites(void){
     u8 i,base,msb=0;
     unsigned px=16+2u*cx;
@@ -261,10 +263,16 @@ static void sprites(void){
     if(px>=256) msb|=60;
     REG(0xd010)=msb|faceHigh;
     if(room==ISLAND){
-        SCREEN[1018]=31;
-        REG(0xd004)=20+2*hx;
-        REG(0xd005)=39+hy;
-        REG(0xd015)=mode==SPEECH?4:7;
+        /* White hat and apron on sprite 2, multicolor body on 4. */
+        i=2*left+(moving && (stride&4));
+        if(i!=mapPose){
+            mapPose=i;
+            memcpy((void*)0xc780,mapChef[i],128);
+        }
+        SCREEN[1018]=30; SCREEN[1020]=31;
+        REG(0xd004)=REG(0xd008)=px;
+        REG(0xd005)=REG(0xd009)=35+hy;
+        REG(0xd015)=mode==SPEECH?20:23;
         return;
     }
     base=heroBase();
@@ -283,10 +291,6 @@ static void mapPosition(void){
 }
 static void visit(u8 id){
     static const u8 start[]={56,8,66,15,8,33};
-    /* One small white figure in sprite slot 31 for the island map. */
-    static const u8 marker[30]={
-        60,0,0,126,0,0,60,0,0,24,0,0,126,0,0,90,0,0,24,0,0,36,0,0,36,0,0,102,0,0
-    };
     static u8 origin;
     hx=start[id];hy=bottoms[id]-6;
     if(id==ISLAND){
@@ -304,10 +308,7 @@ static void visit(u8 id){
     left=hx>100;
     song=id==ISLAND?0:id+1;
     picture(id);
-    if(id==ISLAND){
-        memset((void*)0xc7c0,0,64);
-        memcpy((void*)0xc7c0,marker,sizeof(marker));
-    }
+    mapPose=NONE;
     updateObjects();
 }
 static void sentence(void){
@@ -554,11 +555,13 @@ static void arrive(void){
 }
 static void walk(void){
     if(room==ISLAND){
-        u8 to=target-MAP_BEACH;
+        u8 to=target-MAP_BEACH,oldX=hx;
         if(!distance) arm=to;
         if(arm!=to) --distance;
         else if(distance<lengths[to]) ++distance;
         mapPosition();
+        if(oldX!=hx) left=hx<oldX;
+        ++stride;
         if(arm==to && distance==lengths[to]) arrive();
         else sprites();
         return;
