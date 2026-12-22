@@ -1,6 +1,7 @@
 """Rebuild the VIC-II pictures and SID score from the project art and score."""
 from pathlib import Path
 from cast import characters
+from faces import faces
 import json
 import argparse
 import numpy as np
@@ -66,6 +67,17 @@ def picture(im,room,boot=False,change=None):
         if room=='beach':
             # Leave the rest of the approved beach conversion unchanged.
             candidates[~crab]=True
+    # Keep every requested face ink, even if a background color would
+    # reduce the average error more. Black is always available.
+    for _,x,y,rows,*_ in faces.get(room,[]):
+        for v in range(y//8,(y+len(rows)-1)//8+1):
+            for u in range(x//4,(x+11)//4+1):
+                cell=v*40+u
+                inks=set(layer[cell]) - {-1,0}
+                assert len(inks)<=3,(room,u,v,inks)
+                for ink in sorted(inks):
+                    cost[cell,layer[cell]==ink]=1e12
+                    cost[cell,layer[cell]==ink,ink]=0
     best = cost[:,:,0]
     codes = np.zeros_like(best,dtype=np.uint8)
     inks = []
