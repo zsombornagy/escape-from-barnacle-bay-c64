@@ -44,6 +44,8 @@ def characters(content,room,boot=False):
         # Clear the scaled source heads before drawing the narrower profiles.
         if name=='hardtack':
             layer[48:65,27:45]=-1
+        if name=='molly':
+            layer[42:56,126:139]=-1
         if name=='quibble':
             layer[47:61,107:120]=-1
         if name=='pruitt':

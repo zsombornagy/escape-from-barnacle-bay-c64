@@ -44,8 +44,7 @@ static void chefTalk(void){
 static void pruittBlink(void){
     REG(0xc795) ^= 0x01;
     REG(0xc796) ^= 0x80;
-    REG(0xc798) ^= 0x02;
-    REG(0xc799) ^= 0x80;
+    REG(0xc798) ^= 0x03;
 }
 static void pruittTalk(void){
     REG(0xc7a1) ^= 0x02;
@@ -54,8 +53,8 @@ static void pruittTalk(void){
     REG(0xc7a5) ^= 0x80;
 }
 static void captainBlink(void){
-    REG(0xc7a0) ^= 0x30;
-    REG(0xc7a3) ^= 0x50;
+    REG(0xc7a0) ^= 0x60;
+    REG(0xc7a3) ^= 0xa0;
 }
 static void captainTalk(void){
     REG(0xc7ab) ^= 0x01;
@@ -63,11 +62,13 @@ static void captainTalk(void){
     REG(0xc7af) ^= 0xe0;
 }
 static void mollyBlink(void){
-    REG(0xc7d2) ^= 0x06;
-    REG(0xc7d5) ^= 0x09;
+    REG(0xc7d2) ^= 0x01;
+    REG(0xc7d3) ^= 0x80;
+    REG(0xc7d5) ^= 0x02;
+    REG(0xc7d6) ^= 0x80;
 }
 static void mollyTalk(void){
-    REG(0xc7db) ^= 0x0e;
+    REG(0xc7db) ^= 0x06;
     REG(0xc7de) ^= 0x01;
 }
 static void quibbleBlink(void){
