@@ -195,10 +195,10 @@ def crab_cycle(present):
         assert rest in samples
         for i in range(3): assert len({r[i] for r in samples})==2
         # The layer diagram uses the unmodified room bank.
-        while row!=rest:
+        for _ in range(260):
             step()
-            row=tuple(bitmap(a) for a in cells)
-        step()
+            if tuple(bitmap(a) for a in cells)==rest: break
+        else: raise AssertionError('Crab never returned to rest')
     else:
         assert len(samples)==1 and rest not in samples
 
@@ -256,13 +256,14 @@ island('BEACH')
 double_fire('DINGHY','HOLE')
 double_fire('PADLOCK','RUSTY')
 action('pick','DRIFTWOOD',expect='STICK')
+double_fire('BOTTLE','CORKED TIGHT')
 action('use','PALM','STICK',expect='ON MY FOOT')
 shot('fallen')
 double_fire('COCONUT','DENTED')
 action('give','CRAB','COCONUT',expect='GUARDING THE BOTTLE')
 crab_cycle(False)
 shot('fed')
-action('pick','BOTTLE')
+double_fire('BOTTLE','GOT IT')
 pocket('BOTTLE')
 tap()
 drain('CORK')
@@ -336,8 +337,6 @@ assert 'WALK TO' in screen()[0]
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
 action('walk','BEACH')
-island('BEACH')
-action('walk','JUNGLE')
 island('JUNGLE')
 view=action('talk','BARNABY')
 assert 'SIGN' in str(view) and 'HARDTACK' in str(view)
@@ -358,8 +357,9 @@ island('BEACH')
 locations['DOCKS']=(152,83)
 action('walk','DOCKS')
 island('DOCKS')
-action('walk','CURIOS')
-action('talk','MR QU')
+action('walk','CURIOS',expect='WELCOME')
+view=action('talk','MR QU')
+assert 'FIVE HUNDRED' not in str(view) and 'BISCUIT' not in str(view)
 answer('WHAT DO YOU SELL','CURIOS')
 answer('FIVE HUNDRED','HARDTACK')
 view=answer('BISCUIT','1712')
