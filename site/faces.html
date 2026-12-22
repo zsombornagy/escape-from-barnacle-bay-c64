@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face test · Escape from Barnacle Bay</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; padding:24px 12px; max-width:1100px; background:#101222; color:#f8eed9; font:16px/1.5 system-ui,sans-serif }
+a { color:#91e4d1 }
+h1 { margin:12px 0; font-size:clamp(24px,4vw,36px) }
+header,fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:6px; border:0; padding:0; margin:0 }
+header { justify-content:space-between }
+button { font:inherit; font-size:14px; cursor:pointer; padding:8px 11px; border:1px solid #57607d; border-radius:6px; background:#20263c; color:inherit }
+button[aria-pressed=true] { background:#91e4d1; color:#101222 }
+main { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:14px; margin:16px 0 }
+section { border-radius:10px; background:#21263e; overflow:hidden }
+h2 { font-size:17px; margin:8px 14px }
+small { font:13px system-ui; color:#c6cce3; margin-left:8px }
+.row { display:grid; grid-template-columns:repeat(3,1fr); background:#414965 }
+figure { margin:0; text-align:center; font:14px/2 system-ui; border-right:1px solid #303853 }
+figure:last-child { border:0 }
+.face { width:160px; height:120px; margin:auto; background:url(portraits.png) no-repeat; background-size:500% 600%; image-rendering:pixelated; background-position:var(--x) var(--y) }
+@media(max-width:1011px) { .face { width:128px; height:96px } }
+@media(max-width:408px) { .face { width:96px; height:72px } }
+@media(max-width:311px) { .face { width:64px; height:48px } }
+p { color:#c6cce3; font-size:14px; margin:8px 0 }
+</style>
+<a href="./">← Escape from Barnacle Bay</a>
+<header>
+<h1>Face test</h1>
+<fieldset aria-label="C64 expression">
+<button aria-pressed="true">Rest</button>
+<button aria-pressed="false">Blink</button>
+<button aria-pressed="false">Open</button>
+<button aria-pressed="false">Talk</button>
+<button aria-pressed="false">Old speed</button>
+</fieldset>
+</header>
+<p>Each row uses the same pixel scale. The study keeps the original proportions in C64 colors. It’s a visual reference and may exceed the hardware’s local color limits.</p>
+<main></main>
+<p>Talk uses 120 ms per pose. Old speed uses 50 ms. Both repeat a short sample with pauses.</p>
+<script>
+const portraits = [];
+for (const [i,name] of ['Fennimore','Pruitt','Hardtack','Molly','Quibble','Barnaby'].entries()) {
+  const card = document.createElement('section');
+  card.style.setProperty('--y', i*20+'%');
+  card.innerHTML = '<h2>'+name+(i ? '' : '<small>Static in game</small>')+'</h2><div class="row"></div>';
+  for (const [column,label] of [[0,'Web'],[1,'C64'],[4,'Study']]) {
+    const figure = document.createElement('figure');
+    figure.innerHTML = '<div class="face"></div><figcaption>'+label+'</figcaption>';
+    figure.style.setProperty('--x',column*25+'%');
+    card.lastChild.append(figure);
+    if (i && column===1) portraits.push(figure);
+  }
+  document.querySelector('main').append(card);
+}
+let timer;
+function show(column) {
+  for (const portrait of portraits) portrait.style.setProperty('--x',column*25+'%');
+}
+const buttons = document.querySelectorAll('button');
+buttons.forEach((button,index) => button.onclick = () => {
+  clearTimeout(timer);
+  for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
+  if (index<3) return show([1,3,2][index]);
+  const delay = index===3 ? 120 : 50;
+  let frame=0;
+  function step() {
+    show(frame%2 ? 1 : 2);
+    frame=(frame+1)%14;
+    timer=setTimeout(step,delay+(frame===6 ? 240 : frame===0 ? 720 : 0));
+  }
+  step();
+});
+</script>
+</html>
