@@ -1,56 +1,75 @@
-## Room graphics and color conversion
+## Four colors at a time
 
-The web game renders each room at 320 × 150. The C64 version uses 160 × 120 double-width pixels. The more restrictive limit was color. Each 4 × 8 block of multicolor pixels shares one global background color and three local colors. This game uses black as the background throughout.
-
-The comparisons pair the original web artwork on the left with the room decoded from the cartridge on the right. Both use the same display width. The C64 pictures combine the room bitmap with the facial details drawn by hardware sprites.
-
-### Beach · bank 4
+Count the colors on the beach. There are already more than four before you get to the crab. Where does the four-color limit apply?
 
 ![Sunset, reflected light and the palm canopy in both versions](images/beach.png)
 
-The first palette conversion turned much of the canopy gray and scattered bright pixels across the water. In the Twilight version, `beach.py` draws the sky in horizontal bands and places the stars at fixed coordinates. Short strokes of decreasing width form the reflection below the sun. The shoreline follows the original artwork.
+Imagine laying a grid of 40 columns and 15 rows over the picture on the right. Each square covers eight screen dots across and eight down. In multicolor mode that’s four wide pixels across and eight down. The C64 calls on a separate set of colors for each of these squares, or **cells**.
 
-### Docks · bank 5
+One color is common to the entire picture. I chose black. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
-![The tavern, shop and dockmaster under the crescent moon](images/dock.png)
+### Reading one byte of the crab
 
-At half the horizontal resolution, the door frames merged with the walls. The converter redraws both entrances at their final size and reserves yellow for the lit windows and signs. The fishing rod occupies a small group of cells that the game replaces when the player takes it.
+![The beach crab opening and closing its claws beside the bottle](images/crab.gif)
 
-### Rusty Anchor · bank 6
+Look at the claw on the left. One short stretch of it is stored as the number `$35`, or `00 11 01 01` in binary. Each pair of bits selects one color. To find out which colors, the chip needs two more pieces of information about the cell.
 
-![Hardtack, Polly and Molly in the tavern](images/tavern.png)
+| Bits | Where the chip looks | Color in this cell |
+| --- | --- | --- |
+| `00` | Shared background register | Black |
+| `01` | First half of the screen byte `$81` | Orange (8) |
+| `10` | Second half of the same byte | White (1) |
+| `11` | Color RAM | Red (2) |
 
-Hardtack's face and the wall behind him compete for the same three local colors. The converter multiplies the color error for character pixels by 64 when it selects the palette for each cell. It also clips Molly's artwork at the counter so the bar covers the lower half of her body.
+Read the pairs from left to right and you get **black, red, orange, orange**. Change the first pair to `11` and the red part of the claw grows by one wide pixel. The same change in a cell near the moon could produce a completely different color.
 
-### Quibble's Curios · bank 7
+<!-- claw-demo -->
 
-![The web shop and the hand-drawn C64 shop](images/shop.png)
+### How much space does a room take?
 
-In the first conversion, the bottles, wall boards and reflections produced bright vertical stripes. The final shop uses a separate drawing routine with C64 palette indices. It groups the bottles on darker shelves and leaves the wall behind Quibble mostly black. The swordfish, shrunken head, biscuit jar and glass case retain their original interaction areas.
+One byte describes a row of four pixels. Eight rows make a cell. All eight rows share the two color values stored for that cell, so a cell takes ten bytes. There are 40 × 15 = 600 cells.
 
-### Jungle · bank 8
+| Part of the picture | Calculation | Bytes |
+| --- | --- | ---: |
+| Bitmap | 600 cells × 8 rows | 4,800 |
+| Screen RAM | 600 pairs of color numbers packed into bytes | 600 |
+| Color RAM | 600 four-bit numbers stored one per byte | 600 |
+| **Total** | **600 × 10** | **6,000** |
+
+This also explains a particularly odd fault in the jungle. A perfectly good blue sky turned pink just above Barnaby’s head.
+
+### Barnaby’s hairline
 
 ![Barnaby and his hut framed by trees and vines](images/jungle.png)
 
-`jungle.py` draws the room directly on a 160 × 120 grid. The gap between the trunks leaves a strip of blue sky behind Barnaby’s white hair. In an earlier conversion, the sky just above his head turned pink. His face and the sky shared a cell, and the converter had used the last available color for skin. The new drawing places the hairline and the sky boundary with those cell limits in mind.
+The original web game draws a 320 × 150 scene. Shrinking it to 160 × 120 leaves the converter with a second job. For each cell it has to decide which colors to keep. In one cell the sky and Barnaby’s skin competed for the last available color. Skin won, so the sky picked up the color of his face.
 
-The build compares two versions of Barnaby cell by cell to isolate the changes needed when he gets his boot back.
+I redrew the jungle on the smaller grid in `jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
 
-### Island map · bank 15
+### Doors at the docks
+
+![The tavern, shop and dockmaster under the crescent moon](images/dock.png)
+
+In each comparison the web artwork is on the left. The picture on the right comes from the cartridge, including the extra detail drawn over the faces.
+
+At the docks, a door frame could shrink to the same color as the wall. That matters when clicking the door is the only way into a building. The converter draws the entrances again at their final size. The yellow windows and signs help locate them from across the room.
+
+### Behind the bar
+
+![Hardtack, Polly and Molly in the tavern](images/tavern.png)
+
+Look at the edge of the counter in front of Molly. Her picture stops there. She never walks away from the bar, so the cartridge has no need to store the part of her costume hidden by the wood. Fennimore can walk in front of the same counter, which rules out that shortcut for him.
+
+### Quibble’s shelves
+
+![The web shop and the hand-drawn C64 shop](images/shop.png)
+
+The first shop conversion preserved a little of every bottle, shelf and reflection. Together they made a wall of bright stripes. I kept the merchandise in small groups and left the area behind Quibble dark. His white hair and the rim of the glass case are much easier to pick out against it.
+
+### A picture Fennimore can follow
 
 ![The island and its three routes in the web game and the cartridge](images/island.png)
 
-The first conversion lost much of the trail in the forest texture. The final image uses fewer green highlights and a yellow line through the trees. The converter draws that line from the coordinates in `paths.json`. The engine moves a single small sprite along the same points. If you change destinations halfway to the docks, Fennimore can turn back at his current position and take the other path at the fork.
+On the island, the forest texture nearly swallowed the path. I reduced the green highlights and drew a yellow trail through the trees. The important part of the drawing is the fork. All three paths in `paths.json` start there.
 
-### Bitmap storage
-
-The 40 × 15 grid contains 600 cells. Each cell needs eight bytes of pixel data and two bytes of color information.
-
-| Data | Encoding | Bytes per room |
-| --- | --- | ---: |
-| Bitmap | Four two-bit pixels per byte, eight rows per cell | 4,800 |
-| Screen RAM | Two four-bit color indices per cell | 600 |
-| Color RAM | One four-bit index stored in a byte per cell | 600 |
-| **Total** | | **6,000** |
-
-For example, the bitmap byte `00011011` encodes four adjacent pixels. Reading from left to right, the VIC-II selects the background color, the upper and lower halves of the screen byte, then the color RAM entry.
+Suppose Fennimore is halfway to the docks and you select the jungle. The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.

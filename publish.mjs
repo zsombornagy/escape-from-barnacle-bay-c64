@@ -1,4 +1,5 @@
 // Compile the numbered Markdown chapters at deployment time. No client-side parser.
+import {clawDemo} from "./claw.mjs";
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
@@ -34,6 +35,7 @@ const chapters=parts.map(file=>{
   const heading=md.match(/^## (.+)$/m)[1];
   links.push(`<a href="#${id}">${heading}</a>`);
   const body=marked.parse(md)
+    .replace("<!-- claw-demo -->",clawDemo)
     .replace(/<img src="([^"]+)" alt="([^"]*)">/g,(_,src,alt)=>{
       const url=image(src);
       if(src==='images/screen.png') return inspector();

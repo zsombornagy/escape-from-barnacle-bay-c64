@@ -76,3 +76,10 @@ fieldset input{width:18px;height:18px}
  th,td{font-size:14px;padding:6px}
  code{overflow-wrap:anywhere}
 }
+.claw{display:grid;grid-template-columns:minmax(275px,420px) 1fr;align-items:center;gap:28px;background:#17182e;padding:22px;margin:26px 0}
+.claw svg{display:block;width:100%;shape-rendering:crispEdges}
+.claw-frame code{display:block;background:#080819;text-align:center;padding:12px 0;font-size:clamp(14px,2vw,20px)}
+.claw button[aria-pressed=true]{background:#8ce5cd;border-color:#408981}
+.claw p{margin-bottom:0}
+.plate img[src*="crab.gif"]{max-width:600px}
+@media(max-width:740px){.claw{grid-template-columns:1fr;padding:12px;gap:16px}}
