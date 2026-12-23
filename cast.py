@@ -51,7 +51,6 @@ def characters(content,room,boot=False):
         if name=='pruitt':
             layer[48:62,123:136]=-1
             layer[53:61,120:124]=7
-            layer[63,131]=7
         if name=='barnaby':
             # Side lighting keeps the back, trousers and boots visible in shade.
             for x,y1,y2,ink in [(92,68,72,8),(94,69,76,10),(91,73,78,9),
