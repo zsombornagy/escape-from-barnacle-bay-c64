@@ -38,10 +38,10 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 </header>
 <fieldset id="designs" aria-label="Fennimore and Pruitt designs">
 <button aria-pressed="true">Side by side</button>
-<button aria-pressed="false">A · Current</button>
-<button aria-pressed="false">B · New</button>
+<button aria-pressed="false">A · Earlier</button>
+<button aria-pressed="false">B · Current</button>
 </fieldset>
-<p>A is in the cartridge. B is a trial for Fennimore and Pruitt. Select A or B to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
+<p>The cartridge uses design B for Fennimore and Pruitt. Select A or B to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
 <main></main>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
 <script>
@@ -65,8 +65,8 @@ function render(mode) {
     add(i,'Web',0);
     if (i>=2) add(i,'C64');
     else {
-      if (mode!==2) add(i,'A · Current');
-      if (mode!==1) add(i+6,'B · New');
+      if (mode!==2) add(i+6,'A · Earlier');
+      if (mode!==1) add(i,'B · Current');
     }
     if (i>=2 || mode!==0) add(i,'Study',4);
     main.append(card);

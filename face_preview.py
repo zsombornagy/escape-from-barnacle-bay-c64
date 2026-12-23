@@ -1,7 +1,6 @@
 """Run python face_preview.py after building barnacle.crt to refresh site/faces.html."""
 from PIL import Image, ImageOps
 from art_decode import bank, hero, pal, room
-from portrait_trials import trial_chef, trial_pruitt
 from faces import faces, plane, chef_mouth
 
 # Columns are web, cartridge at rest, speaking, blinking and a palette study.
@@ -49,7 +48,7 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
         for j in range(21):
             for i in range(24):
                 if j >= len(rows) or rows[j][i//2] == '.' or (
-                        name == 'pruitt' and j >= 4 and rows[j][i//2] == '7'):
+                        name == 'pruitt' and j >= 5 and rows[j][i//2] == '7'):
                     base.putpixel((i,j), (0,0,0,0))
         start = 6000 + slot*64
         assert data[start:start+64] == plane(detail+eye+lips)
@@ -59,9 +58,8 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
             face.paste(pal[0]+(255,), (0,0,24,21), Image.frombytes('1',(24,21),bytes(pose[:63])))
             put(index, col, face.crop((0,0,24,len(rows))))
         index += 1
-for column in range(1,4):
-    put(6,column,trial_chef(column))
-    put(7,column,trial_pruitt(column))
+# Preserve the previous A designs for comparison with the cartridge.
+sheet.paste(Image.open('content/portraits-a.png'), (32,144))
 
 # The speaking pose keeps the resting lip and opens onto the row below.
 # Check the rendered pixels so a displaced mask or hidden stroke is caught.
