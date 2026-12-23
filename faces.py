@@ -105,7 +105,7 @@ faces = {
     'jungle': [
         ('barnaby',84,52,*profile("""
             .. .. .. ff cc cc .. .. .. .. .. ..
-            .. .. cc aa ff ff cc .. .. .. .. ..
+            .. .. ff aa ff ff cc .. .. .. .. ..
             .. .. aa aa ff ff ff .. .. .. .. ..
             .. .. aa aa ff cc ff .. .. .. .. ..
             .. .. aa aa cc ff ff cc .. .. .. ..
