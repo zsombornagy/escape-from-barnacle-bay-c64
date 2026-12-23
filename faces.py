@@ -4,6 +4,25 @@ top left of the base. Strokes are (x, y, length) in screen pixels.
 """
 from pathlib import Path
 
+def profile(art):
+    """Split dot-scale artwork into paired bitmap inks and black sprite dots."""
+    rows, detail = [], []
+    for y, line in enumerate(art.strip().splitlines()):
+        pairs = line.split()
+        assert len(pairs) == 12
+        row = ''
+        for x, pair in enumerate(pairs):
+            a,b = pair
+            if a == b:
+                row += a
+            else:
+                # The foreground sprite can mask either half with black.
+                assert '0' in pair, pair
+                row += b if a == '0' else a
+                detail.append((2*x + pair.index('0'), y, 1))
+        rows.append(row)
+    return rows, detail
+
 # Room order matches the picture banks. Each entry supplies the pose name,
 # origin, color rows, permanent detail, open eye, closed eye and mouth shapes.
 faces = {
@@ -28,27 +47,26 @@ faces = {
          [(7,7,2),(8,8,1)],[(6,8,3)],[(7,11,1)],[(6,11,4),(7,12,2)]),
     ],
     'tavern': [
-        ('captain',31,48,[
-            '..22........',
-            '.2222..0770.',
-            '222222070070',
-            '2..220000770',
-            '....00000770',
-            '....70000000',
-            '...700000000',
-            '..0000000000',
-            '.00000088800',
-            '...000008800',
-            '....008aaaa.',
-            '.....0a8aaa.',
-            '.....08aaaa.',
-            '....0000a00.',
-            '....008aaa0.',
-            '...22008880.',
-            '..22200000..',
-        ], [(1,3,1),(5,2,1),(8,3,1),(15,2,1),(18,4,1),(16,8,1),(20,8,1),
-            (13,10,1),(14,11,1),(15,12,1),(19,12,1),(14,14,1)],
-         [(17,10,2),(17,11,1)],[(16,11,3)],[(16,14,2)],[(15,14,4),(16,15,3)]),
+        ('captain',31,48,*profile("""
+            .. .. 22 22 0. .. .. .. .. .. .. ..
+            .0 22 22 22 22 .. .. .0 88 88 .. ..
+            22 22 22 22 22 22 .. 88 00 00 88 ..
+            20 .0 .0 22 22 22 08 00 07 77 08 ..
+            .. .. .. .. 02 00 00 00 07 77 00 88
+            .. .. .. .. .0 08 00 00 00 70 00 08
+            .. .. .. .. 08 00 00 00 00 00 00 00
+            .. .. .. 88 80 00 00 00 00 00 00 00
+            .. .. .. 80 00 00 00 09 08 88 80 00
+            .. .. .. 00 00 00 00 08 99 88 80 00
+            .. .. .. .. 00 00 80 08 aa aa a0 ..
+            .. .. .. .. .. 00 aa 0a aa 88 aa ..
+            .. .. .. .. .. 00 88 08 aa aa aa 0.
+            .. .. .. .. .0 00 00 00 aa 00 00 0.
+            .. .. .. .. .0 00 08 00 80 00 80 00
+            .. .. .. .. .. 00 88 90 00 aa aa 00
+            .. .. .. .. .0 02 22 aa 00 0a 00 00
+            .. .. .. 22 22 22 22 aa a0 00 00 0.
+        """), [(17,10,3),(17,11,2)],[(16,11,4)],[(20,15,1)],[(19,15,3),(19,16,1)]),
         ('molly',126,42,[
             '........090.',
             '.......09990',

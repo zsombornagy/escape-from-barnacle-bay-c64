@@ -53,13 +53,12 @@ static void pruittTalk(void){
     REG(0xc7a5) ^= 0x80;
 }
 static void captainBlink(void){
-    REG(0xc7a0) ^= 0x60;
-    REG(0xc7a3) ^= 0xa0;
+    REG(0xc7a0) ^= 0x70;
+    REG(0xc7a3) ^= 0x90;
 }
 static void captainTalk(void){
-    REG(0xc7ab) ^= 0x01;
-    REG(0xc7ac) ^= 0x20;
-    REG(0xc7af) ^= 0xe0;
+    REG(0xc7af) ^= 0x14;
+    REG(0xc7b2) ^= 0x10;
 }
 static void mollyBlink(void){
     REG(0xc7d2) ^= 0x01;
