@@ -54,7 +54,7 @@ def encode(im,bob,flip):
         .. .. .. .. 00 00 aa aa aa .. .. ..
         .. .. .. .. .. 00 aa aa 00 .. .. ..
         .. .. .. .. .. 00 aa aa aa .. .. ..
-        .. .. .. .. .. .. aa aa .. .. .. ..
+        .. .. .. .. .. .. aa aa aa .. .. ..
     """
     for y,line in enumerate(profile.strip().splitlines()):
         row=''.join(line.split())
