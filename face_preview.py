@@ -32,6 +32,9 @@ reference(0, 'fennimore')
 for column in range(1,4):
     body = hero(0, False, chef_mouth() if column == 2 else ())
     chef = Image.alpha_composite(body, hero(0, True)).crop((0,0,24,17))
+    left = hero(7, False, chef_mouth(True) if column == 2 else ())
+    mirrored = Image.alpha_composite(left, hero(7, True)).crop((0,0,24,17))
+    assert mirrored == ImageOps.mirror(chef)
     put(0, column, chef.crop(chef.getbbox()))
 
 index = 1
@@ -55,4 +58,15 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
             face.paste(pal[0]+(255,), (0,0,24,21), Image.frombytes('1',(24,21),bytes(pose[:63])))
             put(index, col, face.crop((0,0,24,len(rows))))
         index += 1
+# The speaking pose keeps the resting lip and opens onto the row below.
+# Check the rendered pixels so a displaced mask or hidden stroke is caught.
+black = pal[0]+(255,)
+for y in range(0,sheet.height,24):
+    rest = sheet.crop((32,y,64,y+24))
+    speaking = sheet.crop((64,y,96,y+24))
+    changes = [(x,j) for x in range(32) for j in range(24)
+               if rest.getpixel((x,j)) != speaking.getpixel((x,j))]
+    assert changes and all(rest.getpixel(pt)[3] and speaking.getpixel(pt)==black
+                           for pt in changes), y
+    assert any(j and rest.getpixel((x,j-1))==black for x,j in changes), y
 sheet.save('site/portraits.png')
