@@ -1,6 +1,6 @@
 """Render diagrams from the packaged CRT and unfiltered 384x272 PAL VICE captures."""
 from pathlib import Path
-from faces import faces
+from faces import faces, chef_mouth
 from art_decode import bank, hero, pal, room
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -47,7 +47,12 @@ crab=[enlarge(capture(path.stem).crop((120,76,180,106)),10)
 assert len(crab)==130, 'Record the PAL walkthrough with PREVIEW=1'
 crab[0].save(out/'crab.gif',save_all=True,append_images=crab[1:],loop=0,duration=40)
 scene=room(bank(4))
-assert capture('title').crop((0,0,320,120)) == capture('first').crop((0,0,320,120))
+# The first dialogue capture may land on either half of a syllable.
+title=capture('title').crop((0,0,320,120))
+speaking=title.copy()
+head=Image.alpha_composite(hero(0,False,chef_mouth()),hero(0,True))
+speaking.paste(head,(100,69),head)
+assert capture('first').crop((0,0,320,120)) in (title,speaking)
 combined=Image.new('RGB',(320,200))
 for name,pic,pos in [('room',scene,(0,0)),('body',hero(0,False),(100,69)),
                      ('detail',hero(0,True),(100,69)),('pointer',None,(0,0)),
