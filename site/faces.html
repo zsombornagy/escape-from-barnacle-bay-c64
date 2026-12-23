@@ -19,7 +19,7 @@ h2 { font-size:17px; margin:8px 14px }
 .row { display:grid; grid-template-columns:repeat(3,1fr); background:#414965 }
 figure { margin:0; text-align:center; font:14px/2 system-ui; border-right:1px solid #303853 }
 figure:last-child { border:0 }
-.face { width:160px; height:120px; margin:auto; background:url(portraits.png) no-repeat; background-size:500% 600%; image-rendering:pixelated; background-position:var(--x) var(--y) }
+.face { width:160px; height:120px; margin:auto; background:url(portraits.png) no-repeat; background-size:500% 800%; image-rendering:pixelated; background-position:var(--x) var(--y) }
 @media(max-width:1011px) { .face { width:128px; height:96px } }
 @media(max-width:408px) { .face { width:96px; height:72px } }
 @media(max-width:311px) { .face { width:64px; height:48px } }
@@ -36,29 +36,54 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <button aria-pressed="false">Old speed</button>
 </fieldset>
 </header>
-<p>Each row uses the same pixel scale. The study keeps the original proportions in C64 colors. It’s a visual reference and may exceed the hardware’s local color limits.</p>
+<fieldset id="designs" aria-label="Fennimore and Pruitt designs">
+<button aria-pressed="true">Side by side</button>
+<button aria-pressed="false">A · Current</button>
+<button aria-pressed="false">B · New</button>
+</fieldset>
+<p>A is in the cartridge. B is a trial for Fennimore and Pruitt. Select A or B to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
 <main></main>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
 <script>
 const portraits = [];
-for (const [i,name] of ['Fennimore','Pruitt','Hardtack','Molly','Quibble','Barnaby'].entries()) {
-  const card = document.createElement('section');
-  card.style.setProperty('--y', i*20+'%');
-  card.innerHTML = '<h2>'+name+'</h2><div class="row"></div>';
-  for (const [column,label] of [[0,'Web'],[1,'C64'],[4,'Study']]) {
-    const figure = document.createElement('figure');
-    figure.innerHTML = '<div class="face"></div><figcaption>'+label+'</figcaption>';
-    figure.style.setProperty('--x',column*25+'%');
-    card.lastChild.append(figure);
-    if (column===1) portraits.push(figure);
+let pose = 1;
+function render(mode) {
+  const main = document.querySelector('main');
+  main.replaceChildren();
+  portraits.length = 0;
+  for (const [i,name] of ['Fennimore','Pruitt','Hardtack','Molly','Quibble','Barnaby'].entries()) {
+    const card = document.createElement('section');
+    card.innerHTML = '<h2>'+name+'</h2><div class="row"></div>';
+    function add(row,label,column) {
+      const figure = document.createElement('figure');
+      figure.innerHTML = '<div class="face"></div><figcaption>'+label+'</figcaption>';
+      figure.style.setProperty('--y',row*100/7+'%');
+      figure.style.setProperty('--x',(column ?? pose)*25+'%');
+      card.lastChild.append(figure);
+      if (column === undefined) portraits.push(figure);
+    }
+    add(i,'Web',0);
+    if (i>=2) add(i,'C64');
+    else {
+      if (mode!==2) add(i,'A · Current');
+      if (mode!==1) add(i+6,'B · New');
+    }
+    if (i>=2 || mode!==0) add(i,'Study',4);
+    main.append(card);
   }
-  document.querySelector('main').append(card);
 }
+const designs = document.querySelectorAll('#designs button');
+designs.forEach((button,index) => button.onclick = () => {
+  for (const b of designs) b.setAttribute('aria-pressed',String(b===button));
+  render(index);
+});
+render(0);
 let timer;
 function show(column) {
+  pose = column;
   for (const portrait of portraits) portrait.style.setProperty('--x',column*25+'%');
 }
-const buttons = document.querySelectorAll('button');
+const buttons = document.querySelectorAll('header button');
 buttons.forEach((button,index) => button.onclick = () => {
   clearTimeout(timer);
   for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
