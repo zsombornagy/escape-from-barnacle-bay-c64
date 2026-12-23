@@ -127,7 +127,7 @@ faces = {
 
 def chef_mouth(left=False):
     # Two double pixels change from pink (11) to black (01).
-    for x,y in [(12,13),(14,14)]:
+    for x,y in [(14,14),(16,13)]:
         if left:
             x=22-x
         yield y*3+x//8, 128>>(x%8)

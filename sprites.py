@@ -36,24 +36,38 @@ def encode(im,bob,flip):
                         for j in range(0,8,2)))
     # Repaint the chef's profile at sprite resolution. Walk frames 1
     # and 4 carry the entire head one raster line lower.
-    profile=[
-        '.....00.....','...00000....','..0000000...','..0000000...',
-        '..000000....','..000000....','...00000....','...00000....',
-        '...000aa....','...00aaa....','...0aa0a....','...0aaaaa...',
-        '...00aaa....','....0aa0....','.....aaa....','.....aa.....',
-    ]
-    whites=[
-        '000000000001100000000000','000000001111111000000000',
-        '000000111111111100000000','000001111111111110000000',
-        '000001111111111100000000','000001110111111000000000',
-        '000000001111111000000000','000000001111111100000000',
-        '000000000000000000000000','000000000000000000000000',
-    ]
-    for y,row in enumerate(profile):
+    # White dots can cover either half of a multicolor pair.
+    profile = """
+        .. .. .. .. .. .. 11 11 .. .. .. ..
+        .. .. .. .. .. 11 11 11 1. .. .. ..
+        .. .. .. .1 11 11 11 11 1. .. .. ..
+        .. .. .. 11 11 11 11 11 1. .. .. ..
+        .. .. .1 11 11 11 11 11 10 .. .. ..
+        .. .. 11 11 11 01 11 11 .. .. .. ..
+        .. .. .1 11 00 11 11 11 .. .. .. ..
+        .. .. .. .. 01 11 11 11 1. .. .. ..
+        .. .. .. .. 01 11 11 11 10 .. .. ..
+        .. .. .. .. 01 11 11 11 10 .. .. ..
+        .. .. .. .. .. 00 aa aa aa .. .. ..
+        .. .. .. .. 00 00 aa 00 aa .. .. ..
+        .. .. .. .. 00 00 aa aa aa aa .. ..
+        .. .. .. .. .. 00 aa aa aa .. .. ..
+        .. .. .. .. .. 00 aa aa 00 .. .. ..
+        .. .. .. .. .. 00 aa aa aa .. .. ..
+        .. .. .. .. .. 00 aa aa .. .. .. ..
+    """
+    for y,line in enumerate(profile.strip().splitlines()):
+        row=''.join(line.split())
+        assert len(row)==24
         if flip: row=row[::-1]
         i=3*(y+bob)
-        base[i:i+3]=int(''.join({'.':'00','0':'01','a':'11'}[c] for c in row),2).to_bytes(3,'big')
-        white[i:i+3]=(int(whites[y][::-1] if flip else whites[y],2) if y<len(whites) else 0).to_bytes(3,'big')
+        codes=[]
+        for x in range(0,24,2):
+            pair=row[x:x+2].replace('1','')
+            assert len(set(pair))<=1, pair
+            codes.append({'':'00','.':'00','0':'01','a':'11'}[pair[:1]])
+        base[i:i+3]=int(''.join(codes),2).to_bytes(3,'big')
+        white[i:i+3]=int(''.join('1' if c=='1' else '0' for c in row),2).to_bytes(3,'big')
     return b''.join(plane[i:i+63]+b'\0' for plane in (white,base) for i in (0,63))
 
 Path('data/hero.bin').write_bytes(b''.join(encode(ImageOps.mirror(im) if flip else im,int(i in (1,4)),flip)
