@@ -48,13 +48,13 @@ def encode(im,bob,flip):
         .. .. .. .. 01 11 11 11 1. .. .. ..
         .. .. .. .. 01 11 11 11 10 .. .. ..
         .. .. .. .. 01 11 11 11 10 .. .. ..
-        .. .. .. .. .. 00 aa aa aa .. .. ..
+        .. .. .. .. 00 00 aa aa aa .. .. ..
         .. .. .. .. 00 00 aa 00 aa .. .. ..
         .. .. .. .. 00 00 aa aa aa aa .. ..
         .. .. .. .. .. 00 aa aa aa .. .. ..
         .. .. .. .. .. 00 aa aa 00 .. .. ..
         .. .. .. .. .. 00 aa aa aa .. .. ..
-        .. .. .. .. .. 00 aa aa .. .. .. ..
+        .. .. .. .. .. 00 aa aa aa .. .. ..
     """
     for y,line in enumerate(profile.strip().splitlines()):
         row=''.join(line.split())
