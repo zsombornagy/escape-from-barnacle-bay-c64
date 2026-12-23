@@ -48,7 +48,7 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
         for j in range(21):
             for i in range(24):
                 if j >= len(rows) or rows[j][i//2] == '.' or (
-                        name == 'pruitt' and j >= 5 and rows[j][i//2] == '7'):
+                        name == 'pruitt' and 5 <= j < 14 and rows[j][i//2] == '7'):
                     base.putpixel((i,j), (0,0,0,0))
         start = 6000 + slot*64
         assert data[start:start+64] == plane(detail+eye+lips)
@@ -72,4 +72,9 @@ for y in range(0,sheet.height,24):
     assert changes and all(rest.getpixel(pt)[3] and speaking.getpixel(pt)==black
                            for pt in changes), y
     assert any(j and rest.getpixel((x,j-1))==black for x,j in changes), y
+    if y in (0,24):  # Current Fennimore and Pruitt profiles
+        bottom = max(j for x,j in changes)
+        for x,j in changes:
+            if j == bottom:
+                assert speaking.getpixel((x,j+1)) == pal[10]+(255,), (y,x,j)
 sheet.save('site/portraits.png')
