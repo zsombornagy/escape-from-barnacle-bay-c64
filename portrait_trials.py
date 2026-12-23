@@ -70,4 +70,4 @@ def trial_pruitt(pose):
     lips = [(6,12,3),(6,13,2)] if pose==2 else [(6,12,2)]
     mask = plane(trim+eyes+lips+[(14,6,2),(7,9,3),(11,11,1)])
     pic.paste(pal[0]+(255,), (0,0,24,21), Image.frombytes('1',(24,21),bytes(mask[:63])))
-    return pic
+    return pic.crop((0,0,24,len(uniform)))
