@@ -60,10 +60,10 @@ During the build, `story.py` translates the first question into six bytes. Here 
 | --- | --- |
 | `02` | Test a flag |
 | `18` | Inventory slot for seaweed, hexadecimal for 24 |
-| `C0 2A` | If empty, continue at `$2AC0` |
-| `A5 2C` | If occupied, continue at `$2CA5` |
+| `C1 2A` | If empty, continue at `$2AC1` |
+| `A6 2C` | If occupied, continue at `$2CA6` |
 
-The C64 stores the low byte of an address first. At `$2AC0` the next four bytes are `01 00 93 2A`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2A93`. After the line, the script puts the seaweed in his pocket.
+The C64 stores the low byte of an address first. At `$2AC1` the next four bytes are `01 00 94 2A`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2A94`. After the line, the script puts the seaweed in his pocket.
 
 ### How the bartender becomes Molly
 
@@ -81,4 +81,4 @@ When we return later, the old questions are available again. Barnaby sometimes p
 
 ![The dock inventory and Hardtack's reply menu](images/adventure.png)
 
-The answer that beat Hardtack last time might be in a different place this time. The game adds the comebacks you’ve learned to three of five possible bad answers and mixes the list. Each entry keeps two addresses together, one for the words you see and one for the script that runs if you choose them. This is how Hardtack can tell a misplaced comeback from a hopeless guess even when they occupy the same position in different rounds.
+The answer that beat Hardtack last time might be in a different place this time. The game adds the comebacks you’ve learned to three of six possible bad answers and mixes the list. Each entry keeps two addresses together, one for the words you see and one for the script that runs if you choose them. This is how Hardtack can tell a misplaced comeback from a hopeless guess even when they occupy the same position in different rounds.

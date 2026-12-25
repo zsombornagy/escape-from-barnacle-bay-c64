@@ -1,6 +1,6 @@
 # Editing Barnacle Bay
 
-This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.25-2`, commit `3791417`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game now has its own source. Changes to the web game no longer change this build.
+This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.26-8`, commit `6468053`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game now has its own source. Changes to the web game no longer change this build.
 
 | File | What to edit |
 | --- | --- |

@@ -1,6 +1,6 @@
 ## Where the word “seaweed” lives
 
-On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2A93` for that line. If you open a C64 memory monitor and look at `$2A93`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
+On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2A94` for that line. If you open a C64 memory monitor and look at `$2A94`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
 
 Why keep two ways of numbering the bytes? The C64’s processor can address 65,536 different locations. The cartridge alone holds 131,072 bytes. And we still need room for the game’s working memory and all those registers that control the picture and sound.
 
@@ -12,15 +12,15 @@ The story starts in bank 10. Here’s the calculation the routine `_storyByte` i
 
 | Step | Result |
 | --- | --- |
-| Start at story offset `$2A93` | One whole bank (`$2000` bytes) and `$0A93` bytes left over |
+| Start at story offset `$2A94` | One whole bank (`$2000` bytes) and `$0A94` bytes left over |
 | Skip one bank from bank 10 | Select bank 11 |
-| Count `$0A93` bytes from the start of the window | `$8000 + $0A93 = $8A93` |
+| Count `$0A94` bytes from the start of the window | `$8000 + $0A94 = $8A94` |
 
-A read from `$8A93` returns `$B3`. Where is the S? The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B3` means **SE**.
+A read from `$8A94` returns `$B2`. Where is the S? The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B2` means **SE**.
 
-The first five bytes are `B3 41 57 C1 DA`. The middle two are ordinary ASCII, A and W. The last two pairs are **EE** and **D.** Together they spell **SEAWEED.** The decoder expands the pairs into a line of text in RAM before measuring the words for the screen.
+The first five bytes are `B2 41 57 C1 DA`. The middle two are ordinary ASCII, A and W. The last two pairs are **EE** and **D.** Together they spell **SEAWEED.** The decoder expands the pairs into a line of text in RAM before measuring the words for the screen.
 
-The table takes 256 bytes. Including the table and the instructions, this version of the adventure occupies 29,410 of the 40,960 bytes reserved for the story. The bank calculation runs on each byte, so a sentence can cross a bank boundary without any special instructions in the script.
+The table takes 256 bytes. Including the table and the instructions, this version of the adventure occupies 29,472 of the 40,960 bytes reserved for the story. The bank calculation runs on each byte, so a sentence can cross a bank boundary without any special instructions in the script.
 
 ### Where everything else goes
 

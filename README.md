@@ -55,7 +55,7 @@ The preview combines two clips recorded in PAL VICE. The cast blinks, the birds 
 
 ## How the cartridge works
 
-This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence and conversations from web release `2026.12.25-2`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
+This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence and conversations from web release `2026.12.26-8`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
