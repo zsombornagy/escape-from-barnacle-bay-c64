@@ -104,10 +104,11 @@ for file,views,labels in [
     ('adventure',['dock2','duel2'],['Port 2 controls','Boast Battle'])]:
     sheet([enlarge(capture(name),2) for name in views],labels,660,420).save(out/(file+'.png'))
 enlarge(screen,3).save(out/'screen.png')
-# Inventory icons occupy 14 eight-byte font slots.
-icons=Image.frombytes('1',(8,112),Path('data/icons.bin').read_bytes())
-strip=Image.new('RGB',(140,10),'#0c0d20')
-for n in range(14):
+data=Path('data/icons.bin').read_bytes()
+count=len(data)//8
+icons=Image.frombytes('1',(8,len(data)),data)
+strip=Image.new('RGB',(10*count,10),'#0c0d20')
+for n in range(count):
     strip.paste('#ffcb6b',(1+n*10,1,9+n*10,9),icons.crop((0,n*8,8,n*8+8)))
 enlarge(strip,7).save(out/'icons.png')
 
