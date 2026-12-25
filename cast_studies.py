@@ -1,0 +1,207 @@
+"""Alternative profiles for the comparison page. Each pair is two VIC-II dots.
+Only changed rows are listed. Expressions are separate black sprite strokes.
+"""
+from faces import profile
+
+def variant(actor, start, art, eye=None, blink=None, lips=None, talk=None):
+    name,x,y,base,detail,*poses = actor
+    rows,strokes = profile(art)
+    end = start+len(rows)
+    assert end <= len(base)
+    fixed = [s for s in detail if not start <= s[1] < end]
+    fixed += [(u,v+start,w) for u,v,w in strokes]
+    return (name,x,y,base[:start]+rows+base[end:],fixed,
+            *(new or old for new,old in zip((eye,blink,lips,talk),poses)))
+
+def hardtack(a):
+    # B: narrow brow and swept moustache
+    yield variant(a,8,"""
+    .. .. .. 80 00 00 00 09 88 88 80 00
+    .. .. .. 00 00 00 00 08 88 88 88 00
+    .. .. .. .. 00 00 88 08 aa aa aa ..
+    .. .. .. .. .. 00 aa 0a aa aa aa ..
+    .. .. .. .. .. 00 88 0a aa aa aa a0
+    .. .. .. .. .0 00 00 00 aa a0 00 00
+    .. .. .. .. .0 00 08 00 80 0a aa 00
+    .. .. .. .. .. 00 88 90 00 aa aa 00
+    """,[(18,10,2),(19,11,1)],[(17,11,4)])
+    # C: high feather and curled beard
+    yield variant(a,0,"""
+    .. 22 22 22 22 20 .. .. .. .. .. ..
+    22 22 20 22 22 22 20 .0 88 88 .. ..
+    20 20 .. .0 22 22 22 88 00 00 88 ..
+    .. .. .. .. .0 22 08 00 07 77 08 ..
+    .. .. .. .. .. 02 00 00 07 77 00 88
+    .. .. .. .. .. 08 00 00 00 70 00 08
+    .. .. .. .. 08 00 00 00 00 00 00 00
+    .. .. .. 88 80 00 00 00 00 00 00 00
+    .. .. .. 80 00 00 00 09 08 88 80 00
+    .. .. .. 00 00 00 00 08 99 88 80 00
+    .. .. .. .. 00 00 80 08 aa aa a0 ..
+    .. .. .. .. .. 00 aa 0a aa aa aa ..
+    .. .. .. .. .. 00 88 0a aa aa aa aa
+    .. .. .. .. .. 00 00 00 a0 00 00 00
+    .. .. .. .. .0 00 00 00 00 aa aa 00
+    .. .. .. .. .0 00 00 00 00 aa aa 00
+    .. .. .. .. .0 02 20 00 00 aa aa 00
+    .. .. .. 22 22 22 22 00 00 00 00 0.
+    """,[(18,10,2),(18,11,2)])
+    # D: broader cheek and a pointed nose
+    yield variant(a,9,"""
+    .. .. .. 00 00 00 00 08 99 88 88 00
+    .. .. .. .. 00 00 80 08 00 00 aa ..
+    .. .. .. .. .. 00 aa 0a aa aa aa ..
+    .. .. .. .. .. 00 88 0a aa aa aa aa
+    .. .. .. .. .. 00 00 0a aa aa aa 0.
+    .. .. .. .. .. 00 08 00 00 00 00 00
+    .. .. .. .. .. 00 88 00 aa aa aa 00
+    .. .. .. .. .. 22 22 00 0a aa aa 00
+    .. .. .. 22 22 22 22 aa 00 00 00 0.
+    """,[(19,11,1),(19,12,1)],[(18,12,3)])
+
+def molly(a):
+    # B: bun with loose curls
+    yield variant(a,0,"""
+    .. .. .. .. .. .. .. 99 99 90 .. ..
+    .. .. .. .. .. .. 09 99 09 99 90 ..
+    .. .. .. .. 09 99 00 09 99 09 90 ..
+    .. .. .. 99 99 99 99 00 09 99 00 ..
+    .. .. .0 99 99 99 99 90 00 09 0. ..
+    .. .. .. aa aa 99 99 99 90 00 .. ..
+    .. .. .. aa aa aa 99 99 90 00 .. ..
+    .. .. .. aa aa aa 09 99 00 0. .. ..
+    .. .. .. aa aa aa aa aa 00 .. .. ..
+    .. .. aa aa aa aa aa 00 00 .. .. ..
+    .. .. .0 aa aa aa aa 00 .. .. .. ..
+    """,[(8,7,2),(8,8,1)],[(7,8,3)])
+    # C: side fringe and a short upturned mouth
+    yield variant(a,3,"""
+    .. .. .. 09 99 99 99 00 99 09 .. ..
+    .. .. 09 99 99 99 99 00 09 09 .. ..
+    .. .. 90 09 99 99 99 90 09 90 .. ..
+    .. .. .. aa aa aa 99 99 00 00 .. ..
+    .. .. .. aa aa aa 09 90 00 .. .. ..
+    .. .. .. aa aa aa aa 00 00 .. .. ..
+    .. .. aa aa aa aa aa 00 0. .. .. ..
+    .. .. .. aa aa aa a0 00 .. .. .. ..
+    .. .. .. aa aa aa a0 00 .. .. .. ..
+    .. .. .. aa aa aa 00 .. .. .. .. ..
+    .. .. .. .. aa aa 99 .. .. .. .. ..
+    """,[(8,7,2),(8,8,1)],[(7,8,3)],[(6,11,2),(8,10,1)],[(6,11,3),(8,10,1),(6,12,2)])
+    # D: low knot and more open forehead
+    yield variant(a,0,"""
+    .. .. .. .. .. .. .. .. .. .. .. ..
+    .. .. .. .. .. 99 99 .. 99 90 .. ..
+    .. .. .. .. 99 99 99 90 99 99 90 ..
+    .. .. .. 99 99 99 99 00 99 09 90 ..
+    .. .. .. 99 99 99 99 90 00 09 00 ..
+    .. .. .. aa aa aa 99 99 90 00 0. ..
+    .. .. .. aa aa aa 09 99 90 0. .. ..
+    .. .. .. aa aa aa aa 09 00 .. .. ..
+    .. .. aa aa aa aa aa 00 00 .. .. ..
+    .. .. .0 aa aa aa aa 00 .. .. .. ..
+    .. .. .. aa aa aa a0 00 .. .. .. ..
+    .. .. .. aa aa aa 00 .. .. .. .. ..
+    .. .. .. aa aa 99 99 .. .. .. .. ..
+    """,[(7,6,2),(7,7,1)],[(6,7,3)],[(6,10,2)],[(6,10,3),(6,11,2)])
+
+def quibble(a):
+    # B: low spectacles and swept hair
+    yield variant(a,0,"""
+    .. .. .. .. aa aa aa .. .. .. .. ..
+    .. .. .. aa aa aa aa aa .. .. .. ..
+    .. .. .. aa aa aa aa ff ff cc .. ..
+    .. .. .0 aa aa aa ff ff cc ff .. ..
+    .. .. f0 00 ff 00 00 00 ff cc .. ..
+    .. .. .. aa 00 aa aa aa ff ff cc ..
+    .. .. aa aa aa aa aa cc ff cc .. ..
+    .. .. .0 ff aa aa aa 00 .. .. .. ..
+    .. .. .. ff ff ff aa .. .. .. .. ..
+    """,[(7,3,1),(10,3,1)])
+    # C: a single lens in profile
+    yield variant(a,0,"""
+    .. .. .. .. aa aa .. .. .. .. .. ..
+    .. .. .. aa aa aa aa .. .. .. .. ..
+    .. .. .. aa aa aa ff ff ff .. .. ..
+    .. .. .. aa aa aa aa ff cc .. .. ..
+    .. .. 0f f0 00 00 00 00 ff .. .. ..
+    .. .. 0f f0 aa aa ff aa ff .. .. ..
+    .. .. aa aa aa aa cc aa cc .. .. ..
+    .. .. .. ff ff aa aa 00 .. .. .. ..
+    .. .. .. ff ff aa aa .. .. .. .. ..
+    """,[(7,3,2)],[(6,3,3)])
+    # D: high temples, bushy moustache
+    yield variant(a,0,"""
+    .. .. .. .. aa aa aa .. .. .. .. ..
+    .. .. .. aa aa aa aa aa .. .. .. ..
+    .. .. .. aa aa aa aa aa ff .. .. ..
+    .. .. .0 aa aa aa aa ff ff cc .. ..
+    .. .. ff 00 ff 00 cc ff cc ff .. ..
+    .. .. .. aa 00 aa aa ff aa ff .. ..
+    .. .. aa aa aa aa aa cc aa cc .. ..
+    .. .. ff ff ff aa aa a0 .. .. .. ..
+    .. .. f0 ff ff ff aa .. .. .. .. ..
+    """,[(7,3,1),(10,3,2)])
+
+def barnaby(a):
+    # B: swept hair and tapering beard
+    yield variant(a,0,"""
+    .. .. .. ff cc cc .. .. .. .. .. ..
+    .. .. ff aa ff ff cc .. .. .. .. ..
+    .. .. aa aa ff ff ff .. .. .. .. ..
+    .. .. aa aa ff cc ff .. .. .. .. ..
+    .. .. aa aa aa ff cc ff cc .. .. ..
+    .. .. aa aa aa aa cc ff cc .. .. ..
+    .. aa aa aa aa aa ff cc ff .. .. ..
+    .. aa aa aa aa aa cc ff ff .. .. ..
+    .. ff ff aa ff 0c ff cc .. .. .. ..
+    .. cc aa aa ff 0a 00 cc .. .. .. ..
+    .. ff ff ff cc aa 00 00 99 .. .. ..
+    .. ff ff cc cc aa a0 00 99 .. .. ..
+    .. cc ff ff .. 0a aa 99 99 0. .. ..
+    .. .. ff cc .0 0a 09 99 99 90 .. ..
+    .. .. ff .. 00 0a 99 90 99 99 .. ..
+    .. .. cc .. .0 90 99 90 09 99 0. ..
+    .. .. ff .. .. 99 99 90 00 90 88 ..
+    .. .. .. .. .. 09 99 99 00 08 aa ..
+    """,[(6,4,1),(6,5,1)],[(5,5,3)])
+    # C: angular brow, windblown beard
+    yield variant(a,2,"""
+    .. .. aa aa ff ff ff .. .. .. .. ..
+    .. .. aa aa ff cc ff .. .. .. .. ..
+    .. .. aa aa aa ff ff cc .. .. .. ..
+    .. .. aa aa aa aa ff cc .. .. .. ..
+    .. aa aa aa aa aa cc ff .. .. .. ..
+    .. .. aa aa ff aa cc ff .. .. .. ..
+    .. ff ff ff ff 0c ff cc .. .. .. ..
+    .. cc aa aa ff a0 00 cc .. .. .. ..
+    .. ff ff ff c0 aa 00 00 99 .. .. ..
+    .. ff cc ff cc aa a0 00 99 .. .. ..
+    ff ff ff cc .. 0a aa 99 99 0. .. ..
+    ff ff cc .. .0 0a 09 99 99 90 .. ..
+    ff cc .. .. 00 0a 99 90 99 99 .. ..
+    cc .. .. .. .0 90 99 90 09 99 0. ..
+    .. .. .. .. .. 99 99 90 00 90 88 ..
+    .. .. .. .. .. 09 99 99 00 08 aa ..
+    """,[(5,4,2),(6,5,1)],[(5,5,3)])
+    # D: rounded beard and wider brow
+    yield variant(a,0,"""
+    .. .. .. ff cc cc .. .. .. .. .. ..
+    .. .. ff aa ff ff cc .. .. .. .. ..
+    .. .. aa aa ff ff ff .. .. .. .. ..
+    .. .. aa aa ff cc ff .. .. .. .. ..
+    .. .. aa aa aa ff ff cc .. .. .. ..
+    .. .. aa aa ff ff ff .. .. .. .. ..
+    .. aa aa aa aa aa cc ff .. .. .. ..
+    .. aa aa aa aa aa cc ff .. .. .. ..
+    .. ff ff aa ff 0c ff cc .. .. .. ..
+    .. cc aa aa ff a0 00 cc .. .. .. ..
+    .. ff ff ff c0 aa 00 00 99 .. .. ..
+    .. ff ff ff cc aa a0 00 99 .. .. ..
+    .. ff cc ff .. 0a aa 99 99 0. .. ..
+    .. ff ff cc .0 0a 09 99 99 90 .. ..
+    .. .. cc .. 00 0a 99 90 99 99 .. ..
+    .. .. .. .. .0 90 99 90 09 99 0. ..
+    .. .. .. .. .. 99 99 90 00 90 88 ..
+    .. .. .. .. .. 09 99 99 00 08 aa ..
+    """,[(6,4,2),(6,5,1)],[(5,5,3)])
