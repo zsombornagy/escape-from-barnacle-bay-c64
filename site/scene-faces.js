@@ -1,4 +1,5 @@
 // Each row contains rest, open and blink at the native 320 × 120 resolution.
+const revision = new URL(import.meta.url).search;
 const cast = {
   hardtack: ['Hardtack', 50, 40, 'A', ['Current','Swept moustache','High feather','Pointed nose','Trim beard','Full beard','Split beard']],
   molly: ['Molly', 239, 32, 'A', ['Current','Loose curls','Side fringe','Low knot']],
@@ -61,7 +62,7 @@ function selectActor(key) {
   const [name,,,,labels]=cast[key];
   trial.querySelectorAll('#actors button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===key)));
   const web=trial.querySelector('img');
-  web.src=key+'-web.png';
+  web.src=key+'-web.png'+revision;
   web.alt=name+' in the web game';
   const options=trial.querySelector('#profiles');
   options.replaceChildren();
@@ -87,7 +88,7 @@ for (const [key,[name,,,,labels]] of Object.entries(cast)) {
   trial.querySelector('#actors').append(b);
   const img=images[key]=new Image();
   img.onload=draw;
-  img.src=key==='pruitt'?'pruitt-dock.png':key+'-scene.png';
+  img.src=(key==='pruitt'?'pruitt-dock.png':key+'-scene.png')+revision;
 }
 function fromLink() {
   const key=location.hash.slice(1);
