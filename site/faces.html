@@ -26,6 +26,9 @@ figure:last-child { border:0 }
 p { color:#c6cce3; font-size:14px; margin:8px 0 }
 #fennimore { text-align:center; padding:8px }
 #fennimore img { display:block; max-width:100%; height:auto; margin:8px auto; image-rendering:pixelated }
+#pruitt { max-width:720px; margin:24px auto; text-align:center }
+#pruitt .face { background-image:url(pruitt.png); background-size:300% 300%; background-position:var(--pose,0%) var(--row); width:min(220px,29vw); height:auto; aspect-ratio:4/3 }
+#pruitt fieldset { justify-content:center; margin:12px 0 }
 </style>
 <a href="./">← Escape from Barnacle Bay</a>
 <header>
@@ -46,6 +49,20 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <p>The cartridge uses C for Fennimore and B for Pruitt. Select either version to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
 <main></main>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
+<section id="pruitt">
+<h2>Pruitt · Three profiles</h2>
+<div class="row">
+<figure><div class="face" style="--row:0%"></div><figcaption>B · Current</figcaption></figure>
+<figure><div class="face" style="--row:50%"></div><figcaption>C · Low cap</figcaption></figure>
+<figure><div class="face" style="--row:100%"></div><figcaption>D · High cap</figcaption></figure>
+</div>
+<fieldset aria-label="Pruitt comparison">
+<button aria-pressed="true">Rest</button>
+<button aria-pressed="false">Blink</button>
+<button aria-pressed="false">Open</button>
+<button aria-pressed="false">Talk</button>
+</fieldset>
+</section>
 <aside id="fennimore">
 <h2>Fennimore · Three profiles</h2>
 <p>C is in the game. B is the previous profile and D has a raised eyebrow.</p>
@@ -108,6 +125,22 @@ buttons.forEach((button,index) => button.onclick = () => {
     timer=setTimeout(step,delay+(frame===6 ? 240 : frame===0 ? 720 : 0));
   }
   step();
+});
+const trial = document.querySelector('#pruitt');
+const controls = trial.querySelectorAll('button');
+let speech;
+controls.forEach((button,index) => button.onclick = () => {
+  clearTimeout(speech);
+  for (const b of controls) b.setAttribute('aria-pressed',String(b===button));
+  const setPose = value => trial.style.setProperty('--pose',value+'%');
+  if (index<3) return setPose([0,100,50][index]);
+  let frame=0;
+  function speak() {
+    setPose(frame%2 ? 0 : 50);
+    frame=(frame+1)%14;
+    speech=setTimeout(speak,120+(frame===6 ? 240 : frame===0 ? 720 : 0));
+  }
+  speak();
 });
 </script>
 </html>
