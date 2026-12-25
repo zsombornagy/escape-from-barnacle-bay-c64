@@ -7,9 +7,7 @@ import argparse
 import numpy as np
 from PIL import Image
 
-parser=argparse.ArgumentParser()
-parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
-style=parser.parse_args().beach
+style='twilight'
 content = Path('content')
 rooms = ['beach','dock','tavern','shop','jungle']
 palette = (
@@ -92,62 +90,66 @@ def picture(im,room,boot=False,change=None):
     bitmap = codes.reshape(-1,4) @ np.array([64,16,4,1],np.uint8)
     return bitmap.tobytes() + (inks[0]*16+inks[1]).tobytes() + inks[2].tobytes()
 
-Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
-Path('data/island.bin').write_bytes(picture(original('island'),'island'))
-songs = json.loads((content/'music.json').read_text())
-notes = ['-','.']
-score = bytearray()
-for name in ['title',*rooms,'battle','ending']:
-    step = songs[name]['step']
-    parts = [track['notes'].replace('|',' ').split() for track in songs[name]['tracks']
-             if track['instrument'] not in ('drum','choir')]
-    if len(parts)==2:
-        parts.append([n.split('+')[0] for n in parts[1]])
-        parts[1] = [n.split('+')[-1] if '+' in n else '-' for n in parts[1]]
-    assert len(parts)==3 and len(set(map(len,parts)))==1
-    score.extend([round(float(step)*50),len(parts[0])])
-    for beat in zip(*parts):
-        for chord in beat:
-            n = chord.split('+')[-1]
-            if n not in notes: notes.append(n)
-            score.append(notes.index(n))
-def freq(n):
-    pitch = 'c d e f g a b'.split().index(n[0])
-    midi = 12*(1+int(n[-1]))+[0,2,4,5,7,9,11][pitch]+('#' in n)
-    return round(440*2**((midi-69)/12)*2**24/985248)
-Path('data/music.bin').write_bytes(score)
-Path('data/freq.bin').write_bytes(b''.join(freq(n).to_bytes(2,'little') for n in notes[2:]))
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
+    style=parser.parse_args().beach
+    Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
+    Path('data/island.bin').write_bytes(picture(original('island'),'island'))
+    songs = json.loads((content/'music.json').read_text())
+    notes = ['-','.']
+    score = bytearray()
+    for name in ['title',*rooms,'battle','ending']:
+        step = songs[name]['step']
+        parts = [track['notes'].replace('|',' ').split() for track in songs[name]['tracks']
+                 if track['instrument'] not in ('drum','choir')]
+        if len(parts)==2:
+            parts.append([n.split('+')[0] for n in parts[1]])
+            parts[1] = [n.split('+')[-1] if '+' in n else '-' for n in parts[1]]
+        assert len(parts)==3 and len(set(map(len,parts)))==1
+        score.extend([round(float(step)*50),len(parts[0])])
+        for beat in zip(*parts):
+            for chord in beat:
+                n = chord.split('+')[-1]
+                if n not in notes: notes.append(n)
+                score.append(notes.index(n))
+    def freq(n):
+        pitch = 'c d e f g a b'.split().index(n[0])
+        midi = 12*(1+int(n[-1]))+[0,2,4,5,7,9,11][pitch]+('#' in n)
+        return round(440*2**((midi-69)/12)*2**24/985248)
+    Path('data/music.bin').write_bytes(score)
+    Path('data/freq.bin').write_bytes(b''.join(freq(n).to_bytes(2,'little') for n in notes[2:]))
 
-# Store only changed 8x8 cells. The crab and bottle share a source crop
-# and a cell, so include the missing crab in the second change.
-patches = bytearray()
-def patch(before, after, room="beach",change=None):
-    a,b = picture(before,room,change="fallen" if change=="picked" else None),picture(after,room,boot=True,change=change)
-    def cell(data,i):
-        return data[i*8:i*8+8]+bytes([data[4800+i],data[5400+i]])
-    changed = [i for i in range(600) if cell(a,i)!=cell(b,i)]
-    patches.append(len(changed))
-    for i in changed:
-        patches.extend(i.to_bytes(2,'little')+cell(b,i))
+    # Store only changed 8x8 cells. The crab and bottle share a source crop
+    # and a cell, so include the missing crab in the second change.
+    patches = bytearray()
+    def patch(before, after, room="beach",change=None):
+        a,b = picture(before,room,change="fallen" if change=="picked" else None),picture(after,room,boot=True,change=change)
+        def cell(data,i):
+            return data[i*8:i*8+8]+bytes([data[4800+i],data[5400+i]])
+        changed = [i for i in range(600) if cell(a,i)!=cell(b,i)]
+        patches.append(len(changed))
+        for i in changed:
+            patches.extend(i.to_bytes(2,'little')+cell(b,i))
 
-for room,num,x,y,width,change in [
-    ('beach',1,0,102,None,'unlocked'), ('beach',2,52,104,None,'plugged'),
-    ('beach',3,133,105,26,'fed'), ('beach',3,133,105,None,'bottle'),
-    ('beach',4,186,128,None,'stick'), ('beach',5,254,34,None,'bare'),
-    ('dock',1,206,62,None,None), ('jungle',1,168,105,None,None)]:
-    im = original(room)
-    late = im.copy()
-    art = Image.open(content/f'art/change-{room}-{num}-late.png').convert('RGB')
-    art = art.resize((art.width//4,art.height//4),Image.Resampling.NEAREST)
-    if width:
-        art = art.crop((0,0,width,art.height))
-    late.paste(art,(x,y))
-    patch(im,late,room,change)
+    for room,num,x,y,width,change in [
+        ('beach',1,0,102,None,'unlocked'), ('beach',2,52,104,None,'plugged'),
+        ('beach',3,133,105,26,'fed'), ('beach',3,133,105,None,'bottle'),
+        ('beach',4,186,128,None,'stick'), ('beach',5,254,34,None,'bare'),
+        ('dock',1,206,62,None,None), ('jungle',1,168,105,None,None)]:
+        im = original(room)
+        late = im.copy()
+        art = Image.open(content/f'art/change-{room}-{num}-late.png').convert('RGB')
+        art = art.resize((art.width//4,art.height//4),Image.Resampling.NEAREST)
+        if width:
+            art = art.crop((0,0,width,art.height))
+        late.paste(art,(x,y))
+        patch(im,late,room,change)
 
-im = original('beach')
-fallen = im.copy()
-nut = Image.open(content/'art/object-beach-coconut.png').convert('RGB')
-fallen.paste(nut.resize((27,24),Image.Resampling.NEAREST).crop((8,8,18,18)),(235,127))
-patch(im,fallen,change='fallen')
-patch(fallen,im,change='picked')
-Path('data/changes.bin').write_bytes(patches)
+    im = original('beach')
+    fallen = im.copy()
+    nut = Image.open(content/'art/object-beach-coconut.png').convert('RGB')
+    fallen.paste(nut.resize((27,24),Image.Resampling.NEAREST).crop((8,8,18,18)),(235,127))
+    patch(im,fallen,change='fallen')
+    patch(fallen,im,change='picked')
+    Path('data/changes.bin').write_bytes(patches)
