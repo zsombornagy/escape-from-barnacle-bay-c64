@@ -24,18 +24,36 @@ figure:last-child { border:0 }
 @media(max-width:408px) { .face { width:96px; height:72px } }
 @media(max-width:311px) { .face { width:64px; height:48px } }
 p { color:#c6cce3; font-size:14px; margin:8px 0 }
-#fennimore { text-align:center; padding:8px }
-#fennimore img { display:block; max-width:100%; height:auto; margin:8px auto; image-rendering:pixelated }
-#pruitt { max-width:960px; margin:24px auto; text-align:center; padding-bottom:12px }
-#pruitt fieldset { justify-content:center; margin:10px 0 }
-#pruitt canvas, #pruitt img { display:block; width:100%; image-rendering:pixelated }
+#actors button { font-weight:bold }
+#scenes img { height:auto }
+#scenes p { padding:0 10px }
+#scenes { max-width:960px; margin:12px auto; text-align:center; padding-bottom:12px }
+#scenes fieldset { justify-content:center; margin:10px 0 }
+#scenes canvas, #scenes img { display:block; width:100%; image-rendering:pixelated }
 .windows { display:grid; grid-template-columns:1fr 1fr; max-width:576px; margin:auto }
 .windows figure { background:#151930 }
-#pruitt button { padding:6px 10px }
+#scenes button { padding:6px 10px }
 </style>
 <a href="./">← Escape from Barnacle Bay</a>
+<h1>Faces in the game</h1>
+<section id="scenes" aria-label="Compare designs in the scene">
+<fieldset id="actors" aria-label="Character"></fieldset>
+<fieldset id="profiles" aria-label="Face design"></fieldset>
+<div class="windows">
+<figure><img width="96" height="72" alt="Web reference"><figcaption>Web</figcaption></figure>
+<figure><canvas id="windowView" width="48" height="36" aria-label="Selected C64 profile"></canvas><figcaption id="profileName" aria-live="polite"></figcaption></figure>
+</div>
+<fieldset id="expressions" aria-label="Preview expression">
+<button aria-pressed="true">Rest</button>
+<button aria-pressed="false">Blink</button>
+<button aria-pressed="false">Open</button>
+<button aria-pressed="false">Talk</button>
+</fieldset>
+<canvas id="scene" width="320" height="120" aria-label="Full C64 scene with the selected designs"></canvas>
+<p>The page address keeps your choices. Hardtack and Molly share the tavern, so both selections appear together.</p>
+</section>
 <header>
-<h1>Face test</h1>
+<h2>Cartridge portraits</h2>
 <fieldset aria-label="C64 expression">
 <button aria-pressed="true">Rest</button>
 <button aria-pressed="false">Blink</button>
@@ -49,37 +67,10 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <button aria-pressed="false">A · Earlier</button>
 <button aria-pressed="false">Current</button>
 </fieldset>
-<p>The cartridge uses C for Fennimore and F for Pruitt. Select either version to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
+<p>For Fennimore and Pruitt, A shows an earlier design. The study keeps the original proportions and may exceed the C64’s color limits.</p>
 <main></main>
+<a href="fennimore.gif">Earlier Fennimore animation study (B–D)</a>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
-<section id="pruitt">
-<h2>Pruitt at the docks</h2>
-<p>New profiles E, F and G use the sloping cap and small badge from the web game. F is in the cartridge.</p>
-<fieldset id="profiles" aria-label="Pruitt design">
-<button aria-pressed="false">B</button><button aria-pressed="false">C</button><button aria-pressed="false">D</button>
-<button aria-pressed="false">E</button><button aria-pressed="true">F</button><button aria-pressed="false">G</button>
-</fieldset>
-<div class="windows">
-<figure><img src="pruitt-web.png" width="96" style="height:auto" alt="Pruitt in the original dock window"><figcaption>Web</figcaption></figure>
-<figure><canvas id="windowView" width="48" height="36" aria-label="C64 dock window"></canvas><figcaption id="profileName" aria-live="polite">F · Current</figcaption></figure>
-</div>
-<fieldset aria-label="Pruitt comparison">
-<button aria-pressed="true">Rest</button>
-<button aria-pressed="false">Blink</button>
-<button aria-pressed="false">Open</button>
-<button aria-pressed="false">Talk</button>
-</fieldset>
-<canvas id="dock" width="320" height="120" aria-label="Full C64 dock scene with the selected Pruitt profile"></canvas>
-</section>
-<aside id="fennimore">
-<h2>Fennimore · Three profiles</h2>
-<p>C is in the game. B is the previous profile and D has a raised eyebrow.</p>
-<a href="fennimore.gif"><picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="fennimore.png">
-<img src="fennimore.gif" alt="Compare Fennimore speaking in designs B, C and D">
-</picture></a>
-<a href="fennimore.png"><img src="fennimore.png" width="792" height="459" alt="Each profile at rest above its open-mouth pose"></a>
-</aside>
 <script>
 const portraits = [];
 let pose = 1;
@@ -134,40 +125,6 @@ buttons.forEach((button,index) => button.onclick = () => {
   }
   step();
 });
-const trial = document.querySelector('#pruitt');
-const controls = trial.querySelectorAll('fieldset:last-of-type button');
-const profiles = trial.querySelectorAll('#profiles button');
-const names = ['B · Earlier','C · Low cap','D · High cap','E · Short brim','F · Current','G · Tilted cap'];
-const dock = document.querySelector('#dock').getContext('2d');
-const closeup = document.querySelector('#windowView').getContext('2d');
-const scenes = new Image();
-let design = 4, expression = 0;
-function drawDock() {
-  if (!scenes.naturalWidth) return;
-  dock.drawImage(scenes,expression*320,design*120,320,120,0,0,320,120);
-  closeup.drawImage(dock.canvas,234,39,48,36,0,0,48,36);
-}
-scenes.onload = drawDock;
-scenes.src = 'pruitt-dock.png';
-profiles.forEach((button,index) => button.onclick = () => {
-  design = index;
-  for (const b of profiles) b.setAttribute('aria-pressed',String(b===button));
-  document.querySelector('#profileName').textContent = names[index];
-  drawDock();
-});
-let speech;
-controls.forEach((button,index) => button.onclick = () => {
-  clearTimeout(speech);
-  for (const b of controls) b.setAttribute('aria-pressed',String(b===button));
-  const setPose = value => { expression = value; drawDock(); };
-  if (index<3) return setPose([0,2,1][index]);
-  let frame=0;
-  function speak() {
-    setPose(frame%2 ? 0 : 1);
-    frame=(frame+1)%14;
-    speech=setTimeout(speak,120+(frame===6 ? 240 : frame===0 ? 720 : 0));
-  }
-  speak();
-});
 </script>
+<script type="module" src="scene-faces.js"></script>
 </html>
