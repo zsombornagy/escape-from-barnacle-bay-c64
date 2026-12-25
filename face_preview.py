@@ -48,7 +48,7 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
         for j in range(21):
             for i in range(24):
                 if j >= len(rows) or rows[j][i//2] == '.' or (
-                        name == 'pruitt' and 5 <= j < 14 and rows[j][i//2] == '7'):
+                        name == 'pruitt' and 5 <= j and (j != 15 or i//2 != 7) and rows[j][i//2] == '7'):
                     base.putpixel((i,j), (0,0,0,0))
         start = 6000 + slot*64
         assert data[start:start+64] == plane(detail+eye+lips)
