@@ -76,7 +76,7 @@ Path('data/hero.bin').write_bytes(b''.join(encode(ImageOps.mirror(im) if flip el
 # One custom character per pocket icon, preserving the original silhouettes.
 items=json.loads((content/'items.json').read_text())
 icons=bytearray()
-for item in 'stick coconut bottle cork note rod boot coin form sform biscuit key oars compass'.split():
+for item in json.loads((content/'game.json').read_text())['items']:
     im=Image.new('L',(14,14))
     for x,y,w,h,color in items[item]['icon']:
         im.paste(255,(x,y,x+w,y+h))

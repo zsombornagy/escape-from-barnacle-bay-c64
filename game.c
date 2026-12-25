@@ -15,7 +15,7 @@ void __fastcall__ loadRoom(u8 id);
 enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND };
 enum { LOOK, TAKE, TALK, GO, MAIN_USE, ASK, DUEL, OPEN, SEARCH, READ,
        STICK, COCONUT, BOTTLE, CORK, NOTE, ROD, BOOT, COIN, FORM, SIGNED,
-       BISCUIT, KEY, OARS, COMPASS, COUNT };
+       BISCUIT, KEY, OARS, COMPASS, COUNT=STICK+ITEM_COUNT };
 enum { TITLE, PLAY, BATTLE, WON, CHAT, SPEECH };
 /* Horizontal coordinates in double pixels, vertical in raster lines.
    Bounds followed by the point where Fennimore stands to interact. */
@@ -213,7 +213,7 @@ static const u8 columns[]={0,6,14};
 static const u8 floors[]={78,83,91,91,86,40}, bottoms[]={116,100,116,116,116,77};
 static u8 cx=80,cy=56,hx,hy,dx,dy,left,stride,moving;
 static u8 drawAt[8],lastY[8];
-static u8 verb=WALK,item,hover=NONE,slots[10];
+static u8 verb=WALK,item,hover=NONE,slots[ITEM_COUNT],pocketRow;
 
 static u8 hit(void){
     u8 i,r;
@@ -230,13 +230,17 @@ static u8 hit(void){
                 if(!hidden(i)) return i;
             }
         }
-    } else if(cy>=156){
-        if(cx<84){
+    } else if(cx<84){
+        if(cy>=156){
             r=(cy-156)>>4;
             return BUTTON+r*3+(cx<22?0:cx<54?1:2);
         }
-        i=((cy-160)>>3)*2+(cx>=122);
-        if(cy>=160 && slots[i]) return POCKET+slots[i];
+    } else {
+        r=(cy-120)>>3;
+        if(r>=pocketRow){
+            i=(r-pocketRow)*2+(cx>=122);
+            if(i<ITEM_COUNT && slots[i]) return POCKET+slots[i];
+        }
     }
     return NONE;
 }
@@ -319,6 +323,20 @@ static void visit(u8 id){
     mapPose=NONE;
     updateObjects();
 }
+static char *names[]={CAST_NAMES};
+/* Fennimore has no room hotspot. END represents his lines. */
+static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
+static char *strangers[]={STRANGERS};
+static u8 introduced;
+static char *actorName(u8 id){
+    if(*strangers[id] && !(introduced & (1<<(id-1)))) return strangers[id];
+    return names[id];
+}
+static char *targetName(u8 id){
+    u8 i;
+    for(i=1;i<6;i++) if(actors[i]==id && *strangers[i]) return actorName(i);
+    return spots[id].name;
+}
 static void sentence(void){
     u8 col=1;
     u8 direct=chars==SCREEN;
@@ -330,7 +348,7 @@ static void sentence(void){
         put(0,col,7,verbs[item]);col+=strlen(verbs[item])+1;
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
     }
-    if(hover<END) put(0,col,1,spots[hover].name);
+    if(hover<END) put(0,col,1,targetName(hover));
     else if(room==ISLAND && hover==NONE && verb==WALK)
         put(0,col,1,"beach, docks or jungle");
     else if(hover>=POCKET && hover!=NONE) put(0,col,1,verbs[hover-POCKET]);
@@ -347,8 +365,8 @@ static void highlight(u8 h,u8 on){
         i=h-BUTTON;
         put(5+2*(i/3),columns[i%3],on?1:verb==i?7:13,labels[i]);
     } else {
-        for(i=0;i<10;i++) if(slots[i]==h-POCKET){
-            put(5+(i>>1),i&1?32:22,on?1:item==slots[i]?7:15,verbs[slots[i]]);
+        for(i=0;i<ITEM_COUNT;i++) if(slots[i]==h-POCKET){
+            put(pocketRow+(i>>1),i&1?32:22,on?1:item==slots[i]?7:15,verbs[slots[i]]);
             break;
         }
     }
@@ -358,13 +376,15 @@ static void panel(void){
     memset(slots,0,sizeof(slots));
     for(i=0;i<9;i++)
         put(5+2*(i/3),columns[i%3],verb==i?7:13,labels[i]);
-    for(i=STICK;i<COUNT;i++) if(bag[i]){
-        slots[n]=i;
-        x=n&1?31:21;y=5+(n>>1);
+    /* Expand upwards only when the five normal rows are full. */
+    for(i=STICK;i<COUNT;i++) if(bag[i]) slots[n++]=i;
+    pocketRow=n<=10?5:10-((n+1)>>1);
+    for(n=0;n<ITEM_COUNT && slots[n];n++){
+        i=slots[n];
+        x=n&1?31:21;y=pocketRow+(n>>1);
         chars[BASE+40*y+x]=64+i-STICK;
         inks[BASE+40*y+x]=7;
         put(y,x+1,item==i?7:15,verbs[i]);
-        ++n;
     }
 
     hover=hit();
@@ -374,9 +394,6 @@ static void panel(void){
 static char speech[256];
 static unsigned asked[8],lastAnswer[QUESTIONS];
 static u8 askedCount;
-static char *names[]={CAST_NAMES};
-/* Fennimore has no room hotspot. END represents his lines. */
-static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
 static u8 who,seen[SEEN],randomByte=1;
 static unsigned pc,options[8],labelsAt[8];
 extern u8 __fastcall__ storyByte(unsigned address);
@@ -389,9 +406,22 @@ static void entry(unsigned id){
     pc=id*2;
     pc=address();
 }
-static void loadText(unsigned at){
-    u8 n=0;
-    while((speech[n]=storyByte(at+n))!=0) ++n;
+static u8 pairs[256];
+static u8 loadText(unsigned at){
+    u8 n=0,c,mentions=0;
+    c=storyByte(at++);
+    if(c<32){mentions=c;c=storyByte(at++);}
+    while(c){
+        if(c>=128){
+            c<<=1;
+            speech[n++]=pairs[c];
+            c=pairs[c+1];
+        }
+        speech[n++]=c;
+        c=storyByte(at++);
+    }
+    speech[n]=0;
+    return mentions;
 }
 static u8 roll(u8 n){
     randomByte^=randomByte<<3;
@@ -409,12 +439,12 @@ static void shuffle(u8 *list,u8 n){
 static void dialog(void){
     u8 i,y=1;
     if(mode==SPEECH){
-        put(0,1,7,names[who]);
+        put(0,1,7,actorName(who));
         wrap(speech,2,1,1);
         put(9,30,3,"fire >");
         return;
     }
-    put(0,1,7,mode==BATTLE?"boast battle":names[who]);
+    put(0,1,7,mode==BATTLE?"boast battle":actorName(who));
     for(i=0;i<count;i++){
         loadText(labelsAt[i]);
         drawAt[i]=y;
@@ -530,7 +560,8 @@ static void resume(void){
             off=address();
             pc+=2*(n-k-1);
         } else off=address();
-        loadText(off);
+        k=loadText(off);
+        if(who) introduced|=k;
         mode=SPEECH;
         break;
     }
@@ -543,7 +574,7 @@ static void resume(void){
 }
 static void run(u8 obj,u8 v,u8 it){
     unsigned id=(unsigned)obj*STRIDE+v;
-    if(it) id=(unsigned)obj*STRIDE+9+(v==GIVE?0:14)+it-STICK;
+    if(it) id=(unsigned)obj*STRIDE+9+(v==GIVE?0:ITEM_COUNT)+it-STICK;
     resetVerb();
     askedCount=0;
     entry(id);
@@ -639,7 +670,7 @@ static void press(void){
     }
     if(mode==WON){
         memset(lastAnswer,0,sizeof(lastAnswer));memset(bag,0,sizeof(bag));memset(seen,0,sizeof(seen));
-        mode=TITLE;moving=0;visit(BEACH);song=0;draw();return;
+        introduced=0;mode=TITLE;moving=0;visit(BEACH);song=0;draw();return;
     }
     if(mode==SPEECH){resume();return;}
     if(mode==CHAT || mode==BATTLE){
@@ -689,7 +720,8 @@ static void pointer(u8 j,u8 speed){
 int main(void){
     u8 old=31,j,last,held=0,key,previousKey=NONE;
     setup();
-    memcpy((void*)0xca00,icons,112);
+    j=0;do {pairs[j]=storyByte(DICTIONARY+j);} while(++j);
+    memcpy((void*)0xca00,icons,8*ITEM_COUNT);
     visit(BEACH);
     song=0;
     draw();
