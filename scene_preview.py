@@ -38,3 +38,41 @@ def render(location, number, slot, name):
 
 for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibble'),('jungle',8,0,'barnaby')]:
     render(*args)
+
+def beach():
+    from art_decode import hero
+    from faces import chef_mouth
+    sheet=Image.new('RGB',(960,720))
+    for n,key in enumerate('BCDEFG'):
+        for col in range(3):
+            scene=room(bank(4))
+            body=hero(0,False,chef_mouth() if col==1 else ())
+            person=Image.alpha_composite(body,hero(0,True))
+            if key!='C':
+                for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
+                    pairs=line.split()
+                    assert len(pairs)==12
+                    for i,pair in enumerate(pairs):
+                        assert len(set(pair)-{'1'})<=1
+                        if col==1 and (i,y) in ((7,14),(8,15)):
+                            assert pair=='aa'
+                            pair='00'
+                        for j,c in enumerate(pair):
+                            ink=(0,0,0,0) if c=='.' else pal[int(c,16)]+(255,)
+                            person.putpixel((i*2+j,y),ink)
+            scene.paste(person,(100,69),person)
+            sheet.paste(scene,(320*col,120*n))
+    sheet.save('site/fennimore-scene.png')
+
+beach()
+
+# Original rooms include the cast, except for the movable chef.
+for name,place,x,y in [('hardtack','tavern',73,73),('molly','tavern',263,65),
+                       ('quibble','shop',222,70),('barnaby','jungle',178,80),
+                       ('fennimore','beach',112,94)]:
+    web=Image.open('content/art/room-'+place+'.png').convert('RGB')
+    if name=='fennimore':
+        chef=Image.open('content/sprites/fennimore.png').convert('RGBA')
+        chef=chef.resize((chef.width*2,chef.height*2),0)
+        web.paste(chef,(2*x-chef.width//2,2*y-22),chef)
+    web.crop((2*x-48,2*y-36,2*x+48,2*y+36)).save('site/'+name+'-web.png')
