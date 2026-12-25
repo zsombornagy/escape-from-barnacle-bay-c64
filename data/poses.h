@@ -44,7 +44,7 @@ static void chefTalk(void){
 static void pruittBlink(void){
     REG(0xc793) ^= 0xc0;
     REG(0xc795) ^= 0x01;
-    REG(0xc796) ^= 0x40;
+    REG(0xc796) ^= 0x80;
 }
 static void pruittTalk(void){
     REG(0xc7a5) ^= 0x80;
