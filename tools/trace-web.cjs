@@ -64,9 +64,9 @@ const env={
         stream.push(['return',people[current]]);
     },
     goTo:async room=>{stream.push(['enter',room]);await ROOMS[room].onEnter?.()},
-    // The cartridge filters learned replies and shuffles three of five lame
+    // The cartridge filters learned replies and shuffles three lame
     // answers at runtime. Trace every possible answer here, including losses.
-    shuffle:list=>list,choose:list=>{assert.equal(list.length,8);return value('battle'+round++)},
+    shuffle:list=>list,choose:list=>{assert.equal(list.length,replies.length);return value('battle'+round++)},
     music:on=>stream?.push(['music',on])
 };
 const actions=read('engine/actions').split('function respond')[1].split('function act(')[0];
@@ -96,7 +96,7 @@ async function compile(fn,inputs={},previous=[]){
             return store([...prefix,['test',e.key,await branch(false),await branch(true)]]);
         }
         const choices=[];
-        for(let i=0;i<8;i++)choices.push([replies[i],await branch(i)]);
+        for(let i=0;i<replies.length;i++)choices.push([replies[i],await branch(i)]);
         return store([...prefix,['bout',Number(e.key.at(-1)),choices]]);
     }
     assert.deepEqual(stream.slice(0,skip),previous);
@@ -106,7 +106,7 @@ async function compile(fn,inputs={},previous=[]){
         for(const [label,script,again] of options){
             const entry=await compile(async()=>{
                 say('fennimore',label);
-                if(script){asking=[label,again];await script();stream.push(['return',people[current]])}
+                if(script){asking=[label,again];if(await script()!=='over')stream.push(['return',people[current]])}
             });
             choices.push([label,entry]);
         }
