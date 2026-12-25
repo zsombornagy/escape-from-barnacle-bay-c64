@@ -24,6 +24,8 @@ figure:last-child { border:0 }
 @media(max-width:408px) { .face { width:96px; height:72px } }
 @media(max-width:311px) { .face { width:64px; height:48px } }
 p { color:#c6cce3; font-size:14px; margin:8px 0 }
+#fennimore { text-align:center; padding:8px }
+#fennimore img { display:block; max-width:100%; height:auto; margin:8px auto; image-rendering:pixelated }
 </style>
 <a href="./">← Escape from Barnacle Bay</a>
 <header>
@@ -44,6 +46,15 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <p>The cartridge uses design B for Fennimore and Pruitt. Select A or B to see it alongside the study, which keeps the web proportions and may exceed the C64’s color limits.</p>
 <main></main>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
+<aside id="fennimore">
+<h2>Fennimore · Three profiles</h2>
+<p>B is in the game. C has swept-back hair and D has a raised eyebrow.</p>
+<a href="fennimore.gif"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="fennimore.png">
+<img src="fennimore.gif" alt="Compare Fennimore speaking in designs B, C and D">
+</picture></a>
+<a href="fennimore.png"><img src="fennimore.png" width="792" height="459" alt="Each profile at rest above its open-mouth pose"></a>
+</aside>
 <script>
 const portraits = [];
 let pose = 1;
