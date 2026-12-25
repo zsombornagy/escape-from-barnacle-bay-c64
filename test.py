@@ -161,7 +161,7 @@ def pocket(item):
         if item in text:
             for col in (87,126):
                 cursor(col,124+8*row)
-                if item in screen()[0]:
+                if item in screen()[0].split(' WITH ')[-1].split(' TO ')[-1]:
                     step(16)
                     step()
                     return
