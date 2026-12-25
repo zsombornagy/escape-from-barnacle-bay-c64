@@ -9,14 +9,17 @@ def render(location, number, slot, name):
     actors=faces[location]
     current=actors[slot]
     data=bank(number)
-    sheet=Image.new('RGB',(960,480))
-    for n,actor in enumerate([current,*getattr(cast_studies,name)(current)]):
+    designs=[current,*getattr(cast_studies,name)(current)]
+    if name in ('barnaby','quibble'):
+        designs[0],designs[2]=designs[2],designs[0]
+    sheet=Image.new('RGB',(960,120*len(designs)))
+    for n,actor in enumerate(designs):
         actors[slot]=actor
         try:
             bitmap=picture(original(location),location)
         finally:
             actors[slot]=current
-        if not n:
+        if actor is current:
             assert bitmap==data[:6000]
         scene=room(bitmap)
         for k,(_,x,y,_,strokes,eye,blink,lips,talk) in enumerate(actors):
@@ -28,7 +31,7 @@ def render(location, number, slot, name):
         for i,pose in enumerate((eye+lips,eye+talk,blink+lips)):
             frame=scene.copy()
             layer=plane(strokes+pose)
-            if not n and not i:
+            if actor is current and not i:
                 assert layer==data[6000+slot*64:6064+slot*64]
             frame.paste(pal[0],(x*2,y,x*2+24,y+21),Image.frombytes('1',(24,21),bytes(layer[:63])))
             assert frame not in frames, (name,n,i)

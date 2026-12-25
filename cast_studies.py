@@ -117,19 +117,19 @@ def quibble(a):
     .. .. aa aa aa aa aa cc ff cc .. ..
     .. .. .0 ff aa aa aa 00 .. .. .. ..
     .. .. .. ff ff ff aa .. .. .. .. ..
-    """,[(7,3,1),(10,3,1)])
-    # C: a single lens in profile
+    """,[(7,3,1),(10,3,1)],[(6,3,2),(9,3,2)])
+    # A: previous cartridge design
     yield variant(a,0,"""
-    .. .. .. .. aa aa .. .. .. .. .. ..
+    .. .. .. .. aa aa aa .. .. .. .. ..
     .. .. .. aa aa aa aa .. .. .. .. ..
-    .. .. .. aa aa aa ff ff ff .. .. ..
-    .. .. .. aa aa aa aa ff cc .. .. ..
-    .. .. 0f f0 00 00 00 00 ff .. .. ..
-    .. .. 0f f0 aa aa ff aa ff .. .. ..
+    .. .. .. ff aa aa aa cc ff .. .. ..
+    .. .. .0 aa aa aa ff ff ff .. .. ..
+    .. .. f0 00 ff 00 cc cc ff .. .. ..
+    .. .. .. aa 00 aa ff aa ff cc .. ..
     .. .. aa aa aa aa cc aa cc .. .. ..
-    .. .. .. ff ff aa aa 00 .. .. .. ..
+    .. .. .0 ff aa aa aa .0 .. .. .. ..
     .. .. .. ff ff aa aa .. .. .. .. ..
-    """,[(7,3,2)],[(6,3,3)])
+    """,[(7,3,1),(10,3,1)],[(6,3,2),(9,3,2)])
     # D: high temples, bushy moustache
     yield variant(a,0,"""
     .. .. .. .. aa aa aa .. .. .. .. ..
@@ -141,7 +141,7 @@ def quibble(a):
     .. .. aa aa aa aa aa cc aa cc .. ..
     .. .. ff ff ff aa aa a0 .. .. .. ..
     .. .. f0 ff ff ff aa .. .. .. .. ..
-    """,[(7,3,1),(10,3,2)])
+    """,[(7,3,1),(10,3,2)],[(6,3,2),(9,3,2)])
 
 def barnaby(a):
     # B: swept hair and tapering beard
@@ -165,25 +165,25 @@ def barnaby(a):
     .. .. ff .. .. 99 99 90 00 90 88 ..
     .. .. .. .. .. 09 99 99 00 08 aa ..
     """,[(6,4,1),(6,5,1)],[(5,5,3)])
-    # C: angular brow, windblown beard
+    # A: previous cartridge design
     yield variant(a,2,"""
     .. .. aa aa ff ff ff .. .. .. .. ..
     .. .. aa aa ff cc ff .. .. .. .. ..
-    .. .. aa aa aa ff ff cc .. .. .. ..
-    .. .. aa aa aa aa ff cc .. .. .. ..
-    .. aa aa aa aa aa cc ff .. .. .. ..
-    .. .. aa aa ff aa cc ff .. .. .. ..
-    .. ff ff ff ff 0c ff cc .. .. .. ..
+    .. .. aa aa cc ff ff cc .. .. .. ..
+    .. .. aa aa cc aa ff cc .. .. .. ..
+    .. aa aa aa aa aa ff ff .. .. .. ..
+    .. aa aa aa ff aa cc ff .. .. .. ..
+    .. ff ff aa f0 0c ff cc .. .. .. ..
     .. cc aa aa ff a0 00 cc .. .. .. ..
     .. ff ff ff c0 aa 00 00 99 .. .. ..
-    .. ff cc ff cc aa a0 00 99 .. .. ..
-    ff ff ff cc .. 0a aa 99 99 0. .. ..
-    ff ff cc .. .0 0a 09 99 99 90 .. ..
-    ff cc .. .. 00 0a 99 90 99 99 .. ..
-    cc .. .. .. .0 90 99 90 09 99 0. ..
-    .. .. .. .. .. 99 99 90 00 90 88 ..
-    .. .. .. .. .. 09 99 99 00 08 aa ..
-    """,[(5,4,2),(6,5,1)],[(5,5,3)])
+    .. cc ff ff cc aa a0 00 99 .. .. ..
+    .. cc ff ff .. 0a aa 99 99 0. .. ..
+    .. ff ff cc .0 0a 09 99 99 90 .. ..
+    .. ff cc .. 00 0a 99 90 99 99 .. ..
+    .. cc ff .. .0 90 99 90 09 99 0. ..
+    .. ff .. .. .. 99 99 90 00 90 88 ..
+    .. ff .. .. .. 09 99 99 00 08 aa ..
+    """,[(5,4,1),(5,5,1)],[(4,5,3)])
     # D: rounded beard and wider brow
     yield variant(a,0,"""
     .. .. .. ff cc cc .. .. .. .. .. ..

@@ -61,6 +61,9 @@ def characters(content,room,boot=False):
                 layer[86:92,89]=8
                 layer[92,86:90]=8
     draw_heads(layer,room)
+    if room=="tavern":
+        # Continue the grey wall under Molly’s nose through the old sprite.
+        layer[52:56,128]=11
     if room=="dock":
         layer[51,126]=7  # Window showing through just above Pruitt’s brim.
     return layer.reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)

@@ -69,15 +69,14 @@ static void mollyTalk(void){
 }
 static void quibbleBlink(void){
     REG(0xc789) ^= 0x02;
-    REG(0xc78a) ^= 0x40;
 }
 static void quibbleTalk(void){
     REG(0xc79c) ^= 0x80;
     REG(0xc79e) ^= 0x03;
 }
 static void barnabyBlink(void){
-    REG(0xc78c) ^= 0x04;
-    REG(0xc78f) ^= 0x0a;
+    REG(0xc78c) ^= 0x06;
+    REG(0xc78f) ^= 0x05;
 }
 static void barnabyTalk(void){
     REG(0xc79b) ^= 0x12;
