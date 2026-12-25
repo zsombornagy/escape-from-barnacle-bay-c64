@@ -167,61 +167,82 @@
     [
       "say",
       "fennimore",
-      "It's a bit big for my pockets."
+      "I try to slime it open. Now it's a wet padlock."
     ]
   ],
   "s19": [
     [
       "say",
       "fennimore",
-      "There's a hole in the hull. I'd sink before I got my socks wet."
+      "I pick at the lock, like they do in stories. In stories, the fork isn't bent."
     ]
   ],
   "s20": [
     [
       "say",
       "fennimore",
-      "It's chained to that rock. Somebody really doesn't want me taking my own boat."
+      "I try a rib in the lock. It fits! It doesn't turn. But it fits."
     ]
   ],
   "s21": [
     [
       "say",
       "fennimore",
-      "It's chained to that rock. Pruitt really doesn't want me stealing my own boat."
+      "It's a bit big for my pockets."
     ]
   ],
   "s22": [
     [
-      "test",
-      "flag:keyGiven",
-      "s20",
-      "s21"
+      "say",
+      "fennimore",
+      "There's a hole in the hull. I'd sink before I got my socks wet."
     ]
   ],
   "s23": [
     [
-      "test",
-      "flag:heardImpound",
-      "s22",
-      "s21"
+      "say",
+      "fennimore",
+      "It's chained to that rock. Somebody really doesn't want me taking my own boat."
     ]
   ],
   "s24": [
     [
       "say",
       "fennimore",
-      "I can't row without oars. I tried paddling with my hands once. Never again."
+      "It's chained to that rock. Pruitt really doesn't want me stealing my own boat."
     ]
   ],
   "s25": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s23",
+      "s24"
+    ]
+  ],
+  "s26": [
+    [
+      "test",
+      "flag:heardImpound",
+      "s25",
+      "s24"
+    ]
+  ],
+  "s27": [
+    [
+      "say",
+      "fennimore",
+      "I can't row without oars. I tried paddling with my hands once. Never again."
+    ]
+  ],
+  "s28": [
     [
       "say",
       "fennimore",
       "In that fog I'd just row in circles. I need some way to find my way."
     ]
   ],
-  "s26": [
+  "s29": [
     [
       "say",
       "fennimore",
@@ -241,131 +262,108 @@
       "win"
     ]
   ],
-  "s27": [
-    [
-      "test",
-      "has:compass",
-      "s25",
-      "s26"
-    ]
-  ],
-  "s28": [
-    [
-      "test",
-      "has:oars",
-      "s24",
-      "s27"
-    ]
-  ],
-  "s29": [
-    [
-      "test",
-      "flag:unchained",
-      "s23",
-      "s28"
-    ]
-  ],
   "s30": [
     [
       "test",
-      "flag:plugged",
-      "s19",
+      "has:compass",
+      "s28",
       "s29"
     ]
   ],
   "s31": [
+    [
+      "test",
+      "has:oars",
+      "s27",
+      "s30"
+    ]
+  ],
+  "s32": [
+    [
+      "test",
+      "flag:unchained",
+      "s26",
+      "s31"
+    ]
+  ],
+  "s33": [
+    [
+      "test",
+      "flag:plugged",
+      "s22",
+      "s32"
+    ]
+  ],
+  "s34": [
     [
       "say",
       "fennimore",
       "It's a boat, not a cupboard."
     ]
   ],
-  "s32": [
-    [
-      "say",
-      "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Someone's chained it to a rock with a padlock. While I slept!"
-    ]
-  ],
-  "s33": [
-    [
-      "say",
-      "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Pruitt's chained it to a rock with a padlock."
-    ]
-  ],
-  "s34": [
-    [
-      "test",
-      "flag:keyGiven",
-      "s32",
-      "s33"
-    ]
-  ],
   "s35": [
     [
-      "test",
-      "flag:heardImpound",
-      "s34",
-      "s33"
+      "say",
+      "fennimore",
+      "The ship's dinghy. My dinghy, now. There's a small round hole in the hull. That can't be good. Someone's chained it to a rock with a padlock. While I slept!"
     ]
   ],
   "s36": [
     [
       "say",
       "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. It hit a rock on the way in: there's a small round hole in the hull. Free as a bird."
+      "The ship's dinghy. My dinghy, now. There's a small round hole in the hull. That can't be good. Pruitt's chained it to a rock with a padlock."
     ]
   ],
   "s37": [
     [
       "test",
-      "flag:unchained",
+      "flag:keyGiven",
       "s35",
       "s36"
     ]
   ],
   "s38": [
     [
-      "say",
-      "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Someone's chained it to a rock with a padlock. While I slept!"
+      "test",
+      "flag:heardImpound",
+      "s37",
+      "s36"
     ]
   ],
   "s39": [
     [
       "say",
       "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Pruitt's chained it to a rock with a padlock."
+      "The ship's dinghy. My dinghy, now. There's a small round hole in the hull. That can't be good. Free as a bird."
     ]
   ],
   "s40": [
     [
       "test",
-      "flag:keyGiven",
+      "flag:unchained",
       "s38",
       "s39"
     ]
   ],
   "s41": [
     [
-      "test",
-      "flag:heardImpound",
-      "s40",
-      "s39"
+      "say",
+      "fennimore",
+      "The ship's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Someone's chained it to a rock with a padlock. While I slept!"
     ]
   ],
   "s42": [
     [
       "say",
       "fennimore",
-      "The Gilded Gull's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Free as a bird."
+      "The ship's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Pruitt's chained it to a rock with a padlock."
     ]
   ],
   "s43": [
     [
       "test",
-      "flag:unchained",
+      "flag:keyGiven",
       "s41",
       "s42"
     ]
@@ -373,33 +371,56 @@
   "s44": [
     [
       "test",
-      "flag:plugged",
-      "s37",
-      "s43"
+      "flag:heardImpound",
+      "s43",
+      "s42"
     ]
   ],
   "s45": [
     [
       "say",
       "fennimore",
-      "It's an open boat. That's why everything in it is wet."
+      "The ship's dinghy. My dinghy, now. The cork is jammed snugly in the hole. Free as a bird."
     ]
   ],
   "s46": [
+    [
+      "test",
+      "flag:unchained",
+      "s44",
+      "s45"
+    ]
+  ],
+  "s47": [
+    [
+      "test",
+      "flag:plugged",
+      "s40",
+      "s46"
+    ]
+  ],
+  "s48": [
+    [
+      "say",
+      "fennimore",
+      "It's an open boat. That's why everything in it is wet."
+    ]
+  ],
+  "s49": [
     [
       "say",
       "fennimore",
       "'Will you carry me away from here?' The boat creaks. Promising."
     ]
   ],
-  "s47": [
+  "s50": [
     [
       "say",
       "fennimore",
       "Row with a stick? Bold. Stupid, but bold."
     ]
   ],
-  "s48": [
+  "s51": [
     [
       "set",
       "has:cork",
@@ -416,36 +437,79 @@
       "A perfect fit! Well... a fit."
     ]
   ],
-  "s49": [
+  "s52": [
     [
       "say",
       "fennimore",
       "It's already plugged."
     ]
   ],
-  "s50": [
+  "s53": [
     [
       "test",
       "flag:plugged",
-      "s48",
-      "s49"
+      "s51",
+      "s52"
     ]
   ],
-  "s51": [
+  "s54": [
     [
       "say",
       "fennimore",
       "Fishing won't get me off this island."
     ]
   ],
-  "s52": [
+  "s55": [
+    [
+      "say",
+      "fennimore",
+      "I stuff it in the hole. It slithers straight out again. I need something that stays put."
+    ]
+  ],
+  "s56": [
+    [
+      "say",
+      "fennimore",
+      "The cork's doing fine. It doesn't need a salad on top."
+    ]
+  ],
+  "s57": [
+    [
+      "test",
+      "flag:plugged",
+      "s55",
+      "s56"
+    ]
+  ],
+  "s58": [
+    [
+      "say",
+      "fennimore",
+      "There's enough wrong with this boat without fork holes."
+    ]
+  ],
+  "s59": [
+    [
+      "say",
+      "fennimore",
+      "Handy for bailing out water. I'd rather not need it."
+    ]
+  ],
+  "s60": [
+    [
+      "say",
+      "fennimore",
+      "No, thanks. I don't want a skeleton crew."
+    ]
+  ],
+  "s61": [
     [
       "say",
       "fennimore",
       "I tried carrying the sea once. Very damp. Zero stars."
     ]
   ],
-  "s53": [
+  "s62": [
     [
       "random",
       "fennimore",
@@ -456,7 +520,7 @@
       ]
     ]
   ],
-  "s54": [
+  "s63": [
     [
       "turn",
       "fennimore",
@@ -467,7 +531,7 @@
       ]
     ]
   ],
-  "s55": [
+  "s64": [
     [
       "random",
       "fennimore",
@@ -478,28 +542,49 @@
       ]
     ]
   ],
-  "s56": [
+  "s65": [
     [
       "say",
       "fennimore",
       "'Hello, sea.' The sea says 'shhhhh'. Rude."
     ]
   ],
-  "s57": [
+  "s66": [
     [
       "say",
       "fennimore",
       "Nothing bites in these shallows. I'd need deeper water."
     ]
   ],
-  "s58": [
+  "s67": [
+    [
+      "say",
+      "fennimore",
+      "Give it back to the sea? It was a present."
+    ]
+  ],
+  "s68": [
+    [
+      "say",
+      "fennimore",
+      "I'd need a much bigger plate."
+    ]
+  ],
+  "s69": [
+    [
+      "say",
+      "fennimore",
+      "I think it's had enough of the sea."
+    ]
+  ],
+  "s70": [
     [
       "say",
       "fennimore",
       "And lose a finger? I need those for chopping onions."
     ]
   ],
-  "s59": [
+  "s71": [
     [
       "turn",
       "fennimore",
@@ -511,28 +596,28 @@
       ]
     ]
   ],
-  "s60": [
+  "s72": [
     [
       "say",
       "fennimore",
       "I nudge it with my shoe. It nudges my shoe with its claw. Hard."
     ]
   ],
-  "s61": [
+  "s73": [
     [
       "say",
       "fennimore",
       "It closes its claw. Slowly. While looking at my fingers."
     ]
   ],
-  "s62": [
+  "s74": [
     [
       "say",
       "fennimore",
       "'Excuse me, may I have that bottle?' The crab clacks its claws. That's crab for 'no'."
     ]
   ],
-  "s63": [
+  "s75": [
     [
       "random",
       "fennimore",
@@ -543,7 +628,7 @@
       ]
     ]
   ],
-  "s64": [
+  "s76": [
     [
       "set",
       "has:coconut",
@@ -570,21 +655,49 @@
       "And nobody's guarding the bottle."
     ]
   ],
-  "s65": [
+  "s77": [
+    [
+      "say",
+      "fennimore",
+      "It takes the seaweed, drops it and wipes its claw on the sand. Everyone's a critic."
+    ]
+  ],
+  "s78": [
+    [
+      "say",
+      "fennimore",
+      "An armed crab? I'm stranded, not stupid."
+    ]
+  ],
+  "s79": [
+    [
+      "say",
+      "fennimore",
+      "It climbs in, turns round twice and climbs out again. Too small."
+    ]
+  ],
+  "s80": [
+    [
+      "say",
+      "fennimore",
+      "The crab goes pale. I think they knew each other."
+    ]
+  ],
+  "s81": [
     [
       "say",
       "fennimore",
       "I poke the crab. The crab pokes back. Harder."
     ]
   ],
-  "s66": [
+  "s82": [
     [
       "say",
       "fennimore",
       "I reach for it and the crab snaps at my fingers. YEOWCH! Not while that thing's on guard."
     ]
   ],
-  "s67": [
+  "s83": [
     [
       "set",
       "flag:bottle",
@@ -601,37 +714,37 @@
       "Got it!"
     ]
   ],
-  "s68": [
+  "s84": [
     [
       "test",
       "flag:crabGone",
-      "s66",
-      "s67"
+      "s82",
+      "s83"
     ]
   ],
-  "s69": [
+  "s85": [
     [
       "say",
       "fennimore",
       "Not with that crab watching."
     ]
   ],
-  "s70": [
+  "s86": [
     [
       "say",
       "fennimore",
       "I'd better pick it up first."
     ]
   ],
-  "s71": [
+  "s87": [
     [
       "test",
       "flag:crabGone",
-      "s69",
-      "s70"
+      "s85",
+      "s86"
     ]
   ],
-  "s72": [
+  "s88": [
     [
       "turn",
       "fennimore",
@@ -643,14 +756,14 @@
       ]
     ]
   ],
-  "s73": [
+  "s89": [
     [
       "say",
       "fennimore",
       "It's corked tighter than my old head chef's wallet."
     ]
   ],
-  "s74": [
+  "s90": [
     [
       "set",
       "flag:stick",
@@ -667,7 +780,7 @@
       "A good stick. Every adventurer needs a good stick."
     ]
   ],
-  "s75": [
+  "s91": [
     [
       "turn",
       "fennimore",
@@ -679,7 +792,7 @@
       ]
     ]
   ],
-  "s76": [
+  "s92": [
     [
       "random",
       "fennimore",
@@ -691,13 +804,13 @@
       ]
     ]
   ],
-  "s77": [
+  "s93": [
     [
       "enter",
       "island"
     ]
   ],
-  "s78": [
+  "s94": [
     [
       "turn",
       "fennimore",
@@ -709,7 +822,7 @@
       ]
     ]
   ],
-  "s79": [
+  "s95": [
     [
       "set",
       "flag:coco",
@@ -726,7 +839,7 @@
       "One coconut, slightly dented by my foot."
     ]
   ],
-  "s80": [
+  "s96": [
     [
       "turn",
       "fennimore",
@@ -738,21 +851,21 @@
       ]
     ]
   ],
-  "s81": [
+  "s97": [
     [
       "say",
       "fennimore",
       "I'm a cook, not a lumberjack."
     ]
   ],
-  "s82": [
+  "s98": [
     [
       "say",
       "fennimore",
       "I tried climbing it. My knees filed a formal complaint."
     ]
   ],
-  "s83": [
+  "s99": [
     [
       "turn",
       "fennimore",
@@ -764,7 +877,7 @@
       ]
     ]
   ],
-  "s84": [
+  "s100": [
     [
       "turn",
       "fennimore",
@@ -776,51 +889,51 @@
       ]
     ]
   ],
-  "s85": [
+  "s101": [
     [
       "test",
       "flag:cocoDown",
-      "s83",
-      "s84"
+      "s99",
+      "s100"
     ]
   ],
-  "s86": [
+  "s102": [
     [
       "say",
       "fennimore",
       "I shake the trunk. The coconut clings on, mocking me."
     ]
   ],
-  "s87": [
+  "s103": [
     [
       "say",
       "fennimore",
       "I shake it. Nothing else falls. Except my dignity."
     ]
   ],
-  "s88": [
+  "s104": [
     [
       "test",
       "flag:cocoDown",
-      "s86",
-      "s87"
+      "s102",
+      "s103"
     ]
   ],
-  "s89": [
+  "s105": [
     [
       "say",
       "fennimore",
       "I can't close a tree. I can barely close a jar of pickles."
     ]
   ],
-  "s90": [
+  "s106": [
     [
       "say",
       "fennimore",
       "'Nice tree.' It rustles. I'll take that as a thank you."
     ]
   ],
-  "s91": [
+  "s107": [
     [
       "set",
       "flag:cocoDown",
@@ -832,22 +945,36 @@
       "Ow! Right on my foot."
     ]
   ],
-  "s92": [
+  "s108": [
     [
       "say",
       "fennimore",
       "No more coconuts up there."
     ]
   ],
-  "s93": [
+  "s109": [
     [
       "test",
       "flag:cocoDown",
-      "s91",
-      "s92"
+      "s107",
+      "s108"
     ]
   ],
-  "s94": [
+  "s110": [
+    [
+      "say",
+      "fennimore",
+      "I try it on the trunk, like a scarf. Very fetching. But I'd miss it."
+    ]
+  ],
+  "s111": [
+    [
+      "say",
+      "fennimore",
+      "I poke the palm with the fork. Not done yet."
+    ]
+  ],
+  "s112": [
     [
       "turn",
       "fennimore",
@@ -859,7 +986,7 @@
       ]
     ]
   ],
-  "s95": [
+  "s113": [
     [
       "turn",
       "fennimore",
@@ -871,7 +998,7 @@
       ]
     ]
   ],
-  "s96": [
+  "s114": [
     [
       "set",
       "flag:heardBattle",
@@ -888,7 +1015,7 @@
       "HAR! A landlubber in an apron! Fancy a Boast Battle, cook? HAR HAR HAR!"
     ]
   ],
-  "s97": [
+  "s115": [
     [
       "enter",
       "tavern"
@@ -896,11 +1023,11 @@
     [
       "test",
       "flag:seenTav",
-      "s96",
+      "s114",
       "s11"
     ]
   ],
-  "s98": [
+  "s116": [
     [
       "turn",
       "fennimore",
@@ -912,7 +1039,7 @@
       ]
     ]
   ],
-  "s99": [
+  "s117": [
     [
       "set",
       "flag:at-the-door",
@@ -935,14 +1062,14 @@
       ]
     ]
   ],
-  "s100": [
+  "s118": [
     [
       "set",
       "flag:at-the-door",
       false
     ]
   ],
-  "s101": [
+  "s119": [
     [
       "enter",
       "shop"
@@ -950,11 +1077,11 @@
     [
       "test",
       "flag:hi-quibble",
-      "s99",
-      "s100"
+      "s117",
+      "s118"
     ]
   ],
-  "s102": [
+  "s120": [
     [
       "turn",
       "fennimore",
@@ -966,14 +1093,14 @@
       ]
     ]
   ],
-  "s103": [
+  "s121": [
     [
       "say",
       "fennimore",
       "It slips through my fingers."
     ]
   ],
-  "s104": [
+  "s122": [
     [
       "turn",
       "fennimore",
@@ -985,38 +1112,38 @@
       ]
     ]
   ],
-  "s105": [
+  "s123": [
     [
       "say",
       "fennimore",
       "'Hello down there!' Nothing. Not even a mermaid."
     ]
   ],
-  "s106": [
-    [
-      "set",
-      "flag:seaweed",
-      true
-    ],
+  "s124": [
     [
       "say",
       "fennimore",
-      "Seaweed. The harbour's idea of a salad. There must be something better down there."
-    ]
-  ],
-  "s107": [
+      "Seaweed. The harbour's idea of a salad. I'll keep it. I've cooked with worse."
+    ],
     [
       "set",
-      "flag:fork",
+      "has:seaweed",
       true
-    ],
+    ]
+  ],
+  "s125": [
     [
       "say",
       "fennimore",
-      "A bent fork. Pruitt was right: only junk. One more try."
+      "A bent fork. The dockmaster was right: only junk. Still, a cook never leaves a fork behind."
+    ],
+    [
+      "set",
+      "has:fork",
+      true
     ]
   ],
-  "s108": [
+  "s126": [
     [
       "say",
       "fennimore",
@@ -1038,42 +1165,117 @@
       true
     ]
   ],
-  "s109": [
-    [
-      "test",
-      "flag:fork",
-      "s107",
-      "s108"
-    ]
-  ],
-  "s110": [
-    [
-      "test",
-      "flag:seaweed",
-      "s106",
-      "s109"
-    ]
-  ],
-  "s111": [
+  "s127": [
     [
       "say",
       "fennimore",
-      "More seaweed. I think the harbour's run out of junk."
+      "A tin can. Empty. Even the junk down there has been eaten."
+    ],
+    [
+      "set",
+      "has:tin",
+      true
     ]
   ],
-  "s112": [
+  "s128": [
+    [
+      "say",
+      "fennimore",
+      "A fish! ...The bones of one, anyway. Somebody got here first."
+    ],
+    [
+      "set",
+      "has:bones",
+      true
+    ]
+  ],
+  "s129": [
+    [
+      "turn",
+      "fennimore",
+      "fishing",
+      [
+        "More seaweed. Back it goes. One is plenty.",
+        "Another tin. Two more and I'd have a drum kit.",
+        "Seaweed again. I'm almost sure this one waved.",
+        "Another fork. Somewhere down there is a very messy dinner party.",
+        "Seaweed. It must be on special today.",
+        "More fish bones. Somebody down there is eating better than I am.",
+        "Seaweed, seaweed, seaweed. The fish must be laughing themselves sick."
+      ]
+    ]
+  ],
+  "s130": [
+    [
+      "test",
+      "has:bones",
+      "s128",
+      "s129"
+    ]
+  ],
+  "s131": [
+    [
+      "test",
+      "has:tin",
+      "s127",
+      "s130"
+    ]
+  ],
+  "s132": [
     [
       "test",
       "flag:boot",
-      "s110",
-      "s111"
+      "s126",
+      "s131"
     ]
   ],
-  "s113": [
+  "s133": [
+    [
+      "test",
+      "has:fork",
+      "s125",
+      "s132"
+    ]
+  ],
+  "s134": [
+    [
+      "test",
+      "has:seaweed",
+      "s124",
+      "s133"
+    ]
+  ],
+  "s135": [
+    [
+      "say",
+      "fennimore",
+      "Back where it came from? No. We've bonded."
+    ]
+  ],
+  "s136": [
+    [
+      "say",
+      "fennimore",
+      "I'm not throwing it back. The harbour's had its turn."
+    ]
+  ],
+  "s137": [
+    [
+      "say",
+      "fennimore",
+      "The harbour's a bit cleaner without it."
+    ]
+  ],
+  "s138": [
     [
       "set",
       "flag:rod",
       true
+    ],
+    [
+      "set",
+      "flag:offeredRod",
+      false
     ],
     [
       "set",
@@ -1086,7 +1288,37 @@
       "Take it if you like. Thirty years, never caught a single fish. Only junk."
     ]
   ],
-  "s114": [
+  "s139": [
+    [
+      "set",
+      "flag:rod",
+      true
+    ],
+    [
+      "set",
+      "flag:offeredRod",
+      false
+    ],
+    [
+      "set",
+      "has:rod",
+      true
+    ],
+    [
+      "say",
+      "pruitt",
+      "At last. I've been trying to lose that thing for thirty years."
+    ]
+  ],
+  "s140": [
+    [
+      "test",
+      "flag:offeredRod",
+      "s138",
+      "s139"
+    ]
+  ],
+  "s141": [
     [
       "turn",
       "fennimore",
@@ -1098,39 +1330,39 @@
       ]
     ]
   ],
-  "s115": [
+  "s142": [
     [
       "say",
       "fennimore",
       "He's bolted into that booth, I think. Spiritually."
     ]
   ],
-  "s116": [
+  "s143": [
     [
       "turn",
       "fennimore",
       "dock/Dockmaster Pruitt/look",
       [
-        "Dockmaster Pruitt. He has the look of a man who has stamped ten thousand forms and loved every single one.",
+        "The dockmaster. He has the look of a man who has stamped ten thousand forms and loved every single one.",
         "He's lining up his rubber stamps by size. Then by colour. Then by size again.",
         "He just stamped his own sandwich. Approved, apparently."
       ]
     ]
   ],
-  "s117": [
+  "s144": [
     [
       "say",
       "pruitt",
       "A closing request? That needs Form 12-C. We are out of Form 12-C."
     ]
   ],
-  "s118": [
+  "s145": [
     [
       "greet",
       "pruitt",
       "hi-pruitt",
       [
-        "Dockmaster's office. State your business. Clearly, and in order.",
+        "Pruitt, dockmaster. State your business. Clearly, and in order.",
         "You again. Have you filled anything in since last time?",
         "Back already? The queue starts here. You are the queue.",
         "Dockmaster's office. Please keep your hands where my stamps can see them."
@@ -1141,7 +1373,7 @@
       "pruitt"
     ]
   ],
-  "s119": [
+  "s146": [
     [
       "greet",
       "pruitt",
@@ -1157,29 +1389,29 @@
       "pruitt"
     ]
   ],
-  "s120": [
+  "s147": [
     [
       "test",
       "flag:keyGiven",
-      "s118",
-      "s119"
+      "s145",
+      "s146"
     ]
   ],
-  "s121": [
+  "s148": [
     [
       "say",
       "pruitt",
       "Is that a BRIBE? Sir, this is a regulated dock!"
     ]
   ],
-  "s122": [
+  "s149": [
     [
       "say",
       "pruitt",
       "It isn't signed. Senior resident. Old Barnaby. In the jungle. Chop chop."
     ]
   ],
-  "s123": [
+  "s150": [
     [
       "set",
       "has:sform",
@@ -1221,28 +1453,56 @@
       "Bon voyage. Please do not come back."
     ]
   ],
-  "s124": [
+  "s151": [
     [
       "say",
       "pruitt",
       "No take-backs. Regulation 9."
     ]
   ],
-  "s125": [
+  "s152": [
+    [
+      "say",
+      "pruitt",
+      "Perishable goods. That requires a customs declaration. In duplicate. Dry."
+    ]
+  ],
+  "s153": [
+    [
+      "say",
+      "pruitt",
+      "An unlicensed utensil. I shall pretend I didn't see it."
+    ]
+  ],
+  "s154": [
+    [
+      "say",
+      "pruitt",
+      "That is litter. Litter requires a permit."
+    ]
+  ],
+  "s155": [
+    [
+      "say",
+      "pruitt",
+      "Is that... a FISH? Thirty years! ...No. No, that doesn't count."
+    ]
+  ],
+  "s156": [
     [
       "say",
       "fennimore",
       "Too heavy, too smelly."
     ]
   ],
-  "s126": [
+  "s157": [
     [
       "say",
       "fennimore",
       "The smell alone could knock out a seagull."
     ]
   ],
-  "s127": [
+  "s158": [
     [
       "turn",
       "fennimore",
@@ -1254,21 +1514,49 @@
       ]
     ]
   ],
-  "s128": [
+  "s159": [
     [
       "say",
       "fennimore",
       "I press the lid down. The smell gets out anyway. It's very determined."
     ]
   ],
-  "s129": [
+  "s160": [
+    [
+      "say",
+      "fennimore",
+      "Salted fish with a side of seaweed. That's nearly a menu."
+    ]
+  ],
+  "s161": [
+    [
+      "say",
+      "fennimore",
+      "I'd rather not. Those fish have suffered enough."
+    ]
+  ],
+  "s162": [
+    [
+      "say",
+      "fennimore",
+      "Fish in a tin? No. A cook has limits."
+    ]
+  ],
+  "s163": [
+    [
+      "say",
+      "fennimore",
+      "I show it to the fish in the barrel. They go very quiet."
+    ]
+  ],
+  "s164": [
     [
       "say",
       "fennimore",
       "It's not that kind of bird."
     ]
   ],
-  "s130": [
+  "s165": [
     [
       "turn",
       "fennimore",
@@ -1280,21 +1568,21 @@
       ]
     ]
   ],
-  "s131": [
+  "s166": [
     [
       "say",
       "fennimore",
       "I'm not picking a fight with a seagull. They hold grudges."
     ]
   ],
-  "s132": [
+  "s167": [
     [
       "say",
       "fennimore",
       "Close its beak? It would close it on me first."
     ]
   ],
-  "s133": [
+  "s168": [
     [
       "say",
       "fennimore",
@@ -1311,26 +1599,54 @@
       "...Charming."
     ]
   ],
-  "s134": [
+  "s169": [
+    [
+      "say",
+      "fennimore",
+      "It looks at the seaweed. It looks at me. I don't think it's ever been so insulted."
+    ]
+  ],
+  "s170": [
+    [
+      "say",
+      "fennimore",
+      "A seagull with a fork? That's how it starts."
+    ]
+  ],
+  "s171": [
+    [
+      "say",
+      "fennimore",
+      "It taps the tin with its beak. Empty. Now it's hungry AND angry."
+    ]
+  ],
+  "s172": [
+    [
+      "say",
+      "fennimore",
+      "It looks at the bones, then at me. As if I ate the rest."
+    ]
+  ],
+  "s173": [
     [
       "say",
       "fennimore",
       "He weighs more than my whole boat."
     ]
   ],
-  "s135": [
+  "s174": [
     [
       "turn",
       "fennimore",
       "hard",
       [
-        "Captain Hardtack. Big hat, big beard, even bigger ego.",
+        "A pirate captain. Big hat, big beard, even bigger ego.",
         "He's telling everyone how wonderful he is. Nobody asked.",
         "His hat could house a small family. His ego, a large one."
       ]
     ]
   ],
-  "s136": [
+  "s175": [
     [
       "turn",
       "fennimore",
@@ -1342,15 +1658,15 @@
       ]
     ]
   ],
-  "s137": [
+  "s176": [
     [
       "test",
       "flag:won",
-      "s135",
-      "s136"
+      "s174",
+      "s175"
     ]
   ],
-  "s138": [
+  "s177": [
     [
       "say",
       "fennimore",
@@ -1362,7 +1678,7 @@
       "Nobody shuts THIS mouth, cook! HAR!"
     ]
   ],
-  "s139": [
+  "s178": [
     [
       "greet",
       "hardtack",
@@ -1379,7 +1695,7 @@
       "hardtack"
     ]
   ],
-  "s140": [
+  "s179": [
     [
       "say",
       "hardtack",
@@ -1391,28 +1707,56 @@
       "...What rhymes with 'humiliated'?"
     ]
   ],
-  "s141": [
+  "s180": [
     [
       "test",
       "flag:won",
-      "s139",
-      "s140"
+      "s178",
+      "s179"
     ]
   ],
-  "s142": [
+  "s181": [
     [
       "say",
       "hardtack",
       "I don't take bribes, cook. I take VICTORIES! HAR!"
     ]
   ],
-  "s143": [
+  "s182": [
+    [
+      "say",
+      "hardtack",
+      "HAR! I've a finer one growing on my chin, cook!"
+    ]
+  ],
+  "s183": [
+    [
+      "say",
+      "hardtack",
+      "HAR! I pick my teeth with an ANCHOR, cook!"
+    ]
+  ],
+  "s184": [
+    [
+      "say",
+      "hardtack",
+      "HAR! Is that your helmet, cook?"
+    ]
+  ],
+  "s185": [
+    [
+      "say",
+      "hardtack",
+      "HAR! I wrestled one of those once! Only mine was... BIGGER!"
+    ]
+  ],
+  "s186": [
     [
       "enter",
       "dock"
     ]
   ],
-  "s144": [
+  "s187": [
     [
       "turn",
       "fennimore",
@@ -1424,14 +1768,14 @@
       ]
     ]
   ],
-  "s145": [
+  "s188": [
     [
       "say",
       "fennimore",
-      "It's Molly's parrot. And it bites."
+      "It's the bartender's parrot. And it bites."
     ]
   ],
-  "s146": [
+  "s189": [
     [
       "turn",
       "fennimore",
@@ -1443,7 +1787,7 @@
       ]
     ]
   ],
-  "s147": [
+  "s190": [
     [
       "turn",
       "fennimore",
@@ -1455,22 +1799,22 @@
       ]
     ]
   ],
-  "s148": [
+  "s191": [
     [
       "test",
       "flag:fed",
-      "s146",
-      "s147"
+      "s189",
+      "s190"
     ]
   ],
-  "s149": [
+  "s192": [
     [
       "say",
       "fennimore",
       "Shut its beak? It'd only bite me, then shout CRACKER about it."
     ]
   ],
-  "s150": [
+  "s193": [
     [
       "say",
       "fennimore",
@@ -1482,22 +1826,22 @@
       "SQUAWK! CRACKER! CRACKER! SQUAWK!"
     ]
   ],
-  "s151": [
+  "s194": [
     [
       "say",
       "parrot",
       "SQUAWK! 'Men tremble at my name!' 'They're trying not to laugh!' HAHAHA!"
     ]
   ],
-  "s152": [
+  "s195": [
     [
       "test",
       "flag:fed",
-      "s150",
-      "s151"
+      "s193",
+      "s194"
     ]
   ],
-  "s153": [
+  "s196": [
     [
       "set",
       "has:biscuit",
@@ -1539,33 +1883,61 @@
       "Shut that bird up, Molly!"
     ]
   ],
-  "s154": [
+  "s197": [
+    [
+      "say",
+      "parrot",
+      "SQUAWK! YUCK! YUCK!"
+    ]
+  ],
+  "s198": [
+    [
+      "say",
+      "parrot",
+      "SQUAWK! WHERE'S DINNER?"
+    ]
+  ],
+  "s199": [
+    [
+      "say",
+      "parrot",
+      "SQUAWK! EMPTY! EMPTY!"
+    ]
+  ],
+  "s200": [
+    [
+      "say",
+      "parrot",
+      "SQUAWK! POOR KEVIN!"
+    ]
+  ],
+  "s201": [
     [
       "say",
       "fennimore",
       "Absolutely not."
     ]
   ],
-  "s155": [
+  "s202": [
     [
       "turn",
       "fennimore",
       "tavern/Molly/look",
       [
-        "Molly, the bartender. She looks like she could arm-wrestle a kraken and win.",
+        "The bartender. She looks like she could arm-wrestle a kraken and win.",
         "She's polishing a tankard with a rag that looks dirtier than the tankard.",
         "She's raised an eyebrow at me. Just the one. It's enough."
       ]
     ]
   ],
-  "s156": [
+  "s203": [
     [
       "say",
       "molly",
       "We close when the last pirate falls over, love. Usually about Tuesday."
     ]
   ],
-  "s157": [
+  "s204": [
     [
       "greet",
       "molly",
@@ -1582,40 +1954,75 @@
       "molly"
     ]
   ],
-  "s158": [
+  "s205": [
     [
       "say",
       "molly",
       "Keep your doubloon, love. I've no grog left that's fit to drink anyway."
     ]
   ],
-  "s159": [
+  "s206": [
+    [
+      "say",
+      "molly",
+      "That's not going in the grog, love. Well. Not again."
+    ]
+  ],
+  "s207": [
+    [
+      "say",
+      "molly",
+      "So that's where my fork went! No, you hang on to it, love. I know where it's been."
+    ]
+  ],
+  "s208": [
+    [
+      "say",
+      "molly",
+      "That's cleaner than my tankards, love. Put it away before somebody notices."
+    ]
+  ],
+  "s209": [
+    [
+      "say",
+      "molly",
+      "Don't leave that on my bar, love. People will think we serve food."
+    ]
+  ],
+  "s210": [
     [
       "say",
       "fennimore",
-      "Hardtack's sitting right there. Better not."
+      "The man in the drawing is sitting right there. Better not."
     ]
   ],
-  "s160": [
+  "s211": [
     [
       "turn",
       "fennimore",
       "tavern/dartboard/look",
       [
-        "A dartboard. Someone's pinned a little drawing of Captain Hardtack to the bullseye.",
+        "A dartboard. Someone's pinned a little drawing of a man in a very big hat to the bullseye.",
         "Judging by the holes, the drawing gets more hits than the rest of the board.",
         "Someone's been practising. A lot. With feeling."
       ]
     ]
   ],
-  "s161": [
+  "s212": [
+    [
+      "say",
+      "fennimore",
+      "I take aim. Then I remember it's bent. It would come straight back."
+    ]
+  ],
+  "s213": [
     [
       "say",
       "molly",
       "Hands off the merchandise, sweetheart."
     ]
   ],
-  "s162": [
+  "s214": [
     [
       "turn",
       "fennimore",
@@ -1627,7 +2034,7 @@
       ]
     ]
   ],
-  "s163": [
+  "s215": [
     [
       "turn",
       "fennimore",
@@ -1639,14 +2046,28 @@
       ]
     ]
   ],
-  "s164": [
+  "s216": [
     [
       "say",
       "fennimore",
       "It's nailed down. Probably for good reason."
     ]
   ],
-  "s165": [
+  "s217": [
+    [
+      "say",
+      "fennimore",
+      "That counter is sticky enough already."
+    ]
+  ],
+  "s218": [
+    [
+      "say",
+      "fennimore",
+      "If I put it down there, I'd never get it off again."
+    ]
+  ],
+  "s219": [
     [
       "turn",
       "fennimore",
@@ -1658,7 +2079,14 @@
       ]
     ]
   ],
-  "s166": [
+  "s220": [
+    [
+      "say",
+      "fennimore",
+      "I could carve my name in it. But this fork only does curves."
+    ]
+  ],
+  "s221": [
     [
       "turn",
       "fennimore",
@@ -1670,14 +2098,14 @@
       ]
     ]
   ],
-  "s167": [
+  "s222": [
     [
       "say",
       "fennimore",
       "I don't think he's for sale."
     ]
   ],
-  "s168": [
+  "s223": [
     [
       "turn",
       "fennimore",
@@ -1689,7 +2117,7 @@
       ]
     ]
   ],
-  "s169": [
+  "s224": [
     [
       "set",
       "flag:at-the-door",
@@ -1716,7 +2144,7 @@
       "quibble"
     ]
   ],
-  "s170": [
+  "s225": [
     [
       "set",
       "flag:at-the-door",
@@ -1727,22 +2155,22 @@
       "quibble"
     ]
   ],
-  "s171": [
+  "s226": [
     [
       "test",
       "flag:at-the-door",
-      "s169",
-      "s170"
+      "s224",
+      "s225"
     ]
   ],
-  "s172": [
+  "s227": [
     [
       "say",
       "quibble",
       "No doubloon, no biscuit."
     ]
   ],
-  "s173": [
+  "s228": [
     [
       "set",
       "has:coin",
@@ -1764,15 +2192,43 @@
       "A doubloon! Splendid. One ship's biscuit, freshly baked in... let me see... 1712."
     ]
   ],
-  "s174": [
+  "s229": [
     [
       "test",
       "has:coin",
-      "s172",
-      "s173"
+      "s227",
+      "s228"
     ]
   ],
-  "s175": [
+  "s230": [
+    [
+      "say",
+      "quibble",
+      "Seaweed? My good man, the sea gives that away for free. I can't compete with those prices."
+    ]
+  ],
+  "s231": [
+    [
+      "say",
+      "quibble",
+      "A bent fork? I have a whole drawer of those. Bent by professionals."
+    ]
+  ],
+  "s232": [
+    [
+      "say",
+      "quibble",
+      "An antique tin! Empty since... this morning, by the smell. No, thank you."
+    ]
+  ],
+  "s233": [
+    [
+      "say",
+      "quibble",
+      "A skeleton? I already have one. He's very private about it."
+    ]
+  ],
+  "s234": [
     [
       "set",
       "flag:shelfTurn",
@@ -1784,7 +2240,7 @@
       "Ah ah ah! Touch it, you bought it."
     ]
   ],
-  "s176": [
+  "s235": [
     [
       "set",
       "flag:shelfTurn",
@@ -1801,15 +2257,15 @@
       "That's not for sale. He's... family."
     ]
   ],
-  "s177": [
+  "s236": [
     [
       "test",
       "flag:shelfTurn",
-      "s175",
-      "s176"
+      "s234",
+      "s235"
     ]
   ],
-  "s178": [
+  "s237": [
     [
       "turn",
       "fennimore",
@@ -1824,7 +2280,21 @@
       ]
     ]
   ],
-  "s179": [
+  "s238": [
+    [
+      "say",
+      "fennimore",
+      "One more bent thing on that shelf and nobody would ever notice."
+    ]
+  ],
+  "s239": [
+    [
+      "say",
+      "fennimore",
+      "There are eleven tins on that shelf already. I'd only upset the balance."
+    ]
+  ],
+  "s240": [
     [
       "turn",
       "fennimore",
@@ -1836,7 +2306,28 @@
       ]
     ]
   ],
-  "s180": [
+  "s241": [
+    [
+      "say",
+      "fennimore",
+      "A little taste of home for him. He doesn't look grateful."
+    ]
+  ],
+  "s242": [
+    [
+      "say",
+      "fennimore",
+      "Fork against sword? I know how that ends."
+    ]
+  ],
+  "s243": [
+    [
+      "say",
+      "fennimore",
+      "I show him the bones. He stares straight ahead. He's seen worse."
+    ]
+  ],
+  "s244": [
     [
       "set",
       "flag:seenBiscuits",
@@ -1848,14 +2339,14 @@
       "One doubloon a biscuit, my good man. No doubloon, no biscuit."
     ]
   ],
-  "s181": [
+  "s245": [
     [
       "say",
       "quibble",
       "Doubloon first, fingers second!"
     ]
   ],
-  "s182": [
+  "s246": [
     [
       "set",
       "flag:seenBiscuits",
@@ -1872,28 +2363,28 @@
       ]
     ]
   ],
-  "s183": [
+  "s247": [
     [
       "say",
       "quibble",
       "Already closed, my good man. Biscuits get ideas if you leave them out."
     ]
   ],
-  "s184": [
+  "s248": [
     [
       "say",
       "fennimore",
       "It's locked. And Quibble is watching me like a hawk."
     ]
   ],
-  "s185": [
+  "s249": [
     [
       "say",
       "fennimore",
       "Locked. Of course it's locked."
     ]
   ],
-  "s186": [
+  "s250": [
     [
       "set",
       "flag:seenCompass",
@@ -1910,14 +2401,21 @@
       ]
     ]
   ],
-  "s187": [
+  "s251": [
     [
       "say",
       "fennimore",
       "It's closed, locked and glared at. Quibble's glare is the strongest part."
     ]
   ],
-  "s188": [
+  "s252": [
+    [
+      "say",
+      "fennimore",
+      "I reach for the lock with the fork. Quibble coughs. I comb my eyebrows instead."
+    ]
+  ],
+  "s253": [
     [
       "turn",
       "fennimore",
@@ -1929,14 +2427,14 @@
       ]
     ]
   ],
-  "s189": [
+  "s254": [
     [
       "say",
       "fennimore",
       "He's ninety-seven. I'm not carrying him anywhere."
     ]
   ],
-  "s190": [
+  "s255": [
     [
       "turn",
       "fennimore",
@@ -1948,7 +2446,7 @@
       ]
     ]
   ],
-  "s191": [
+  "s256": [
     [
       "turn",
       "fennimore",
@@ -1960,15 +2458,15 @@
       ]
     ]
   ],
-  "s192": [
+  "s257": [
     [
       "test",
       "flag:happy",
-      "s190",
-      "s191"
+      "s255",
+      "s256"
     ]
   ],
-  "s193": [
+  "s258": [
     [
       "greet",
       "barnaby",
@@ -1985,7 +2483,7 @@
       "barnaby"
     ]
   ],
-  "s194": [
+  "s259": [
     [
       "greet",
       "barnaby",
@@ -2001,15 +2499,15 @@
       "barnaby"
     ]
   ],
-  "s195": [
+  "s260": [
     [
       "test",
       "flag:happy",
-      "s193",
-      "s194"
+      "s258",
+      "s259"
     ]
   ],
-  "s196": [
+  "s261": [
     [
       "set",
       "flag:bootEmpty",
@@ -2028,17 +2526,17 @@
     [
       "say",
       "barnaby",
-      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed an old man's heart. Well. Mainly his foot."
+      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed old Barnaby's heart. Well. Mainly his foot."
     ]
   ],
-  "s197": [
+  "s262": [
     [
       "say",
       "barnaby",
-      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed an old man's heart. Well. Mainly his foot."
+      "Ahhh. Warm toes for the first time in three years. Thank ye, lad. Ye've warmed old Barnaby's heart. Well. Mainly his foot."
     ]
   ],
-  "s198": [
+  "s263": [
     [
       "set",
       "has:boot",
@@ -2062,18 +2560,18 @@
     [
       "test",
       "flag:bootEmpty",
-      "s196",
-      "s197"
+      "s261",
+      "s262"
     ]
   ],
-  "s199": [
+  "s264": [
     [
       "say",
       "barnaby",
       "Money? What would I spend it on? Bark?"
     ]
   ],
-  "s200": [
+  "s265": [
     [
       "say",
       "barnaby",
@@ -2085,7 +2583,7 @@
       "Bring me a bit of comfort first, then we'll talk."
     ]
   ],
-  "s201": [
+  "s266": [
     [
       "say",
       "barnaby",
@@ -2107,36 +2605,64 @@
       "*scribble* *smudge* *lick* There. That's me mark."
     ]
   ],
-  "s202": [
+  "s267": [
     [
       "test",
       "flag:happy",
-      "s200",
-      "s201"
+      "s265",
+      "s266"
     ]
   ],
-  "s203": [
+  "s268": [
     [
       "say",
       "barnaby",
       "Already signed it, didn't I? Me memory's not THAT bad. Who are you again?"
     ]
   ],
-  "s204": [
+  "s269": [
     [
       "say",
       "barnaby",
       "I've only got three teeth left. I'm not risking them on that."
     ]
   ],
-  "s205": [
+  "s270": [
+    [
+      "say",
+      "barnaby",
+      "Put it in yer shoe, lad. Keeps yer toes nice and... no. No, it doesn't."
+    ]
+  ],
+  "s271": [
+    [
+      "say",
+      "barnaby",
+      "Too big for the beetles, lad. And they've got their own."
+    ]
+  ],
+  "s272": [
+    [
+      "say",
+      "barnaby",
+      "Ooh, a bathtub for the beetles! No, no. They'd only fight over it."
+    ]
+  ],
+  "s273": [
+    [
+      "say",
+      "barnaby",
+      "That's no way to treat a fish, lad. Where's the rest of him?"
+    ]
+  ],
+  "s274": [
     [
       "say",
       "barnaby",
       "Oi! Private property!"
     ]
   ],
-  "s206": [
+  "s275": [
     [
       "turn",
       "fennimore",
@@ -2148,21 +2674,35 @@
       ]
     ]
   ],
-  "s207": [
+  "s276": [
     [
       "say",
       "fennimore",
       "It wobbles alarmingly. I'd better stop."
     ]
   ],
-  "s208": [
+  "s277": [
     [
       "say",
       "barnaby",
       "Leave me door alone! It's only held on by habit."
     ]
   ],
-  "s209": [
+  "s278": [
+    [
+      "say",
+      "fennimore",
+      "It might hold that hut up for another year. But then he'd want more."
+    ]
+  ],
+  "s279": [
+    [
+      "say",
+      "fennimore",
+      "To catch the drips? With that roof, I'd need forty more."
+    ]
+  ],
+  "s280": [
     [
       "turn",
       "fennimore",
@@ -2174,13 +2714,13 @@
       ]
     ]
   ],
-  "s210": [
+  "s281": [
     [
       "enter",
       "beach"
     ]
   ],
-  "s211": [
+  "s282": [
     [
       "turn",
       "fennimore",
@@ -2190,7 +2730,7 @@
       ]
     ]
   ],
-  "s212": [
+  "s283": [
     [
       "turn",
       "fennimore",
@@ -2201,7 +2741,7 @@
       ]
     ]
   ],
-  "s213": [
+  "s284": [
     [
       "set",
       "flag:seenJun",
@@ -2213,7 +2753,7 @@
       "Who's there?! Can't you read the sign? Go away! I'm in mourning!"
     ]
   ],
-  "s214": [
+  "s285": [
     [
       "enter",
       "jungle"
@@ -2221,11 +2761,11 @@
     [
       "test",
       "flag:seenJun",
-      "s213",
+      "s284",
       "s11"
     ]
   ],
-  "s215": [
+  "s286": [
     [
       "turn",
       "fennimore",
@@ -2235,7 +2775,7 @@
       ]
     ]
   ],
-  "s216": [
+  "s287": [
     [
       "turn",
       "fennimore",
@@ -2247,7 +2787,7 @@
       ]
     ]
   ],
-  "s217": [
+  "s288": [
     [
       "random",
       "fennimore",
@@ -2257,7 +2797,7 @@
       ]
     ]
   ],
-  "s218": [
+  "s289": [
     [
       "random",
       "fennimore",
@@ -2267,7 +2807,7 @@
       ]
     ]
   ],
-  "s219": [
+  "s290": [
     [
       "random",
       "fennimore",
@@ -2277,7 +2817,7 @@
       ]
     ]
   ],
-  "s220": [
+  "s291": [
     [
       "random",
       "fennimore",
@@ -2287,7 +2827,7 @@
       ]
     ]
   ],
-  "s221": [
+  "s292": [
     [
       "random",
       "fennimore",
@@ -2297,14 +2837,28 @@
       ]
     ]
   ],
-  "s222": [
+  "s293": [
     [
       "say",
       "fennimore",
       "Give it to my own pocket? I'm generous, but not that generous."
     ]
   ],
-  "s223": [
+  "s294": [
+    [
+      "say",
+      "fennimore",
+      "A fork on a stick. Behold: Neptune, god of leftovers."
+    ]
+  ],
+  "s295": [
+    [
+      "say",
+      "fennimore",
+      "I bang the tin with the stick. That's the whole orchestra, I'm afraid."
+    ]
+  ],
+  "s296": [
     [
       "turn",
       "fennimore",
@@ -2316,28 +2870,42 @@
       ]
     ]
   ],
-  "s224": [
+  "s297": [
     [
       "say",
       "fennimore",
       "I'm not hungry enough to fight a coconut."
     ]
   ],
-  "s225": [
+  "s298": [
     [
       "say",
       "fennimore",
       "Without a machete? I'd break a tooth. Or a hand."
     ]
   ],
-  "s226": [
+  "s299": [
     [
       "say",
       "fennimore",
       "It's never been more closed. That's the trouble with coconuts."
     ]
   ],
-  "s227": [
+  "s300": [
+    [
+      "say",
+      "fennimore",
+      "Coconut and seaweed. Give me a pot and a fire, and I'd call it soup."
+    ]
+  ],
+  "s301": [
+    [
+      "say",
+      "fennimore",
+      "The fork bends a little more. The coconut doesn't even notice."
+    ]
+  ],
+  "s302": [
     [
       "turn",
       "fennimore",
@@ -2349,7 +2917,7 @@
       ]
     ]
   ],
-  "s228": [
+  "s303": [
     [
       "set",
       "has:bottle",
@@ -2371,7 +2939,14 @@
       "I pull out the cork and shake the note free."
     ]
   ],
-  "s229": [
+  "s304": [
+    [
+      "say",
+      "fennimore",
+      "A fork is no corkscrew. My old head chef has the scar to prove it."
+    ]
+  ],
+  "s305": [
     [
       "turn",
       "fennimore",
@@ -2383,7 +2958,7 @@
       ]
     ]
   ],
-  "s230": [
+  "s306": [
     [
       "say",
       "fennimore",
@@ -2405,21 +2980,21 @@
       "The rest of the book is presumably fish food."
     ]
   ],
-  "s231": [
+  "s307": [
     [
       "say",
       "fennimore",
       "It's a note. I read it, I don't use it."
     ]
   ],
-  "s232": [
+  "s308": [
     [
       "say",
       "fennimore",
       "It's already unrolled."
     ]
   ],
-  "s233": [
+  "s309": [
     [
       "turn",
       "fennimore",
@@ -2431,14 +3006,28 @@
       ]
     ]
   ],
-  "s234": [
+  "s310": [
     [
       "say",
       "fennimore",
       "I need to use it WITH some water."
     ]
   ],
-  "s235": [
+  "s311": [
+    [
+      "say",
+      "fennimore",
+      "I only just got it OFF the hook."
+    ]
+  ],
+  "s312": [
+    [
+      "say",
+      "fennimore",
+      "Fishing with a fork? That comes after the fishing."
+    ]
+  ],
+  "s313": [
     [
       "turn",
       "fennimore",
@@ -2450,7 +3039,7 @@
       ]
     ]
   ],
-  "s236": [
+  "s314": [
     [
       "turn",
       "fennimore",
@@ -2462,15 +3051,15 @@
       ]
     ]
   ],
-  "s237": [
+  "s315": [
     [
       "test",
       "flag:bootEmpty",
-      "s235",
-      "s236"
+      "s313",
+      "s314"
     ]
   ],
-  "s238": [
+  "s316": [
     [
       "set",
       "flag:bootEmpty",
@@ -2487,29 +3076,43 @@
       "I tip the boot upside down. Out falls a gold doubloon! The ocean pays dividends."
     ]
   ],
-  "s239": [
+  "s317": [
     [
       "say",
       "fennimore",
       "Empty. Just seawater and regret."
     ]
   ],
-  "s240": [
+  "s318": [
     [
       "test",
       "flag:bootEmpty",
-      "s238",
-      "s239"
+      "s316",
+      "s317"
     ]
   ],
-  "s241": [
+  "s319": [
     [
       "say",
       "fennimore",
       "Boots don't have lids. I've wished this one did."
     ]
   ],
-  "s242": [
+  "s320": [
+    [
+      "say",
+      "fennimore",
+      "Seaweed in a boot. I've had worse stews. I've SERVED worse stews."
+    ]
+  ],
+  "s321": [
+    [
+      "say",
+      "fennimore",
+      "I've served tougher steaks than this. Nobody ever came back."
+    ]
+  ],
+  "s322": [
     [
       "turn",
       "fennimore",
@@ -2521,14 +3124,21 @@
       ]
     ]
   ],
-  "s243": [
+  "s323": [
     [
       "say",
       "fennimore",
       "There's nothing to spend it on in my pocket."
     ]
   ],
-  "s244": [
+  "s324": [
+    [
+      "say",
+      "fennimore",
+      "The doubloon goes clink. Now I look like I'm begging. I take it out again."
+    ]
+  ],
+  "s325": [
     [
       "turn",
       "fennimore",
@@ -2540,7 +3150,14 @@
       ]
     ]
   ],
-  "s245": [
+  "s326": [
+    [
+      "say",
+      "fennimore",
+      "A garnish? There's probably a separate form for that."
+    ]
+  ],
+  "s327": [
     [
       "turn",
       "fennimore",
@@ -2552,7 +3169,7 @@
       ]
     ]
   ],
-  "s246": [
+  "s328": [
     [
       "turn",
       "fennimore",
@@ -2564,14 +3181,35 @@
       ]
     ]
   ],
-  "s247": [
+  "s329": [
     [
       "say",
       "fennimore",
       "I'd break my teeth. And I have standards."
     ]
   ],
-  "s248": [
+  "s330": [
+    [
+      "say",
+      "fennimore",
+      "Seaweed on a biscuit. That's not a starter, that's a punishment."
+    ]
+  ],
+  "s331": [
+    [
+      "say",
+      "fennimore",
+      "The fork bends. The biscuit wins. The biscuit always wins."
+    ]
+  ],
+  "s332": [
+    [
+      "say",
+      "fennimore",
+      "The biscuit would only dent the tin."
+    ]
+  ],
+  "s333": [
     [
       "turn",
       "fennimore",
@@ -2583,7 +3221,7 @@
       ]
     ]
   ],
-  "s249": [
+  "s334": [
     [
       "turn",
       "fennimore",
@@ -2595,7 +3233,7 @@
       ]
     ]
   ],
-  "s250": [
+  "s335": [
     [
       "turn",
       "fennimore",
@@ -2607,14 +3245,223 @@
       ]
     ]
   ],
-  "s251": [
+  "s336": [
     [
       "say",
       "fennimore",
       "It points... that way. Out to sea. Where the boat is."
     ]
   ],
-  "s252": [
+  "s337": [
+    [
+      "turn",
+      "fennimore",
+      "item/seaweed/look",
+      [
+        "Seaweed. Cold, limp and clammy. Like a handshake from my old head chef.",
+        "It's still dripping. My pocket has its own tide now.",
+        "Fresh, green and locally sourced. I could charge double."
+      ]
+    ]
+  ],
+  "s338": [
+    [
+      "say",
+      "fennimore",
+      "I try it on as a moustache. It suits me. Worryingly well."
+    ]
+  ],
+  "s339": [
+    [
+      "say",
+      "fennimore",
+      "It's seaweed. That's all there is to it."
+    ]
+  ],
+  "s340": [
+    [
+      "say",
+      "fennimore",
+      "I push it. It squelches. Neither of us enjoyed that."
+    ]
+  ],
+  "s341": [
+    [
+      "say",
+      "fennimore",
+      "'So, what's it like down there?' It drips. Wet, then."
+    ]
+  ],
+  "s342": [
+    [
+      "say",
+      "fennimore",
+      "I twirl it round the fork like spaghetti. Needs garlic. And spaghetti."
+    ]
+  ],
+  "s343": [
+    [
+      "say",
+      "fennimore",
+      "Tinned seaweed. I couldn't eat it, but I bet I could sell it."
+    ]
+  ],
+  "s344": [
+    [
+      "say",
+      "fennimore",
+      "Fish bones on a bed of seaweed. In the right restaurant, that costs a fortune."
+    ]
+  ],
+  "s345": [
+    [
+      "turn",
+      "fennimore",
+      "item/fork/look",
+      [
+        "A bent fork. It starts out in one direction, then changes its mind. Like my career.",
+        "It's seen things at the bottom of that harbour. You can tell.",
+        "Every kitchen has one of these. Nobody knows how it happens."
+      ]
+    ]
+  ],
+  "s346": [
+    [
+      "say",
+      "fennimore",
+      "I comb my hair with it. Somewhere, a mermaid approves."
+    ]
+  ],
+  "s347": [
+    [
+      "say",
+      "fennimore",
+      "It's a fork. It's as open as it gets."
+    ]
+  ],
+  "s348": [
+    [
+      "say",
+      "fennimore",
+      "I push it straight. Now it's bent the other way."
+    ]
+  ],
+  "s349": [
+    [
+      "say",
+      "fennimore",
+      "'You look a bit down.' It's the bend, I think."
+    ]
+  ],
+  "s350": [
+    [
+      "say",
+      "fennimore",
+      "I eat an imaginary dinner. Not bad. Could use salt."
+    ]
+  ],
+  "s351": [
+    [
+      "say",
+      "fennimore",
+      "There's nothing left on it to put a fork in."
+    ]
+  ],
+  "s352": [
+    [
+      "turn",
+      "fennimore",
+      "item/tin/look",
+      [
+        "An empty tin. The label says 'best before', and then it's washed off. I'd say it's after.",
+        "I look inside. Still empty. I don't know what I expected.",
+        "Tinned food. The sworn enemy of every cook."
+      ]
+    ]
+  ],
+  "s353": [
+    [
+      "say",
+      "fennimore",
+      "I hold it to my ear, like a seashell. I can hear beans."
+    ]
+  ],
+  "s354": [
+    [
+      "say",
+      "fennimore",
+      "It's already open. It's the only thing around here that is."
+    ]
+  ],
+  "s355": [
+    [
+      "say",
+      "fennimore",
+      "It rattles around my pocket. I sound like a very cheap knight."
+    ]
+  ],
+  "s356": [
+    [
+      "say",
+      "fennimore",
+      "I bend the lid down. It springs back up. It's got spirit."
+    ]
+  ],
+  "s357": [
+    [
+      "say",
+      "fennimore",
+      "'Hello?' Hello, says the tin. At last, some proper conversation."
+    ]
+  ],
+  "s358": [
+    [
+      "say",
+      "fennimore",
+      "Fish in a tin. Somebody had this idea before me. With more fish."
+    ]
+  ],
+  "s359": [
+    [
+      "turn",
+      "fennimore",
+      "item/bones/look",
+      [
+        "Fish bones, picked clean. Whoever ate this knew what they were doing.",
+        "It's grinning at me. It has nothing left to worry about.",
+        "An hour in a pot and that would make a lovely stock. I miss my kitchen."
+      ]
+    ]
+  ],
+  "s360": [
+    [
+      "say",
+      "fennimore",
+      "I play a little tune on the ribs. I can't find the scales."
+    ]
+  ],
+  "s361": [
+    [
+      "say",
+      "fennimore",
+      "There's nothing left to open. It's all out there."
+    ]
+  ],
+  "s362": [
+    [
+      "say",
+      "fennimore",
+      "It clatters. Like a very small ghost."
+    ]
+  ],
+  "s363": [
+    [
+      "say",
+      "fennimore",
+      "'Have you lost weight?' It takes that well."
+    ]
+  ],
+  "s364": [
     [
       "say",
       "fennimore",
@@ -2623,7 +3470,17 @@
     [
       "say",
       "fennimore",
-      "The Gilded Gull is GONE! I dozed off in the dinghy, and the tow rope must have come loose!"
+      "Where's the ship?!"
+    ],
+    [
+      "say",
+      "fennimore",
+      "They left without me! Who do they think makes the soup?"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Did I doze off in the dinghy? ...Again?"
     ],
     [
       "say",
@@ -2631,7 +3488,7 @@
       "Right. I need to get off this island."
     ]
   ],
-  "s253": [
+  "s365": [
     [
       "say",
       "barnaby",
@@ -2642,13 +3499,13 @@
       "barnaby"
     ]
   ],
-  "s254": [
+  "s366": [
     [
       "return",
       "barnaby"
     ]
   ],
-  "s255": [
+  "s367": [
     [
       "say",
       "fennimore",
@@ -2667,11 +3524,11 @@
     [
       "test",
       "flag:happy",
-      "s253",
-      "s254"
+      "s365",
+      "s366"
     ]
   ],
-  "s256": [
+  "s368": [
     [
       "again",
       "barnaby",
@@ -2692,7 +3549,7 @@
       "barnaby"
     ]
   ],
-  "s257": [
+  "s369": [
     [
       "again",
       "barnaby",
@@ -2708,7 +3565,7 @@
       "barnaby"
     ]
   ],
-  "s258": [
+  "s370": [
     [
       "say",
       "fennimore",
@@ -2717,37 +3574,37 @@
     [
       "test",
       "flag:happy",
-      "s256",
-      "s257"
+      "s368",
+      "s369"
     ]
   ],
-  "s259": [
+  "s371": [
     [
       "say",
       "fennimore",
       "Goodbye."
     ]
   ],
-  "s260": [
+  "s372": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s261": [
+  "s373": [
     [
       "say",
       "barnaby",
@@ -2758,7 +3615,7 @@
       "barnaby"
     ]
   ],
-  "s262": [
+  "s374": [
     [
       "say",
       "barnaby",
@@ -2794,47 +3651,47 @@
       "barnaby"
     ]
   ],
-  "s263": [
+  "s375": [
     [
       "say",
       "fennimore",
-      "Do you know Captain Hardtack?"
+      "Do you know the captain with the Boast Battles?"
     ],
     [
       "test",
       "flag:happy",
-      "s261",
-      "s262"
+      "s373",
+      "s374"
     ]
   ],
-  "s264": [
+  "s376": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
-          "Do you know Captain Hardtack?",
-          "s263"
+          "Do you know the captain with the Boast Battles?",
+          "s375"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s265": [
+  "s377": [
     [
       "again",
       "barnaby",
-      "Do you know Captain Hardtack?"
+      "Do you know the captain with the Boast Battles?"
     ],
     [
       "say",
@@ -2846,11 +3703,11 @@
       "barnaby"
     ]
   ],
-  "s266": [
+  "s378": [
     [
       "again",
       "barnaby",
-      "Do you know Captain Hardtack?"
+      "Do you know the captain with the Boast Battles?"
     ],
     [
       "say",
@@ -2887,59 +3744,59 @@
       "barnaby"
     ]
   ],
-  "s267": [
+  "s379": [
     [
       "say",
       "fennimore",
-      "Do you know Captain Hardtack?"
+      "Do you know the captain with the Boast Battles?"
     ],
     [
       "test",
       "flag:happy",
-      "s265",
-      "s266"
+      "s377",
+      "s378"
     ]
   ],
-  "s268": [
+  "s380": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
-          "Do you know Captain Hardtack?",
-          "s267"
+          "Do you know the captain with the Boast Battles?",
+          "s379"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s269": [
+  "s381": [
     [
       "test",
       "flag:happy",
-      "s264",
-      "s268"
+      "s376",
+      "s380"
     ]
   ],
-  "s270": [
+  "s382": [
     [
       "test",
       "flag:heardBattle",
-      "s260",
-      "s269"
+      "s372",
+      "s381"
     ]
   ],
-  "s271": [
+  "s383": [
     [
       "say",
       "barnaby",
@@ -2955,7 +3812,7 @@
       "barnaby"
     ]
   ],
-  "s272": [
+  "s384": [
     [
       "say",
       "barnaby",
@@ -2981,7 +3838,7 @@
       "barnaby"
     ]
   ],
-  "s273": [
+  "s385": [
     [
       "say",
       "fennimore",
@@ -2990,112 +3847,112 @@
     [
       "test",
       "flag:happy",
-      "s271",
-      "s272"
+      "s383",
+      "s384"
     ]
   ],
-  "s274": [
+  "s386": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
           "Would you sign this form for me?",
-          "s273"
+          "s385"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s275": [
+  "s387": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
           "Would you sign this form for me?",
-          "s273"
+          "s385"
         ],
         [
-          "Do you know Captain Hardtack?",
-          "s263"
+          "Do you know the captain with the Boast Battles?",
+          "s375"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s276": [
+  "s388": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s255"
+          "s367"
         ],
         [
           "Why so glum?",
-          "s258"
+          "s370"
         ],
         [
           "Would you sign this form for me?",
-          "s273"
+          "s385"
         ],
         [
-          "Do you know Captain Hardtack?",
-          "s267"
+          "Do you know the captain with the Boast Battles?",
+          "s379"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s277": [
+  "s389": [
     [
       "test",
       "flag:happy",
-      "s275",
-      "s276"
+      "s387",
+      "s388"
     ]
   ],
-  "s278": [
+  "s390": [
     [
       "test",
       "flag:heardBattle",
-      "s274",
-      "s277"
+      "s386",
+      "s389"
     ]
   ],
-  "s279": [
+  "s391": [
     [
       "test",
       "has:form",
-      "s270",
-      "s278"
+      "s382",
+      "s390"
     ]
   ],
-  "s280": [
+  "s392": [
     [
       "say",
       "fennimore",
@@ -3121,22 +3978,22 @@
       "hardtack"
     ]
   ],
-  "s281": [
+  "s393": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s282": [
+  "s394": [
     [
       "say",
       "fennimore",
@@ -3157,7 +4014,7 @@
       "hardtack"
     ]
   ],
-  "s283": [
+  "s395": [
     [
       "say",
       "fennimore",
@@ -3182,7 +4039,7 @@
       "hardtack"
     ]
   ],
-  "s284": [
+  "s396": [
     [
       "say",
       "fennimore",
@@ -3207,7 +4064,7 @@
       "hardtack"
     ]
   ],
-  "s285": [
+  "s397": [
     [
       "say",
       "fennimore",
@@ -3261,7 +4118,7 @@
       "hardtack"
     ]
   ],
-  "s286": [
+  "s398": [
     [
       "say",
       "fennimore",
@@ -3291,7 +4148,7 @@
       "hardtack"
     ]
   ],
-  "s287": [
+  "s399": [
     [
       "say",
       "fennimore",
@@ -3321,7 +4178,7 @@
       "hardtack"
     ]
   ],
-  "s288": [
+  "s400": [
     [
       "say",
       "fennimore",
@@ -3351,7 +4208,7 @@
       "hardtack"
     ]
   ],
-  "s289": [
+  "s401": [
     [
       "say",
       "fennimore",
@@ -3381,7 +4238,7 @@
       "hardtack"
     ]
   ],
-  "s290": [
+  "s402": [
     [
       "say",
       "fennimore",
@@ -3411,7 +4268,7 @@
       "hardtack"
     ]
   ],
-  "s291": [
+  "s403": [
     [
       "say",
       "fennimore",
@@ -3433,40 +4290,40 @@
       [
         [
           "I heard about that. It was a garden hose, and the hose won.",
-          "s283"
+          "s395"
         ],
         [
           "That's because they're trying so hard not to laugh.",
-          "s284"
+          "s396"
         ],
         [
           "Pity it spends all its time running away.",
-          "s285"
+          "s397"
         ],
         [
           "Oh yeah? Well... so's your face!",
-          "s286"
+          "s398"
         ],
         [
           "I'm rubber, you're glue!",
-          "s287"
+          "s399"
         ],
         [
           "...Nice hat, though.",
-          "s288"
+          "s400"
         ],
         [
           "I know you are, but what am I?",
-          "s289"
+          "s401"
         ],
         [
           "My mum says I'm very brave.",
-          "s290"
+          "s402"
         ]
       ]
     ]
   ],
-  "s292": [
+  "s404": [
     [
       "say",
       "fennimore",
@@ -3491,7 +4348,7 @@
       "hardtack"
     ]
   ],
-  "s293": [
+  "s405": [
     [
       "say",
       "fennimore",
@@ -3513,40 +4370,40 @@
       [
         [
           "I heard about that. It was a garden hose, and the hose won.",
-          "s283"
+          "s395"
         ],
         [
           "That's because they're trying so hard not to laugh.",
-          "s291"
+          "s403"
         ],
         [
           "Pity it spends all its time running away.",
-          "s292"
+          "s404"
         ],
         [
           "Oh yeah? Well... so's your face!",
-          "s286"
+          "s398"
         ],
         [
           "I'm rubber, you're glue!",
-          "s287"
+          "s399"
         ],
         [
           "...Nice hat, though.",
-          "s288"
+          "s400"
         ],
         [
           "I know you are, but what am I?",
-          "s289"
+          "s401"
         ],
         [
           "My mum says I'm very brave.",
-          "s290"
+          "s402"
         ]
       ]
     ]
   ],
-  "s294": [
+  "s406": [
     [
       "say",
       "fennimore",
@@ -3559,7 +4416,7 @@
     [
       "say",
       "hardtack",
-      "HAR! A challenger! Prepare to be out-bragged, cook!"
+      "HAR! A challenger! Prepare to be out-bragged by Captain Hardtack, cook!"
     ],
     [
       "say",
@@ -3572,98 +4429,98 @@
       [
         [
           "I heard about that. It was a garden hose, and the hose won.",
-          "s293"
+          "s405"
         ],
         [
           "That's because they're trying so hard not to laugh.",
-          "s284"
+          "s396"
         ],
         [
           "Pity it spends all its time running away.",
-          "s292"
+          "s404"
         ],
         [
           "Oh yeah? Well... so's your face!",
-          "s286"
+          "s398"
         ],
         [
           "I'm rubber, you're glue!",
-          "s287"
+          "s399"
         ],
         [
           "...Nice hat, though.",
-          "s288"
+          "s400"
         ],
         [
           "I know you are, but what am I?",
-          "s289"
+          "s401"
         ],
         [
           "My mum says I'm very brave.",
-          "s290"
+          "s402"
         ]
       ]
     ]
   ],
-  "s295": [
+  "s407": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "What do I get if I win?",
-          "s282"
+          "s394"
         ],
         [
           "I challenge you to a Boast Battle!",
-          "s294"
+          "s406"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s296": [
+  "s408": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "I challenge you to a Boast Battle!",
-          "s294"
+          "s406"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s297": [
+  "s409": [
     [
       "test",
       "flag:won",
-      "s295",
-      "s296"
+      "s407",
+      "s408"
     ]
   ],
-  "s298": [
+  "s410": [
     [
       "test",
       "flag:knowBattle",
-      "s281",
-      "s297"
+      "s393",
+      "s409"
     ]
   ],
-  "s299": [
+  "s411": [
     [
       "say",
       "fennimore",
@@ -3697,100 +4554,100 @@
       "hardtack"
     ]
   ],
-  "s300": [
+  "s412": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "What's a Boast Battle?",
-          "s299"
+          "s411"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s301": [
+  "s413": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "What's a Boast Battle?",
-          "s299"
+          "s411"
         ],
         [
           "What do I get if I win?",
-          "s282"
+          "s394"
         ],
         [
           "I challenge you to a Boast Battle!",
-          "s294"
+          "s406"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s302": [
+  "s414": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s280"
+          "s392"
         ],
         [
           "What's a Boast Battle?",
-          "s299"
+          "s411"
         ],
         [
           "I challenge you to a Boast Battle!",
-          "s294"
+          "s406"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s303": [
+  "s415": [
     [
       "test",
       "flag:won",
-      "s301",
-      "s302"
+      "s413",
+      "s414"
     ]
   ],
-  "s304": [
+  "s416": [
     [
       "test",
       "flag:knowBattle",
-      "s300",
-      "s303"
+      "s412",
+      "s415"
     ]
   ],
-  "s305": [
+  "s417": [
     [
       "test",
       "flag:heardBattle",
-      "s298",
-      "s304"
+      "s410",
+      "s416"
     ]
   ],
-  "s306": [
+  "s418": [
     [
       "say",
       "fennimore",
@@ -3811,7 +4668,7 @@
       "pruitt"
     ]
   ],
-  "s307": [
+  "s419": [
     [
       "again",
       "pruitt",
@@ -3842,7 +4699,7 @@
       "pruitt"
     ]
   ],
-  "s308": [
+  "s420": [
     [
       "again",
       "pruitt",
@@ -3858,15 +4715,15 @@
       "pruitt"
     ]
   ],
-  "s309": [
+  "s421": [
     [
       "test",
       "flag:gotForm",
-      "s307",
-      "s308"
+      "s419",
+      "s420"
     ]
   ],
-  "s310": [
+  "s422": [
     [
       "again",
       "pruitt",
@@ -3882,7 +4739,7 @@
       "pruitt"
     ]
   ],
-  "s311": [
+  "s423": [
     [
       "say",
       "fennimore",
@@ -3891,11 +4748,11 @@
     [
       "test",
       "flag:keyGiven",
-      "s309",
-      "s310"
+      "s421",
+      "s422"
     ]
   ],
-  "s312": [
+  "s424": [
     [
       "again",
       "pruitt",
@@ -3934,7 +4791,7 @@
       "pruitt"
     ]
   ],
-  "s313": [
+  "s425": [
     [
       "again",
       "pruitt",
@@ -3953,7 +4810,7 @@
       "pruitt"
     ]
   ],
-  "s314": [
+  "s426": [
     [
       "say",
       "fennimore",
@@ -3962,15 +4819,20 @@
     [
       "test",
       "flag:keyGiven",
-      "s312",
-      "s313"
+      "s424",
+      "s425"
     ]
   ],
-  "s315": [
+  "s427": [
     [
       "say",
       "fennimore",
       "Is that your fishing rod?"
+    ],
+    [
+      "set",
+      "flag:offeredRod",
+      true
     ],
     [
       "again",
@@ -3987,65 +4849,65 @@
       "pruitt"
     ]
   ],
-  "s316": [
+  "s428": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s306"
+          "s418"
         ],
         [
           "I need to leave this island.",
-          "s311"
+          "s423"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s314"
+          "s426"
         ],
         [
           "Is that your fishing rod?",
-          "s315"
+          "s427"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s317": [
+  "s429": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s306"
+          "s418"
         ],
         [
           "I need to leave this island.",
-          "s311"
+          "s423"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s314"
+          "s426"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s318": [
+  "s430": [
     [
       "test",
       "flag:rod",
-      "s316",
-      "s317"
+      "s428",
+      "s429"
     ]
   ],
-  "s319": [
+  "s431": [
     [
       "say",
       "fennimore",
@@ -4066,89 +4928,89 @@
       "pruitt"
     ]
   ],
-  "s320": [
+  "s432": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s306"
+          "s418"
         ],
         [
           "I need to leave this island.",
-          "s311"
+          "s423"
         ],
         [
           "Who's the most senior resident?",
-          "s319"
+          "s431"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s314"
+          "s426"
         ],
         [
           "Is that your fishing rod?",
-          "s315"
+          "s427"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s321": [
+  "s433": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s306"
+          "s418"
         ],
         [
           "I need to leave this island.",
-          "s311"
+          "s423"
         ],
         [
           "Who's the most senior resident?",
-          "s319"
+          "s431"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s314"
+          "s426"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s322": [
+  "s434": [
     [
       "test",
       "flag:rod",
-      "s320",
-      "s321"
+      "s432",
+      "s433"
     ]
   ],
-  "s323": [
+  "s435": [
     [
       "test",
       "flag:keyGiven",
-      "s322",
-      "s318"
+      "s434",
+      "s430"
     ]
   ],
-  "s324": [
+  "s436": [
     [
       "test",
       "flag:gotForm",
-      "s318",
-      "s323"
+      "s430",
+      "s435"
     ]
   ],
-  "s325": [
+  "s437": [
     [
       "say",
       "fennimore",
@@ -4179,7 +5041,7 @@
       "quibble"
     ]
   ],
-  "s326": [
+  "s438": [
     [
       "say",
       "fennimore",
@@ -4200,26 +5062,26 @@
       "quibble"
     ]
   ],
-  "s327": [
+  "s439": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s325"
+          "s437"
         ],
         [
           "Do you buy things?",
-          "s326"
+          "s438"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s328": [
+  "s440": [
     [
       "again",
       "quibble",
@@ -4240,7 +5102,7 @@
       "quibble"
     ]
   ],
-  "s329": [
+  "s441": [
     [
       "say",
       "fennimore",
@@ -4276,7 +5138,7 @@
       "quibble"
     ]
   ],
-  "s330": [
+  "s442": [
     [
       "say",
       "fennimore",
@@ -4285,50 +5147,50 @@
     [
       "test",
       "has:coin",
-      "s328",
-      "s329"
+      "s440",
+      "s441"
     ]
   ],
-  "s331": [
+  "s443": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s325"
+          "s437"
         ],
         [
           "Can I have a biscuit?",
-          "s330"
+          "s442"
         ],
         [
           "Do you buy things?",
-          "s326"
+          "s438"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s332": [
+  "s444": [
     [
       "test",
       "flag:bought",
-      "s331",
-      "s327"
+      "s443",
+      "s439"
     ]
   ],
-  "s333": [
+  "s445": [
     [
       "test",
       "flag:seenBiscuits",
-      "s327",
-      "s332"
+      "s439",
+      "s444"
     ]
   ],
-  "s334": [
+  "s446": [
     [
       "say",
       "fennimore",
@@ -4362,81 +5224,102 @@
       "quibble"
     ]
   ],
-  "s335": [
+  "s447": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s325"
+          "s437"
         ],
         [
           "Five hundred doubloons for a compass?!",
-          "s334"
+          "s446"
         ],
         [
           "Do you buy things?",
-          "s326"
+          "s438"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s336": [
+  "s448": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s325"
+          "s437"
         ],
         [
           "Five hundred doubloons for a compass?!",
-          "s334"
+          "s446"
         ],
         [
           "Can I have a biscuit?",
-          "s330"
+          "s442"
         ],
         [
           "Do you buy things?",
-          "s326"
+          "s438"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s337": [
+  "s449": [
     [
       "test",
       "flag:bought",
-      "s336",
-      "s335"
+      "s448",
+      "s447"
     ]
   ],
-  "s338": [
+  "s450": [
     [
       "test",
       "flag:seenBiscuits",
-      "s335",
-      "s337"
+      "s447",
+      "s449"
     ]
   ],
-  "s339": [
+  "s451": [
     [
       "test",
       "flag:seenCompass",
-      "s333",
-      "s338"
+      "s445",
+      "s450"
     ]
   ],
-  "s340": [
+  "s452": [
+    [
+      "say",
+      "fennimore",
+      "Who are you?"
+    ],
+    [
+      "again",
+      "molly",
+      "Who are you?"
+    ],
+    [
+      "say",
+      "molly",
+      "Molly. I pour the grog, I break up the fights, and I start the good ones."
+    ],
+    [
+      "return",
+      "molly"
+    ]
+  ],
+  "s453": [
     [
       "say",
       "fennimore",
@@ -4457,11 +5340,11 @@
       "molly"
     ]
   ],
-  "s341": [
+  "s454": [
     [
       "say",
       "fennimore",
-      "Who's the big fellow in the hat?"
+      "What's the story with the big fellow in the hat?"
     ],
     [
       "set",
@@ -4476,7 +5359,7 @@
     [
       "again",
       "molly",
-      "Who's the big fellow in the hat?"
+      "What's the story with the big fellow in the hat?"
     ],
     [
       "say",
@@ -4493,7 +5376,7 @@
       "molly"
     ]
   ],
-  "s342": [
+  "s455": [
     [
       "say",
       "fennimore",
@@ -4514,7 +5397,7 @@
       "molly"
     ]
   ],
-  "s343": [
+  "s456": [
     [
       "say",
       "fennimore",
@@ -4535,34 +5418,38 @@
       "molly"
     ]
   ],
-  "s344": [
+  "s457": [
     [
       "menu",
       [
         [
-          "What's good here?",
-          "s340"
+          "Who are you?",
+          "s452"
         ],
         [
-          "Who's the big fellow in the hat?",
-          "s341"
+          "What's good here?",
+          "s453"
+        ],
+        [
+          "What's the story with the big fellow in the hat?",
+          "s454"
         ],
         [
           "Does your parrot talk?",
-          "s342"
+          "s455"
         ],
         [
           "I'm trying to get off this island.",
-          "s343"
+          "s456"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s345": [
+  "s458": [
     [
       "say",
       "fennimore",
@@ -4591,43 +5478,43 @@
       "molly"
     ]
   ],
-  "s346": [
+  "s459": [
     [
       "menu",
       [
         [
-          "What's good here?",
-          "s340"
+          "Who are you?",
+          "s452"
         ],
         [
-          "Who's the big fellow in the hat?",
-          "s341"
+          "What's good here?",
+          "s453"
         ],
         [
           "Almost undefeated?",
-          "s345"
+          "s458"
         ],
         [
           "Does your parrot talk?",
-          "s342"
+          "s455"
         ],
         [
           "I'm trying to get off this island.",
-          "s343"
+          "s456"
         ],
         [
           "Goodbye.",
-          "s259"
+          "s371"
         ]
       ]
     ]
   ],
-  "s347": [
+  "s460": [
     [
       "test",
       "flag:mollyHard",
-      "s344",
-      "s346"
+      "s457",
+      "s459"
     ]
   ]
 }

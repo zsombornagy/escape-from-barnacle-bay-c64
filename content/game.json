@@ -24,7 +24,11 @@
     "biscuit",
     "key",
     "oars",
-    "compass"
+    "compass",
+    "seaweed",
+    "fork",
+    "tin",
+    "bones"
   ],
   "people": [
     "fennimore",
@@ -119,6 +123,7 @@
     },
     "barnaby": {
       "name": "Old Barnaby",
+      "stranger": "old hermit",
       "colour": "#8fd3ff",
       "eye": [
         17,
@@ -141,6 +146,7 @@
     },
     "hardtack": {
       "name": "Captain Hardtack",
+      "stranger": "loud pirate",
       "colour": "#ff8a6a",
       "mouth": [
         20,
@@ -159,6 +165,7 @@
     },
     "pruitt": {
       "name": "Dockmaster Pruitt",
+      "stranger": "dockmaster",
       "colour": "#fff290",
       "speechHeight": 66,
       "eye": [
@@ -200,6 +207,7 @@
     },
     "molly": {
       "name": "Molly",
+      "stranger": "bartender",
       "colour": "#f4a8f4",
       "eye": [
         14,
@@ -242,17 +250,17 @@
     }
   },
   "cards": {
-    "END_P1": "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for the Gilded Gull and a few words with her crew.",
+    "END_P1": "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for his ship and a few words with her crew.",
     "END_P2": "Back on Barnacle Bay, Captain Hardtack is still composing new boasts. Barnaby's feet are warm. The crab is very happy with its coconut.",
     "END_TAIL": "The end... or is it?"
   },
-  "intro": "s252",
+  "intro": "s364",
   "conversations": {
-    "barnaby": "s279",
-    "hardtack": "s305",
-    "pruitt": "s324",
-    "quibble": "s339",
-    "molly": "s347"
+    "barnaby": "s391",
+    "hardtack": "s417",
+    "pruitt": "s436",
+    "quibble": "s451",
+    "molly": "s460"
   },
-  "source": "escape-from-barnacle-bay 2026.12.22-5 (a3ba200b6922115ba117a80f7cd18555d9c5356d)"
+  "source": "escape-from-barnacle-bay 2026.12.25-2 (3791417ba47ad5535ee5a945ee219576e9d2ccf6)"
 }
