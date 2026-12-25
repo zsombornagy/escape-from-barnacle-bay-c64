@@ -57,6 +57,11 @@ def relight(im,room,rgb):
             d.point((x,y),15)
     elif room=='tavern':
         door(57,36,17,48,9,8)
+        # Split the lower shelf around Molly and clear the original portrait.
+        d.rectangle((124,37,137,55),11)
+        for y,ink in enumerate((8,9,0,0),48):
+            d.line((137,y,143,y),ink)
+        d.rectangle((137,52,142,55),11)
         d.line((101,64,158,64),7)
         d.line((102,66,158,66),8)
         for x in range(104,158,10):
