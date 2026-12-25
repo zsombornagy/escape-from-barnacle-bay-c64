@@ -45,6 +45,9 @@ def edges(code, resolve):
         result.append([op,*args])
     return result
 
+def commands(game):
+    return game['verbs']+[v+' '+k for v in ('give','use') for k in game['items']]
+
 def expand(data):
     def script(ref):
         return edges(data['scripts'][ref],script)
@@ -53,7 +56,7 @@ def expand(data):
     for name,ref in g['conversations'].items():
         entries['talk/'+name]=script(ref)
     for name,row in data['actions'].items():
-        for cmd in g['verbs']+[v+' '+k for v in ('give','use') for k in g['items']]:
+        for cmd in commands(g):
             ref=row[cmd] if cmd in row else row[cmd.split()[0]+' *']
             entries[name+': '+cmd]=script(ref)
     return entries
@@ -115,7 +118,7 @@ def merge(old,local,new,keep,details=False):
         return ids[key]
     actions={}
     for target in new['actions']:
-        row={cmd:intern(merged[target+': '+cmd]) for cmd in new['actions'][target]}
+        row={cmd:intern(merged[target+': '+cmd]) for cmd in commands(game)}
         for v in ('give','use'):
             counts=Counter(row[v+' '+k] for k in game['items'])
             common=counts.most_common(1)[0][0]
