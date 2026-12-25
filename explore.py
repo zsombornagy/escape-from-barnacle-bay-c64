@@ -11,7 +11,8 @@ banks=[rom[i+16:i+8208] for i in range(64,len(rom),8208)]
 story=b''.join(banks[10:])
 defines={line.split()[1]:int(line.split()[2]) for line in Path('data/story.h').read_text().splitlines() if line.startswith('#define') and line.split()[2].isdigit()}
 def bit(name): return 1<<defines['F_'+name]
-items=range(10,24)
+items=range(10,10+defines['ITEM_COUNT'])
+dictionary=story[defines['DICTIONARY']:defines['DICTIONARY']+256]
 rooms=[range(0,10),range(10,18),range(18,26),range(26,33),range(33,37),range(37,40)]
 mask=sum(1<<i for i in items)
 known=[bit('know_c'+str(i)) for i in (1,2,3)]
@@ -19,7 +20,9 @@ def word(p): return story[p]+256*story[p+1]
 def entry(code): return word(code*2)
 def lines(at,start):
     # Same wrapping as game.c. Every option must fit and be clickable.
-    text=story[at:story.index(0,at)].decode('ascii')
+    if story[at]<32: at+=1
+    text=''.join(chr(c) if c<128 else dictionary[2*c-256:2*c-254].decode('ascii')
+                 for c in story[at:story.index(0,at)])
     assert text and len(text)<255
     pos,n=start,1
     for part in text.split(' '):
@@ -72,7 +75,7 @@ def execute(room,state,pc):
 @lru_cache(None)
 def actions(room,bag,visible):
     active=[i for i in items if bag&(1<<i)]
-    assert len(active)<=10
+    assert len(active)<=18
     # Compile identical outcomes only once for this inventory and room.
     calls=Counter()
     for obj in [*rooms[room],*(40+i-10 for i in active)]:
@@ -83,7 +86,7 @@ def actions(room,bag,visible):
             calls[entry(base+v)]+=1
         for i in active:
             if obj==40+i-10:continue # deselect
-            for v in (9,23):calls[entry(base+v+i-10)]+=1
+            for v in (9,9+len(items)):calls[entry(base+v+i-10)]+=1
     return tuple(calls.items())
 
 def available(room,s,menu):
