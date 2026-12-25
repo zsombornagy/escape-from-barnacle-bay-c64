@@ -56,7 +56,7 @@ for number, location in enumerate(('dock','tavern','shop','jungle'), 5):
         for col, pose in enumerate(poses, 1):
             face = base.copy()
             face.paste(pal[0]+(255,), (0,0,24,21), Image.frombytes('1',(24,21),bytes(pose[:63])))
-            put(index, col, face.crop((0,0,24,len(rows))))
+            put(index, col, face.crop((0,0,24,max(len(rows),face.getbbox()[3]))))
         index += 1
 # Preserve the previous A designs for comparison with the cartridge.
 sheet.paste(Image.open('content/portraits-a.png'), (32,144))

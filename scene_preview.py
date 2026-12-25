@@ -9,9 +9,14 @@ def render(location, number, slot, name):
     actors=faces[location]
     current=actors[slot]
     data=bank(number)
-    designs=[current,*getattr(cast_studies,name)(current)]
-    if name in ('barnaby','quibble'):
-        designs[0],designs[2]=designs[2],designs[0]
+    designs=list(getattr(cast_studies,name)(current))
+    if name=='hardtack':
+        designs.insert(5,current)  # F
+    elif name in ('barnaby','quibble'):
+        designs.insert(0,designs.pop(1))  # Earlier A, then B
+        designs.insert(2,current)
+    else:
+        designs.insert(0,current)
     sheet=Image.new('RGB',(960,120*len(designs)))
     for n,actor in enumerate(designs):
         actors[slot]=actor
@@ -45,14 +50,14 @@ for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibb
 def beach():
     from art_decode import hero
     from faces import chef_mouth
-    keys=sorted([*cast_studies.chef,'C'])
+    keys=sorted([*cast_studies.chef,'E'])
     sheet=Image.new('RGB',(960,120*len(keys)))
     for n,key in enumerate(keys):
         for col in range(3):
             scene=room(bank(4))
             body=hero(0,False,chef_mouth() if col==1 else ())
             person=Image.alpha_composite(body,hero(0,True))
-            if key!='C':
+            if key!='E':
                 for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
                     pairs=line.split()
                     assert len(pairs)==12

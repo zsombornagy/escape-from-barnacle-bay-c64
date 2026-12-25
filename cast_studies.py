@@ -14,6 +14,10 @@ def variant(actor, start, art, eye=None, blink=None, lips=None, talk=None):
             *(new or old for new,old in zip((eye,blink,lips,talk),poses)))
 
 def hardtack(a):
+    # Reconstruct the earlier A profile for the other studies.
+    from faces import full_beard
+    a=(*a[:4],a[4][:-len(full_beard)],*a[5:])
+    yield a
     # B: narrow brow and swept moustache
     yield variant(a,8,"""
     .. .. .. 80 00 00 00 09 88 88 80 00
@@ -59,10 +63,9 @@ def hardtack(a):
     .. .. .. 22 22 22 22 aa 00 00 00 0.
     """,[(19,11,1),(19,12,1)],[(18,12,3)])
 
-    # E–G: continue the beard over the collar using the last sprite rows.
+    # E and G: continue the beard over the collar using the last sprite rows.
     for shape in [
         [(15,15,3),(15,16,3),(16,17,3),(21,17,2),(17,18,5)],
-        [(12,14,5),(12,15,6),(13,16,5),(14,17,5),(21,17,2),(15,18,8),(17,19,5),(18,20,2)],
         [(13,14,5),(14,15,4),(14,16,4),(15,17,4),(21,17,2),(16,18,7),(16,19,3),(20,19,2)]
     ]:
         name,x,y,base,detail,*poses=a
@@ -255,24 +258,23 @@ chef = {
     .. .. .. .. .. aa aa aa aa .. .. ..
     .. .. .. .. .. .. aa aa aa .. .. ..
     """,
-    # E: tall toque and a small dark eye
-    "E": """
-    .. .. .. .. .. 11 11 1. .. .. .. ..
-    .. .. .. .1 11 11 11 11 1. .. .. ..
-    .. .. .1 11 11 11 11 11 11 .. .. ..
-    .. .. 11 11 11 11 11 11 11 1. .. ..
-    .. .. 11 11 11 11 11 11 11 10 .. ..
-    .. .. 01 11 11 10 01 11 11 00 .. ..
-    .. .. .. 01 10 11 11 11 11 .. .. ..
-    .. .. .. .. 11 11 11 11 11 .. .. ..
-    .. .. .. .. 11 11 11 11 11 .. .. ..
+    "C": """
+    .. .. 11 11 11 11 1. .. .. .. .. ..
+    .. .1 11 11 11 11 11 11 11 .. .. ..
+    .. 11 11 11 11 11 11 11 11 1. .. ..
+    .1 11 11 11 11 11 11 11 11 11 .. ..
+    .1 11 11 11 11 10 00 11 11 10 .. ..
+    .. 11 11 10 01 11 11 11 11 00 .. ..
+    .. .. 00 00 11 11 11 11 11 .. .. ..
+    .. .. .. 00 11 11 11 11 11 .. .. ..
     .. .. .. .. 00 00 00 00 00 .. .. ..
     .. .. .. .. 00 00 aa aa aa .. .. ..
-    .. .. .. .. 00 aa aa 00 aa .. .. ..
-    .. .. .. 00 00 aa aa aa aa aa .. ..
-    .. .. 00 00 00 00 aa aa aa .. .. ..
-    .. .. .. 00 00 00 aa aa 00 .. .. ..
-    .. .. .. .. 00 00 aa aa aa .. .. ..
+    .. .. .. .. 00 aa aa 10 aa .. .. ..
+    .. .. .. 00 00 aa aa 10 aa .. .. ..
+    .. .. 00 00 00 00 aa aa aa aa .. ..
+    .. .. .. 00 00 00 aa aa aa .. .. ..
+    .. .. .. .. 00 00 aa aa 00 .. .. ..
+    .. .. .. .. .. 00 aa aa aa .. .. ..
     .. .. .. .. .. .. aa aa aa .. .. ..
     """,
     # F: tilted hat and a long nose
