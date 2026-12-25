@@ -26,11 +26,11 @@ The chip that handles both is called CIA 1. Its direction register at `$DC02` le
 
 ### How the fishing rod fits in the font
 
-![Fourteen pocket icons decoded from the cartridge's character data](images/icons.png)
+![Eighteen pocket icons decoded from the cartridge's character data](images/icons.png)
 
 Each item in the inventory has a little picture beside its name. How does the game draw those pictures in character mode?
 
-The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Fourteen pictures cost 14 × 8 = 112 bytes. Printing the rod beside its name takes one character position.
+The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. The inventory usually occupies five rows. When Fennimore keeps an eleventh item, both columns move up a row to make room.
 
 ### Following a cast of the line
 
@@ -40,15 +40,17 @@ The character generator will draw any eight rows of bits you give it. The build 
 
 Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press Fire. Behind each line is a short program. You can follow one of them by using the fishing rod on the harbor water.
 
-The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s112`. If we follow that reference into `scripts.json`, we find a single question. Has the boot already been caught?
+The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s134`. If we follow that reference into `scripts.json`, we find a single question. Is there seaweed in Fennimore’s pocket?
 
 | Question | If no | If yes |
 | --- | --- | --- |
-| Has the boot been caught? | Check for seaweed | Catch more seaweed |
-| Has seaweed been caught? | Catch seaweed | Check for the fork |
-| Has the fork been caught? | Catch the bent fork | Bring up the boot |
+| Does he have seaweed? | Keep the seaweed | Check for the bent fork |
+| Does he have the fork? | Keep the fork | Check the boot flag |
+| Has he caught the boot? | Reel in the boot | Check for the empty tin |
+| Does he have the tin? | Keep the tin | Check for fish bones |
+| Does he have the bones? | Keep the bones | Rotate through seven repeat catches |
 
-The order matters. Once we give the boot away, it disappears from the inventory. The game still remembers the catch, so the next time we go fishing Fennimore gets more seaweed. The game needs both facts.
+The boot is the only one of these items Fennimore can give away. If the third question checked his pockets, he could catch the boot again after giving it to Barnaby. A separate flag remembers the catch.
 
 ### Six bytes for a question
 
@@ -57,17 +59,21 @@ During the build, `story.py` translates the first question into six bytes. Here 
 | Bytes | Meaning |
 | --- | --- |
 | `02` | Test a flag |
-| `26` | The flag for having caught the boot |
-| `78 2E` | If clear, continue at `$2E78` |
-| `B4 2E` | If set, continue at `$2EB4` |
+| `18` | Inventory slot for seaweed, hexadecimal for 24 |
+| `C0 2A` | If empty, continue at `$2AC0` |
+| `A5 2C` | If occupied, continue at `$2CA5` |
 
-Those last two pairs look backwards because the C64 stores the low byte of an address first. At `$2E78` the engine finds another test. On the first cast that test sends it to `$2DC5`, where it records the catch and asks Fennimore to speak. His line begins at `$2D72`. We’ll find the actual letters in the cartridge in the next chapter.
+The C64 stores the low byte of an address first. At `$2AC0` the next four bytes are `01 00 93 2A`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2A93`. After the line, the script puts the seaweed in his pocket.
+
+### How the bartender becomes Molly
+
+The cursor calls her “bartender” until someone says her name. During conversion, the compiler marks lines that contain a character’s name. When an islander speaks one of those lines, the game remembers the introduction. Fennimore’s own questions don’t count.
 
 ### Why Barnaby has more to say the second time
 
 ![Old Barnaby's conversation choices before and after the paperwork and Hardtack topics unlock](images/questions.png)
 
-The same kind of test decides whether you can ask Barnaby to sign a form. Having the form adds one question. Hearing about Hardtack adds another. After each answer the game checks the conditions again and hides topics you’ve already covered in this conversation.
+The same kind of test decides whether you can ask Barnaby to sign a form. Having the form adds one question. Hearing about Boast Battles adds another. After each answer the game checks the conditions again and hides topics you’ve already covered in this conversation.
 
 When we return later, the old questions are available again. Barnaby sometimes points this out. The compiler stores identical lines of text only once, so the game can compare the address of his first answer with the one it remembered. If the answer has changed, he gets straight to the new information.
 

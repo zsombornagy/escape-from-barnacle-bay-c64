@@ -14,8 +14,8 @@ Finding the ending proves there’s at least one way to win. To find dead ends, 
 
 | Story check | Result for this build |
 | --- | ---: |
-| Actions and replies considered | 91,230,714 |
-| Reachable decision states | 982,000 |
+| Actions and replies considered | 392,320,830 |
+| Reachable decision states | 2,491,840 |
 | States with no path to victory | 0 |
 
 And the coin? If you hand over the boot without searching it, Barnaby hears the doubloon rattling around and gives it back. If you’ve already emptied the boot, he has nothing to give you. The two routes can meet again with the same inventory.
