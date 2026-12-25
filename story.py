@@ -6,6 +6,7 @@ from world import rooms, targets as hotspots, read
 
 game, actions, scripts = map(read, ('game', 'actions', 'scripts'))
 people, items = game['people'], game['items']
+assert len(items)<=18 and items[:14]=='stick coconut bottle cork note rod boot coin form sform biscuit key oars compass'.split()
 targets = hotspots + ['item/'+item for item in items]
 commands = game['verbs'] + [v+' '+item for v in ('give','use') for item in items]
 ops = 'stop say test set turn greet random enter menu return bout win music again'.split()
@@ -36,7 +37,8 @@ for line in sorted(set(strings(list(scripts.values())))):
     for i in range(len(line)-1):
         pairs[line[i:i+2]]+=1
 tokens={pair:128+i for i,(pair,_) in enumerate(pairs.most_common(128))}
-dictionary=''.join(tokens).encode('ascii')
+pair_list=list(tokens)
+dictionary=''.join(pair_list).encode('ascii')
 assert len(dictionary)==256
 dictionary_at=len(rom)
 rom.extend(dictionary)
@@ -65,7 +67,7 @@ def text(line):
         token=tokens.get(line[i:i+2])
         encoded.append(token if token else ord(line[i]))
         i+=2 if token else 1
-    decoded=''.join(list(tokens)[c-128] if c>=128 else chr(c) for c in encoded[bool(mask):])
+    decoded=''.join(pair_list[c-128] if c>=128 else chr(c) for c in encoded[bool(mask):])
     assert decoded==line
     return store(bytes(encoded)+b'\0')
 

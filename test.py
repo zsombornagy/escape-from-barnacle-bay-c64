@@ -103,7 +103,7 @@ assert screen()==first and first[0]=="FENNIMORE PIKE" and first[2]=="UGH... MY H
 step(16)
 second=screen()
 for _ in range(320): step(16)
-assert screen()==second and second[0]=="FENNIMORE PIKE" and "TOW ROPE" in str(second)
+assert screen()==second and second[0]=="FENNIMORE PIKE" and "WHERE'S THE SHIP" in str(second)
 step()
 initial=drain('OFF THIS ISLAND')
 assert chef_lips()==closed
@@ -152,15 +152,15 @@ buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
          'close':(7,196),'talk':(36,196),'walk':(65,196)}
 locations={'BARREL':(100,77),'DINGHY':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
  'COCONUT':(120,106),'CRAB':(74,94),'BOTTLE':(81,95),'DOCKS':(152,83),
- 'ROD':(110,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
+ 'ROD':(104,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
  'HARDTACK':(36,60),'PARROT':(89,40),'BEACH':(5,94),'JUNGLE':(100,66),
  'BARNABY':(90,70),'CURIOS':(85,62),'MR QU':(110,56),'PADLOCK':(4,91)}
 
 def pocket(item):
-    for row,text in enumerate(screen()[5:]):
+    for row,text in enumerate(screen()[1:],1):
         if item in text:
             for col in (87,126):
-                cursor(col,164+8*row)
+                cursor(col,124+8*row)
                 if item in screen()[0]:
                     step(16)
                     step()
@@ -256,7 +256,8 @@ shot('island')
 assert bitmap(0xc3fa)==30 and bitmap(0xc3fc)==31
 assert bitmap(0xc780+1) and bitmap(0xc7c0+6*3+1)
 island('JUNGLE','MOURNING')
-view=action('talk','BARNABY',expect='MOURN HIS BOOT')
+locations['OLD HERMIT']=locations['BARNABY']
+view=action('talk','OLD HERMIT',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
 shot('barnaby')
 answer('GLUM','HARBOUR')
@@ -300,15 +301,28 @@ else:
 island('DOCKS')
 action('open','BARREL',expect='SMELL')
 action('close','BARREL')
-view=double_fire('PRUITT','DOCKMASTER')
+locations['DOCKMASTER']=locations['PRUITT']
+view=double_fire('DOCKMASTER','PRUITT, DOCKMASTER')
 assert 'SENIOR RESIDENT' not in str(view) and 'FISHING ROD' in str(view)
 view=answer('NEED TO LEAVE','FORM 7-B')
 assert 'SENIOR RESIDENT' in str(view)
 answer('SENIOR RESIDENT','OLD BARNABY')
+if not os.getenv('SKIP_OFFER'):
+    answer('FISHING ROD','HELP YOURSELF')
 answer('GOODBYE')
-action('pick','ROD')
-for catch in ('SEAWEED','BENT FORK','BOOT','MORE SEAWEED'):
+action('pick','ROD',expect='TAKE IT IF YOU LIKE' if os.getenv('SKIP_OFFER') else 'AT LAST')
+for catch in ('SEAWEED','BENT FORK','BOOT','TIN CAN','BONES','MORE SEAWEED'):
     action('use','HARBOUR','ROD',expect=catch)
+assert all(k in str(screen()[1:]) for k in ('SEAWEED','FORK','TIN','BONES'))
+action('use','HARBOUR','BONES',expect='ENOUGH OF THE SEA')
+click(*buttons['use'])
+pocket('FORK')
+pocket('SEAWEED')
+drain('SPAGHETTI')
+click(*buttons['use'])
+pocket('FORK')
+pocket('FORK')
+drain('MERMAID')
 shot('dock2')
 click(*locations['RUSTY'],'RUSTY',True)
 assert 'LANDLUBBER' in str(screen())
@@ -338,7 +352,11 @@ assert 'LANDLUBBER' in str(screen())
 tap()
 assert voice3()[3:5]==bytes([0x29,0x97])
 locations['MOLLY']=(132,57)
-view=action('talk','MOLLY')
+locations['BARTENDER']=locations['MOLLY']
+view=action('talk','BARTENDER')
+assert 'BARTENDER' in view[0]
+view=answer('WHO ARE YOU','START THE GOOD ONES')
+assert 'MOLLY' in view[0]
 assert 'ALMOST' not in str(view)
 view=answer('BIG FELLOW','ALMOST')
 answer('ALMOST','OLD BARNABY')
@@ -358,9 +376,9 @@ action('walk','DOCKS')
 action('walk','BEACH')
 island('JUNGLE')
 view=action('talk','BARNABY')
-assert 'SIGN' in str(view) and 'HARDTACK' in str(view)
+assert 'SIGN' in str(view) and 'CAPTAIN' in str(view)
 shot('barnaby-later')
-answer('HARDTACK','MOURNING')
+answer('CAPTAIN','MOURNING')
 answer('SIGN','FREEZIN')
 answer('GOODBYE')
 action('give','BARNABY','FORM',expect='FREEZIN')
@@ -369,7 +387,7 @@ action('talk','BARNABY',expect='BOOT FINDER')
 view=answer('SIGN','MARK')
 assert 'SIGN' not in str(view)
 shot('barnaby-signed')
-answer('HARDTACK','GARDEN HOSE')
+answer('CAPTAIN','GARDEN HOSE')
 answer('GOODBYE')
 action('walk','BEACH')
 island('BEACH')
