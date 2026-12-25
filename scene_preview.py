@@ -45,8 +45,9 @@ for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibb
 def beach():
     from art_decode import hero
     from faces import chef_mouth
-    sheet=Image.new('RGB',(960,720))
-    for n,key in enumerate('BCDEFG'):
+    keys=sorted([*cast_studies.chef,'C'])
+    sheet=Image.new('RGB',(960,120*len(keys)))
+    for n,key in enumerate(keys):
         for col in range(3):
             scene=room(bank(4))
             body=hero(0,False,chef_mouth() if col==1 else ())

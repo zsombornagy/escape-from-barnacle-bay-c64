@@ -1,10 +1,10 @@
 // Each row contains rest, open and blink at the native 320 × 120 resolution.
 const cast = {
-  hardtack: ['Hardtack', 50, 40, 'A', ['Current','Swept moustache','High feather','Pointed nose']],
+  hardtack: ['Hardtack', 50, 40, 'A', ['Current','Swept moustache','High feather','Pointed nose','Trim beard','Full beard','Split beard']],
   molly: ['Molly', 239, 32, 'A', ['Current','Loose curls','Side fringe','Low knot']],
   quibble: ['Quibble', 201, 36, 'A', ['Earlier','Swept hair','Current','Full moustache']],
   barnaby: ['Barnaby', 153, 43, 'A', ['Earlier','Long beard','Current','Rounded beard']],
-  fennimore: ['Fennimore', 88, 59, 'B', ['Earlier','Current','Raised brow','Tall hat','Tilted hat','Short curls']],
+  fennimore: ['Fennimore', 88, 59, 'B', ['Earlier','Current','Raised brow','Tall hat','Tilted hat','Short curls','Soft hat','Swept brim','Narrow hat']],
   pruitt: ['Pruitt', 234, 39, 'B', ['Earlier','Low cap','High cap','Short brim','Current','Tilted cap']]
 };
 const trial = document.querySelector('#scenes');
