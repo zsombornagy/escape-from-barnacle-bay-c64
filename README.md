@@ -55,7 +55,7 @@ The preview combines two clips recorded in PAL VICE. The cast blinks, the birds 
 
 ## How the cartridge works
 
-This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence and conversations from web release `2026.12.22-5`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
+This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence and conversations from web release `2026.12.25-2`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
@@ -67,13 +67,13 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardw
 
 ## Build and test
 
-Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, install Pillow and NumPy, then run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
+Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, install Pillow and NumPy, then run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Check for dead ends
 
 Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
-The current story check covers 91,230,714 actions and replies across 982,000 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
+The current story check covers 392,320,830 actions and replies across 2,491,840 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
 
 ### Play through in VICE
 
