@@ -483,13 +483,13 @@ static void draw(void){
 static void resetVerb(void){ verb=WALK;item=0; }
 static void choices(u8 battle){
     static const u8 learned[]={F_know_c1,F_know_c2,F_know_c3};
-    u8 i,k,n=next(),list[8],lame[5];
+    u8 i,k,n=next(),list[8],lame[BATTLE_SIZE-3];
     unsigned base=pc;
     mode=battle?BATTLE:CHAT;
     count=0;
     if(battle){
-        for(i=0;i<5;i++) lame[i]=3+i;
-        shuffle(lame,5);
+        for(i=0;i<BATTLE_SIZE-3;i++) lame[i]=3+i;
+        shuffle(lame,BATTLE_SIZE-3);
         for(i=0;i<3;i++){
             if(bag[learned[i]]) list[count++]=i;
             list[count++]=lame[i];

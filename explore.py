@@ -49,7 +49,7 @@ def decode(pc):
     if op in (7,12):return op,(story[p],p+1)
     if op==9:return op,(entry(defines['MENUS']+story[p]),)
     assert op in (8,10),(pc,op)
-    n=8 if op==10 else story[p]
+    n=defines['BATTLE_SIZE'] if op==10 else story[p]
     heights=[lines(word(p+1+4*i),2) for i in range(n)]
     if op==10:
         for three in combinations(heights[3:],3):assert sum(heights[:3])+sum(three)<=9

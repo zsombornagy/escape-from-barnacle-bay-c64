@@ -27,7 +27,7 @@ rom = bytearray(len(entries)*2)
 # dictionary in the story itself so the ROM checker reads the same bytes.
 def strings(value):
     if isinstance(value,str):
-        yield value.upper()
+        yield value.replace('é','e').upper()
     if isinstance(value,list):
         for part in value:
             yield from strings(part)
@@ -57,6 +57,7 @@ def store(data):
     return word(pool[data])
 
 def text(line):
+    line=line.replace('é','e')
     assert line.isascii() and line.isprintable() and 0 < len(line) < 255, line
     # Match the web speech hook before uppercasing loses case distinctions.
     mask=sum(1<<(people.index(name)-1) for name,last in strangers.items() if last in line)
@@ -82,6 +83,13 @@ def sequence(key, lines):
     idx = counters.setdefault(key,len(counters))
     assert 0 < len(lines) < 256
     return bytes([idx,len(lines)]) + b''.join(map(text,lines))
+
+battle_sizes=set()
+# Only the menu has a nine-row limit. Keep the spoken lines intact.
+battle_labels = {
+    'Well, I once peeled forty onions without crying!': 'I peeled 40 onions without crying!',
+    "That's nothing. You should see my soufflé.": 'You should see my soufflé.',
+}
 
 def assemble(name):
     if name in offsets:
@@ -117,8 +125,10 @@ def assemble(name):
             code.extend(sequence(key if override else 'again/'+who,lines))
         elif op in ('menu','bout'):
             choices = args[-1]
+            if op=='bout': battle_sizes.add(len(choices))
             code.append(len(choices) if op=='menu' else args[0])
             for label,branch in choices:
+                if op=='bout': label=battle_labels.get(label,label)
                 code.extend(text(label)+assemble(branch))
         elif op == 'enter':
             code.append(rooms.index(args[0]))
@@ -138,7 +148,9 @@ for i,name in enumerate(entries):
 assert scripts.keys() == offsets.keys(), scripts.keys()-offsets.keys()
 print(len(rom),'script bytes,',len(counters),'sequences,',len(flags),'flags')
 assert len(rom) <= 5*8192
-constants = dict(DICTIONARY=dictionary_at,ITEM_COUNT=len(items),STRIDE=len(commands),INTRO=intro,MENUS=intro+1,SEEN=len(counters),
+battle_size, = battle_sizes
+assert 6 <= battle_size <= 64
+constants = dict(BATTLE_SIZE=battle_size,DICTIONARY=dictionary_at,ITEM_COUNT=len(items),STRIDE=len(commands),INTRO=intro,MENUS=intro+1,SEEN=len(counters),
                  STATES=10+len(items)+len(flags),QUESTIONS=len(questions))
 constants.update({'F_'+k.replace('-','_'):v for k,v in flags.items()})
 constants.update({'OP_'+op.upper():i for i,op in enumerate(ops)})
