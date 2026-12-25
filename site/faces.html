@@ -26,9 +26,12 @@ figure:last-child { border:0 }
 p { color:#c6cce3; font-size:14px; margin:8px 0 }
 #fennimore { text-align:center; padding:8px }
 #fennimore img { display:block; max-width:100%; height:auto; margin:8px auto; image-rendering:pixelated }
-#pruitt { max-width:720px; margin:24px auto; text-align:center }
-#pruitt .face { background-image:url(pruitt.png); background-size:300% 300%; background-position:var(--pose,0%) var(--row); width:min(220px,29vw); height:auto; aspect-ratio:4/3 }
-#pruitt fieldset { justify-content:center; margin:12px 0 }
+#pruitt { max-width:960px; margin:24px auto; text-align:center; padding-bottom:12px }
+#pruitt fieldset { justify-content:center; margin:10px 0 }
+#pruitt canvas, #pruitt img { display:block; width:100%; image-rendering:pixelated }
+.windows { display:grid; grid-template-columns:1fr 1fr; max-width:576px; margin:auto }
+.windows figure { background:#151930 }
+#pruitt button { padding:6px 10px }
 </style>
 <a href="./">← Escape from Barnacle Bay</a>
 <header>
@@ -50,11 +53,15 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <main></main>
 <p>Talk uses 120 ms per pose. Old speed uses 60 ms open and 40 ms closed. Both repeat a short sample with pauses.</p>
 <section id="pruitt">
-<h2>Pruitt · Three profiles</h2>
-<div class="row">
-<figure><div class="face" style="--row:0%"></div><figcaption>B · Current</figcaption></figure>
-<figure><div class="face" style="--row:50%"></div><figcaption>C · Low cap</figcaption></figure>
-<figure><div class="face" style="--row:100%"></div><figcaption>D · High cap</figcaption></figure>
+<h2>Pruitt at the docks</h2>
+<p>New profiles E, F and G use the sloping cap and small badge from the web game. B is in the cartridge.</p>
+<fieldset id="profiles" aria-label="Pruitt design">
+<button aria-pressed="false">B</button><button aria-pressed="false">C</button><button aria-pressed="false">D</button>
+<button aria-pressed="true">E</button><button aria-pressed="false">F</button><button aria-pressed="false">G</button>
+</fieldset>
+<div class="windows">
+<figure><img src="pruitt-web.png" width="96" style="height:auto" alt="Pruitt in the original dock window"><figcaption>Web</figcaption></figure>
+<figure><canvas id="windowView" width="48" height="36" aria-label="C64 dock window"></canvas><figcaption id="profileName" aria-live="polite">E · Short brim</figcaption></figure>
 </div>
 <fieldset aria-label="Pruitt comparison">
 <button aria-pressed="true">Rest</button>
@@ -62,6 +69,7 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <button aria-pressed="false">Open</button>
 <button aria-pressed="false">Talk</button>
 </fieldset>
+<canvas id="dock" width="320" height="120" aria-label="Full C64 dock scene with the selected Pruitt profile"></canvas>
 </section>
 <aside id="fennimore">
 <h2>Fennimore · Three profiles</h2>
@@ -127,16 +135,35 @@ buttons.forEach((button,index) => button.onclick = () => {
   step();
 });
 const trial = document.querySelector('#pruitt');
-const controls = trial.querySelectorAll('button');
+const controls = trial.querySelectorAll('fieldset:last-of-type button');
+const profiles = trial.querySelectorAll('#profiles button');
+const names = ['B · Current','C · Low cap','D · High cap','E · Short brim','F · Gold badge','G · Tilted cap'];
+const dock = document.querySelector('#dock').getContext('2d');
+const closeup = document.querySelector('#windowView').getContext('2d');
+const scenes = new Image();
+let design = 3, expression = 0;
+function drawDock() {
+  if (!scenes.naturalWidth) return;
+  dock.drawImage(scenes,expression*320,design*120,320,120,0,0,320,120);
+  closeup.drawImage(dock.canvas,234,39,48,36,0,0,48,36);
+}
+scenes.onload = drawDock;
+scenes.src = 'pruitt-dock.png';
+profiles.forEach((button,index) => button.onclick = () => {
+  design = index;
+  for (const b of profiles) b.setAttribute('aria-pressed',String(b===button));
+  document.querySelector('#profileName').textContent = names[index];
+  drawDock();
+});
 let speech;
 controls.forEach((button,index) => button.onclick = () => {
   clearTimeout(speech);
   for (const b of controls) b.setAttribute('aria-pressed',String(b===button));
-  const setPose = value => trial.style.setProperty('--pose',value+'%');
-  if (index<3) return setPose([0,100,50][index]);
+  const setPose = value => { expression = value; drawDock(); };
+  if (index<3) return setPose([0,2,1][index]);
   let frame=0;
   function speak() {
-    setPose(frame%2 ? 0 : 50);
+    setPose(frame%2 ? 0 : 1);
     frame=(frame+1)%14;
     speech=setTimeout(speak,120+(frame===6 ? 240 : frame===0 ? 720 : 0));
   }
