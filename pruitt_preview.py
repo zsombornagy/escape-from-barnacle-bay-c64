@@ -50,7 +50,7 @@ studies = [("""
 77 77 77 aa aa aa aa 66 66 77 77 77
 77 77 77 aa aa aa 66 66 66 66 77 77
 77 77 77 aa aa 66 66 66 66 66 77 77
-""", [(8,6,1),(8,7,1)], 6,11),
+""", [(8,6,1),(8,7,1)], 6,12),
 ("""
 .. .. .. .. 66 60 .. .. .. .. .. ..
 .. .. .. 66 77 66 60 .. .. .. .. ..
@@ -82,7 +82,7 @@ studies = [("""
 77 70 00 00 00 0a aa 66 66 77 77 77
 77 77 77 aa aa aa aa 66 66 66 77 77
 77 77 77 aa aa aa 66 66 66 66 77 77
-""", [(8,6,2),(8,7,1),(8,8,1)], 6,12)]
+""", [(8,6,2),(8,7,1),(8,8,1)], 6,13)]
 
 
 dock = room(bank(5))
@@ -93,7 +93,8 @@ for cap,eye in zip(caps,eyes):
     designs.append((rows+original[12:],detail,eye,[(7,7,3)],lips,talk))
 for art,eye,m,h in studies:
     rows,detail = profile(art)
-    rows += ['7776a6666677','776666676677']
+    rows += ['777aaa666677' if h==13 else '777aa6666677',
+             '776aa6676677' if h==13 else '776666676677']
     designs.append((rows,detail,eye,[(7,eye[-1][1],3)],[(m,h,2)],[(m,h,3),(m,h+1,2)]))
 
 # Repaint just the six bitmap cells behind the detail sprite.
