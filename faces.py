@@ -23,6 +23,13 @@ def profile(art):
         rows.append(row)
     return rows, detail
 
+# Hardtack F uses the lower three sprite rows over the collar.
+full_beard = [(12,14,5),(12,15,6),(13,16,5),(14,17,5),(21,17,2),(15,18,8),(17,19,5),(18,20,2)]
+
+def captain_profile(art):
+    rows,detail = profile(art)
+    return rows,detail+full_beard
+
 # Room order matches the picture banks. Each entry supplies the pose name,
 # origin, color rows, permanent detail, open eye, closed eye and mouth shapes.
 faces = {
@@ -47,7 +54,7 @@ faces = {
         """), [(8,6,2),(9,7,1)],[(7,7,3)],[(6,12,2)],[(6,12,3),(6,13,2)]),
     ],
     'tavern': [
-        ('captain',31,48,*profile("""
+        ('captain',31,48,*captain_profile("""
             .. .. 22 22 0. .. .. .. .. .. .. ..
             .0 22 22 22 22 .. .. .0 88 88 .. ..
             22 22 22 22 22 22 .. 88 00 00 88 ..
