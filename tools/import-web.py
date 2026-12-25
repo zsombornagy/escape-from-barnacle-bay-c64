@@ -1,9 +1,11 @@
 """Review a trusted web revision, merging only story data and inventory definitions."""
 import argparse
+from difflib import unified_diff
 from collections import Counter
 import json
 from pathlib import Path
 import re
+import sys
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -56,7 +58,7 @@ def expand(data):
             entries[name+': '+cmd]=script(ref)
     return entries
 
-def merge(old,local,new,keep):
+def merge(old,local,new,keep,details=False):
     before,here,after=map(expand,(old,local,new))
     conflicts=[]
     def select(key,a,b,c):
@@ -66,12 +68,23 @@ def merge(old,local,new,keep):
             conflicts.append(key)
         return c
     changes=[k for k in after if after[k]!=before.get(k)]
-    print(new['game']['source'])
+    print(old['game']['source'],'->',new['game']['source'])
+    for item in new['game']['items']:
+        if item not in old['items']:
+            print('New item',item)
+    for field in ('cards','cast'):
+        if old['game'][field]!=new['game'][field]:
+            print('Updated',field)
     print(len(changes),'changed or added interactions (including new item combinations)')
     for key in changes:
         if key in before or key.startswith('talk/'):
-            print(' ',key)
-    if before.keys()-after.keys():
+            print(' ',key,'(keep local)' if key in keep else '')
+        if details:
+            def lines(value):
+                return json.dumps(value,indent=2).splitlines()
+            print('\n'.join(unified_diff(lines(before.get(key)),lines(after[key]),
+                      fromfile='previous/'+key,tofile='incoming/'+key,lineterm='')))
+    if (before.keys()|here.keys())-after.keys():
         raise SystemExit('Removed interactions need a manual port')
     merged={k:select(k,before.get(k),here.get(k),v) for k,v in after.items()}
     if None in merged.values() or keep-set(changes):
@@ -79,12 +92,16 @@ def merge(old,local,new,keep):
     game=local['game'].copy()
     for field in ('cast','cards','items','people','verbs','source'):
         game[field]=select(field,old['game'][field],game[field],new['game'][field])
+    if len(game['items'])>18:
+        raise SystemExit('More than 18 items require a new pocket layout')
     items={}
     for k in game['items']:
         obj=local['items'].get(k,{})
         items[k]={f:select(k+'/'+f,old['items'].get(k,{}).get(f),obj.get(f),v)
                   for f,v in new['items'][k].items()}
         items[k]['label']=obj.get('label',k)
+        if not 0<len(items[k]['label'])<=8:
+            raise SystemExit('Supply a short C64 label for '+k)
     if conflicts:
         raise SystemExit('Both versions edited '+', '.join(conflicts)+'. Resolve before applying.')
     scripts={}
@@ -118,16 +135,31 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('repo',type=Path,help='Trusted local web Git repository')
     parser.add_argument('revision',help='Commit, tag or remote tracking branch')
+    parser.add_argument('--fetch',action='store_true',help='Fetch the named revision from origin without checking it out')
+    parser.add_argument('--diff',action='store_true',help='Show changes inside each interaction, ignoring script numbering')
     parser.add_argument('--keep',action='append',default=[],help='Keep an existing C64 interaction by report key')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--apply',action='store_true',help='Write the four merged files into content/')
     mode.add_argument('--out',type=Path,help='Write a candidate to a new directory')
     args=parser.parse_args()
+    if args.fetch:
+        subprocess.run(['git','-C',args.repo,'fetch','--no-tags','origin',args.revision],check=True)
+        args.revision='FETCH_HEAD'
     local=read(CONTENT)
     base=re.search(r'\(([0-9a-f]{40})\)$',local['game']['source'])[1]
     with TemporaryDirectory() as temp:
         old,new=(trace(args.repo,ref,Path(temp)) for ref in (base,args.revision))
-        result=merge(old,local,new,set(args.keep))
+        result=merge(old,local,new,set(args.keep),args.diff)
+        # Compile the candidate away from the worktree before offering it for use.
+        stage=Path(temp)/'candidate'
+        (stage/'content').mkdir(parents=True)
+        (stage/'data').mkdir()
+        for key,value in result.items():
+            (stage/'content'/(key+'.json')).write_text(json.dumps(value))
+        for file in ('world.json','paths.json'):
+            (stage/'content'/file).write_bytes((CONTENT/file).read_bytes())
+        sys.stdout.flush()
+        subprocess.run([sys.executable,ROOT/'story.py'],cwd=stage,check=True)
     if args.out:
         args.out.mkdir(parents=True)
     if args.apply or args.out:
