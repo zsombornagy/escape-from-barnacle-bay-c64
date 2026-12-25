@@ -15,7 +15,7 @@ static const Spot spots[] = {
     {"rusty anchor",19,28,39,82,29,85,GO},
     {"quibble's curios",76,44,94,83,85,85,GO},
     {"harbour",0,102,159,119,75,100,LOOK},
-    {"fishing rod",103,49,114,86,102,90,TAKE},
+    {"fishing rod",100,52,111,86,102,90,TAKE},
     {"pruitt",115,39,146,82,113,92,TALK},
     {"barrel",97,68,106,88,97,90,LOOK},
     {"seagull",149,38,159,61,143,93,LOOK},

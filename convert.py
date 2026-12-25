@@ -15,7 +15,12 @@ palette = (
 rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)
 
 def original(room):
-    return Image.open(content/f'art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
+    image=Image.open(content/f'art/room-{room}.png').convert('RGB').resize((320,150),Image.Resampling.NEAREST)
+    if room=='dock':
+        # The saved web picture has the old rod. Start with the empty quay.
+        empty=Image.open(content/'art/change-dock-1-late.png').convert('RGB')
+        image.paste(empty.resize((27,53),Image.Resampling.NEAREST),(206,62))
+    return image
 
 def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
@@ -41,6 +46,16 @@ def picture(im,room,boot=False,change=None):
     cost = (delta**2).sum(axis=3)
     # NPC silhouettes get first pick of the three available cell inks.
     layer=characters(content,room,boot)
+    if room=='dock' and change!='rod_taken':
+        # Lean the rod on the barrel rim. Reserve ink for the line and reel.
+        def dot(x,y,ink):
+            layer[(y//8)*40+x//4,(y%8)*4+x%4]=ink
+        for y in range(54,87):
+            dot(101+round((y-54)*9/32),y,8)
+        for y in range(55,70):
+            dot(100,y,15)
+        for y in range(80,83):
+            dot(108,y,15)
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
     if room=='beach':
@@ -136,7 +151,7 @@ if __name__ == '__main__':
         ('beach',1,0,102,None,'unlocked'), ('beach',2,52,104,None,'plugged'),
         ('beach',3,133,105,26,'fed'), ('beach',3,133,105,None,'bottle'),
         ('beach',4,186,128,None,'stick'), ('beach',5,254,34,None,'bare'),
-        ('dock',1,206,62,None,None), ('jungle',1,168,105,None,None)]:
+        ('dock',1,206,62,None,'rod_taken'), ('jungle',1,168,105,None,None)]:
         im = original(room)
         late = im.copy()
         art = Image.open(content/f'art/change-{room}-{num}-late.png').convert('RGB')

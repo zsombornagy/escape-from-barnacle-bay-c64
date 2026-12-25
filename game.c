@@ -227,6 +227,8 @@ static u8 hit(void){
     if(cy<120){
         for(i=first[room],s=spots+i;i<first[room+1];i++,s++){
             if(cx>=s->l && cx<=s->r && cy>=s->t && cy<=s->b){
+                /* The rod passes above the barrel, then down its right side. */
+                if(i==POLE && cy>=spots[BARREL].t && cx<106) continue;
                 if(!hidden(i)) return i;
             }
         }
@@ -628,6 +630,7 @@ static void sceneClick(void){
 static u8 delayed,clickedAt;
 static void inventory(u8 i){
     if(verb==USE || verb==GIVE){
+        if(item==i && verb==USE){run(END+i-STICK,USE,0);return;}
         if(!item || item==i){item=item?0:i;draw();return;}
         run(END+item-STICK,verb,i);
     } else if(verb==WALK){
