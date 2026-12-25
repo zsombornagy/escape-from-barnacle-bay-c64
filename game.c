@@ -213,7 +213,7 @@ static const u8 columns[]={0,6,14};
 static const u8 floors[]={78,83,91,91,86,40}, bottoms[]={116,100,116,116,116,77};
 static u8 cx=80,cy=56,hx,hy,dx,dy,left,stride,moving;
 static u8 drawAt[8],lastY[8];
-static u8 verb=WALK,item,hover=NONE,slots[ITEM_COUNT],pocketRow;
+static u8 verb=WALK,chosen,item,hover=NONE,slots[ITEM_COUNT],pocketRow;
 
 static u8 hit(void){
     u8 i,r;
@@ -339,13 +339,18 @@ static char *targetName(u8 id){
     for(i=1;i<6;i++) if(actors[i]==id && *strangers[i]) return actorName(i);
     return spots[id].name;
 }
+static u8 defaultLook(void){
+    return verb==WALK && !chosen && hover!=NONE &&
+        (hover>=POCKET || (hover<END && spots[hover].verb!=GO));
+}
 static void sentence(void){
+    u8 shown=defaultLook()?EXAMINE:verb;
     u8 col=1;
     u8 direct=chars==SCREEN;
     chars=(u8*)0x7000;
     inks=(u8*)0x7400;
     memset(chars+BASE,32,40);
-    put(0,col,3,labels[verb]);col+=strlen(labels[verb])+1;
+    put(0,col,3,labels[shown]);col+=strlen(labels[shown])+1;
     if(item){
         put(0,col,7,verbs[item]);col+=strlen(verbs[item])+1;
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
@@ -365,7 +370,7 @@ static void highlight(u8 h,u8 on){
     if(h==NONE || h<BUTTON) return;
     if(h<POCKET){
         i=h-BUTTON;
-        put(5+2*(i/3),columns[i%3],on?1:verb==i?7:13,labels[i]);
+        put(5+2*(i/3),columns[i%3],on?1:verb==i && (chosen || verb!=WALK)?7:13,labels[i]);
     } else {
         for(i=0;i<ITEM_COUNT;i++) if(slots[i]==h-POCKET){
             put(pocketRow+(i>>1),i&1?32:22,on?1:item==slots[i]?7:15,verbs[slots[i]]);
@@ -377,7 +382,7 @@ static void panel(void){
     u8 i,n=0,x,y;
     memset(slots,0,sizeof(slots));
     for(i=0;i<9;i++)
-        put(5+2*(i/3),columns[i%3],verb==i?7:13,labels[i]);
+        put(5+2*(i/3),columns[i%3],verb==i && (chosen || verb!=WALK)?7:13,labels[i]);
     /* Expand upwards only when the five normal rows are full. */
     for(i=STICK;i<COUNT;i++) if(bag[i]) slots[n++]=i;
     pocketRow=n<=10?5:10-((n+1)>>1);
@@ -480,7 +485,7 @@ static void draw(void){
     showPanel();
     chars=SCREEN;inks=COLOR;
 }
-static void resetVerb(void){ verb=WALK;item=0; }
+static void resetVerb(void){ verb=WALK;item=chosen=0; }
 static void choices(u8 battle){
     static const u8 learned[]={F_know_c1,F_know_c2,F_know_c3};
     u8 i,k,n=next(),list[8],lame[BATTLE_SIZE-3];
@@ -592,7 +597,7 @@ static void arrive(void){
         }
     }
     resetVerb();
-    if(hover!=target && !(hover==NONE && target==END)) sentence();
+    draw();
     sprites();
 }
 static void walk(void){
@@ -627,14 +632,12 @@ static void sceneClick(void){
     }
     moving=1;stride=0;
 }
-static u8 delayed,clickedAt;
+
 static void inventory(u8 i){
     if(verb==USE || verb==GIVE){
         if(item==i && verb==USE){run(END+i-STICK,USE,0);return;}
         if(!item || item==i){item=item?0:i;draw();return;}
         run(END+item-STICK,verb,i);
-    } else if(verb==WALK){
-        delayed=i;clickedAt=frame;
     } else run(END+i-STICK,verb,0);
 }
 static u8 tapped=NONE, tapFrame;
@@ -682,22 +685,30 @@ static void press(void){
             asked[askedCount++]=labelsAt[hover];
         pc=options[hover==NONE?count-1:hover];resume();return;
     }
-    if(delayed){
-        u8 i=delayed;
-        delayed=0;
-        if(hover==POCKET+i){run(END+i-STICK,USE,0);return;}
+    if(moving){moving=0;resetVerb();draw();}
+    if(defaultLook()){
+        if(hover<END && (spots[hover].verb==LOOK || (hover==GLASS && !gone))){
+            target=hover;verb=EXAMINE;arrive();return;
+        }
+        if(previous!=hover){
+            tapped=hover;tapFrame=frame;
+            return;
+        }
+        if(hover>=POCKET){
+            u8 i=hover-POCKET;
+            if(i==BOTTLE || (i==BOOT && !bag[F_bootEmpty])){
+                run(END+i-STICK,UNCORK,0);return;
+            }
+            verb=USE;
+        } else {
+            verb=primary[spots[hover].verb];
+            sentence();
+        }
     }
-    if(verb==WALK && hover<END && spots[hover].verb!=GO){
-        if(previous==hover){
-            verb=(hover==GLASS && !gone)?EXAMINE:primary[spots[hover].verb];sentence();
-            if(moving){if(verb==EXAMINE) arrive();return;}
-        } else {tapped=hover;tapFrame=frame;}
-    }
-    if(moving){moving=0;resetVerb();sentence();}
     if(cy<120){sceneClick();return;}
     if(hover==NONE) resetVerb();
     else if(hover>=POCKET){inventory(hover-POCKET);return;}
-    else {verb=hover-BUTTON;item=0;}
+    else {verb=hover-BUTTON;item=0;chosen=1;}
     draw();
 }
 static void pointer(u8 j,u8 speed){
@@ -735,7 +746,7 @@ int main(void){
         j=~REG(0xdc00)&31;
         key=verbKey();
         if(mode==PLAY && key!=NONE && key!=previousKey){
-            moving=delayed=item=0;
+            moving=item=0;chosen=1;
             tapped=NONE;
             verb=key;
             draw();
@@ -746,14 +757,13 @@ int main(void){
             pointer(j,held<6?1:held<16?2:3);
             if(held<16) ++held;
         }
-        if(tapped!=NONE && (u8)(frame-tapFrame)>(REG(0x02a6)?20:24))
-            tapped=NONE;
         if((j&16) && !(old&16)) press();
         else if(mode==SPEECH) { old=j; continue; }
-        else if(delayed && (u8)(frame-clickedAt)>=(REG(0x02a6)?14:17)){
-            u8 i=delayed;
-            delayed=0;
-            run(END+i-STICK,EXAMINE,0);
+        else if(tapped!=NONE && (u8)(frame-tapFrame)>=(REG(0x02a6)?18:21)){
+            u8 h=tapped;
+            tapped=NONE;
+            if(h>=POCKET) run(END+h-POCKET-STICK,EXAMINE,0);
+            else {target=h;verb=EXAMINE;arrive();}
         } else if(moving) walk();
         old=j;
     }
