@@ -349,7 +349,7 @@
     "label": "doubloon"
   },
   "form": {
-    "name": "Form 7-B",
+    "name": "blank form",
     "icon": [
       [
         3,
@@ -387,10 +387,10 @@
         "#555"
       ]
     ],
-    "label": "form 7-b"
+    "label": "blank"
   },
   "sform": {
-    "name": "signed Form 7-B",
+    "name": "signed form",
     "icon": [
       [
         3,

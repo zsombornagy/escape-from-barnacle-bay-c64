@@ -145,7 +145,7 @@
     [
       "say",
       "fennimore",
-      "Regulation 14, I could kiss you."
+      "All that paperwork for one little click."
     ]
   ],
   "s16": [
@@ -2040,7 +2040,7 @@
       "fennimore",
       "tavern/bar counter/look",
       [
-        "A sticky bar counter. My shoes are making little kissing noises.",
+        "A sticky bar counter. My elbows are making little kissing noises.",
         "Under all the stickiness there's lovely old wood. Like finding a carrot under the mud.",
         "Rings from about ten thousand tankards. A historical record, of sorts."
       ]
@@ -4033,10 +4033,6 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s396": [
@@ -4058,10 +4054,6 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s397": [
@@ -4112,10 +4104,6 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s398": [
@@ -4142,17 +4130,13 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s399": [
     [
       "say",
       "fennimore",
-      "I'm rubber, you're glue!"
+      "Well, I once peeled forty onions without crying!"
     ],
     [
       "random",
@@ -4172,10 +4156,6 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s400": [
@@ -4202,17 +4182,13 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s401": [
     [
       "say",
       "fennimore",
-      "I know you are, but what am I?"
+      "That's nothing. You should see my souffl\u00e9."
     ],
     [
       "random",
@@ -4232,10 +4208,6 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s402": [
@@ -4262,13 +4234,35 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
   "s403": [
+    [
+      "say",
+      "fennimore",
+      "Oh yeah? Well... I own three ladles!"
+    ],
+    [
+      "random",
+      "hardtack",
+      null,
+      [
+        "HAR HAR HAR! Pathetic!",
+        "Is that the best you've got? HA!",
+        "My grandmother has better comebacks. And she's a ship's figurehead."
+      ]
+    ],
+    [
+      "say",
+      "hardtack",
+      "Come back when you've got some REAL comebacks, cook."
+    ],
+    [
+      "music",
+      0
+    ]
+  ],
+  "s404": [
     [
       "say",
       "fennimore",
@@ -4305,7 +4299,7 @@
           "s398"
         ],
         [
-          "I'm rubber, you're glue!",
+          "Well, I once peeled forty onions without crying!",
           "s399"
         ],
         [
@@ -4313,17 +4307,21 @@
           "s400"
         ],
         [
-          "I know you are, but what am I?",
+          "That's nothing. You should see my souffl\u00e9.",
           "s401"
         ],
         [
           "My mum says I'm very brave.",
           "s402"
+        ],
+        [
+          "Oh yeah? Well... I own three ladles!",
+          "s403"
         ]
       ]
     ]
   ],
-  "s404": [
+  "s405": [
     [
       "say",
       "fennimore",
@@ -4342,13 +4340,9 @@
     [
       "music",
       0
-    ],
-    [
-      "return",
-      "hardtack"
     ]
   ],
-  "s405": [
+  "s406": [
     [
       "say",
       "fennimore",
@@ -4374,18 +4368,18 @@
         ],
         [
           "That's because they're trying so hard not to laugh.",
-          "s403"
+          "s404"
         ],
         [
           "Pity it spends all its time running away.",
-          "s404"
+          "s405"
         ],
         [
           "Oh yeah? Well... so's your face!",
           "s398"
         ],
         [
-          "I'm rubber, you're glue!",
+          "Well, I once peeled forty onions without crying!",
           "s399"
         ],
         [
@@ -4393,17 +4387,21 @@
           "s400"
         ],
         [
-          "I know you are, but what am I?",
+          "That's nothing. You should see my souffl\u00e9.",
           "s401"
         ],
         [
           "My mum says I'm very brave.",
           "s402"
+        ],
+        [
+          "Oh yeah? Well... I own three ladles!",
+          "s403"
         ]
       ]
     ]
   ],
-  "s406": [
+  "s407": [
     [
       "say",
       "fennimore",
@@ -4416,7 +4414,7 @@
     [
       "say",
       "hardtack",
-      "HAR! A challenger! Prepare to be out-bragged by Captain Hardtack, cook!"
+      "HAR! A challenger! Prepare yourself, cook, to be out-bragged by Captain Hardtack!"
     ],
     [
       "say",
@@ -4429,7 +4427,7 @@
       [
         [
           "I heard about that. It was a garden hose, and the hose won.",
-          "s405"
+          "s406"
         ],
         [
           "That's because they're trying so hard not to laugh.",
@@ -4437,14 +4435,14 @@
         ],
         [
           "Pity it spends all its time running away.",
-          "s404"
+          "s405"
         ],
         [
           "Oh yeah? Well... so's your face!",
           "s398"
         ],
         [
-          "I'm rubber, you're glue!",
+          "Well, I once peeled forty onions without crying!",
           "s399"
         ],
         [
@@ -4452,35 +4450,16 @@
           "s400"
         ],
         [
-          "I know you are, but what am I?",
+          "That's nothing. You should see my souffl\u00e9.",
           "s401"
         ],
         [
           "My mum says I'm very brave.",
           "s402"
-        ]
-      ]
-    ]
-  ],
-  "s407": [
-    [
-      "menu",
-      [
-        [
-          "Who are you?",
-          "s392"
         ],
         [
-          "What do I get if I win?",
-          "s394"
-        ],
-        [
-          "I challenge you to a Boast Battle!",
-          "s406"
-        ],
-        [
-          "Goodbye.",
-          "s371"
+          "Oh yeah? Well... I own three ladles!",
+          "s403"
         ]
       ]
     ]
@@ -4494,8 +4473,12 @@
           "s392"
         ],
         [
+          "What do I get if I win?",
+          "s394"
+        ],
+        [
           "I challenge you to a Boast Battle!",
-          "s406"
+          "s407"
         ],
         [
           "Goodbye.",
@@ -4507,20 +4490,12 @@
   "s409": [
     [
       "test",
-      "flag:won",
-      "s407",
+      "flag:knowBattle",
+      "s393",
       "s408"
     ]
   ],
   "s410": [
-    [
-      "test",
-      "flag:knowBattle",
-      "s393",
-      "s409"
-    ]
-  ],
-  "s411": [
     [
       "say",
       "fennimore",
@@ -4554,6 +4529,25 @@
       "hardtack"
     ]
   ],
+  "s411": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s392"
+        ],
+        [
+          "What's a Boast Battle?",
+          "s410"
+        ],
+        [
+          "Goodbye.",
+          "s371"
+        ]
+      ]
+    ]
+  ],
   "s412": [
     [
       "menu",
@@ -4564,7 +4558,15 @@
         ],
         [
           "What's a Boast Battle?",
-          "s411"
+          "s410"
+        ],
+        [
+          "What do I get if I win?",
+          "s394"
+        ],
+        [
+          "I challenge you to a Boast Battle!",
+          "s407"
         ],
         [
           "Goodbye.",
@@ -4575,79 +4577,21 @@
   ],
   "s413": [
     [
-      "menu",
-      [
-        [
-          "Who are you?",
-          "s392"
-        ],
-        [
-          "What's a Boast Battle?",
-          "s411"
-        ],
-        [
-          "What do I get if I win?",
-          "s394"
-        ],
-        [
-          "I challenge you to a Boast Battle!",
-          "s406"
-        ],
-        [
-          "Goodbye.",
-          "s371"
-        ]
-      ]
+      "test",
+      "flag:knowBattle",
+      "s411",
+      "s412"
     ]
   ],
   "s414": [
     [
-      "menu",
-      [
-        [
-          "Who are you?",
-          "s392"
-        ],
-        [
-          "What's a Boast Battle?",
-          "s411"
-        ],
-        [
-          "I challenge you to a Boast Battle!",
-          "s406"
-        ],
-        [
-          "Goodbye.",
-          "s371"
-        ]
-      ]
+      "test",
+      "flag:heardBattle",
+      "s409",
+      "s413"
     ]
   ],
   "s415": [
-    [
-      "test",
-      "flag:won",
-      "s413",
-      "s414"
-    ]
-  ],
-  "s416": [
-    [
-      "test",
-      "flag:knowBattle",
-      "s412",
-      "s415"
-    ]
-  ],
-  "s417": [
-    [
-      "test",
-      "flag:heardBattle",
-      "s410",
-      "s416"
-    ]
-  ],
-  "s418": [
     [
       "say",
       "fennimore",
@@ -4668,7 +4612,7 @@
       "pruitt"
     ]
   ],
-  "s419": [
+  "s416": [
     [
       "again",
       "pruitt",
@@ -4699,7 +4643,7 @@
       "pruitt"
     ]
   ],
-  "s420": [
+  "s417": [
     [
       "again",
       "pruitt",
@@ -4715,15 +4659,15 @@
       "pruitt"
     ]
   ],
-  "s421": [
+  "s418": [
     [
       "test",
       "flag:gotForm",
-      "s419",
-      "s420"
+      "s416",
+      "s417"
     ]
   ],
-  "s422": [
+  "s419": [
     [
       "again",
       "pruitt",
@@ -4739,7 +4683,7 @@
       "pruitt"
     ]
   ],
-  "s423": [
+  "s420": [
     [
       "say",
       "fennimore",
@@ -4748,11 +4692,11 @@
     [
       "test",
       "flag:keyGiven",
-      "s421",
-      "s422"
+      "s418",
+      "s419"
     ]
   ],
-  "s424": [
+  "s421": [
     [
       "again",
       "pruitt",
@@ -4791,7 +4735,7 @@
       "pruitt"
     ]
   ],
-  "s425": [
+  "s422": [
     [
       "again",
       "pruitt",
@@ -4810,7 +4754,7 @@
       "pruitt"
     ]
   ],
-  "s426": [
+  "s423": [
     [
       "say",
       "fennimore",
@@ -4819,11 +4763,11 @@
     [
       "test",
       "flag:keyGiven",
-      "s424",
-      "s425"
+      "s421",
+      "s422"
     ]
   ],
-  "s427": [
+  "s424": [
     [
       "say",
       "fennimore",
@@ -4849,25 +4793,25 @@
       "pruitt"
     ]
   ],
-  "s428": [
+  "s425": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s418"
+          "s415"
         ],
         [
           "I need to leave this island.",
-          "s423"
+          "s420"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s426"
+          "s423"
         ],
         [
           "Is that your fishing rod?",
-          "s427"
+          "s424"
         ],
         [
           "Goodbye.",
@@ -4876,21 +4820,21 @@
       ]
     ]
   ],
-  "s429": [
+  "s426": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s418"
+          "s415"
         ],
         [
           "I need to leave this island.",
-          "s423"
+          "s420"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s426"
+          "s423"
         ],
         [
           "Goodbye.",
@@ -4899,15 +4843,15 @@
       ]
     ]
   ],
-  "s430": [
+  "s427": [
     [
       "test",
       "flag:rod",
-      "s428",
-      "s429"
+      "s425",
+      "s426"
     ]
   ],
-  "s431": [
+  "s428": [
     [
       "say",
       "fennimore",
@@ -4928,89 +4872,89 @@
       "pruitt"
     ]
   ],
-  "s432": [
+  "s429": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s418"
+          "s415"
         ],
         [
           "I need to leave this island.",
-          "s423"
+          "s420"
         ],
         [
           "Who's the most senior resident?",
-          "s431"
+          "s428"
         ],
         [
           "That's my dinghy on the beach! I want it back.",
-          "s426"
+          "s423"
         ],
         [
           "Is that your fishing rod?",
-          "s427"
+          "s424"
         ],
         [
           "Goodbye.",
           "s371"
         ]
       ]
+    ]
+  ],
+  "s430": [
+    [
+      "menu",
+      [
+        [
+          "Who are you?",
+          "s415"
+        ],
+        [
+          "I need to leave this island.",
+          "s420"
+        ],
+        [
+          "Who's the most senior resident?",
+          "s428"
+        ],
+        [
+          "That's my dinghy on the beach! I want it back.",
+          "s423"
+        ],
+        [
+          "Goodbye.",
+          "s371"
+        ]
+      ]
+    ]
+  ],
+  "s431": [
+    [
+      "test",
+      "flag:rod",
+      "s429",
+      "s430"
+    ]
+  ],
+  "s432": [
+    [
+      "test",
+      "flag:keyGiven",
+      "s431",
+      "s427"
     ]
   ],
   "s433": [
     [
-      "menu",
-      [
-        [
-          "Who are you?",
-          "s418"
-        ],
-        [
-          "I need to leave this island.",
-          "s423"
-        ],
-        [
-          "Who's the most senior resident?",
-          "s431"
-        ],
-        [
-          "That's my dinghy on the beach! I want it back.",
-          "s426"
-        ],
-        [
-          "Goodbye.",
-          "s371"
-        ]
-      ]
+      "test",
+      "flag:gotForm",
+      "s427",
+      "s432"
     ]
   ],
   "s434": [
-    [
-      "test",
-      "flag:rod",
-      "s432",
-      "s433"
-    ]
-  ],
-  "s435": [
-    [
-      "test",
-      "flag:keyGiven",
-      "s434",
-      "s430"
-    ]
-  ],
-  "s436": [
-    [
-      "test",
-      "flag:gotForm",
-      "s430",
-      "s435"
-    ]
-  ],
-  "s437": [
     [
       "say",
       "fennimore",
@@ -5041,7 +4985,7 @@
       "quibble"
     ]
   ],
-  "s438": [
+  "s435": [
     [
       "say",
       "fennimore",
@@ -5062,17 +5006,17 @@
       "quibble"
     ]
   ],
-  "s439": [
+  "s436": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s437"
+          "s434"
         ],
         [
           "Do you buy things?",
-          "s438"
+          "s435"
         ],
         [
           "Goodbye.",
@@ -5081,7 +5025,7 @@
       ]
     ]
   ],
-  "s440": [
+  "s437": [
     [
       "again",
       "quibble",
@@ -5102,7 +5046,7 @@
       "quibble"
     ]
   ],
-  "s441": [
+  "s438": [
     [
       "say",
       "fennimore",
@@ -5138,7 +5082,7 @@
       "quibble"
     ]
   ],
-  "s442": [
+  "s439": [
     [
       "say",
       "fennimore",
@@ -5147,25 +5091,25 @@
     [
       "test",
       "has:coin",
-      "s440",
-      "s441"
+      "s437",
+      "s438"
     ]
   ],
-  "s443": [
+  "s440": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s437"
+          "s434"
         ],
         [
           "Can I have a biscuit?",
-          "s442"
+          "s439"
         ],
         [
           "Do you buy things?",
-          "s438"
+          "s435"
         ],
         [
           "Goodbye.",
@@ -5174,23 +5118,23 @@
       ]
     ]
   ],
-  "s444": [
+  "s441": [
     [
       "test",
       "flag:bought",
-      "s443",
-      "s439"
+      "s440",
+      "s436"
     ]
   ],
-  "s445": [
+  "s442": [
     [
       "test",
       "flag:seenBiscuits",
-      "s439",
-      "s444"
+      "s436",
+      "s441"
     ]
   ],
-  "s446": [
+  "s443": [
     [
       "say",
       "fennimore",
@@ -5217,88 +5161,88 @@
     [
       "say",
       "quibble",
-      "Nobody's ever won it, of course. Ha!"
+      "He's never lost, of course. Just ask him. Ha!"
     ],
     [
       "return",
       "quibble"
     ]
   ],
-  "s447": [
+  "s444": [
     [
       "menu",
       [
         [
           "What do you sell?",
-          "s437"
+          "s434"
         ],
         [
           "Five hundred doubloons for a compass?!",
-          "s446"
+          "s443"
         ],
         [
           "Do you buy things?",
-          "s438"
+          "s435"
         ],
         [
           "Goodbye.",
           "s371"
         ]
       ]
+    ]
+  ],
+  "s445": [
+    [
+      "menu",
+      [
+        [
+          "What do you sell?",
+          "s434"
+        ],
+        [
+          "Five hundred doubloons for a compass?!",
+          "s443"
+        ],
+        [
+          "Can I have a biscuit?",
+          "s439"
+        ],
+        [
+          "Do you buy things?",
+          "s435"
+        ],
+        [
+          "Goodbye.",
+          "s371"
+        ]
+      ]
+    ]
+  ],
+  "s446": [
+    [
+      "test",
+      "flag:bought",
+      "s445",
+      "s444"
+    ]
+  ],
+  "s447": [
+    [
+      "test",
+      "flag:seenBiscuits",
+      "s444",
+      "s446"
     ]
   ],
   "s448": [
     [
-      "menu",
-      [
-        [
-          "What do you sell?",
-          "s437"
-        ],
-        [
-          "Five hundred doubloons for a compass?!",
-          "s446"
-        ],
-        [
-          "Can I have a biscuit?",
-          "s442"
-        ],
-        [
-          "Do you buy things?",
-          "s438"
-        ],
-        [
-          "Goodbye.",
-          "s371"
-        ]
-      ]
-    ]
-  ],
-  "s449": [
-    [
       "test",
-      "flag:bought",
-      "s448",
+      "flag:seenCompass",
+      "s442",
       "s447"
     ]
   ],
-  "s450": [
-    [
-      "test",
-      "flag:seenBiscuits",
-      "s447",
-      "s449"
-    ]
-  ],
-  "s451": [
-    [
-      "test",
-      "flag:seenCompass",
-      "s445",
-      "s450"
-    ]
-  ],
-  "s452": [
+  "s449": [
     [
       "say",
       "fennimore",
@@ -5319,7 +5263,7 @@
       "molly"
     ]
   ],
-  "s453": [
+  "s450": [
     [
       "say",
       "fennimore",
@@ -5340,7 +5284,7 @@
       "molly"
     ]
   ],
-  "s454": [
+  "s451": [
     [
       "say",
       "fennimore",
@@ -5376,7 +5320,7 @@
       "molly"
     ]
   ],
-  "s455": [
+  "s452": [
     [
       "say",
       "fennimore",
@@ -5397,7 +5341,7 @@
       "molly"
     ]
   ],
-  "s456": [
+  "s453": [
     [
       "say",
       "fennimore",
@@ -5418,29 +5362,29 @@
       "molly"
     ]
   ],
-  "s457": [
+  "s454": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s452"
+          "s449"
         ],
         [
           "What's good here?",
-          "s453"
+          "s450"
         ],
         [
           "What's the story with the big fellow in the hat?",
-          "s454"
+          "s451"
         ],
         [
           "Does your parrot talk?",
-          "s455"
+          "s452"
         ],
         [
           "I'm trying to get off this island.",
-          "s456"
+          "s453"
         ],
         [
           "Goodbye.",
@@ -5449,7 +5393,7 @@
       ]
     ]
   ],
-  "s458": [
+  "s455": [
     [
       "say",
       "fennimore",
@@ -5478,29 +5422,29 @@
       "molly"
     ]
   ],
-  "s459": [
+  "s456": [
     [
       "menu",
       [
         [
           "Who are you?",
-          "s452"
+          "s449"
         ],
         [
           "What's good here?",
-          "s453"
+          "s450"
         ],
         [
           "Almost undefeated?",
-          "s458"
-        ],
-        [
-          "Does your parrot talk?",
           "s455"
         ],
         [
+          "Does your parrot talk?",
+          "s452"
+        ],
+        [
           "I'm trying to get off this island.",
-          "s456"
+          "s453"
         ],
         [
           "Goodbye.",
@@ -5509,12 +5453,12 @@
       ]
     ]
   ],
-  "s460": [
+  "s457": [
     [
       "test",
       "flag:mollyHard",
-      "s457",
-      "s459"
+      "s454",
+      "s456"
     ]
   ]
 }
