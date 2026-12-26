@@ -105,6 +105,8 @@ clear:
     dex
     bpl clear
     ; Copy bank 0's masking tables under BASIC before switching out ROM.
+    lda #$37
+    sta $01
     lda #0
     sta $de00
     ldx #0
@@ -115,6 +117,15 @@ masks:
     .endrepeat
     inx
     bne masks
+    ; Read through the cartridge and write to RAM at the same address.
+    ldx #0
+movements:
+    .repeat 16,i
+    lda $9000+i*256,x
+    sta $9000+i*256,x
+    .endrepeat
+    inx
+    bne movements
     ; Bank 9 holds the walk cycle. Write under the KERNAL before enabling IRQs.
     lda #9
     sta $de00
@@ -132,6 +143,15 @@ poses:
     sta $c500,x
     inx
     bne poses
+    ; Interaction poses follow the 14 walk and idle frames.
+    ldx #0
+actions:
+    .repeat 18,i
+    lda $8e00+i*256,x
+    sta $ae00+i*256,x
+    .endrepeat
+    inx
+    bne actions
     lda #$33
     sta $01
     ldx #0
@@ -525,4 +545,61 @@ whites:
 :
     cpx #127
     bne maskRow
+    rts
+
+; Reversible bitmap changes, stored as high address, low address, XOR mask.
+.importzp ptr1
+.export _shiftArt, _holdPose
+_shiftArt:
+    sta ptr1
+    stx ptr1+1
+    ldy #0
+nextChange:
+    lda (ptr1),y
+    beq finished
+    sta readArt+2
+    sta writeArt+2
+    iny
+    lda (ptr1),y
+    tax
+    iny
+readArt:
+    lda $ff00,x
+    eor (ptr1),y
+writeArt:
+    sta $ff00,x
+    iny
+    cpy #255
+    bne nextChange
+    dec ptr1
+    lda ptr1
+    cmp #255
+    beq :+
+    inc ptr1+1
+:
+    ldy #0
+    beq nextChange
+finished:
+    rts
+
+; Hold for A PAL frames, rounded to the nearest NTSC duration.
+_holdPose:
+    tax
+    ldy $02a6
+    bne waitStart
+    clc
+    adc #2
+more:
+    cmp #5
+    bcc waitStart
+    sbc #5
+    inx
+    bne more
+waitStart:
+    lda _frame
+waitTick:
+    cmp _frame
+    beq waitTick
+    dex
+    bne waitStart
     rts

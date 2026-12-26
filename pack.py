@@ -8,6 +8,9 @@ assert len(rooms)==5*6000
 depth=Path('data/depth.bin').read_bytes()
 assert len(boot)<=256 and len(depth)<=14*256
 boot=boot.ljust(256,b'\xff')+depth
+shifts=Path('data/shifts.bin').read_bytes()
+assert len(shifts)<=4096
+boot=boot.ljust(4096,b'\xff')+shifts
 rom = boot.ljust(8192,b'\xff')+prg[2:].ljust(24576,b'\0')
 faces = Path('data/faces.bin').read_bytes()
 assert len(faces)==5*128
@@ -16,6 +19,8 @@ for i in range(5):
     rom += picture.ljust(8192,b'\xff')
 hero = Path("data/hero.bin").read_bytes()
 assert len(hero)==3584
+hero+=Path('data/motion.bin').read_bytes()
+assert len(hero)<=8192
 rom += hero.ljust(8192,b"\xff")
 story = Path("data/story.bin").read_bytes()
 assert len(story) <= 5*8192

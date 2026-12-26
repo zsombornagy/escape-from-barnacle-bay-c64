@@ -1,12 +1,18 @@
-barnacle.crt: boot.bin engine.prg data/rooms.bin data/faces.bin data/island.bin data/hero.bin data/story.bin pack.py
+barnacle.crt: boot.bin engine.prg data/rooms.bin data/faces.bin data/island.bin data/hero.bin data/motion.bin data/shifts.bin data/story.bin pack.py
 	python3 pack.py
 	cartconv -q -t ocean -n "ESCAPE FROM BARNACLE BAY" -i ocean.bin -o $@
 
 boot.bin: boot.s
 	cl65 -t none -o $@ boot.s
 
-engine.prg: data/mapchef.h data/faces.h data/depth.bin data/world.h data/poses.h game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
+engine.prg: data/motion.h data/mapchef.h data/faces.h data/depth.bin data/world.h data/poses.h game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
 	cl65 -t c64 -Oirs -Wl -D,__HIMEM__=32768,-D,__STACKSIZE__=1024 -m game.map -Ln game.lbl -o $@ game.c hardware.s
+
+data/motion.h: motion.py data/hero.bin data/rooms.bin
+	python3 motion.py
+
+data/motion.bin data/shifts.bin: data/motion.h
+	@test -f $@ || python3 motion.py
 
 data/depth.bin: depth.py
 	python3 depth.py
@@ -18,6 +24,7 @@ assets:
 	python3 faces.py
 	python3 convert.py
 	python3 sprites.py
+	python3 motion.py
 	python3 world.py
 	python3 story.py
 
