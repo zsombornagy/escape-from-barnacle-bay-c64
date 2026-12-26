@@ -171,7 +171,21 @@ def action(verb,name,item='',expect=''):
     print(verb,item,name,end=' ')
     click(*buttons[verb])
     if item: pocket(item)
-    click(*locations[name],name,True)
+    if name=='WATER' and item=='ROD':
+        click(*locations[name],'USE FISHING ROD WITH WATER')
+        heights=[]
+        for _ in range(300):
+            if bitmap(0xc3f8)==26:
+                heights.append(bitmap(0xd00f))
+                if expect=='SEAWEED' and os.getenv('PREVIEW'):
+                    shot(f'fish{len(heights):03}')
+            elif heights: break
+            step()
+        hz=50 if bitmap(0x2a6) else 60
+        assert abs(len(heights)-2*hz)<=3 and heights.count(161)>=8,heights
+        assert bitmap(0xc3f8)==24 and bitmap(0xc3f9)==25 and bitmap(0xc3ff)==31
+    else:
+        click(*locations[name],name,True)
     return drain(expect)
 
 def answer(text,expect=''):
