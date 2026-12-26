@@ -13,9 +13,11 @@
 #define PAPER 46
 #define LINK 47
 #define PADLOCK 48
-#define DUST 49
+#define SEAL_MARK 49
+#define DUST 50
 #define SWAY 0x9000
 #define ROCK 0x921a
-#define PECK 0x9350
-#define HOP 0x9384
-#define LEAP 0x94a5
+#define ROLL 0x9350
+#define PECK 0x9492
+#define HOP 0x94c6
+#define LEAP 0x95ea

@@ -64,13 +64,13 @@ def prop(name,art):
     graphics.extend(buf)
 
 prop('NUT_IMG','''
-..000.
-.0axx0
+.0000.
+0aaxx0
 0axxx0
 0xxxx0
 0xx0x0
-.0xx0.
-..00..
+0xxx00
+.0000.
 ''')
 for i,feet in enumerate(('0.0......0.0 .0........0.','..0......0.. .0.0....0.0.')):
     prop('RUN'+str(i),'''
@@ -86,18 +86,18 @@ xxx.x..x.xxx
 ..00000000..
 '''+feet)
 prop('BRANCH','''
-..........x.
 .........xx.
-........xx..
-.......xx...
-......xx....
-.....xx.....
-.....x......
-....xx......
-...xx.......
-..xx........
-.xx.........
-xx..........
+........xx0.
+.......xx0..
+......xx0...
+.....xx0....
+.....x0.....
+....xx0.....
+...xx0......
+..xx0.......
+..x0........
+.xx0........
+xx0.........
 ''')
 prop('COOKIE','''
 .xx.
@@ -108,9 +108,9 @@ xx0x
 ''')
 prop('SEAL','''
 ...xx...
-..xaxx..
-..xxxx..
-...xx...
+..xaxxaaaaa.
+..xxxxaaaaaa
+...xxaaaaaa.
 ...xx...
 ..xxxx..
 .xxxxxx.
@@ -139,6 +139,11 @@ x0xx
 x0xx
 xxxx
 ''')
+prop('SEAL_MARK','''
+.xx.
+xxxx
+.xx.
+''')
 prop('DUST','''
 ....x....
 .x.....x.
@@ -150,7 +155,17 @@ assert len(graphics)<=4608
 
 # Move a small region of the bitmap within its existing cell inks. Each
 # sparse XOR list also undoes the movement, even on a previously patched boat.
-rooms=(data/'rooms.bin').read_bytes()
+rooms=bytearray((data/'rooms.bin').read_bytes())
+# Generate the jig from the dressed figure so both boots leave the ground.
+patches=(data/'changes.bin').read_bytes()
+for _ in range(7):
+    patches=patches[1+12*patches[0]:]
+for p in range(1,1+12*patches[0],12):
+    cell=int.from_bytes(patches[p:p+2],'little')
+    start=4*6000
+    rooms[start+8*cell:start+8*cell+8]=patches[p+2:p+10]
+    rooms[start+4800+cell]=patches[p+10]
+    rooms[start+5400+cell]=patches[p+11]
 deltas=bytearray()
 def shift(name,room,box,dx,dy):
     header.append(f'#define {name} 0x{0x9000+len(deltas):04x}')
@@ -179,6 +194,7 @@ def shift(name,room,box,dx,dy):
     deltas.append(0)
 shift('SWAY',0,(99,10,156,32),1,0)
 shift('ROCK',0,(10,78,50,97),0,-1)
+shift('ROLL',0,(10,78,50,97),0,1)
 shift('PECK',2,(88,31,96,41),0,2)
 shift('HOP',4,(84,50,96,94),0,-2)
 shift('LEAP',4,(84,48,96,94),0,-4)

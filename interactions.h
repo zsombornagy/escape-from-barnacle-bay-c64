@@ -18,6 +18,7 @@ static void finishAction(void){
     memcpy((void*)0xc600,(void*)0x6e00,128);
     oldX=NONE;
     sprites();
+    REG(0xd015)=faceEnable|60;
 }
 static void stance(u8 page){
     u8 i;
@@ -61,7 +62,7 @@ static void shake(u8 stick){
     stance(HALF_POSE);holdPose(5);
     stance(stick?UP_POSE:REACH_POSE);
     if(stick){
-        prop(0,BRANCH,9);
+        prop(0,BRANCH,7);
         place(0,121,67);
     }
     for(i=0;i<6;i++){
@@ -81,7 +82,7 @@ static void dropNut(void){
     shake(1);
     beginAction();
     patch(BARE_PALM);
-    prop(0,NUT_IMG,9);
+    prop(0,NUT_IMG,8);
     for(i=0;i<sizeof(path)/2;i++){
         place(0,path[i][0],path[i][1]);
         if(i==10) stance(BEND_POSE);
@@ -89,16 +90,23 @@ static void dropNut(void){
     }
     finishAction();
 }
+static void dismissLine(void){
+    /* The previous line has been acknowledged. Hide its Fire prompt. */
+    memset(SCREEN+BASE,32,400);
+}
 static void scuttle(void){
     u8 i,x,y;
+    dismissLine();
     beginAction();
     stance(BEND_POSE);
-    prop(1,NUT_IMG,9);
+    prop(1,NUT_IMG,8);
     for(i=0;i<8;i++){
         place(1,66+(i>>1),92-2*i);
         holdPose(3);
     }
     patch(NO_CRAB);
+    /* Face the fleeing crab from the normal right-facing stance. */
+    for(i=0;i<4;i++) SCREEN[1018+i]=204+i;
     for(i=0;i<44;i++){
         x=67+2*i;
         y=84+(i<20?i:20)+(i&1);
@@ -127,13 +135,20 @@ static void rockBoat(void){
     u8 i;
     beginAction();
     stance(BEND_POSE);
-    for(i=0;i<4;i++){shiftArt(ROCK);holdPose(6+i);}
+    for(i=0;i<2;i++){
+        shiftArt(ROCK);holdPose(7-i);
+        shiftArt(ROCK);holdPose(3);
+        shiftArt(ROLL);holdPose(6-i);
+        shiftArt(ROLL);holdPose(3);
+    }
     finishAction();
 }
 
 static void jig(void){
     u8 i;
+    dismissLine();
     beginAction();
+    patch(WARM_FEET);
     for(i=0;i<3;i++){
         /* Keep the high-resolution face registered to the bitmap body. */
         shiftArt(HOP);REG(0xd00d)-=2;holdPose(3);
@@ -158,6 +173,8 @@ static void feed(void){
         place(1,93,40);
         holdPose(4);
         shiftArt(PECK);
+        /* Bite a row off the biscuit on each dip. */
+        memset((void*)(0xc600+3*i),0,3);
         place(1,93,44);
         holdPose(4);
         REG(0xd015)&=253;
@@ -167,6 +184,7 @@ static void feed(void){
 static u8 stampDue;
 static void stamp(void){
     u8 i;
+    dismissLine();
     beginAction();
     prop(1,PAPER,1);
     place(1,118,63);
@@ -176,6 +194,8 @@ static void stamp(void){
         holdPose(3);
     }
     place(0,118,58);holdPose(5);
-    place(0,118,52);holdPose(7);
+    place(0,118,52);holdPose(4);
+    prop(0,SEAL_MARK,2);
+    place(0,121,65);holdPose(10);
     finishAction();
 }
