@@ -612,7 +612,13 @@ static void arrive(void){
     resetVerb();
     draw();
 }
+/* Feet use double pixels horizontally. The web game walks 60 pixels/s. */
+static u8 pace;
 static void walk(void){
+    u8 x=dx,y=dy;
+    pace+=30;
+    if(pace<(REG(0x02a6)?50:60)) return;
+    pace-=REG(0x02a6)?50:60;
     if(room==ISLAND){
         u8 to=target-MAP_BEACH,oldX=hx;
         if(!distance) arm=to;
@@ -625,8 +631,27 @@ static void walk(void){
         else sprites();
         return;
     }
-    if(hx!=dx){left=hx>dx;hx+=left?-1:1;}
-    if(hy!=dy) hy+=hy>dy?-1:1;
+    /* Walk around the crab's feet. Keep the final destination so that
+       changing direction halfway through a detour needs no route queue. */
+    if(room==BEACH && !gone){
+        if(hx>65 && hx<85){
+            if(hy<=91 && dy>91) y=91;
+            if(hy>=104 && dy<104) y=104;
+            if(y!=dy && dx>65 && dx<85) x=hx<75?65:85;
+        } else {
+            u8 crossing=hx<=65 ? dx>65 : dx<85;
+            if(crossing){
+                if(dy>91 && dy<104) y=hy<98?91:104;
+                if(hy<=91){
+                    if(hy==91 && y>91) x=hx;
+                } else if(hy>=104){
+                    if(hy==104 && y<104) x=hx;
+                } else x=hx;
+            }
+        }
+    }
+    if(hx!=x){left=hx>x;hx+=left?-1:1;}
+    if(hy!=y) hy+=hy>y?-1:1;
     if(++stride==24) stride=0;
     if(hx==dx && hy==dy) arrive();
     else sprites();
@@ -642,7 +667,9 @@ static void sceneClick(void){
         dx=spots[target].x;dy=spots[target].y;
         if(verb==EXAMINE){arrive();return;}
     }
-    moving=1;stride=0;
+    if(room==BEACH && !gone && dx>65 && dx<85 && dy>91 && dy<104)
+        dy=dy<98?91:104;
+    moving=1;stride=pace=0;
 }
 
 static void inventory(u8 i){

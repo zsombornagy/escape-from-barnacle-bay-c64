@@ -137,11 +137,11 @@ def click(tx,ty,expected='',walk=False):
         if expected=='DRIFTWOOD':
             # Verify distinct hardware sprite frames before arrival.
             poses=set()
-            for _ in range(24):
+            for _ in range(44):
                 step()
                 poses.add(cmd('m c3fa c3fa').split('>C:c3fa')[1].split()[0])
             assert len(poses)>=5,poses
-        for _ in range(165):
+        for _ in range(350):
             view=screen()
             if 'FIRE >' in view[9] or 'FIRE TO PLAY AGAIN' in view[9]: break
             step()
@@ -184,7 +184,7 @@ def answer(text,expect=''):
 def double_fire(name,expect):
     click(*locations[name],name)
     tap()
-    for _ in range(165):
+    for _ in range(350):
         if 'FIRE >' in screen()[9]: break
         step()
     return drain(expect)
@@ -218,6 +218,35 @@ def crab_cycle(present):
 
 crab_cycle(True)
 shot('starting')
+if os.getenv('CHECK_BEACH'):
+    # Screen colours in the verb grid, and the feet of hardware sprite 2.
+    def ink(row,col):
+        return bitmap(0xd800+600+40*row+col)&15
+    def feet():
+        return ((bitmap(0xd004)-12)//2,bitmap(0xd005)-9)
+    cursor(*locations['DRIFTWOOD'])
+    assert 'LOOK AT DRIFTWOOD' in screen()[0]
+    assert ink(5,6)==7 and ink(9,14)==13
+    tap()
+    for _ in range(24): step()
+    assert 'FIRE >' in screen()[9] and feet()==(56,110)
+    drain()
+    click(95,100)
+    hz=50 if bitmap(0x2a6) else 60
+    for tick in range(1,2*hz+1):
+        x1,y1=feet()
+        assert not (65<x1<85 and 91<y1<104),(x1,y1)
+        if tick==hz: assert x1==86,(x1,hz)
+        step()
+    assert feet()==(95,100),feet()
+    click(*buttons['walk'])
+    click(*locations['DRIFTWOOD'],'WALK TO DRIFTWOOD')
+    for _ in range(hz): step()
+    assert feet()==(100,114) and 'FIRE >' not in screen()[9]
+    print('Beach controls, contextual colours, walking speed and crab detour passed',hz)
+    s.sendall(b'quit\n')
+    sys.exit()
+
 
 if os.getenv('CHECK_SPLIT'):
     # Exercise pointer sprite DMA on both sides of the bitmap/text split.
@@ -294,7 +323,7 @@ if os.getenv('PREVIEW'):
     # Keep the pointer below both foreground objects during the crossing.
     click(*buttons['walk'])
     click(152,116,'DOCKS')
-    for i in range(92):
+    for i in range(158):
         if i>=40: shot(f'depth{i:03}')
         step()
     drain()
