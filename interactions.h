@@ -32,10 +32,101 @@ static void gesture(u8 end){
     stance(mid);holdPose(5);
     finishAction();
 }
+static void shake(u8 stick);
 static void interact(void){
-    if(verb==PICK && (target==TWIG || target==GLASS || target==NUT))
+    if(verb==SHOVE && target==PALM) shake(0);
+    else if(verb==PICK && (target==TWIG || target==GLASS || target==NUT))
         gesture(KNEEL_POSE);
     else if(verb==PICK && target==POLE) gesture(REACH_POSE);
     else if(verb==GIVE && item && spots[target].verb==TALK)
         gesture(target==BIRD?UP_POSE:REACH_POSE);
+}
+
+/* Props borrow the pointer and shadow. X is in multicolour pixels. */
+static void prop(u8 slot,u8 image,u8 ink){
+    memcpy((void*)(0xc600+64u*slot),(const void*)(0xae00+64u*image),64);
+    REG(0xd027+slot)=ink;
+}
+static void place(u8 slot,u8 x,u8 y){
+    u8 bit=slot+1;
+    REG(0xd000+2*slot)=24+2*x;
+    REG(0xd001+2*slot)=50+y;
+    if(x>=116) REG(0xd010)|=bit;
+    else REG(0xd010)&=~bit;
+    REG(0xd015)|=bit;
+}
+static void shake(u8 stick){
+    u8 i;
+    beginAction();
+    stance(HALF_POSE);holdPose(5);
+    stance(stick?UP_POSE:REACH_POSE);
+    if(stick){
+        prop(0,BRANCH,9);
+        place(0,121,67);
+    }
+    for(i=0;i<6;i++){
+        shiftArt(SWAY);
+        holdPose(3+i);
+    }
+    finishAction();
+}
+static void dropNut(void){
+    /* Accelerate towards his shoe, bounce off it, then roll to a stop. */
+    static const u8 path[][2]={
+        {129,31},{129,32},{129,34},{128,38},{128,43},{127,50},
+        {126,59},{124,69},{122,80},{119,92},{116,102},{117,96},
+        {118,93},{119,94},{120,98},{120,104},{119,102},{119,104}
+    };
+    u8 i;
+    shake(1);
+    beginAction();
+    patch(BARE_PALM);
+    prop(0,NUT_IMG,9);
+    for(i=0;i<sizeof(path)/2;i++){
+        place(0,path[i][0],path[i][1]);
+        if(i==10) stance(BEND_POSE);
+        holdPose(i==10?6:2);
+    }
+    finishAction();
+}
+static void scuttle(void){
+    u8 i,x,y;
+    beginAction();
+    stance(BEND_POSE);
+    prop(1,NUT_IMG,9);
+    for(i=0;i<8;i++){
+        place(1,66+(i>>1),92-2*i);
+        holdPose(3);
+    }
+    patch(NO_CRAB);
+    for(i=0;i<44;i++){
+        x=67+2*i;
+        y=84+(i<20?i:20)+(i&1);
+        prop(0,RUN0+(i&1),2);
+        place(0,x,y);
+        place(1,x+3,y-6);
+        holdPose(2);
+    }
+    finishAction();
+}
+static void unlock(void){
+    u8 i;
+    beginAction();
+    stance(BEND_POSE);
+    patch(UNLOCK);
+    prop(0,PADLOCK,7);
+    prop(1,LINK,12);
+    for(i=0;i<10;i++){
+        place(0,3,88+(i*i>>2));
+        place(1,1+i,85+2*i);
+        holdPose(3);
+    }
+    finishAction();
+}
+static void rockBoat(void){
+    u8 i;
+    beginAction();
+    stance(BEND_POSE);
+    for(i=0;i<4;i++){shiftArt(ROCK);holdPose(6+i);}
+    finishAction();
 }

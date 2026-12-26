@@ -567,6 +567,12 @@ static void resume(void){
         }
         if(op==OP_SET){
             key=next();bag[key]=next();changed=1;
+            if(bag[key]) switch(key){
+            case F_cocoDown:dropNut();break;
+            case F_crabGone:scuttle();break;
+            case F_plugged:rockBoat();break;
+            case F_unchained:unlock();break;
+            }
             continue;
         }
         if(op==OP_MENU || op==OP_BOUT){
