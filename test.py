@@ -188,19 +188,21 @@ def action(verb,name,item='',expect=''):
         click(*locations[name],name,True)
     return drain(expect)
 
-def number_key(n):
+def matrix_key(row,mask):
     # Simulate the low bit on CIA port B immediately after the selected
     # row is read, just like the joystick injection at the port A read.
-    row=(128,2,4,8)[(n-1)//2]
     op=bytes((0xa9,row,0x8d,2,0xdc,0xad,1,0xdc,0x49,0xff))
     addr=engine.index(op)+0x0801+8
     stop=cmd(f'break {addr:04x}')
     ident=re.search(r'BREAK:\s*(\d+)',stop)[1]
     assert 'Stop on' in cmd('x')
     cmd('delete '+ident)
-    cmd('r a = $fe' if n%2 else 'r a = $f7')
+    cmd(f'r a = ${255-mask:02x}')
     step()
     step()
+
+def number_key(n):
+    matrix_key((128,2,4,8)[(n-1)//2],1 if n%2 else 8)
 
 def answer(text,expect=''):
     view=screen()
@@ -307,7 +309,15 @@ if os.getenv('CHECK_SPLIT'):
 
 
 def island(name,expect=''):
-    click(*{'BEACH':(33,77),'JUNGLE':(80,40),'DOCKS':(119,65)}[name],name,True)
+    assert not any(screen()[1:])
+    cursor(*buttons['use'])
+    tap()
+    cursor(87,164)
+    tap()
+    matrix_key(2,64)  # E (Use) must not override travel.
+    cursor(*{'BEACH':(33,77),'JUNGLE':(80,40),'DOCKS':(119,65)}[name])
+    assert screen()==[name]+['']*9,screen()
+    click(x,y,name,True)
     return drain(expect)
 
 if os.getenv('PREVIEW'):
