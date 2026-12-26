@@ -75,6 +75,8 @@ def merge(old,local,new,keep,details=False):
     for item in new['game']['items']:
         if item not in old['items']:
             print('New item',item)
+        elif old['items'][item]['name']!=new['items'][item]['name']:
+            print('Renamed',item,old['items'][item]['name'],'->',new['items'][item]['name'])
     for field in ('cards','cast'):
         if old['game'][field]!=new['game'][field]:
             print('Updated',field)
@@ -152,6 +154,10 @@ def main():
     base=re.search(r'\(([0-9a-f]{40})\)$',local['game']['source'])[1]
     with TemporaryDirectory() as temp:
         old,new=(trace(args.repo,ref,Path(temp)) for ref in (base,args.revision))
+        if args.diff:
+            print('Web code changes to review for C64 controls, movement, art and story',flush=True)
+            subprocess.run(['git','-C',args.repo,'log','--oneline',base+'..'+args.revision,
+                            '--','js',':(exclude)js/version.js'],check=True)
         result=merge(old,local,new,set(args.keep),args.diff)
         # Compile the candidate away from the worktree before offering it for use.
         stage=Path(temp)/'candidate'
