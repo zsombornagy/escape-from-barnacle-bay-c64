@@ -104,6 +104,17 @@ clear:
     sta $d400,x
     dex
     bpl clear
+    ; Copy bank 0's masking tables under BASIC before switching out ROM.
+    lda #0
+    sta $de00
+    ldx #0
+masks:
+    .repeat 14,i
+    lda $8100+i*256,x
+    sta $a000+i*256,x
+    .endrepeat
+    inx
+    bne masks
     ; Bank 9 holds the walk cycle. Write under the KERNAL before enabling IRQs.
     lda #9
     sta $de00
@@ -475,7 +486,7 @@ fetchByte:
 ; Each row index selects three keep bytes shared by the white and color planes.
 .export _clipHero, _depthRows, _heroPage
 .segment "RODATA"
-_depthRows: .incbin "data/depth.bin"
+_depthRows = $a000
 keep = _depthRows + 38*74
 .bss
 _heroPage: .res 1

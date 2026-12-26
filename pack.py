@@ -5,6 +5,9 @@ prg = Path('engine.prg').read_bytes()
 rooms = Path('data/rooms.bin').read_bytes()
 assert len(boot)<=8192 and prg[:2]==b'\x01\x08' and len(prg)-2<=24576
 assert len(rooms)==5*6000
+depth=Path('data/depth.bin').read_bytes()
+assert len(boot)<=256 and len(depth)<=14*256
+boot=boot.ljust(256,b'\xff')+depth
 rom = boot.ljust(8192,b'\xff')+prg[2:].ljust(24576,b'\0')
 faces = Path('data/faces.bin').read_bytes()
 assert len(faces)==5*128
