@@ -19,7 +19,7 @@ def cmd(c):
     data=b''
     # On connection VICE can send a prompt before the first command's
     # response. Match the response as well as the final prompt.
-    marker={'registers':b'.;', 'break':b'BREAK:', 'x':b'#1 (Stop on',
+    marker={'registers':b'.;', 'break':b'BREAK:', 'x':b'(Stop on',
             'm':b'>C:', 'io':b'>C:d410'}.get(c.split()[0],b'')
     while marker not in data or not re.search(rb'\(C:\$....\) $',data):
         chunk=s.recv(8192)
@@ -188,12 +188,35 @@ def action(verb,name,item='',expect=''):
         click(*locations[name],name,True)
     return drain(expect)
 
+def number_key(n):
+    # Simulate the low bit on CIA port B immediately after the selected
+    # row is read, just like the joystick injection at the port A read.
+    row=(128,2,4,8)[(n-1)//2]
+    op=bytes((0xa9,row,0x8d,2,0xdc,0xad,1,0xdc,0x49,0xff))
+    addr=engine.index(op)+0x0801+8
+    stop=cmd(f'break {addr:04x}')
+    ident=re.search(r'BREAK:\s*(\d+)',stop)[1]
+    assert 'Stop on' in cmd('x')
+    cmd('delete '+ident)
+    cmd('r a = $fe' if n%2 else 'r a = $f7')
+    step()
+    step()
+
 def answer(text,expect=''):
-    for row,line in enumerate(screen()[1:],1):
+    view=screen()
+    n=0
+    for row,line in enumerate(view[1:],1):
+        if line[:1].isdigit():
+            n+=1
+            assert int(line[0])==n,(line,view)
         if text in line:
-            click(60,124+row*8)
+            assert n
+            if os.getenv('NUMBER_KEYS'):
+                number_key(n)
+            else:
+                click(60,124+row*8)
             return drain(expect)
-    raise AssertionError((text,screen()))
+    raise AssertionError((text,view))
 
 def double_fire(name,expect):
     click(*locations[name],name)
@@ -306,7 +329,7 @@ shot('barnaby')
 answer('GLUM','HARBOUR')
 view=answer('WHO ARE YOU','SENIOR RESIDENT')
 assert 'WHO ARE YOU' not in str(view)
-assert 'WALK TO' in view[0]  # Goodbye was the only remaining option.
+assert 'PICK UP' in view[5]  # Goodbye was the only remaining option.
 action('talk','BARNABY',expect='YOU AGAIN')
 answer('WHO ARE YOU','BEETLES')
 click(40,40)
@@ -415,7 +438,7 @@ answer('IF I WIN','COMPASS')
 view=answer('CHALLENGE','SERPENT')
 wrong=next(s for s in ['NICE HAT','MY MUM','ONIONS','LADLES','SO\'S YOUR FACE','SOUFFLE'] if s in str(view))
 answer(wrong,'REAL COMEBACKS')
-assert 'WALK TO' in screen()[0]
+assert 'PICK UP' in screen()[5]
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
 action('walk','BEACH')
@@ -458,7 +481,7 @@ shot('duel2')
 answer('GARDEN','HOSE')
 answer('LAUGH','LAUGHING')
 answer('RUNNING','GOT THE COMPASS')
-assert 'WALK TO' in screen()[0]
+assert 'PICK UP' in screen()[5]
 action('talk','HARDTACK',expect='HUMILIATED')
 locations['DOCKS']=(66,60)
 action('walk','DOCKS')
