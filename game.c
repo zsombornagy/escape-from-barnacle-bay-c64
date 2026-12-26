@@ -251,8 +251,9 @@ extern const u8 depthRows[];
 extern u8 heroPage;
 void __fastcall__ clipHero(const u8 *rows);
 
+static u8 oldX=NONE;
 static u8 heroBase(void){
-    static u8 oldX=NONE,oldY,oldBase,oldMouth;
+    static u8 oldY,oldBase,oldMouth;
     u8 base=(left?7:0)+(moving?1+stride/4:0);
     base=base<12?204+4*base:16+4*(base-12);
     if(room!=BEACH || hx<117 || hy>109 || (hx>140 && hy>105)) return base;
@@ -541,6 +542,7 @@ static void choices(u8 battle){
         options[i]=address();
     }
 }
+#include "interactions.h"
 /* Consume effects in web order, yielding at a speech line or a choice. */
 static void resume(void){
     u8 op,key,k,n,changed=0;
@@ -665,6 +667,7 @@ static void arrive(void){
     if(target!=END){
         left=hx>=spots[target].l+((spots[target].r-spots[target].l)>>1);
         if(verb!=WALK || spots[target].verb==GO){
+            interact();
             run(target,verb,item);
             return;
         }
