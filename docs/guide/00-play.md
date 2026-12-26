@@ -8,7 +8,7 @@ Select **Play cartridge**. Press Space or Fire to start the game and advance dia
 
 Press Fire once to look at a person or object. Double-tap Fire for the highlighted action, such as talking to someone or picking up a loose item. Select **Walk to** to approach without interacting.
 
-Click the ground to walk or a path to open the island map. Choose the beach, docks or jungle. For **Give** or **Use**, select the verb, an inventory item and a target. Reloading the page resets the game.
+Click the ground to walk or a path to open the island map. Choose the beach, docks or jungle. The verbs and inventory return when Fennimore arrives. For **Give** or **Use**, select the verb, an inventory item and a target. Reloading the page resets the game.
 
 On a Commodore 64, copy the CRT to a Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in port 2. Power up and select the CRT.
 
