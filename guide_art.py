@@ -152,6 +152,23 @@ def clip(n,after):
     return action_frames(n)+[capture(after).crop((0,0,320,120))]*18
 
 beach_actions=clip(2,'fallen')+action_frames(3)+clip(4,'fed')
+# The first 38 PAL ticks precede the coconut drop. Only the six fronds
+# may change in the canopy, including the pixels they uncover.
+from beach import fronds
+leaves=Image.new('L',(160,60))
+for sway in (False,True):
+    fronds(ImageDraw.Draw(leaves),sway)
+leaves=leaves.resize((320,60),Image.Resampling.NEAREST)
+rest=beach_actions[0].crop((0,0,320,60))
+moved=False
+for tick,im in enumerate(beach_actions[:38]):
+    delta=ImageChops.difference(rest,im.crop((0,0,320,60)))
+    for y in range(60):
+        for x in range(320):
+            if delta.getpixel((x,y))!=(0,0,0):
+                assert leaves.getpixel((x,y)),('Moving background',tick,x,y)
+                moved=True
+assert moved, 'The palm should shake before the coconut falls'
 action_gif('coconut',[enlarge(im,3) for im in beach_actions])
 
 # Present the three reactions side by side, in the same time scale.
