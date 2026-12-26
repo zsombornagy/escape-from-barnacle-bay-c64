@@ -28,11 +28,25 @@ def cmd(c):
     return data.decode('latin1')
 
 preview=None
+actions=0
 def step(key=0):
     global preview
     if key:
         cmd(f'r a = ${255-key:02x}')
-    assert 'Stop on' in cmd('x')
+    global actions
+    stop=cmd('x')
+    if os.getenv('ACTIONS') and '#2 (Stop on' in stop:
+        actions+=1
+        tick=0
+        while '#2 (Stop on' in stop:
+            shot(f'act{actions:02}-{tick:03}')
+            tick+=1
+            assert tick<240
+            stop=cmd('x')
+        print('Motion',actions,tick)
+        assert bitmap(0xd01c)==48  # The pointer sprites are single-colour again.
+        assert 10<=tick<=160,tick
+    assert '#1 (Stop on' in stop,stop
     if preview is not None:
         if preview%2==0: shot(f'walk{preview:03}')
         preview+=1
@@ -54,6 +68,10 @@ def shot(name):
 
 cmd('registers')
 cmd(f'break {pc:04x}')
+if os.getenv('ACTIONS'):
+    # Stop at the countdown after each raster tick of holdPose.
+    tick=engine.index(bytes.fromhex('aa ac a6 02 d0 0c 18 69 02 c9 05'))+0x0801+26
+    cmd(f'break {tick:04x}')
 step()
 step()
 def card(key,rows):
@@ -507,4 +525,6 @@ card('END_P2',view[4:8])
 card('END_TAIL',view[8:9])
 tap()
 assert 'ESCAPE' in screen()[0]
+if os.getenv('ACTIONS'):
+    assert actions==14,actions
 s.sendall(b'quit\n')
