@@ -343,6 +343,9 @@ static u8 defaultLook(void){
     return verb==WALK && !chosen && hover!=NONE &&
         (hover>=POCKET || (hover<END && spots[hover].verb!=GO));
 }
+static const char *itemName(u8 i){
+    return i==ROD?spots[POLE].name:verbs[i];
+}
 static void sentence(void){
     u8 shown=defaultLook()?EXAMINE:verb;
     u8 col=1;
@@ -352,13 +355,13 @@ static void sentence(void){
     memset(chars+BASE,32,40);
     put(0,col,3,labels[shown]);col+=strlen(labels[shown])+1;
     if(item){
-        put(0,col,7,verbs[item]);col+=strlen(verbs[item])+1;
+        put(0,col,7,itemName(item));col+=strlen(itemName(item))+1;
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
     }
     if(hover<END) put(0,col,1,targetName(hover));
     else if(room==ISLAND && hover==NONE && verb==WALK)
         put(0,col,1,"beach, docks or jungle");
-    else if(hover>=POCKET && hover!=NONE) put(0,col,1,verbs[hover-POCKET]);
+    else if(hover>=POCKET && hover!=NONE) put(0,col,1,itemName(hover-POCKET));
     if(direct){
         memcpy(SCREEN+BASE,chars+BASE,40);
         memcpy(COLOR+BASE,inks+BASE,40);

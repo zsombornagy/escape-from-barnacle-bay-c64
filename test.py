@@ -152,7 +152,7 @@ buttons={'give':(7,164),'pick':(36,164),'use':(65,164),
          'close':(7,196),'talk':(36,196),'walk':(65,196)}
 locations={'BARREL':(100,77),'DINGHY':(30,88),'DRIFTWOOD':(100,108),'PALM':(131,44),
  'COCONUT':(120,106),'CRAB':(74,94),'BOTTLE':(81,95),'DOCKS':(152,83),
- 'ROD':(104,64),'HARBOUR':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
+ 'ROD':(104,64),'WATER':(90,110),'PRUITT':(128,55),'RUSTY':(28,62),
  'HARDTACK':(36,60),'PARROT':(89,40),'BEACH':(5,94),'JUNGLE':(100,66),
  'BARNABY':(90,70),'CURIOS':(85,62),'MR QU':(110,56),'PADLOCK':(4,91)}
 
@@ -343,9 +343,9 @@ if not os.getenv('SKIP_OFFER'):
 answer('GOODBYE')
 action('pick','ROD',expect='TAKE IT IF YOU LIKE' if os.getenv('SKIP_OFFER') else 'AT LAST')
 for catch in ('SEAWEED','BENT FORK','BOOT','TIN CAN','BONES','MORE SEAWEED'):
-    action('use','HARBOUR','ROD',expect=catch)
+    action('use','WATER','ROD',expect=catch)
 assert all(k in str(screen()[1:]) for k in ('SEAWEED','FORK','TIN','BONES'))
-action('use','HARBOUR','BONES',expect='ENOUGH OF THE SEA')
+action('use','WATER','BONES',expect='ENOUGH OF THE SEA')
 click(*buttons['use'])
 pocket('FORK')
 pocket('SEAWEED')

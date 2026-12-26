@@ -15,7 +15,7 @@
     "SHORE": {"target": "dock/path to the beach", "label": "beach", "bounds": [0, 0, 7, 119], "stand": [6, 91], "primary": "GO"},
     "BAR": {"target": "dock/Rusty Anchor tavern", "label": "rusty anchor", "bounds": [19, 28, 39, 82], "stand": [29, 85], "primary": "GO"},
     "STORE": {"target": "dock/Quibble's Curios", "label": "quibble's curios", "bounds": [76, 44, 94, 83], "stand": [85, 85], "primary": "GO"},
-    "WATER": {"target": "dock/water", "label": "harbour", "bounds": [0, 102, 159, 119], "stand": [75, 100], "primary": "LOOK"},
+    "WATER": {"target": "dock/water", "label": "water", "bounds": [0, 102, 159, 119], "stand": [75, 100], "primary": "LOOK"},
     "POLE": {"target": "dock/fishing rod", "label": "fishing rod", "bounds": [100, 52, 111, 86], "stand": [102, 90], "primary": "TAKE"},
     "CLERK": {"target": "dock/Dockmaster Pruitt", "label": "pruitt", "bounds": [115, 39, 146, 82], "stand": [113, 92], "primary": "TALK"},
     "BARREL": {"target": "dock/barrel", "label": "barrel", "bounds": [97, 68, 106, 88], "stand": [97, 90], "primary": "LOOK"},
