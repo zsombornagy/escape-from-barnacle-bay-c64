@@ -130,3 +130,52 @@ static void rockBoat(void){
     for(i=0;i<4;i++){shiftArt(ROCK);holdPose(6+i);}
     finishAction();
 }
+
+static void jig(void){
+    u8 i;
+    beginAction();
+    for(i=0;i<3;i++){
+        /* Keep the high-resolution face registered to the bitmap body. */
+        shiftArt(HOP);REG(0xd00d)-=2;holdPose(3);
+        shiftArt(HOP);shiftArt(LEAP);REG(0xd00d)-=2;holdPose(5);
+        shiftArt(LEAP);shiftArt(HOP);REG(0xd00d)+=2;holdPose(3);
+        shiftArt(HOP);REG(0xd00d)+=2;holdPose(5);
+    }
+    finishAction();
+}
+static void feed(void){
+    u8 i;
+    beginAction();
+    stance(UP_POSE);
+    prop(0,COOKIE,7);
+    for(i=0;i<6;i++){
+        place(0,88+i,58-4*i);
+        holdPose(2);
+    }
+    prop(1,DUST,7);
+    for(i=0;i<3;i++){
+        shiftArt(PECK);
+        place(1,93,40);
+        holdPose(4);
+        shiftArt(PECK);
+        place(1,93,44);
+        holdPose(4);
+        REG(0xd015)&=253;
+    }
+    finishAction();
+}
+static u8 stampDue;
+static void stamp(void){
+    u8 i;
+    beginAction();
+    prop(1,PAPER,1);
+    place(1,118,63);
+    prop(0,SEAL,2);
+    for(i=0;i<6;i++){
+        place(0,118,50+(i*i>>2));
+        holdPose(3);
+    }
+    place(0,118,58);holdPose(5);
+    place(0,118,52);holdPose(7);
+    finishAction();
+}

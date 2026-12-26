@@ -552,6 +552,7 @@ static void resume(void){
     speaker=NONE;
     setPose(0);
     mode=PLAY;
+    if(stampDue){stampDue=0;stamp();}
     for(;;){
         op=next();
         if(op==OP_STOP) break;
@@ -567,7 +568,12 @@ static void resume(void){
         }
         if(op==OP_SET){
             key=next();bag[key]=next();changed=1;
+            /* The signed form is taken before the inspection line.
+               Wait for the player to dismiss it before stamping. */
+            if(key==SIGNED && !bag[key] && room==DOCK) stampDue=1;
             if(bag[key]) switch(key){
+            case F_happy:jig();break;
+            case F_fed:feed();break;
             case F_cocoDown:dropNut();break;
             case F_crabGone:scuttle();break;
             case F_plugged:rockBoat();break;
