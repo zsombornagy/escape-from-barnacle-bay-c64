@@ -16,8 +16,8 @@
 #define SEAL_MARK 49
 #define DUST 50
 #define SWAY 0x9000
-#define ROCK 0x921a
-#define ROLL 0x9350
-#define PECK 0x9492
-#define HOP 0x94c6
-#define LEAP 0x95ea
+#define ROCK 0x9148
+#define ROLL 0x927e
+#define PECK 0x93c0
+#define HOP 0x93f4
+#define LEAP 0x9518

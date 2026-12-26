@@ -167,10 +167,9 @@ for p in range(1,1+12*patches[0],12):
     rooms[start+4800+cell]=patches[p+10]
     rooms[start+5400+cell]=patches[p+11]
 deltas=bytearray()
-def shift(name,room,box,dx,dy):
+def shift(name,room,box=None,dx=0,dy=0,*,pixels=None):
     header.append(f'#define {name} 0x{0x9000+len(deltas):04x}')
     bank=rooms[6000*room:][:6000]
-    x0,y0,x1,y1=box
     def read(x,y):
         cell=y//8*40+x//4
         s=bank[4800+cell]
@@ -178,21 +177,27 @@ def shift(name,room,box,dx,dy):
         addr=8*cell+y%8
         bit=6-2*(x%4)
         return addr,bit,inks,(bank[addr]>>bit)&3
+    if pixels is None:
+        x0,y0,x1,y1=box
+        def shifted():
+            for y in range(y0,y1):
+                for x in range(x0,x1):
+                    _,_,src,v=read(x-dx,y-dy)
+                    yield x,y,src[v]
+        pixels=shifted()
     xor={}
-    for y in range(y0,y1):
-        for x in range(x0,x1):
-            addr,bit,inks,old=read(x,y)
-            _,_,src,v=read(x-dx,y-dy)
-            ink=src[v]
-            if inks[old]==ink:continue
-            if ink in inks: new=inks.index(ink)
-            elif name.startswith('HOP'):new=next((inks.index(i) for i in (10,15,12,9,8) if i in inks),old)
-            else:continue
-            xor[addr]=xor.get(addr,0)^((new^old)<<bit)
+    for x,y,ink in pixels:
+        addr,bit,inks,old=read(x,y)
+        if inks[old]==ink:continue
+        if ink in inks: new=inks.index(ink)
+        elif name.startswith('HOP'):new=next((inks.index(i) for i in (10,15,12,9,8) if i in inks),old)
+        else:continue
+        xor[addr]=xor.get(addr,0)^((new^old)<<bit)
     for addr,mask in sorted(xor.items()):
         if mask:deltas.extend((0xe0+(addr>>8),addr&255,mask))
     deltas.append(0)
-shift('SWAY',0,(99,10,156,32),1,0)
+fronds=iter((data/'fronds.bin').read_bytes())
+shift('SWAY',0,pixels=zip(fronds,fronds,fronds,strict=True))
 shift('ROCK',0,(10,78,50,97),0,-1)
 shift('ROLL',0,(10,78,50,97),0,1)
 shift('PECK',2,(88,31,96,41),0,2)

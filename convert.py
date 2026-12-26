@@ -110,6 +110,14 @@ if __name__ == '__main__':
     parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
     style=parser.parse_args().beach
     Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
+    # Compare two drawings before VIC cell quantization. Where a leaf
+    # moves away, reveal the original jungle at that exact coordinate.
+    from beach import paint
+    beach=original('beach')
+    still=paint(beach,style)
+    bent=paint(beach,style,sway=True)
+    y,x=np.nonzero(still!=bent)
+    Path('data/fronds.bin').write_bytes(np.column_stack((x,y,bent[y,x])).astype('uint8').tobytes())
     Path('data/island.bin').write_bytes(picture(original('island'),'island'))
     songs = json.loads((content/'music.json').read_text())
     notes = ['-','.']

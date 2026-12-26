@@ -3,7 +3,7 @@ from depth import palm_center
 import numpy as np
 from PIL import Image, ImageDraw
 
-def paint(im, style, change=None):
+def paint(im, style, change=None, sway=False):
     warm=style=='afterglow'
     canvas=Image.new('L',(160,120))
     d=ImageDraw.Draw(canvas)
@@ -105,13 +105,7 @@ def paint(im, style, change=None):
         d.line((x-2,y,x+2,y),0)
         d.line((x-1,y,x+1,y),9 if y%6 else 0)
         if y%6 not in (0,1): d.point((x-1,y),8)
-    for end,mid in [((110,34),(119,24)),((114,56),(121,30)),((120,15),(126,17)),
-                    ((141,10),(134,17)),((154,29),(146,21)),((149,49),(145,31))]:
-        for t in np.linspace(0,1,25):
-            x,y=[round((1-t)**2*a+2*t*(1-t)*b+t*t*c)
-                 for a,b,c in zip((132,30),mid,end)]
-            d.line((x,y,x-1,y+max(1,round(4*(1-t)))),5)
-            d.point((x,y),13)
+    fronds(d,sway)
     if change!="bare":
         stamp(129,31,['.00.00.','0880980','0890990','.00.00.'])
     if change!="unlocked":
@@ -154,3 +148,15 @@ def paint(im, style, change=None):
     d.polygon([(152,81),(156,84),(152,87)],7)
     d.line((145,88,155,88),8)
     return np.asarray(canvas)
+
+
+def fronds(d,sway):
+    """Bend only the outer leaves, leaving the crown and coconuts fixed."""
+    for end,mid in [((110,34),(119,24)),((114,56),(121,30)),((120,15),(126,17)),
+                    ((141,10),(134,17)),((154,29),(146,21)),((149,49),(145,31))]:
+        for t in np.linspace(0,1,25):
+            x,y=[round((1-t)**2*a+2*t*(1-t)*b+t*t*c)
+                 for a,b,c in zip((132,30),mid,end)]
+            if sway and t>0.3: x+=1
+            d.line((x,y,x-1,y+max(1,round(4*(1-t)))),5)
+            d.point((x,y),13)
