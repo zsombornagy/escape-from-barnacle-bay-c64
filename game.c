@@ -365,12 +365,25 @@ static void sentence(void){
         chars=SCREEN;inks=COLOR;
     }
 }
+static u8 mainVerb(u8 h){
+    static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,USE};
+    if(h==NONE) return NONE;
+    if(h>=POCKET)
+        return h==POCKET+BOTTLE || (h==POCKET+BOOT && !bag[F_bootEmpty])?UNCORK:USE;
+    if(h>=END) return NONE;
+    if(h==GLASS && !gone) return EXAMINE;
+    return primary[spots[h].verb];
+}
+static u8 litVerb(void){
+    if(chosen || verb!=WALK) return verb;
+    return mainVerb(hover);
+}
 static void highlight(u8 h,u8 on){
     u8 i;
     if(h==NONE || h<BUTTON) return;
     if(h<POCKET){
         i=h-BUTTON;
-        put(5+2*(i/3),columns[i%3],on?1:verb==i && (chosen || verb!=WALK)?7:13,labels[i]);
+        put(5+2*(i/3),columns[i%3],on?1:litVerb()==i?7:13,labels[i]);
     } else {
         for(i=0;i<ITEM_COUNT;i++) if(slots[i]==h-POCKET){
             put(pocketRow+(i>>1),i&1?32:22,on?1:item==slots[i]?7:15,verbs[slots[i]]);
@@ -381,8 +394,6 @@ static void highlight(u8 h,u8 on){
 static void panel(void){
     u8 i,n=0,x,y;
     memset(slots,0,sizeof(slots));
-    for(i=0;i<9;i++)
-        put(5+2*(i/3),columns[i%3],verb==i && (chosen || verb!=WALK)?7:13,labels[i]);
     /* Expand upwards only when the five normal rows are full. */
     for(i=STICK;i<COUNT;i++) if(bag[i]) slots[n++]=i;
     pocketRow=n<=10?5:10-((n+1)>>1);
@@ -395,6 +406,8 @@ static void panel(void){
     }
 
     hover=hit();
+    for(i=0;i<9;i++)
+        put(5+2*(i/3),columns[i%3],litVerb()==i?7:13,labels[i]);
     highlight(hover,1);
     sentence();
 }
@@ -598,7 +611,6 @@ static void arrive(void){
     }
     resetVerb();
     draw();
-    sprites();
 }
 static void walk(void){
     if(room==ISLAND){
@@ -665,7 +677,6 @@ static u8 verbKey(void){
     return NONE;
 }
 static void press(void){
-    static const u8 primary[]={EXAMINE,PICK,SPEAK,WALK,USE};
     u8 previous=tapped;
     tapped=NONE;
     randomByte+=frame;
@@ -687,7 +698,7 @@ static void press(void){
     }
     if(moving){moving=0;resetVerb();draw();}
     if(defaultLook()){
-        if(hover<END && (spots[hover].verb==LOOK || (hover==GLASS && !gone))){
+        if(mainVerb(hover)==EXAMINE){
             target=hover;verb=EXAMINE;arrive();return;
         }
         if(previous!=hover){
@@ -696,12 +707,12 @@ static void press(void){
         }
         if(hover>=POCKET){
             u8 i=hover-POCKET;
-            if(i==BOTTLE || (i==BOOT && !bag[F_bootEmpty])){
+            if(mainVerb(hover)==UNCORK){
                 run(END+i-STICK,UNCORK,0);return;
             }
             verb=USE;
         } else {
-            verb=primary[spots[hover].verb];
+            verb=mainVerb(hover);
             sentence();
         }
     }
@@ -720,6 +731,12 @@ static void pointer(u8 j,u8 speed){
     hover=hit();
     if(old!=hover){
         if(mode==PLAY){
+            if(!chosen && verb==WALK){
+                u8 v=mainVerb(old);
+                if(v!=NONE) highlight(BUTTON+v,0);
+                v=mainVerb(hover);
+                if(v!=NONE) highlight(BUTTON+v,0);
+            }
             highlight(old,0);
             highlight(hover,1);
             if(!moving) sentence();
