@@ -104,13 +104,17 @@ static void scuttle(void){
         place(1,66+(i>>1),92-2*i);
         holdPose(3);
     }
+    /* Cover the bitmap crab before erasing it, even if the patch
+       takes us across the raster line that displays its claws. */
+    prop(0,RUN0,2);
+    place(0,67,84);
     patch(NO_CRAB);
     /* Face the fleeing crab from the normal right-facing stance. */
     for(i=0;i<4;i++) SCREEN[1018+i]=204+i;
     for(i=0;i<44;i++){
         x=67+2*i;
         y=84+(i<20?i:20)+(i&1);
-        prop(0,RUN0+(i&1),2);
+        if(i) prop(0,RUN0+(i&1),2);
         place(0,x,y);
         place(1,x+3,y-6);
         holdPose(2);
