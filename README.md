@@ -39,8 +39,9 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 | A · Open | S · Look at | D · Push |
 | Z · Close | X · Talk to | C · Walk to |
 
-- **Walk to** is the default. Click the ground to move, or a doorway to enter a building. Paths lead to the island map. Select the beach, docks or jungle to follow the trail. Click again to redirect Fennimore.
-- **Double-tap fire** on the same target within 0.4 seconds while **Walk to** is selected. Fennimore starts walking on the first tap. The second tells him to talk to a person, pick up a loose item, examine scenery or use the dinghy. In your pockets, double-tap the bottle to open it or the boot to search it.
+- With no verb selected, press Fire once to look at an object or character. Click the ground to walk or an exit to leave. Selecting **Walk to** explicitly lets you approach an object without examining it.
+- **Double-tap Fire** on the same target within about 0.35 seconds to use the highlighted verb. In your pockets this opens the bottle, searches an unsearched boot or selects an item for **Use**.
+
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
 - Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
@@ -59,7 +60,7 @@ This adaptation of [the original web game](https://zsombornagy.github.io/escape-
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
-The web game uses left click for the selected verb and right click for talking or examining. Double fire on the C64 also handles pickups and using the dinghy. Navigation uses a floor area per room and predefined interaction points. There is no voice-over or saved progress.
+Double Fire corresponds to a right click in the browser game. The C64 uses a floor area per room, fixed interaction points and a detour around the crab while it guards the bottle. There is no voice-over or saved progress.
 
 The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
@@ -73,7 +74,7 @@ Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The gen
 
 Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
-The current story check covers 392,320,830 actions and replies across 2,491,840 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
+The current story check covers 392,410,150 actions and replies across 2,484,160 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
 
 ### Play through in VICE
 
@@ -88,3 +89,5 @@ x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.
 Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. It contains spoilers.
 
 For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
+
+For a short beach test, run `CHECK_BEACH=1 python3 test.py` against a fresh VICE instance. It reads sprite positions and verb colours to check single-fire Look, explicit Walk to, the crab detour and the distance covered in one second.

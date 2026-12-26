@@ -1,8 +1,10 @@
 ## What happens when you press Fire?
 
-With **Walk to** selected and the cursor over a character, a single tap of Fire sets Fennimore walking straight away. A quick second tap tells him to talk when he gets there. How can the game respond to the first tap before it knows whether a second one is coming?
+With the pointer over Pruitt, the sentence says **Look at** and **Talk to** lights up. The sentence describes a single press of Fire. The yellow verb tells us what a double press will do.
 
-The first tap sets a destination and records the target and the time. A second tap on the same target can change what Fennimore will do when he arrives. The game gives you 20 frames on a PAL machine or 24 on NTSC. At roughly 50 and 60 frames per second respectively, both give you about four tenths of a second.
+A joystick has just one button, so the first press records the target and the frame number. A second press on Pruitt within 18 PAL frames or 21 NTSC frames starts the conversation. Both intervals are about 350 milliseconds. If the time runs out, Fennimore describes Pruitt instead. Scenery with only a Look action responds immediately.
+
+Choosing **Walk to** explicitly bypasses that timer. The web game moves Fennimore 60 pixels horizontally each second. Each step on the C64 covers two pixels, so we need 30 steps per second. On PAL that works out to three steps every five frames. On NTSC it’s one every two frames.
 
 ### Reading a joystick
 
