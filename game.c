@@ -224,6 +224,7 @@ static u8 hit(void){
         for(i=0;i<count;i++) if(r>=drawAt[i] && r<lastY[i]) return i;
         return NONE;
     }
+    if(room==ISLAND && cy>=120) return NONE;
     if(cy<120){
         for(i=first[room],s=spots+i;i<first[room+1];i++,s++){
             if(cx>=s->l && cx<=s->r && cy>=s->t && cy<=s->b){
@@ -353,7 +354,9 @@ static void sentence(void){
     chars=(u8*)0x7000;
     inks=(u8*)0x7400;
     memset(chars+BASE,32,40);
-    put(0,col,3,labels[shown]);col+=strlen(labels[shown])+1;
+    if(room!=ISLAND){
+        put(0,col,3,labels[shown]);col+=strlen(labels[shown])+1;
+    }
     if(item){
         put(0,col,7,itemName(item));col+=strlen(itemName(item))+1;
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
@@ -383,7 +386,7 @@ static u8 litVerb(void){
 }
 static void highlight(u8 h,u8 on){
     u8 i;
-    if(h==NONE || h<BUTTON) return;
+    if(room==ISLAND || h==NONE || h<BUTTON) return;
     if(h<POCKET){
         i=h-BUTTON;
         put(5+2*(i/3),columns[i%3],on?1:litVerb()==i?7:13,labels[i]);
@@ -396,6 +399,11 @@ static void highlight(u8 h,u8 on){
 }
 static void panel(void){
     u8 i,n=0,x,y;
+    if(room==ISLAND){
+        hover=hit();
+        sentence();
+        return;
+    }
     memset(slots,0,sizeof(slots));
     /* Expand upwards only when the five normal rows are full. */
     for(i=STICK;i<COUNT;i++) if(bag[i]) slots[n++]=i;
@@ -862,7 +870,7 @@ int main(void){
             old=j;
             continue;
         }
-        if(mode==PLAY && key<REPLY){
+        if(mode==PLAY && room!=ISLAND && key<REPLY){
             moving=item=0;chosen=1;
             tapped=NONE;
             verb=key;
