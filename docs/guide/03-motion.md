@@ -60,6 +60,28 @@ The instruction is called exclusive OR, usually written **XOR**. A one in the ma
 
 That’s why the same instruction can open the claw and close it again. The whole movement changes four bytes, including the one shown here. The other claw and the eyes have their own masks. A counter advances once per frame and wraps around after 256 frames, so on a PAL machine the sequence repeats about every five seconds. Before removing the crab, the engine undoes any active gesture. Otherwise a final blink could put two eyes back on the empty beach.
 
+### How the crab leaves the picture
+
+![The coconut bounces off Fennimore’s shoe. The crab lifts it over its head and runs past the palm.](images/coconut.gif)
+
+The crab starts out as part of the beach. Moving it a few pixels to the right would mean redrawing the sand underneath it, the crab itself and eventually the edge of the bottle. There’s also a color problem. The cells along its route have inks for sand and shadows. Very few have the red we need for the claws.
+
+While Fennimore is handing over the coconut, we can borrow the two slots used by the crosshair. The first draws a red crab over the one in the bitmap. Now we can paint the sand back in underneath it. The second carries the coconut. Its position follows the crab’s, six lines above the claws. Two alternating sets of legs give the crab its sideways scuttle.
+
+Fennimore’s arms use a different trick. His reach, raised arm, bend, kneel and the pose halfway through a reach each take 256 bytes. With both directions that’s 2,560 bytes in bank 9. The game copies one pose at a time into the four pattern locations at `$C680–$C77F`. That’s the same space the game uses when he walks behind the palm.
+
+### Keeping the face and body together
+
+![Barnaby hops in his boots, Polly pecks at a biscuit and Pruitt stamps the form.](images/reactions.gif)
+
+Barnaby’s eyebrows are in a sprite and his beard is in the bitmap. If the beard goes up four lines, the eyebrows have to follow. The build tool `motion.py` prepares two sets of changes for his body, one for a two-line hop and another for four lines. They include the boot he’s just put on. At each height the program also moves sprite 6 by the same distance using its vertical position register, `$D00D`.
+
+Polly’s beak dips into the biscuit three times. Each dip removes a row from the biscuit sprite. At the docks, the game waits for the player to dismiss Pruitt’s inspection line before bringing down the stamp. The next line is “Approved!”
+
+![The dinghy rocks as Fennimore plugs the hole. The padlock and chain drop away when he uses the key.](images/dinghy.gif)
+
+The dinghy is wider than four sprites side by side. For the rocking motion, the build tool compares the hull with a copy shifted by one line. Each difference costs three bytes, two for the address in the bitmap and one for the bits to flip. Applying the same list twice puts the hull back exactly where it started.
+
 ### What if the change has to last?
 
 ![The few cells replaced to move the coconut from the palm to the ground](images/patch.png)

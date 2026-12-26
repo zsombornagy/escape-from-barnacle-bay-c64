@@ -20,7 +20,7 @@ To refresh the diagrams, use the unfiltered PAL VICE setup below with default bo
 
 ```sh
 shots=$(mktemp -d)
-PREVIEW=1 SHOTS="$shots" python3 test.py
+ACTIONS=1 PREVIEW=1 SHOTS="$shots" python3 test.py
 python3 guide_art.py "$shots"
 ```
 
@@ -62,7 +62,7 @@ This adaptation of [the original web game](https://zsombornagy.github.io/escape-
 
 Double Fire corresponds to a right click in the browser game. The C64 uses a floor area per room, fixed interaction points and a detour around the crab while it guards the bottle. There is no voice-over or saved progress.
 
-The 128 KiB Ocean cartridge boots from bank 0. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
+The 128 KiB Ocean cartridge boots from bank 0, which also holds the foreground masks and reversible scenery changes. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and animated props and banks 10–14 hold the story. Bank 15 contains the island map. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 

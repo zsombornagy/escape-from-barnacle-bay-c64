@@ -134,3 +134,36 @@ for pattern in ('walk*.png','pub*.png'):
     for path in sorted(shots.glob(pattern)):
         walk.append(enlarge(capture(path.stem),2))
 walk[0].save('docs/walk.gif',save_all=True,append_images=walk[1:],loop=0,duration=40)
+
+# Each stop at the pose countdown gives us one PAL frame. Some actions
+# follow a line of speech, so clips start at the effect, not the mouse click.
+def action_frames(n):
+    paths=sorted(shots.glob(f'act{n:02}-*.png'))
+    assert paths, 'Capture the PAL playthrough with ACTIONS=1 and PREVIEW=1'
+    return [capture(p.stem).crop((0,0,320,120)) for p in paths]
+
+def action_gif(name,frames):
+    times=[20]*len(frames)
+    times[-1]+=650
+    frames[0].save(out/(name+'.gif'),save_all=True,append_images=frames[1:],
+                   loop=0,duration=times,disposal=1,optimize=True)
+
+def clip(n,after):
+    return action_frames(n)+[capture(after).crop((0,0,320,120))]*18
+
+beach_actions=clip(2,'fallen')+action_frames(3)+clip(4,'fed')
+action_gif('coconut',[enlarge(im,3) for im in beach_actions])
+
+# Present the three reactions side by side, in the same time scale.
+sequences=[action_frames(n) for n in (9,10,12)]
+reactions=[]
+for tick in range(max(map(len,sequences))):
+    row=Image.new('RGB',(316,80))
+    for j,(seq,x) in enumerate(zip(sequences,(116,115,187))):
+        im=seq[min(tick,len(seq)-1)]
+        row.paste(im.crop((x,23,x+104,103)),(j*106,0))
+    reactions.append(enlarge(row,3))
+action_gif('reactions',reactions)
+
+quay=action_frames(13)+action_frames(14)
+action_gif('dinghy',[enlarge(im.crop((0,48,140,120)),5) for im in quay])
