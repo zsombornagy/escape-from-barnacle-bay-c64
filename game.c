@@ -471,11 +471,13 @@ static void dialog(void){
     for(i=0;i<count;i++){
         loadText(labelsAt[i]);
         drawAt[i]=y;
+        chars[BASE+40*y]='1'+i;
+        inks[BASE+40*y]=3;
         y=wrap(speech,y,2,13);
         lastY[i]=y;
     }
     hover=hit();
-    if(hover!=NONE) put(drawAt[hover],0,7,">");
+    if(hover!=NONE) put(drawAt[hover],1,7,">");
 }
 static void draw(void){
     chars=(u8*)0x7000;
@@ -733,15 +735,27 @@ static u8 tapped=NONE, tapFrame;
 /* CIA 1 port A also reads joystick 2. Its output latch stays low.
    Drive just one keyboard row at a time, then return all pins to inputs.
    Ignore columns already pulled low by a joystick or another key. */
-static u8 verbKey(void){
-    u8 free=REG(0xdc01),a,b,q;
+/* Number pairs 1/2, 3/4, 5/6 and 7/8 share column bits 0 and 3. */
+#define REPLY 16
+static u8 shortcut(void){
+    u8 free=REG(0xdc01),a,b,q,d;
     REG(0xdc02)=2;
     a=~REG(0xdc01)&free;
     REG(0xdc02)=4;
     b=~REG(0xdc01)&free;
     REG(0xdc02)=128;
     q=~REG(0xdc01)&free;
+    REG(0xdc02)=8;
+    d=~REG(0xdc01)&free;
     REG(0xdc02)=0;
+    if(q&1) return REPLY;
+    if(q&8) return REPLY+1;
+    if(a&1) return REPLY+2;
+    if(a&8) return REPLY+3;
+    if(b&1) return REPLY+4;
+    if(b&8) return REPLY+5;
+    if(d&1) return REPLY+6;
+    if(d&8) return REPLY+7;
     if(q&64) return GIVE;
     if(a&2) return PICK;
     if(a&64) return USE;
@@ -819,8 +833,8 @@ static void pointer(u8 j,u8 speed){
             if(!moving) sentence();
         }
         else {
-            if(old!=NONE) put(drawAt[old],0,7," ");
-            if(hover!=NONE) put(drawAt[hover],0,7,">");
+            if(old!=NONE) put(drawAt[old],1,7," ");
+            if(hover!=NONE) put(drawAt[hover],1,7,">");
         }
     }
     sprites();
@@ -839,14 +853,21 @@ int main(void){
         animate();
         j=~REG(0xdc00)&31;
         if(mode==FISHING){fishTick();old=j;continue;}
-        key=verbKey();
-        if(mode==PLAY && key!=NONE && key!=previousKey){
+        key=shortcut();
+        if(key==previousKey) key=NONE;
+        else previousKey=key;
+        if((mode==CHAT || mode==BATTLE) && key>=REPLY && key<REPLY+count){
+            hover=key-REPLY;
+            press();
+            old=j;
+            continue;
+        }
+        if(mode==PLAY && key<REPLY){
             moving=item=0;chosen=1;
             tapped=NONE;
             verb=key;
             draw();
         }
-        previousKey=key;
         if((j&15) && mode!=TITLE && mode!=WON && mode!=SPEECH){
             if((j&15)!=(old&15)) held=0;
             pointer(j,held<6?1:held<16?2:3);
