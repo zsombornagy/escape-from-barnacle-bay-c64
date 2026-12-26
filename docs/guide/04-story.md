@@ -24,7 +24,9 @@ The keys follow the layout of the verb panel. For example, E selects **Use**. We
 
 Inside the C64, each key connects a row wire to a column wire. To find out which key is down, the game pulls one row low and checks which column follows it. The complication is that the joystick in port 2 shares the row wires.
 
-The chip that handles both is called CIA 1. Its direction register at `$DC02` lets the game drive one row at a time while the other pins stay inputs. The game reads the columns at `$DC01` and ignores any that were already low before the scan. After checking the three rows containing the shortcuts, it returns all the pins to inputs for the joystick.
+The chip that handles both is called CIA 1. Its direction register at `$DC02` lets the game drive one row at a time while the other pins stay inputs. The game reads the columns at `$DC01` and ignores any that were already low before the scan. After checking the four rows containing the shortcuts, it returns all the pins to inputs for the joystick.
+
+The number keys share those four rows. Each row gives us a pair of numbers, starting with 1 and 2. A reply can wrap across two lines, and still gets a single number. Once the game shuffles the Boast Battle answers, it assigns numbers in the order they appear. Both the joystick and the keyboard select from that same list.
 
 ### How the fishing rod fits in the font
 

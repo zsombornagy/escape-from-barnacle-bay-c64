@@ -4,7 +4,7 @@ Fennimore Pike needs a seaworthy boat to leave Barnacle Bay. The dockmaster need
 
 ## How to play
 
-Select **Play cartridge**. Press Space or Fire to start the game and advance dialogue. Use the arrow keys or touch pad to move the crosshair. Press Fire to select a verb, object or reply.
+Select **Play cartridge**. Press Space or Fire to start the game and advance dialogue. Use the arrow keys or touch pad to move the crosshair. Press Fire to select a verb, object or reply. In conversations and Boast Battles, you can also press the number beside a reply.
 
 Press Fire once to look at a person or object. Double-tap Fire for the highlighted action, such as talking to someone or picking up a loose item. Select **Walk to** to approach without interacting.
 

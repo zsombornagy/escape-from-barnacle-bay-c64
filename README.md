@@ -44,7 +44,7 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
-- Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Click a line to answer, choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
+- Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Press the number beside a reply or select it with Fire. Choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
 
 The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and fire confirms. Its source is at commit `63d673d`.
 
@@ -86,7 +86,7 @@ For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs 
 x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.0.0.1:6522
 ```
 
-Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. It contains spoilers.
+Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. Set `NUMBER_KEYS=1` to choose replies through the keyboard matrix during the playthrough. It contains spoilers.
 
 For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
 
