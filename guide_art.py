@@ -40,6 +40,11 @@ for i,name in enumerate(['beach','dock','tavern','shop','jungle','island']):
 sheet(portraits,['Pruitt','Hardtack','Molly','Quibble','Barnaby'],234,160).save(out/'faces.png')
 
 # The VIC-II draws low-numbered sprites on top of high-numbered ones.
+# The PAL playthrough captures one image per frame of the first cast.
+# Use the middle of each five-frame interval to avoid the initial sprite swap.
+cast=[enlarge(capture(f'fish{i:03}').crop((80,45,240,120)),4) for i in range(4,100,5)]
+cast[0].save(out/'fishing.gif',save_all=True,append_images=cast[1:],loop=0,duration=100)
+
 screen=capture('starting')
 capture('walk038').crop((0,0,320,120)).save('site/twilight.png')
 crab=[enlarge(capture(path.stem).crop((120,76,180,106)),10)

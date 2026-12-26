@@ -34,13 +34,23 @@ Each item in the inventory has a little picture beside its name. How does the ga
 
 The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. The inventory usually occupies five rows. When Fennimore keeps an eleventh item, both columns move up a row to make room.
 
+### Three sprites for a fishing rod
+
+![Fennimore fishing from the quay in VICE. The float dips twice before the line comes up.](images/fishing.gif)
+
+The VIC-II has eight sprites. Fennimore uses four and Pruitt’s face uses one. Where do the three for the fishing rod come from?
+
+Once Fennimore reaches the water, the crosshair disappears. Its two sprites become the pole and the line. The last free sprite draws the pink float. The pole stays still while the line slides down behind it. The two sprites overlap along a single column of pixels, so the line looks as though it’s getting longer.
+
+The float follows a table of 20 heights. Each lasts five frames on PAL or six on NTSC, about a tenth of a second. Two quick dips signal a bite. After two seconds the game restores the pointer sprites and runs the script for the catch.
+
 ### Following a cast of the line
 
 **Puzzle spoilers follow.** The next example gives away what you can catch at the docks.
 
 ![Title screen and Fennimore's first line in VICE](images/opening.png)
 
-Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press Fire. Behind each line is a short program. You can follow one of them by using the fishing rod on the harbor water.
+Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press Fire. Behind each line is a short program. You can follow one of them by choosing **Use fishing rod with water**.
 
 The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s134`. If we follow that reference into `scripts.json`, we find a single question. Is there seaweed in Fennimore’s pocket?
 
