@@ -415,10 +415,17 @@ static void panel(void){
     }
     memset(slots,0,sizeof(slots));
     /* Expand upwards only when the five normal rows are full. */
-    for(i=STICK;i<COUNT;i++) if(bag[i]) slots[n++]=i;
+    /* The form changes state in place. Both halves of its row select it. */
+    if(bag[FORM] || bag[SIGNED]){
+        slots[0]=slots[1]=bag[SIGNED]?SIGNED:FORM;
+        n=2;
+    }
+    for(i=STICK;i<COUNT;i++)
+        if(i!=FORM && i!=SIGNED && bag[i]) slots[n++]=i;
     pocketRow=n<=10?5:10-((n+1)>>1);
     for(n=0;n<ITEM_COUNT && slots[n];n++){
         i=slots[n];
+        if(n==1 && i==slots[0]) continue;
         x=n&1?31:21;y=pocketRow+(n>>1);
         chars[BASE+40*y+x]=64+i-STICK;
         inks[BASE+40*y+x]=7;

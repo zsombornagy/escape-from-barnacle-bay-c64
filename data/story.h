@@ -66,6 +66,6 @@
 #define CUE_SHIP_LOOMS 8
 #define CUE_SUPPER 9
 #define END_TAIL "THE END"
-#define ITEM_LABELS "stick","coconut","bottle","cork","note","rod","boot","doubloon","blank","signed","biscuit","key","oars","compass","seaweed","fork","tin","bones"
+#define ITEM_LABELS "stick","coconut","bottle","cork","note","rod","boot","doubloon","blank form","signed form","biscuit","key","oars","compass","seaweed","fork","tin","bones"
 #define STRANGERS "","old hermit","loud pirate","dockmaster","","bartender","","",""
 #define CAST_NAMES "Fennimore Pike","Old Barnaby","Captain Hardtack","Dockmaster Pruitt","Mr Quibble","Molly","Polly","the seagull","the lookout"

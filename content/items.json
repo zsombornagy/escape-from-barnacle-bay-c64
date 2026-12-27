@@ -387,7 +387,7 @@
         "#555"
       ]
     ],
-    "label": "blank"
+    "label": "blank form"
   },
   "sform": {
     "name": "signed form",
@@ -442,7 +442,7 @@
         "#c03020"
       ]
     ],
-    "label": "signed"
+    "label": "signed form"
   },
   "biscuit": {
     "name": "ship's biscuit",
