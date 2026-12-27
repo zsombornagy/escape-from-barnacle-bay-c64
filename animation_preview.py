@@ -166,7 +166,7 @@ actions = [
     ('form','Offering the blank form',20,(108,32,212,112)),
     ('boot','Returning the boot',20,(108,32,212,112)),
     ('jig','Barnaby’s jig',48,(108,32,212,112)),
-    ('biscuit','Feeding the parrot',55,(104,16,224,112)),
+    ('biscuit','Feeding the parrot',56,(104,16,224,112)),
     ('signed','Handing over the signed form',20,(182,28,294,108)),
     ('stamp','Pruitt’s stamp',37,(182,28,294,108)),
     ('plug','Plugging the dinghy',36,(0,44,144,120)),

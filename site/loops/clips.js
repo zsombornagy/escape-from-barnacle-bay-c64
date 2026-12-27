@@ -202,8 +202,7 @@ const clips = [
       40,
       40,
       40,
-      40,
-      40,
+      80,
       40,
       40,
       40,
@@ -253,7 +252,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "689c9c9bb8ce"
+    "revision": "d1a7552b8400"
   },
   {
     "group": "Movement",
@@ -513,7 +512,7 @@ const clips = [
     "name": "crab",
     "title": "Claws and eyes",
     "delays": [
-      40,
+      1360,
       160,
       160,
       160,
@@ -523,10 +522,9 @@ const clips = [
       120,
       1240,
       160,
-      1880,
-      40
+      600
     ],
-    "revision": "d4409c20779f"
+    "revision": "6039463971f1"
   },
   {
     "group": "Beach",
@@ -550,11 +548,11 @@ const clips = [
     "title": "Picking up driftwood",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "20b906f5b8c5"
+    "revision": "ba3ce6f0cda4"
   },
   {
     "group": "Beach",
@@ -596,11 +594,11 @@ const clips = [
     "title": "Picking up the coconut",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "b9cc413b732a"
+    "revision": "02212f7cfcd2"
   },
   {
     "group": "Beach",
@@ -670,11 +668,11 @@ const clips = [
     "title": "Picking up the bottle",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "c67373bfcdda"
+    "revision": "690764ef84bb"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -682,11 +680,11 @@ const clips = [
     "title": "Taking the fishing rod",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "4b5e01cd1199"
+    "revision": "8a935bb2b30d"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -723,11 +721,11 @@ const clips = [
     "title": "Offering the blank form",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "0c3f8605930a"
+    "revision": "655332588ea0"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -735,11 +733,11 @@ const clips = [
     "title": "Returning the boot",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "0c3f8605930a"
+    "revision": "655332588ea0"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -773,7 +771,7 @@ const clips = [
     "title": "Feeding the parrot",
     "delays": [
       20,
-      80,
+      100,
       180,
       100,
       40,
@@ -789,7 +787,7 @@ const clips = [
       80,
       680
     ],
-    "revision": "1336943f90f6"
+    "revision": "f79a37887e56"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -797,11 +795,11 @@ const clips = [
     "title": "Handing over the signed form",
     "delays": [
       620,
-      80,
+      100,
       180,
       100
     ],
-    "revision": "c396eb5e347b"
+    "revision": "cae773042c5d"
   },
   {
     "group": "Docks, jungle and tavern",
