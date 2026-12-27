@@ -369,7 +369,11 @@ def road(click_at,stop):
     cursor(*click_at)
     assert not any(screen()),screen()
     tap()
-    for _ in range(200): step()
+    for i in range(200):
+        if os.getenv('PREVIEW') and i<100:
+            if stop==(119,65): shot(f'road{i:03}')
+            if stop==(54,66): shot(f'return{i:03}')
+        step()
     assert map_feet()==stop,(click_at,map_feet(),stop)
 
 road((54,66),(54,66))
@@ -420,6 +424,11 @@ island('BEACH')
 double_fire('DINGHY','HOLE')
 click(*locations['PADLOCK'],'LOOK AT PADLOCK')
 drain('RUSTY')
+if os.getenv('ACTIONS') and os.getenv('PREVIEW'):
+    # Use act00 for the optional shake to preserve guide_art's numbering.
+    actions=-1
+    action('push','PALM')
+    assert actions==0
 action('pick','DRIFTWOOD',expect='STICK')
 click(*locations['BOTTLE'],'LOOK AT BOTTLE')
 drain('CORKED TIGHT')
