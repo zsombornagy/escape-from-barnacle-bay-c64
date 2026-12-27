@@ -8,7 +8,7 @@ import sys
 for name in ('twilight','afterglow'):
     with tempfile.TemporaryDirectory() as tmp:
         build=Path(tmp)
-        for src in ('Makefile','pack.py','beach.py','depth.py','convert.py','world.py','cast.py','faces.py','lighting.py','jungle.py','animate.py','motion.py','interactions.h','game.c','boot.s','hardware.s'):
+        for src in ('Makefile','pack.py','beach.py','ending.py','depth.py','convert.py','world.py','cast.py','faces.py','lighting.py','jungle.py','animate.py','motion.py','interactions.h','game.c','boot.s','hardware.s'):
             shutil.copy(src,build)
         shutil.copytree('data',build/'data')
         (build/'content').symlink_to(Path('content').resolve(),target_is_directory=True)

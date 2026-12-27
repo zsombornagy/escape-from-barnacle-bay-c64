@@ -110,9 +110,10 @@ if __name__ == '__main__':
     parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
     style=parser.parse_args().beach
     Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
-    Path('data/ending.bin').write_bytes(b''.join(
-        picture(Image.open(content/f'art/{name}.png').convert('RGB'),name)
-        for name in ('fog','ship','supper')))
+    import ending
+    supper=Image.open(content/'art/supper.png').convert('RGB')
+    stills=(ending.sea(False),ending.sea(True),ending.supper(supper))
+    Path('data/ending.bin').write_bytes(b''.join(ending.encode(im,rgb) for im in stills))
     # Compare two drawings before VIC cell quantization. Where a leaf
     # moves away, reveal the original jungle at that exact coordinate.
     from beach import paint
