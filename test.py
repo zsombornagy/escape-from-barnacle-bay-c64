@@ -90,14 +90,26 @@ def tap():
     step(16)
     step()
 
-def drain(expect=''):
+def drain(expect='',ending=False):
+    if ending:
+        import json
+        scripts=json.loads(Path('content/scripts.json').read_text())
+        script=next(seq for seq in scripts.values() if ['win'] in seq)
+        spoken=[op[1:] for op in script if op[0]=='say']
+        cast=json.loads(Path('content/game.json').read_text())['cast']
     view=screen()
     lines=[]
     while 'FIRE >' in view[9]:
         lines.append(' '.join(t for t in view[2:9] if t))
+        if ending:
+            actor,text=spoken[len(lines)-1]
+            assert lines[-1]==text.upper(),(lines[-1],text)
+            assert view[0]==cast[actor]['name'].upper(),view
+            shot(f'ending{len(lines):02}')
         tap()
         view=screen()
-        assert len(lines)<25
+        assert len(lines)<32
+    if ending: assert len(lines)==len(spoken)
     print(' / '.join(lines))
     assert expect in ' '.join(lines),(expect,lines,view)
     return view
@@ -204,7 +216,7 @@ def action(verb,name,item='',expect=''):
         assert bitmap(0xc3f8)==24 and bitmap(0xc3f9)==25 and bitmap(0xc3ff)==31
     else:
         click(*locations[name],name,True)
-    return drain(expect)
+    return drain(expect,ending=verb=='push' and name=='DINGHY' and expect=='DAMP')
 
 def matrix_key(row,mask):
     # Simulate the low bit on CIA port B immediately after the selected
@@ -520,11 +532,9 @@ action('use','DINGHY','CORK')
 action('use','PADLOCK','KEY',expect='PAPERWORK')
 view=action('push','DINGHY',expect='DAMP')
 shot('end')
-card('END_P1',view[:4])
-card('END_P2',view[4:8])
-card('END_TAIL',view[8:9])
+card('END_TAIL',view[3:4])
 tap()
 assert 'ESCAPE' in screen()[0]
 if os.getenv('ACTIONS'):
-    assert actions==14,actions
+    assert actions==18,actions
 s.sendall(b'quit\n')

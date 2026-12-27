@@ -184,3 +184,12 @@ action_gif('reactions',reactions)
 
 quay=action_frames(13)+action_frames(14)
 action_gif('dinghy',[enlarge(im.crop((0,48,140,120)),5) for im in quay])
+
+# The two sea scenes are split across three banks apiece. Compare the
+# VIC output against the unsplit source to catch any transfer errors.
+ending=Path('data/ending.bin').read_bytes()
+for i,line in enumerate((12,13,21)):
+    actual=capture(f'ending{line:02}').crop((0,0,320,120))
+    expected=room(ending[6000*i:6000*(i+1)])
+    assert not ImageChops.difference(actual,expected).getbbox(),line
+action_gif('departure',[enlarge(im,3) for im in action_frames(16)])
