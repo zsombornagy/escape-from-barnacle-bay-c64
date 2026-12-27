@@ -313,7 +313,8 @@ static void mapPosition(void){
 }
 static void visit(u8 id){
     static const u8 start[]={56,8,66,15,8,33};
-    static u8 origin;
+    static u8 origin,exitX,exitY;
+    if(id==ISLAND){exitX=hx;exitY=hy;}
     hx=start[id];hy=bottoms[id]-6;
     if(id==ISLAND){
         origin=room;
@@ -321,13 +322,16 @@ static void visit(u8 id){
         distance=lengths[arm];
         mapPosition();
     }
-    if(room==ISLAND) room=origin;
+    if(room==ISLAND){
+        room=origin;
+        if(id==origin){hx=exitX;hy=exitY;}
+    }
     if(id==BEACH && room==DOCK){hx=150;hy=102;}
     if(id==BEACH && room==WOODS){hx=102;hy=81;}
     if(id==DOCK && room==PUB) hx=29;
     if(id==DOCK && room==SHOP) hx=85;
     room=id;
-    left=hx>100;
+    left=id==ISLAND?arm!=0:hx>100;
     song=id==ISLAND?0:id+1;
     picture(id);
     mapPose=NONE;
@@ -369,8 +373,6 @@ static void sentence(void){
         put(0,col,3,verb==GIVE?"to":"with");col+=verb==GIVE?3:5;
     }
     if(hover<END) put(0,col,1,targetName(hover));
-    else if(room==ISLAND && hover==NONE && verb==WALK)
-        put(0,col,1,"beach, docks or jungle");
     else if(hover>=POCKET && hover!=NONE) put(0,col,1,itemName(hover-POCKET));
     if(direct){
         memcpy(SCREEN+BASE,chars+BASE,40);
@@ -722,14 +724,14 @@ static void walk(void){
     if(pace<(REG(0x02a6)?50:60)) return;
     pace-=REG(0x02a6)?50:60;
     if(room==ISLAND){
-        u8 to=target-MAP_BEACH,oldX=hx;
-        if(!distance) arm=to;
-        if(arm!=to) --distance;
-        else if(distance<lengths[to]) ++distance;
+        u8 oldX=hx;
+        if(!distance) arm=dx;
+        if(arm!=dx || distance>dy) --distance;
+        else if(distance<dy) ++distance;
         mapPosition();
         if(oldX!=hx) left=hx<oldX;
         ++stride;
-        if(arm==to && distance==lengths[to]) arrive();
+        if(arm==dx && distance==dy) arrive();
         else sprites();
         return;
     }
@@ -758,10 +760,30 @@ static void walk(void){
     if(hx==dx && hy==dy) arrive();
     else sprites();
 }
+/* On the island dx and dy are the destination branch and its offset
+   from the fork. Only an explicit hotspot click enters another room. */
+static void mapGoal(void){
+    unsigned best=65535u,cost;
+    u8 branch,n,x,y;
+    const u8 *p;
+    if(target!=END){
+        dx=target-MAP_BEACH;
+        dy=lengths[dx];
+        return;
+    }
+    for(branch=0;branch<3;++branch){
+        p=routes[branch];
+        for(n=0;n<=lengths[branch];++n){
+            x=*p++;y=*p++;
+            cost=roadX[cx>x?cx-x:x-cx]+roadY[cy>y?cy-y:y-cy];
+            if(cost<best){best=cost;dx=branch;dy=n;}
+        }
+    }
+}
 static void sceneClick(void){
     target=hover<END?hover:END;
-    if(room==ISLAND && target==END){resetVerb();sentence();return;}
-    if(target==END){
+    if(room==ISLAND) mapGoal();
+    else if(target==END){
         resetVerb();sentence();
         dx=cx<6?6:cx>154?154:cx;
         dy=cy<floors[room]?floors[room]:cy>bottoms[room]?bottoms[room]:cy;
@@ -837,6 +859,10 @@ static void press(void){
             asked[askedCount++]=labelsAt[hover];
         pc=options[hover==NONE?count-1:hover];resume();return;
     }
+    if(room==ISLAND){
+        if(cy<120) sceneClick();
+        return;
+    }
     if(moving){moving=0;resetVerb();draw();}
     if(defaultLook()){
         if(mainVerb(hover)==EXAMINE){
@@ -880,7 +906,7 @@ static void pointer(u8 j,u8 speed){
             }
             highlight(old,0);
             highlight(hover,1);
-            if(!moving) sentence();
+            if(!moving || room==ISLAND) sentence();
         }
         else {
             if(old!=NONE) put(drawAt[old],1,7," ");

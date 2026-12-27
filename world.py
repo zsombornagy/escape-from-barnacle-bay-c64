@@ -43,6 +43,15 @@ def generate():
         lines.append('static const u8 '+names[-1]+'[]={'+','.join(map(str,sum(path,[])))+'};')
     lines.append('static const u8 *routes[]={'+','.join(names)+'};')
     lines.append('static const u8 lengths[]={'+','.join(ends)+'};')
+    # 320x150 web coordinates become 160x120. Weight horizontal
+    # distances by 1.6 before squaring. Avoid multiplication on the 6510.
+    total=0
+    for i,(axis,scale,edge) in enumerate([('X',1.6,159),('Y',1,119)]):
+        limit=max(max(p[i],edge-p[i]) for points in paths.values() for p in points)
+        costs=[round((i*scale)**2) for i in range(limit+1)]
+        lines.append('static const unsigned road'+axis+'[]={'+','.join(f'{cost}u' for cost in costs)+'};')
+        total+=costs[-1]
+    assert total<65535
     Path('data/world.h').write_text('\n'.join(lines)+'\n')
 
 if __name__ == '__main__':
