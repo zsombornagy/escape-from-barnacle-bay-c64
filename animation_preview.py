@@ -47,15 +47,36 @@ def export(name, title, frames, times, pause=0):
     clips.append(dict(group=group, name=name, title=title, delays=delays, revision=revision))
 
 
+# Standing sprite origins in the PAL walkthrough. The head moves intact
+# through all three poses. A mid-raster pointer change can put the brim
+# across the eyes even if every byte of sprite data is correct.
+pickups = {'stick': (188,73), 'nut': (214,68), 'bottle': (128,63)}
+head = Image.alpha_composite(hero(0,False), hero(0,True)).crop((0,0,24,17))
+
+
+def check_pickup(scene, name, tick):
+    x, y = pickups[name]
+    if tick:
+        x += 2
+        y += 10 if 6 <= tick < 15 else 5
+    actual = scene.crop((x,y,x+24,y+17))
+    expected = actual.copy()
+    expected.paste(head, (0,0), head)
+    assert actual.tobytes() == expected.tobytes(), (name, tick, 'torn head')
+
+
 def capture(name, title, prefix, box, count, ms=20, pause=600):
     paths = sorted(shots.glob(prefix+'*.png'))
     if prefix=='walk': paths = paths[:count] # Stop before the map loads.
     assert len(paths) == count, (name, len(paths))
     def frames():
-        for path in paths:
+        for tick, path in enumerate(paths):
             with Image.open(path) as im:
                 assert im.size == (384, 272)
-                yield im.convert('RGB').crop((32,35,352,155)).crop(box)
+                scene = im.convert('RGB').crop((32,35,352,155))
+                if name in pickups:
+                    check_pickup(scene, name, tick)
+                yield scene.crop(box)
     export(name, title, frames(), [ms]*count, pause)
 
 
@@ -136,17 +157,17 @@ capture('crab','Claws and eyes','crab',(128,74,176,106),130,40,0)
 group = 'Beach'
 capture('push','Shaking the palm by hand','act00-',(176,0,320,120),38)
 actions = [
-    ('stick','Picking up driftwood',19,(148,54,244,118)),
+    ('stick','Picking up driftwood',20,(148,54,244,118)),
     ('palm','Using the stick and dropping the coconut',78,(176,0,320,120)),
-    ('nut','Picking up the coconut',19,(182,52,278,116)),
+    ('nut','Picking up the coconut',20,(182,52,278,116)),
     ('scuttle','Crab running off with the coconut',112,(80,44,320,120)),
-    ('bottle','Picking up the bottle',19,(86,48,190,112)),
-    ('rod','Taking the fishing rod',19,(132,26,252,110)),
-    ('form','Offering the blank form',19,(108,32,212,112)),
-    ('boot','Returning the boot',19,(108,32,212,112)),
+    ('bottle','Picking up the bottle',20,(86,48,190,112)),
+    ('rod','Taking the fishing rod',20,(132,26,252,110)),
+    ('form','Offering the blank form',20,(108,32,212,112)),
+    ('boot','Returning the boot',20,(108,32,212,112)),
     ('jig','Barnaby’s jig',48,(108,32,212,112)),
     ('biscuit','Feeding the parrot',55,(104,16,224,112)),
-    ('signed','Handing over the signed form',19,(182,28,294,108)),
+    ('signed','Handing over the signed form',20,(182,28,294,108)),
     ('stamp','Pruitt’s stamp',37,(182,28,294,108)),
     ('plug','Plugging the dinghy',36,(0,44,144,120)),
     ('lock','Unlocking the chain',30,(0,44,144,120)),
