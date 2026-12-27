@@ -328,10 +328,12 @@ static void visit(u8 id){
     }
     if(id==BEACH && room==DOCK){hx=150;hy=102;}
     if(id==BEACH && room==WOODS){hx=102;hy=81;}
+    /* One row inside the tavern door, facing Hardtack. */
+    if(id==PUB){hx=spots[OUT].x;hy=spots[OUT].y+1;}
     if(id==DOCK && room==PUB) hx=29;
     if(id==DOCK && room==SHOP) hx=85;
     room=id;
-    left=id==ISLAND?arm!=0:hx>100;
+    left=id==ISLAND?arm!=0:id==PUB || hx>100;
     song=id==ISLAND?0:id+1;
     picture(id);
     mapPose=NONE;
