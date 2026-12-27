@@ -387,6 +387,22 @@ island('BEACH')
 assert (bitmap(0xd004),bitmap(0xd005))==(12+2*102,9+79)
 action('walk','JUNGLE')
 island('JUNGLE','MOURNING')
+# Read sprite 2 on every frame as the cook passes the hermit and log.
+def clearing(tx,ty,goal):
+    cursor(tx,ty)
+    tap()
+    for _ in range(300):
+        step()
+        fx=(bitmap(0xd004)+((bitmap(0xd010)&4)<<6)-12)//2
+        fy=bitmap(0xd005)-9
+        assert not (78<fx<115 and fy<102),(fx,fy)
+        if (fx,fy)==goal: return
+    raise AssertionError((tx,ty,fx,fy,goal))
+
+clearing(70,86,(70,86))
+clearing(125,87,(125,87))
+clearing(105,89,(105,102))
+clearing(70,86,(70,86))
 locations['OLD HERMIT']=locations['BARNABY']
 view=action('talk','OLD HERMIT',expect='MOURN HIS BOOT')
 assert 'SIGN' not in str(view) and 'HARDTACK' not in str(view)
