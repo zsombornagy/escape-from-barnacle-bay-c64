@@ -6,6 +6,8 @@ const world=JSON.parse(fs.readFileSync(process.argv[3]+'/world.json'));
 const read=p=>fs.readFileSync(root+p+'.js','utf8');
 const rooms=['beach','dock','tavern','shop','jungle','island'];
 const people=['fennimore','barnaby','hardtack','pruitt','quibble','molly','parrot','seagull'];
+const ending=fs.existsSync(root+'game/ending.js');
+if(ending)people.push('sailor');
 const items=JSON.parse(fs.readFileSync(process.argv[3]+'/game.json')).items;
 const verbs='give pick use open look push close talk walk'.split(' ');
 const menus={}, scripts={}, ids=new Map(), actionsByTarget={}, conversations={};
@@ -76,9 +78,23 @@ const duel=read('game/boast-battle')
     .replace(".filter(k=>flags()['know_'+k])","").replace('.slice(0,3)','')
     .replaceAll('dueling=true;','dueling=true;music(1);')
     .replaceAll('dueling=false;','dueling=false;music(0);');
-const sources=[...people.map(p=>read('game/cast/'+p)),read('game/items'),read('game/replies'),
+// Run the ending itself so subsequent dialogue edits are picked up. Keep
+// room changes and gestures as cues for the cartridge's scene player.
+const finale=ending?read('game/ending')
+    .replace('state.room=id;', "cue(id);")
+    .replace("state.room='sea';","cue('fog');")
+    .replace("state.room='beach';","cue('supper');"):'';
+Object.assign(env,{
+    WALK_SPEED:1,walkTo(){},holdLadle(){},FINALE_CHORD:1,
+    cue:name=>stream.push(['cue',name]),
+    async animate(name){
+        if(['boat budges','barnaby jigs','stamp','ship looms'].includes(name))env.cue(name);
+    }
+});
+const sources=['let fade;',finale];
+sources.push(...people.map(p=>read('game/cast/'+p)),read('game/items'),read('game/replies'),
     read('game/rooms/dock/fishing'),...rooms.map(r=>read('game/rooms/'+r+'/room')),read('game/setup'),duel,
-    'function respond'+actions,'return {perform,performOnItem,GAME,COMEBACK,LAME};'];
+    'function respond'+actions,'return {perform,performOnItem,GAME,COMEBACK,LAME};');
 // Execute only trusted game code. The stand-ins above suppress rendering, not access to Node.
 const web=new Function(...Object.keys(env),'let GAME;\n'+sources.join('\n'))(...Object.values(env));
 const replies=[...Object.values(web.COMEBACK),...web.LAME];
@@ -127,6 +143,10 @@ function cardText(){
     for(const id of ['end']){
         const panel=html.split('id="'+id+'"')[1].split('</div>')[0];
         const paragraphs=[...panel.matchAll(/<p>(.*?)<\/p>/gs)];
+        if(ending){
+            define('END_TAIL',panel.match(/<h1>(.*?)<\/h1>/)[1]);
+            continue;
+        }
         assert.equal(paragraphs.length,2);
         paragraphs.forEach((m,i)=>define(id.toUpperCase()+'_P'+(i+1),m[1]));
         define('END_TAIL','The end... or is it?');

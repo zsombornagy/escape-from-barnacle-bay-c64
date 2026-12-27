@@ -36,7 +36,7 @@ def decode(pc):
     op=story[pc];p=pc+1
     if op in (0,11):return op,()
     if op==1:
-        assert story[p]<8 and lines(word(p+1),1)<=7
+        assert story[p]<9 and lines(word(p+1),1)<=7
         return op,(p+3,)
     if op==2:return op,(1<<story[p],word(p+1),word(p+3))
     if op==3:return op,(1<<story[p],story[p+1],p+2)
@@ -46,7 +46,7 @@ def decode(pc):
         n=story[p+2]
         for j in range(n):assert lines(word(p+3+j*2),1)<=7
         return op,(p+3+2*n,)
-    if op in (7,12):return op,(story[p],p+1)
+    if op in (7,12,14):return op,(story[p],p+1)
     if op==9:return op,(entry(defines['MENUS']+story[p]),)
     assert op in (8,10),(pc,op)
     n=defines['BATTLE_SIZE'] if op==10 else story[p]

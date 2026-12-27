@@ -9,7 +9,8 @@ people, items = game['people'], game['items']
 assert len(items)<=18 and items[:14]=='stick coconut bottle cork note rod boot coin form sform biscuit key oars compass'.split()
 targets = hotspots + ['item/'+item for item in items]
 commands = game['verbs'] + [v+' '+item for v in ('give','use') for item in items]
-ops = 'stop say test set turn greet random enter menu return bout win music again'.split()
+ops = 'stop say test set turn greet random enter menu return bout win music again cue'.split()
+cues=['boat budges','tavern','shop','jungle','barnaby jigs','dock','stamp','fog','ship looms','supper']
 entries = []
 assert set(targets) == actions.keys()
 for name in targets:
@@ -134,6 +135,8 @@ def assemble(name):
             code.append(rooms.index(args[0]))
         elif op == 'return':
             code.append(people.index(args[0]))
+        elif op == 'cue':
+            code.append(cues.index(args[0]))
         elif op == 'music':
             code.append(args[0])
         else:
@@ -147,13 +150,14 @@ for i,name in enumerate(entries):
         rom[2*i:2*i+2] = assemble(name)
 assert scripts.keys() == offsets.keys(), scripts.keys()-offsets.keys()
 print(len(rom),'script bytes,',len(counters),'sequences,',len(flags),'flags')
-assert len(rom) <= 5*8192
+assert len(rom) <= 4*8192
 battle_size, = battle_sizes
 assert 6 <= battle_size <= 64
 constants = dict(BATTLE_SIZE=battle_size,DICTIONARY=dictionary_at,ITEM_COUNT=len(items),STRIDE=len(commands),INTRO=intro,MENUS=intro+1,SEEN=len(counters),
                  STATES=10+len(items)+len(flags),QUESTIONS=len(questions))
 constants.update({'F_'+k.replace('-','_'):v for k,v in flags.items()})
 constants.update({'OP_'+op.upper():i for i,op in enumerate(ops)})
+constants.update({'CUE_'+cue.upper().replace(' ','_'):i for i,cue in enumerate(cues)})
 constants.update({k:json.dumps(v) for k,v in game['cards'].items()})
 inventory = read('items')
 assert set(items) == inventory.keys()
