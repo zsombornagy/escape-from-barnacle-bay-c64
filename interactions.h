@@ -28,6 +28,9 @@ static void stance(u8 page){
 static void gesture(u8 end){
     u8 mid=end==KNEEL_POSE?BEND_POSE:HALF_POSE;
     beginAction();
+    /* Arrival can land halfway down the chef's face. Start the first
+       sprite copy at the line 252 IRQ, like the later holdPose changes. */
+    holdPose(1);
     stance(mid);holdPose(5);
     stance(end);holdPose(9);
     stance(mid);holdPose(5);
