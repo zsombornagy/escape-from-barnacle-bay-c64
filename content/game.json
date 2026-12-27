@@ -38,7 +38,8 @@
     "quibble",
     "molly",
     "parrot",
-    "seagull"
+    "seagull",
+    "sailor"
   ],
   "cast": {
     "fennimore": {
@@ -247,12 +248,14 @@
     "seagull": {
       "name": "the seagull",
       "colour": "#e4e2e8"
+    },
+    "sailor": {
+      "name": "the lookout",
+      "colour": "#a4ff8c"
     }
   },
   "cards": {
-    "END_P1": "Fennimore Pike rowed off into the fog, Hardtack's compass glowing in his hand, bound for his ship and a few words with her crew.",
-    "END_P2": "Back on Barnacle Bay, Captain Hardtack is still composing new boasts. Barnaby's feet are warm. The crab is very happy with its coconut.",
-    "END_TAIL": "The end... or is it?"
+    "END_TAIL": "THE END"
   },
   "intro": "s364",
   "conversations": {
@@ -262,5 +265,5 @@
     "quibble": "s448",
     "molly": "s457"
   },
-  "source": "escape-from-barnacle-bay 2026.12.26-8 (6468053553b8d6f1376ee580b4ce9adfa4733fc5)"
+  "source": "escape-from-barnacle-bay 2026.12.27-1 (14f67a513a1c308afd58cc9d037d31a218411c16)"
 }

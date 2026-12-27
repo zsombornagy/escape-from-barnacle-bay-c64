@@ -254,9 +254,159 @@
       "Barnacle Bay... it's been damp."
     ],
     [
+      "say",
+      "fennimore",
+      "And... heave!"
+    ],
+    [
+      "cue",
+      "boat budges"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Move, you overgrown soup bowl!"
+    ],
+    [
       "set",
       "flag:launched",
       true
+    ],
+    [
+      "cue",
+      "tavern"
+    ],
+    [
+      "say",
+      "hardtack",
+      "I let him win, you know. HAR!"
+    ],
+    [
+      "say",
+      "molly",
+      "Course you did, Horatio."
+    ],
+    [
+      "cue",
+      "shop"
+    ],
+    [
+      "say",
+      "quibble",
+      "There goes my best customer. He spent a whole doubloon!"
+    ],
+    [
+      "cue",
+      "jungle"
+    ],
+    [
+      "say",
+      "barnaby",
+      "Two warm feet! Best trade I ever made."
+    ],
+    [
+      "cue",
+      "barnaby jigs"
+    ],
+    [
+      "cue",
+      "dock"
+    ],
+    [
+      "say",
+      "pruitt",
+      "One dinghy. One cook. Departed."
+    ],
+    [
+      "cue",
+      "stamp"
+    ],
+    [
+      "say",
+      "pruitt",
+      "...Next!"
+    ],
+    [
+      "say",
+      "seagull",
+      "SKRAW!"
+    ],
+    [
+      "cue",
+      "fog"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Straight ahead, says the compass. It's not been wrong yet. Mind you, it's been five minutes."
+    ],
+    [
+      "cue",
+      "ship looms"
+    ],
+    [
+      "say",
+      "fennimore",
+      "My ship! You came back for me!"
+    ],
+    [
+      "say",
+      "sailor",
+      "Fennimore? We thought you were in the galley!"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Then who's been making the soup?"
+    ],
+    [
+      "say",
+      "sailor",
+      "Nobody. It's been hot water."
+    ],
+    [
+      "say",
+      "sailor",
+      "We did wonder why it tasted better."
+    ],
+    [
+      "say",
+      "fennimore",
+      "...I'm going back."
+    ],
+    [
+      "say",
+      "sailor",
+      "Wait! What's for dinner?"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Hot water!"
+    ],
+    [
+      "cue",
+      "supper"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Soup's up! Coconut and seaweed."
+    ],
+    [
+      "say",
+      "hardtack",
+      "HAR! That's the worst soup I ever tasted!"
+    ],
+    [
+      "say",
+      "hardtack",
+      "...Is there any more?"
+    ],
+    [
+      "say",
+      "fennimore",
+      "Next!"
     ],
     [
       "win"
