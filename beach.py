@@ -74,6 +74,9 @@ def paint(im, style, change=None, sway=False):
             elif r>=160: ink=7
             else: ink=0
             d.point((x,y),ink)
+    # Keep the sand clear of the skin-coloured fleck at nose height.
+    if not warm:
+        d.point((60,82),8)
     # High-contrast features that otherwise shrink to a single noisy cell.
     def stamp(x,y,rows):
         for j,row in enumerate(rows):
