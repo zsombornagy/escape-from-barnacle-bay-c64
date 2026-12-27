@@ -346,7 +346,7 @@ def island(name,expect=''):
     tap()
     matrix_key(2,64)  # E (Use) must not override travel.
     cursor(*{'BEACH':(33,77),'JUNGLE':(80,40),'DOCKS':(119,65)}[name])
-    assert screen()==[name]+['']*9,screen()
+    assert screen()==["THE "+name]+['']*9,screen()
     click(x,y,name,True)
     return drain(expect)
 
@@ -361,6 +361,31 @@ else:
 shot('island')
 assert bitmap(0xc3fa)==30 and bitmap(0xc3fc)==31
 assert bitmap(0xc780+1) and bitmap(0xc7c0+6*3+1)
+def map_feet():
+    assert bitmap(0xc3fa)==30
+    return ((bitmap(0xd004)+((bitmap(0xd010)&4)<<6)-12)//2,bitmap(0xd005)-35)
+
+def road(click_at,stop):
+    cursor(*click_at)
+    assert not any(screen()),screen()
+    tap()
+    for _ in range(200): step()
+    assert map_feet()==stop,(click_at,map_feet(),stop)
+
+road((54,66),(54,66))
+road((48,64),(48,64))  # Reverse on the same road.
+road((69,53),(69,53))  # Cross the fork.
+road((159,119),(119,65))  # Off-road click, no automatic entry.
+cursor(33,77)
+tap()
+for _ in range(12): step()
+assert 67<map_feet()[0]<119
+road((90,54),(90,54))  # Cancel the beach exit mid-walk.
+road((67,61),(67,61))
+island('BEACH')
+# Returning to the room we left restores the actual exit, not the boat.
+assert (bitmap(0xd004),bitmap(0xd005))==(12+2*102,9+79)
+action('walk','JUNGLE')
 island('JUNGLE','MOURNING')
 locations['OLD HERMIT']=locations['BARNABY']
 view=action('talk','OLD HERMIT',expect='MOURN HIS BOOT')
