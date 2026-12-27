@@ -50,7 +50,7 @@ for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibb
 def beach():
     from art_decode import hero
     from faces import chef_mouth
-    keys=sorted([*cast_studies.chef,'E'])
+    keys=sorted([*cast_studies.chef,'U'])
     sheet=Image.new('RGB',(960,120*len(keys)))
     profiles={}
     for n,key in enumerate(keys):
@@ -64,7 +64,7 @@ def beach():
                 person.putdata([pal[skin]+(255,) if c[:3]==pal[10] else c
                                 for c in person.getdata()])
             lips=cast_studies.chef_open.get(key,((7,14),(8,15)))
-            if key!='E':
+            if key!='U':
                 for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
                     pairs=line.split()
                     assert len(pairs)==12
@@ -86,6 +86,11 @@ def beach():
                     for i,y in lips:
                         for x in (2*i,2*i+1):
                             assert person.getpixel((x,y))[:3]==pal[0 if col==1 else skin]
+            if key=='U' and col<2:
+                # The cartridge should match S except for N's nose.
+                expected=profiles['S',col].copy()
+                expected.paste(profiles['N',col].crop((18,13,20,14)),(18,13))
+                assert person==expected
             if key in ('N','S') and col<2:
                 profiles[key,col]=person
             scene.paste(person,(100,69),person)
@@ -96,7 +101,7 @@ def beach():
 
 def compare_profiles(profiles):
     # Rows follow the background controls. The fifth column holds the
-    # untouched scenery so the identical pink beach pixels are visible.
+    # untouched scenery for the Hide Fennimore toggle.
     views=[(4,100,69),(None,0,0),(4,104,69),(5,136,54),(6,120,53),(8,116,58)]
     sheet=Image.new('RGB',(5*32,28*len(views)))
     for row,(number,x,y) in enumerate(views):
@@ -109,7 +114,7 @@ def compare_profiles(profiles):
                 frame.paste(person,(4,4),person)
                 sheet.paste(frame,((2*pose+i)*32,row*28))
         if row==0:
-            assert all(bg.getpixel((x,17))==pal[10] for x in (24,25))
+            assert all(bg.getpixel((x,17))==pal[8] for x in (24,25))
     sheet.save('site/profile-scene.png')
 
 beach()

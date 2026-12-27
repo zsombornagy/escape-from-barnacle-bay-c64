@@ -381,7 +381,7 @@ chef.update({
 })
 
 # A compact toque leaves space for a taller face. All three profiles
-# keep the two mouth pixels used by the cartridge's speech animation.
+# use the earlier two-pixel mouth opening.
 toque = """
     .. .. .. .. .. 11 11 11 .. .. .. ..
     .. .. .. .. 11 11 11 11 11 .. .. ..
@@ -516,3 +516,24 @@ chef['T'] = short_nose + """    .. .. .. .. 00 00 aa 00 .. .. .. ..
     .. .. .. .. .. aa aa aa .. .. .. ..
 """
 chef_open = {'S': ((8,15),), 'T': ((7,15),)}
+
+# Previous cartridge profile.
+chef["E"] = """
+        .. .. .. .. .. 11 11 1. .. .. .. ..
+        .. .. .. .1 11 11 11 11 1. .. .. ..
+        .. .. .1 11 11 11 11 11 11 .. .. ..
+        .. .. 11 11 11 11 11 11 11 1. .. ..
+        .. .. 11 11 11 11 11 11 11 10 .. ..
+        .. .. 01 11 11 10 01 11 11 00 .. ..
+        .. .. .. 01 10 11 11 11 11 .. .. ..
+        .. .. .. .. 11 11 11 11 11 .. .. ..
+        .. .. .. .. 11 11 11 11 11 .. .. ..
+        .. .. .. .. 00 00 00 00 00 .. .. ..
+        .. .. .. .. 00 00 aa aa aa .. .. ..
+        .. .. .. .. 00 aa aa 00 aa .. .. ..
+        .. .. .. 00 00 aa aa aa aa aa .. ..
+        .. .. 00 00 00 00 aa aa aa .. .. ..
+        .. .. .. 00 00 00 aa aa 00 .. .. ..
+        .. .. .. .. 00 00 aa aa aa .. .. ..
+        .. .. .. .. .. .. aa aa aa .. .. ..
+"""
