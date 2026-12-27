@@ -118,7 +118,13 @@ for n in range(count):
 enlarge(strip,7).save(out/'icons.png')
 
 # Compare every visible foreground pixel with the stationary scene during the walk.
-from depth import foreground
+from depth import foreground,palm_center
+# A foreground check alone misses bands from the old, wider trunk.
+# Immediately to the left of the mask we expect jungle, then clear sand.
+for y in range(70,109):
+    center=palm_center(y)
+    for x in range(center-5,center-2):
+        assert scene.getpixel((2*x,y))==pal[0 if y<75 else 9],(x,y)
 frames=[]
 for i in range(67,138):
     shot=capture(f'depth{i:03}')
