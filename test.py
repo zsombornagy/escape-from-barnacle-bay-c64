@@ -481,7 +481,12 @@ pocket('FORK')
 pocket('FORK')
 drain('MERMAID')
 shot('dock2')
+def check_tavern_entry():
+    # Sprite 2 is the upper white layer of the left-facing standing pose.
+    assert (bitmap(0xd004),bitmap(0xd005),bitmap(0xc3fa))==(12+2*66,9+94,232)
+
 click(*locations['RUSTY'],'RUSTY',True)
+check_tavern_entry()
 assert 'LANDLUBBER' in str(screen())
 def voice3():
     data=cmd('io d400')
@@ -564,6 +569,7 @@ answer('GOODBYE')
 locations['DOCKS']=(14,60)
 action('walk','DOCKS')
 action('walk','RUSTY')
+check_tavern_entry()
 action('give','PARROT','BISCUIT',expect='NOT TO LAUGH')
 action('talk','HARDTACK')
 answer('CHALLENGE')
