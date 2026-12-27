@@ -74,10 +74,10 @@ During the build, `story.py` translates the first question into six bytes. Here 
 | --- | --- |
 | `02` | Test a flag |
 | `18` | Inventory slot for seaweed, hexadecimal for 24 |
-| `C1 2A` | If empty, continue at `$2AC1` |
-| `A6 2C` | If occupied, continue at `$2CA6` |
+| `CC 2C` | If empty, continue at `$2CCC` |
+| `B0 2E` | If occupied, continue at `$2EB0` |
 
-The C64 stores the low byte of an address first. At `$2AC1` the next four bytes are `01 00 94 2A`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2A94`. After the line, the script puts the seaweed in his pocket.
+The C64 stores the low byte of an address first. At `$2CCC` the next four bytes are `01 00 9F 2C`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2C9F`. After the line, the script puts the seaweed in his pocket.
 
 ### How the bartender becomes Molly
 

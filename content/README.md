@@ -1,6 +1,6 @@
 # Editing Barnacle Bay
 
-This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.26-8`, commit `6468053`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game now has its own source. Changes to the web game no longer change this build.
+This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.27-1`, commit `14f67a5`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game now has its own source. Changes to the web game no longer change this build.
 
 | File | What to edit |
 | --- | --- |
@@ -63,3 +63,5 @@ make assets && make -B && make check
 ```
 
 The importer compiles the candidate story in a temporary directory before writing `game.json`, `items.json`, `actions.json` and `scripts.json`. It keeps existing short labels. C64 room art, portraits, paths, hit areas and music stay local. Review web engine and room changes separately. New verbs, new rooms, new hotspots, unsupported script operations or more than 18 item definitions need engine work. The tracer uses the C64 target list and does not discover extra web hotspots automatically.
+
+The ending runs in the same scripts as the four ways to launch the dinghy. A `cue` between lines changes the view or plays a gesture. The importer traces `sailAway()` along with the other handlers. The three 320 × 150 stills in `art/` were captured from the original game with the speech layer hidden. The ship appears between the first and second lines at sea. The build converts all three to VIC-II cell colors locally.

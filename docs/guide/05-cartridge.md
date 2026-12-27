@@ -1,6 +1,6 @@
 ## Where the word “seaweed” lives
 
-On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2A94` for that line. If you open a C64 memory monitor and look at `$2A94`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
+On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2C9F` for that line. If you open a C64 memory monitor and look at `$2C9F`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
 
 Why keep two ways of numbering the bytes? The C64’s processor can address 65,536 different locations. The cartridge alone holds 131,072 bytes. And we still need room for the game’s working memory and all those registers that control the picture and sound.
 
@@ -12,15 +12,15 @@ The story starts in bank 10. Here’s the calculation the routine `_storyByte` i
 
 | Step | Result |
 | --- | --- |
-| Start at story offset `$2A94` | One whole bank (`$2000` bytes) and `$0A94` bytes left over |
+| Start at story offset `$2C9F` | One whole bank (`$2000` bytes) and `$0C9F` bytes left over |
 | Skip one bank from bank 10 | Select bank 11 |
-| Count `$0A94` bytes from the start of the window | `$8000 + $0A94 = $8A94` |
+| Count `$0C9F` bytes from the start of the window | `$8000 + $0C9F = $8C9F` |
 
-A read from `$8A94` returns `$B2`. Where is the S? The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B2` means **SE**.
+A read from `$8C9F` returns `$B3`. Where is the S? The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B3` means **SE**.
 
-The first five bytes are `B2 41 57 C1 DA`. The middle two are ordinary ASCII, A and W. The last two pairs are **EE** and **D.** Together they spell **SEAWEED.** The decoder expands the pairs into a line of text in RAM before measuring the words for the screen.
+The first five bytes are `B3 41 57 C0 D7`. The middle two are ordinary ASCII, A and W. The last two pairs are **EE** and **D.** Together they spell **SEAWEED.** The decoder expands the pairs into a line of text in RAM before measuring the words for the screen.
 
-The table takes 256 bytes. Including the table and the instructions, this version of the adventure occupies 29,472 of the 40,960 bytes reserved for the story. The bank calculation runs on each byte, so a sentence can cross a bank boundary without any special instructions in the script.
+The table takes 256 bytes. Including the table and the instructions, this version of the adventure occupies 29,999 of the 32,768 bytes reserved for the story. The bank calculation runs on each byte, so a sentence can cross a bank boundary without any special instructions in the script.
 
 ### Where everything else goes
 
@@ -29,9 +29,18 @@ The table takes 256 bytes. Including the table and the instructions, this versio
 | 0 | Startup code | Power on |
 | 1–3 | Game engine, music and graphics patches | Copied into RAM on startup |
 | 4–8 | Five room pictures and facial detail sprites | On entry to a room |
-| 9 | Both directions of the walk cycle | Copied into sprite memory once |
-| 10–14 | Story instructions, menus and text | As each script executes |
+| 9 | Walk cycle, gestures and props | Copied into sprite memory once |
+| 10–13 | Story instructions, menus and text | As each script executes |
+| 14 | Supper on the beach | During the ending |
 | 15 | Island map | When entering the map |
+
+### How two more pictures fit
+
+A room takes 6,000 bytes for the bitmap and its colors. Two sprites add 128 bytes. If we start at byte 6,144, there are exactly 2,048 bytes left in the bank. The five rooms and the map give us six such spaces.
+
+Each picture at sea takes three of those spaces. The first two hold 4,096 bytes of bitmap. The third holds the last 704 bytes of bitmap and the two 600-byte color tables. By the time the screen lights up, the VIC-II sees the same layout in RAM as it does for the beach.
+
+### Starting the cartridge
 
 There’s a problem with the very first bank switch. The C64 starts by running code in bank 0. If that code selects bank 1, where will the processor find its next instruction?
 
