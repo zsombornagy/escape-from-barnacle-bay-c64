@@ -25,7 +25,8 @@ def export(name, title, frames, times, pause=0):
             poses.append(frame)
             delays.append(ms)
     assert len(poses) > 1, name
-    delays[-1] += pause
+    # The gesture countdown ends halfway back to standing. Hold the idle pose.
+    delays[0 if name in {"stick","nut","bottle","rod","form","boot","signed","push"} else -1] += pause
     w, h = poses[0].size
     strip = Image.new('RGB', (w * len(poses), h))
     for i, frame in enumerate(poses):
