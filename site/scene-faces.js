@@ -17,7 +17,31 @@ const selected = {};
 const params = new URLSearchParams(location.search);
 let active, expression = 0, speech;
 const letter = (key,n) => String.fromCharCode(cast[key][3].charCodeAt(0)+n);
+const comparison=trial.querySelector('#nose');
+const hideChef=comparison.querySelector('#hideChef');
+const backgrounds=comparison.querySelectorAll('#backdrops button');
+const profiles=new Image();
+let backdrop=0;
+function compare() {
+  backgrounds.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===backdrop)));
+  if (!profiles.naturalWidth || comparison.hidden) return;
+  const hidden=hideChef.getAttribute('aria-pressed')==='true';
+  comparison.querySelectorAll('canvas').forEach((canvas,i)=>{
+    const col=hidden?4:2*expression+i;
+    canvas.getContext('2d').drawImage(profiles,col*32,backdrop*28,32,28,0,0,32,28);
+  });
+}
+backgrounds.forEach((button,i)=>button.onclick=()=>{ backdrop=i; compare(); });
+hideChef.onclick=()=>{
+  const hide=hideChef.getAttribute('aria-pressed')!=='true';
+  hideChef.setAttribute('aria-pressed',String(hide));
+  hideChef.textContent=hide?'Show Fennimore':'Hide Fennimore';
+  compare();
+};
+profiles.onload=compare;
+profiles.src='profile-scene.png'+revision;
 function draw() {
+  compare();
   const img = images[active];
   if (!img?.naturalWidth) return;
   const [,x,y] = cast[active];
@@ -59,6 +83,7 @@ function expressionMode(index) {
 }
 function selectActor(key) {
   active=key;
+  comparison.hidden=key!=='fennimore';
   const [name,,,,labels]=cast[key];
   trial.querySelectorAll('#actors button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===key)));
   const web=trial.querySelector('img');

@@ -49,6 +49,19 @@ p { color:#c6cce3; font-size:14px; margin:8px 0 }
 <button aria-pressed="false">Open</button>
 <button aria-pressed="false">Talk</button>
 </fieldset>
+<section id="nose" hidden aria-label="Compare Fennimore against different backgrounds">
+<h2>N and S on the same background</h2>
+<fieldset id="backdrops" aria-label="Background">
+<button>Beach</button><button>Neutral</button><button>Beach · 4 pixels right</button>
+<button>Docks</button><button>Tavern</button><button>Jungle</button>
+</fieldset>
+<div class="windows">
+<figure><canvas width="32" height="28"></canvas><figcaption>N · Original nose</figcaption></figure>
+<figure><canvas width="32" height="28"></canvas><figcaption>S · Short nose</figcaption></figure>
+</div>
+<button id="hideChef" aria-pressed="false">Hide Fennimore</button>
+<p>On the beach, two pink pixels in the sand line up with the tip of N’s nose. Four pixels to the right, the same nose looks shorter.</p>
+</section>
 <canvas id="scene" width="320" height="120" aria-label="Full C64 scene with the selected designs"></canvas>
 <p>The page address keeps your choices. Hardtack and Molly share the tavern, so both selections appear together.</p>
 </section>
