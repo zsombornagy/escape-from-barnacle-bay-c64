@@ -716,6 +716,9 @@ static void arrive(void){
     resetVerb();
     draw();
 }
+/* Barnaby and his log reach the back edge of the walkable floor.
+   Leave room for the wide hat and a strip of ground in front. */
+enum { LOG_LEFT=78, LOG_RIGHT=115, LOG_FRONT=102 };
 /* Feet use double pixels horizontally. The web game walks 60 pixels/s. */
 static u8 pace;
 static void walk(void){
@@ -753,6 +756,12 @@ static void walk(void){
                 } else x=hx;
             }
         }
+    }
+    if(room==WOODS && ((hx>LOG_LEFT && hx<LOG_RIGHT) ||
+                       (hx<=LOG_LEFT && dx>LOG_LEFT) ||
+                       (hx>=LOG_RIGHT && dx<LOG_RIGHT))){
+        if(y<LOG_FRONT) y=LOG_FRONT;
+        if(hy<LOG_FRONT && (hx==LOG_LEFT || hx==LOG_RIGHT)) x=hx;
     }
     if(hx!=x){left=hx>x;hx+=left?-1:1;}
     if(hy!=y) hy+=hy>y?-1:1;
@@ -793,6 +802,8 @@ static void sceneClick(void){
     }
     if(room==BEACH && !gone && dx>65 && dx<85 && dy>91 && dy<104)
         dy=dy<98?91:104;
+    if(room==WOODS && dx>LOG_LEFT && dx<LOG_RIGHT && dy<LOG_FRONT)
+        dy=LOG_FRONT;
     moving=1;stride=pace=0;
 }
 
