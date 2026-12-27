@@ -157,6 +157,16 @@ def action_gif(name,frames):
 def clip(n,after):
     return action_frames(n)+[capture(after).crop((0,0,320,120))]*18
 
+# The guarded bottle and the one left behind must match the painted
+# pixels exactly. Extra inks in either cell can recolor the neck or note.
+from beach import paint
+from convert import original
+painted=paint(original('beach'),'twilight')
+unguarded=capture('fed')
+for y in range(89,102):
+    for x in range(160,168):
+        assert scene.getpixel((x,y))==unguarded.getpixel((x,y))==pal[painted[y,x//2]],(x,y)
+
 beach_actions=clip(2,'fallen')+action_frames(3)+clip(4,'fed')
 # The first 38 PAL ticks precede the coconut drop. Only the six fronds
 # may change in the canopy, including the pixels they uncover.
