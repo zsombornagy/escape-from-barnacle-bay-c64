@@ -8,7 +8,7 @@ boot.bin: boot.s
 engine.prg: interactions.h data/motion.h data/mapchef.h data/faces.h data/depth.bin data/world.h data/poses.h game.c data/story.h hardware.s data/icons.bin data/music.bin data/freq.bin data/changes.bin
 	cl65 -t c64 -Oirs -Wl -D,__HIMEM__=32768,-D,__STACKSIZE__=1024 -m game.map -Ln game.lbl -o $@ game.c hardware.s
 
-data/motion.h: motion.py data/hero.bin data/rooms.bin data/changes.bin data/fronds.bin
+data/motion.h: motion.py cast.py jungle.py faces.py content/sprites/barnaby-booted.png data/hero.bin data/rooms.bin data/changes.bin data/fronds.bin
 	python3 motion.py
 
 data/motion.bin data/shifts.bin: data/motion.h

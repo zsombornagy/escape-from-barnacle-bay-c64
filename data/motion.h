@@ -24,4 +24,4 @@
 #define ROLL 0x927e
 #define PECK 0x93c0
 #define HOP 0x93f4
-#define LEAP 0x9518
+#define LEAP 0x94fa

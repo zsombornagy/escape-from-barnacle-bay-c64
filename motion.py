@@ -227,7 +227,11 @@ def shift(name,room,box=None,dx=0,dy=0,*,pixels=None):
         addr,bit,inks,old=read(x,y)
         if inks[old]==ink:continue
         if ink in inks: new=inks.index(ink)
-        elif name.startswith('HOP'):new=next((inks.index(i) for i in (10,15,12,9,8) if i in inks),old)
+        elif name in ('HOP','LEAP'):
+            # Crossing an 8-line boundary can change the available inks.
+            # Keep hair light, clothing brown and uncovered shadows dark.
+            choices={15:(12,10),12:(15,10),10:(15,8,9),9:(8,11),8:(9,10),11:(9,)}
+            new=next((inks.index(i) for i in choices.get(ink,()) if i in inks),0)
         else:continue
         xor[addr]=xor.get(addr,0)^((new^old)<<bit)
     for addr,mask in sorted(xor.items()):
@@ -238,8 +242,24 @@ shift('SWAY',0,pixels=zip(fronds,fronds,fronds,strict=True))
 shift('ROCK',0,(10,78,50,97),0,-1)
 shift('ROLL',0,(10,78,50,97),0,1)
 shift('PECK',2,(88,31,96,41),0,2)
-shift('HOP',4,(84,50,96,94),0,-2)
-shift('LEAP',4,(84,48,96,94),0,-4)
+
+def jig(height):
+    from cast import characters
+    from jungle import clearing
+    # Undo the character layer's VIC cell ordering. Transparent gaps
+    # between legs and under the beard belong to the stationary clearing.
+    layer=characters(Path('content'),'jungle',boot=True)
+    layer=layer.reshape(15,40,8,4).transpose(0,2,1,3).reshape(120,160)
+    background=clearing()
+    for y in range(120):
+        for x in range(160):
+            if y+height<120 and layer[y+height,x]>=0:
+                yield x,y,int(layer[y+height,x])
+            elif layer[y,x]>=0:
+                yield x,y,background.getpixel((x,y))
+
+shift('HOP',4,pixels=jig(2))
+shift('LEAP',4,pixels=jig(4))
 assert len(deltas)<=4096,len(deltas)
 (data/'shifts.bin').write_bytes(deltas)
 (data/'motion.h').write_text('\n'.join(header)+'\n')
