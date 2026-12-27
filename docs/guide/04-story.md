@@ -34,7 +34,7 @@ The number keys share those four rows. Each row gives us a pair of numbers, star
 
 Each item in the inventory has a little picture beside its name. How does the game draw those pictures in character mode?
 
-The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. The inventory usually occupies five rows. When Fennimore keeps an eleventh item, both columns move up a row to make room.
+The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. Most rows hold two items. The blank form takes a full row so its name fits, and the label changes to “signed form” when Barnaby signs it. The inventory grows upward when the first five rows fill up.
 
 ### Three sprites for a fishing rod
 
