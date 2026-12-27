@@ -36,9 +36,7 @@ static void wing(void){
     REG(0xe5b6) ^= 0x40;
 }
 static void chefTalk(void){
-    REG(0xf3ab) ^= 0x02;
     REG(0xf3af) ^= 0x80;
-    REG(0xfaab) ^= 0x80;
     REG(0xfaad) ^= 0x02;
 }
 static void pruittBlink(void){
