@@ -5,7 +5,7 @@ const cast = {
   molly: ['Molly', 239, 32, 'A', ['Current','Loose curls','Side fringe','Low knot']],
   quibble: ['Quibble', 201, 36, 'A', ['Earlier','Swept hair','Current','Full moustache']],
   barnaby: ['Barnaby', 153, 43, 'A', ['Earlier','Long beard','Current','Rounded beard']],
-  fennimore: ['Fennimore', 88, 59, 'B', ['Earlier','Swept hair','Raised brow','Current','Tilted hat','Short curls','Soft hat','Swept brim','Narrow hat']],
+  fennimore: ['Fennimore', 88, 59, 'B', ['Earlier','Swept hair','Raised brow','Current','Tilted hat','Short curls','Soft hat','Swept brim','Narrow hat','Arched brow','Round nose','Sideburns']],
   pruitt: ['Pruitt', 234, 39, 'B', ['Earlier','Low cap','High cap','Short brim','Current','Tilted cap']]
 };
 const trial = document.querySelector('#scenes');

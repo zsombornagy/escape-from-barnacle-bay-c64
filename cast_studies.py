@@ -379,3 +379,51 @@ chef.update({
     .. .. .. .. .. .. aa aa aa .. .. ..
     """
 })
+
+# A compact toque leaves space for a taller face. All three profiles
+# keep the two mouth pixels used by the cartridge's speech animation.
+toque = """
+    .. .. .. .. .. 11 11 11 .. .. .. ..
+    .. .. .. .. 11 11 11 11 11 .. .. ..
+    .. .. .. 11 11 11 11 11 11 11 .. ..
+    .. .. .1 11 11 11 11 11 11 11 1. ..
+    .. .. .1 11 11 11 11 11 11 11 1. ..
+    .. .. .. 11 11 11 11 11 11 11 .. ..
+    .. .. .. .. 11 11 11 11 11 .. .. ..
+    .. .. .. .. 11 11 11 11 11 .. .. ..
+"""
+chef.update({
+    'K': toque.rstrip() + """
+    .. .. .. .. 00 00 00 00 00 .. .. ..
+    .. .. .. 00 00 aa aa aa aa .. .. ..
+    .. .. .. 00 00 aa 00 00 aa .. .. ..
+    .. .. .. 00 00 aa aa 10 aa .. .. ..
+    .. .. .. 00 aa aa aa aa aa aa .. ..
+    .. .. .. 00 00 aa aa aa aa .. .. ..
+    .. .. .. .. 00 aa aa aa 00 .. .. ..
+    .. .. .. .. .. aa aa aa aa .. .. ..
+    .. .. .. .. .. .. aa aa aa .. .. ..
+    """,
+    'L': toque.rstrip() + """
+    .. .. .. .. 00 00 00 00 00 .. .. ..
+    .. .. .. .. 00 00 aa aa aa .. .. ..
+    .. .. .. .. 00 aa aa aa aa .. .. ..
+    .. .. .. .. 00 aa aa 00 aa .. .. ..
+    .. .. .. 00 aa aa aa aa aa aa .. ..
+    .. .. .. 00 00 aa aa aa aa aa .. ..
+    .. .. .. .. 00 aa aa aa 00 .. .. ..
+    .. .. .. .. .. aa aa aa aa .. .. ..
+    .. .. .. .. .. .. aa aa aa .. .. ..
+    """,
+    'M': toque.rstrip() + """
+    .. .. .. .. 00 00 00 00 aa .. .. ..
+    .. .. .. 00 00 aa aa aa aa .. .. ..
+    .. .. .. 00 00 aa aa 00 00 .. .. ..
+    .. .. .. 00 00 aa aa 10 aa .. .. ..
+    .. .. .. 00 00 aa aa aa aa aa .. ..
+    .. .. .. 00 00 00 aa aa aa .. .. ..
+    .. .. .. .. 00 00 aa aa 00 .. .. ..
+    .. .. .. .. .. aa aa aa aa .. .. ..
+    .. .. .. .. .. .. aa aa aa .. .. ..
+    """
+})
