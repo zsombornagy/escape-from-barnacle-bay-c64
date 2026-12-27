@@ -152,7 +152,7 @@ static u8 wrap(char *s,u8 r,u8 start,u8 color){
 }
 /* Each record has a cell offset, eight bitmap bytes and two inks. */
 enum { UNLOCK, PATCH_HULL, NO_CRAB, NO_BOTTLE, NO_STICK, BARE_PALM,
-       NO_ROD, WARM_FEET, FALLEN, NO_NUT };
+       NO_ROD, WARM_FEET, FALLEN, NO_NUT, LAUNCHED };
 static void patch(u8 index){
     const u8 *p=changes;
     unsigned cell;
@@ -552,7 +552,7 @@ static void finale(u8 cue){
     dismissLine();
     switch(cue){
     case CUE_BOAT_BUDGES:rockBoat();return;
-    case CUE_TAVERN:visit(PUB);break;
+    case CUE_TAVERN:rowOut();visit(PUB);break;
     case CUE_SHOP:visit(SHOP);break;
     case CUE_JUNGLE:visit(WOODS);break;
     case CUE_BARNABY_JIGS:jig();return;

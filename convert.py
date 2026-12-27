@@ -178,4 +178,5 @@ if __name__ == '__main__':
     fallen.paste(nut.resize((27,24),Image.Resampling.NEAREST).crop((8,8,18,18)),(235,127))
     patch(im,fallen,change='fallen')
     patch(fallen,im,change='picked')
+    patch(im,im,change='launched')
     Path('data/changes.bin').write_bytes(patches)

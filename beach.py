@@ -117,6 +117,12 @@ def paint(im, style, change=None, sway=False):
         stamp(29,87,['000','000'])
     else:
         stamp(29,87,['888','888'])
+    if change=='launched':
+        # Bare sand and two shallow furrows left by the keel.
+        d.rectangle((4,80,51,98),8 if not warm else 10)
+        d.line((11,97,16,80),9)
+        d.line((37,97,40,80),9)
+        d.line((4,80,30,80),7)
     # Cover the original crab and its shadow, including the vacated sand.
     d.rectangle((66,91,79,99),9)
     if change not in ('fed','bottle'):

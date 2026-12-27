@@ -150,6 +150,43 @@ prop('DUST','''
 ...x.x...
 x.......x
 ''')
+# The two halves of the dinghy sit in front of the map-sized chef.
+prop('BOW','''
+00..........
+0a0000000000
+.0aaaaaaaaaa
+.0xxxxxxxxxx
+..0xxxxxxxxx
+...000000000
+....0xxxxxxx
+.....0000000
+''')
+prop('STERN','''
+..........00
+0000000000a0
+aaaaaaaaaa0.
+xxxxxxxxxx0.
+xxxxxxxxx0..
+000000000...
+xxxxxxx0....
+0000000.....
+''')
+prop('DISTANT','''
+.....xx.....
+....xxxx....
+.....aa.....
+.....0a.....
+0....00....0
+0aaaaaaaaaa0
+.0000000000.
+...000000...
+''')
+prop('FAR','''
+..x...
+..a...
+0aaaa0
+.0000.
+''')
 assert len(graphics)<=4608
 (data/'motion.bin').write_bytes(graphics)
 

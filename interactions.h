@@ -203,3 +203,44 @@ static void stamp(void){
     place(0,121,65);holdPose(10);
     finishAction();
 }
+
+/* With the chef aboard, sprites 0/1 form the hull, 2/4 draw the
+   smaller map figure and 3 brings the crab back to the waterline. */
+static void rowOut(void){
+    u8 i,x,y;
+    beginAction();
+    patch(LAUNCHED);
+    prop(0,BOW,8);
+    prop(1,STERN,8);
+    memcpy((void*)0xc680,mapChef[2],128);
+    SCREEN[1018]=26;SCREEN[1020]=27;SCREEN[1019]=28;
+    REG(0xd02a)=2;
+    REG(0xd01c)=59;
+    for(i=0;i<64;i++){
+        x=24+(i>>1);
+        y=i<12?94-2*i:70-((i-12)>>1);
+        if(i<30){
+            place(0,x-12,y-8);
+            place(1,x,y-8);
+            REG(0xd004)=REG(0xd008)=12+2*x;
+            REG(0xd005)=REG(0xd009)=y+31+(i&4?1:0);
+            REG(0xd015)=23;
+        } else {
+            if(i==30) prop(0,DISTANT,1);
+            if(i==44) prop(0,FAR,1);
+            place(0,x-(i<44?6:3),y-(i<44?8:4));
+            REG(0xd015)=i<52?1:0;
+        }
+        if(i>=30){
+            /* The crab stops where the dinghy used to be. */
+            memcpy((void*)0xc700,(const void*)(0xae00+64u*(RUN0+(i&1))),64);
+            REG(0xd006)=i<56?224-4*(i-30):120;
+            REG(0xd007)=139+(i&1);
+            REG(0xd015)|=8;
+        }
+        holdPose(2);
+    }
+    REG(0xd015)=0;
+    REG(0xd02a)=1;
+    finishAction();
+}

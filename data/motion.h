@@ -15,6 +15,10 @@
 #define PADLOCK 48
 #define SEAL_MARK 49
 #define DUST 50
+#define BOW 51
+#define STERN 52
+#define DISTANT 53
+#define FAR 54
 #define SWAY 0x9000
 #define ROCK 0x9148
 #define ROLL 0x927e
