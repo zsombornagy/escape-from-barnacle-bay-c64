@@ -101,3 +101,13 @@ The game looks at his feet to decide which side of the tree he’s on. When he�
 At build time `depth.py` works out which dots to keep in each 24-dot row. A zero in this mask clears a bit of the sprite. A one keeps it. Clearing two adjacent bits makes one wide pixel transparent in the color layer and removes two fine dots from the white layer. The same mask works for both.
 
 The processor puts the clipped pose in four spare pattern locations at `$C680–$C77F`. Those are extra pictures in RAM. The VIC-II still displays them through the same four sprite slots. As soon as Fennimore clears the trunk, the pointers go back to the ordinary walk cycle.
+
+### The dinghy at three distances
+
+![Fennimore rows out as the crab returns to the beach](images/departure.gif)
+
+When the dinghy leaves, we can see the sand that was under it. A patch replaces the hull with two tracks leading down to the water. From here on, the boat moves independently of the beach.
+
+At first the hull spans two sprites. Fennimore sits behind the gunwale, using the same small figure we see on the island map. The two hull sprites have lower numbers than the figure, so the VIC-II draws the gunwale in front of his legs.
+
+The VIC-II can double a sprite’s width or height. It has no setting for shrinking one. As the boat gets farther away, a single sprite takes over from all four. It holds a smaller drawing of the boat and its passenger together. A final change of pattern reduces them to six wide pixels just before they disappear.
