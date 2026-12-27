@@ -52,6 +52,7 @@ def beach():
     from faces import chef_mouth
     keys=sorted([*cast_studies.chef,'E'])
     sheet=Image.new('RGB',(960,120*len(keys)))
+    profiles={}
     for n,key in enumerate(keys):
         for col in range(3):
             scene=room(bank(4))
@@ -85,9 +86,31 @@ def beach():
                     for i,y in lips:
                         for x in (2*i,2*i+1):
                             assert person.getpixel((x,y))[:3]==pal[0 if col==1 else skin]
+            if key in ('N','S') and col<2:
+                profiles[key,col]=person
             scene.paste(person,(100,69),person)
             sheet.paste(scene,(320*col,120*n))
     sheet.save('site/fennimore-scene.png')
+    compare_profiles(profiles)
+
+
+def compare_profiles(profiles):
+    # Rows follow the background controls. The fifth column holds the
+    # untouched scenery so the identical pink beach pixels are visible.
+    views=[(4,100,69),(None,0,0),(4,104,69),(5,136,54),(6,120,53),(8,116,58)]
+    sheet=Image.new('RGB',(5*32,28*len(views)))
+    for row,(number,x,y) in enumerate(views):
+        bg=room(bank(number)).crop((x-4,y-4,x+28,y+24)) if number else Image.new('RGB',(32,28),pal[11])
+        sheet.paste(bg,(128,row*28))
+        for i,key in enumerate(('N','S')):
+            for pose in (0,1):
+                frame=bg.copy()
+                person=profiles[key,pose]
+                frame.paste(person,(4,4),person)
+                sheet.paste(frame,((2*pose+i)*32,row*28))
+        if row==0:
+            assert all(bg.getpixel((x,17))==pal[10] for x in (24,25))
+    sheet.save('site/profile-scene.png')
 
 beach()
 
