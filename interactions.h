@@ -7,18 +7,18 @@ void __fastcall__ shiftArt(unsigned list);
 static void beginAction(void){
     setPose(0);
     sprites();
-    REG(0xd015)=faceEnable|60;
+    REG(0xd015)=faceEnable|(departed?0:60);
     memcpy((void*)0x6e00,(void*)0xc600,128);
     REG(0xd01c)=51;
 }
 static void finishAction(void){
-    REG(0xd015)=faceEnable|60;
+    REG(0xd015)=faceEnable|(departed?0:60);
     REG(0xd01c)=48;
     REG(0xd028)=0;
     memcpy((void*)0xc600,(void*)0x6e00,128);
     oldX=NONE;
     sprites();
-    REG(0xd015)=faceEnable|60;
+    REG(0xd015)=faceEnable|(departed?0:60);
 }
 static void stance(u8 page){
     u8 i;

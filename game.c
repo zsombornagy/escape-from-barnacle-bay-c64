@@ -12,7 +12,7 @@ void setup(void);
 void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
-enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND };
+enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND, STILL };
 enum { LOOK, TAKE, TALK, GO, MAIN_USE, ASK, DUEL, OPEN, SEARCH, READ,
        STICK, COCONUT, BOTTLE, CORK, NOTE, ROD, BOOT, COIN, FORM, SIGNED,
        BISCUIT, KEY, OARS, COMPASS, COUNT=STICK+ITEM_COUNT };
@@ -25,6 +25,7 @@ typedef struct { char *name; u8 l,t,r,b,x,y,verb; } Spot;
 static char *verbs[]={"look","pick up","talk","walk","push","ask about hardtack",
  "boast battle","open bottle","search boot","read note",ITEM_LABELS};
 static u8 room,target,mode,count,bag[STATES];
+#define departed bag[F_launched]
 #define freeBoat bag[F_unchained]
 #define plug bag[F_plugged]
 #define gone bag[F_crabGone]
@@ -123,7 +124,7 @@ static void animate(void){
         if((u8)(t-113)<7) p=1;
         if(voice==HERMIT) p|=2;
     }
-    if(voice==END && room!=ISLAND) p|=CHEF_TALK;
+    if(voice==END && room!=ISLAND && !departed) p|=CHEF_TALK;
     setPose(p);
 }
 static u8 *chars=SCREEN,*inks=COLOR;
@@ -271,6 +272,11 @@ static u8 mapPose;
 static void sprites(void){
     u8 i,base,msb=0;
     unsigned px=16+2u*cx;
+    if(departed){
+        REG(0xd010)=faceHigh;
+        REG(0xd015)=faceEnable;
+        return;
+    }
     REG(0xd000)=px;REG(0xd002)=px+1;
     REG(0xd001)=43+cy;REG(0xd003)=44+cy;
     if(px>=256) msb=3;
@@ -329,7 +335,7 @@ static void visit(u8 id){
 }
 static char *names[]={CAST_NAMES};
 /* Fennimore has no room hotspot. END represents his lines. */
-static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL};
+static const u8 actors[]={END,HERMIT,CAPTAIN,CLERK,MERCHANT,MOLLY,BIRD,GULL,NONE};
 static char *strangers[]={STRANGERS};
 static u8 introduced;
 static char *actorName(u8 id){
@@ -500,9 +506,7 @@ static void draw(void){
             put(7,14,13,"fire to play");
         } else {
             REG(0xd015)=0;
-            wrap(END_P1,0,1,1);
-            wrap(END_P2,4,1,1);
-            put(8,10,7,END_TAIL);
+            put(3,16,7,END_TAIL);
             put(9,11,13,"fire to play again");
         }
     } else {
@@ -543,6 +547,28 @@ static void choices(u8 battle){
     }
 }
 #include "interactions.h"
+void __fastcall__ sea(u8 offset);
+static void finale(u8 cue){
+    dismissLine();
+    switch(cue){
+    case CUE_BOAT_BUDGES:rockBoat();return;
+    case CUE_TAVERN:visit(PUB);break;
+    case CUE_SHOP:visit(SHOP);break;
+    case CUE_JUNGLE:visit(WOODS);break;
+    case CUE_BARNABY_JIGS:jig();return;
+    case CUE_DOCK:visit(DOCK);break;
+    case CUE_STAMP:stamp();return;
+    default:
+        room=STILL;
+        faceHigh=faceEnable=REG(0xd015)=0;
+        if(cue==CUE_SUPPER) loadRoom(10);
+        else sea(cue==CUE_FOG?0:3);
+        song=8;
+        return;
+    }
+    song=1;
+}
+
 /* Consume effects in web order, yielding at a speech line or a choice. */
 static void resume(void){
     u8 op,key,k,n,changed=0;
@@ -556,6 +582,7 @@ static void resume(void){
     for(;;){
         op=next();
         if(op==OP_STOP) break;
+        if(op==OP_CUE){finale(next());continue;}
         if(op==OP_WIN){mode=WON;song=7;break;}
         if(op==OP_MUSIC){song=next()?6:room+1;continue;}
         if(op==OP_ENTER){visit(next());continue;}
