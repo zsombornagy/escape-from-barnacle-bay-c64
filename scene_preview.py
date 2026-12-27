@@ -57,6 +57,11 @@ def beach():
             scene=room(bank(4))
             body=hero(0,False,chef_mouth() if col==1 else ())
             person=Image.alpha_composite(body,hero(0,True))
+            skin=8 if key=='Q' else 10
+            if skin!=10:
+                # Shared multicolor also affects the arms and neck.
+                person.putdata([pal[skin]+(255,) if c[:3]==pal[10] else c
+                                for c in person.getdata()])
             if key!='E':
                 for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
                     pairs=line.split()
@@ -67,8 +72,17 @@ def beach():
                             assert pair=='aa'
                             pair='00'
                         for j,c in enumerate(pair):
+                            if c=='a': c=hex(skin)[2:]
                             ink=(0,0,0,0) if c=='.' else pal[int(c,16)]+(255,)
                             person.putpixel((i*2+j,y),ink)
+                if key in cast_studies.chef_shading:
+                    ink,strokes=cast_studies.chef_shading[key]
+                    for y,start,end in strokes:
+                        assert 0<=start<end<=24 and 0<=y<21
+                        person.paste(pal[ink]+(255,), (start,y,end,y+1))
+                if key>='N':
+                    for x,y in ((14,14),(15,14),(16,15),(17,15)):
+                        assert person.getpixel((x,y))[:3]==pal[0 if col==1 else skin]
             scene.paste(person,(100,69),person)
             sheet.paste(scene,(320*col,120*n))
     sheet.save('site/fennimore-scene.png')
