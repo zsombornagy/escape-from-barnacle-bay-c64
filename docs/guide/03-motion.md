@@ -38,7 +38,7 @@ The color in each face belongs to the room bitmap. The pupils, lips and rims of 
 
 That leaves Polly with no sprite at all.
 
-Fennimore’s mouth moves too. His face travels with him, so the game changes two wide pixels in the sprite that draws his upper body. Both pixels are pink when his mouth is closed. Changing their bit pairs from `11` to `01` turns them black. The game makes the same change in the left-facing and right-facing poses.
+Fennimore’s mouth moves too. His face travels with him, so the game changes one wide pixel just below his lip in the upper body sprite. Changing its bit pair from `11` to `01` turns it from pink to black, with a row of pink left underneath for his chin. The game makes the same change in the left-facing and right-facing poses.
 
 The [face test page](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
 
