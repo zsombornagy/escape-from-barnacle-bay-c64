@@ -8,7 +8,7 @@ tar -xzf "$out/runtime.tgz" -C "$out" package/data package/LICENSE
 mkdir -p _site
 cp -R "$out/package/data" _site/
 cp "$out/package/LICENSE" _site/data/
-cp site/* barnacle.crt LICENSE _site/
+cp -R site/* barnacle.crt LICENSE _site/
 portraits=$(sha256sum site/portraits.png | cut -c1-16)
 sed -i "s/portraits.png/portraits.png?v=$portraits/" _site/faces.html
 studies=$(sha256sum site/scene-faces.js site/*-scene.png site/*-web.png site/pruitt-dock.png | sha256sum | cut -c1-16)

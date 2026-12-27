@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation gallery · Escape from Barnacle Bay</title>
+<link rel="icon" href="fenn.png">
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding-bottom:5rem}
+h2{font-size:36px;margin-top:3rem}
+.links,.tools,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.links{gap:10px 24px;font-size:16px}
+.tools{position:sticky;top:0;background:#101028;z-index:1;padding:12px 0;border-bottom:1px solid #494669}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px}
+figure{margin:0;padding:14px;background:#1a1936;border:1px solid #393650;border-radius:8px}
+figure:target{border-color:#ffcb6b}
+figure,h2{scroll-margin-top:90px}
+figcaption{font-weight:bold;min-height:3.4em}
+figcaption a{font: bold 16px monospace;margin-right:10px}
+canvas{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;image-rendering:pixelated;background:#090919}
+button,select{font:bold 15px monospace;padding:9px;border-width:0 0 3px;border-radius:4px}
+.controls{margin-top:12px;gap:7px;font:14px monospace}
+.controls button{min-width:36px}
+.controls a{margin-left:auto}
+.controls button:first-child{width:72px}
+</style>
+<header><a href="./"><img src="fenn.png" alt=""> Barnacle Bay</a><a href="faces.html">Faces</a></header>
+<main>
+<h1>Animation gallery</h1>
+<p>Each number links to one loop. For feedback, a number and a frame are enough. Stepping skips repeated frames. The GIF link opens the original loop at normal speed.</p>
+<p>The action clips come from PAL VICE. The close-ups use the cartridge graphics with a sample speaking rhythm and shorter waits between blinks. Brief pauses separate the repeats. The last group shows the ending.</p>
+<div class="links"></div>
+<div class="tools"><button id="all">Pause all</button>
+<label>Speed <select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></label></div>
+<div id="gallery"></div>
+</main>
+<script src="loops/clips.js"></script>
+<script>
+const gallery = document.querySelector('#gallery')
+const all = document.querySelector('#all')
+const speed = document.querySelector('#speed')
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
+const players = []
+let group, grid
+for (const [index, clip] of clips.entries()) {
+  if (group !== clip.group) {
+    group = clip.group
+    const heading = document.createElement('h2')
+    heading.id = 'group-' + index
+    heading.textContent = group
+    const link = document.createElement('a')
+    link.href = '#' + heading.id
+    link.textContent = group
+    document.querySelector('.links').append(link)
+    grid = document.createElement('div')
+    grid.className = 'grid'
+    gallery.append(heading, grid)
+  }
+  const card = document.createElement('figure')
+  card.id = clip.name
+  const path = 'loops/' + clip.name
+  card.innerHTML = `
+    <figcaption><a href="#${clip.name}">#${String(index+1).padStart(2,'0')}</a>${clip.title}</figcaption>
+    <canvas aria-label="${clip.title}"></canvas>
+    <div class="controls"><button></button>
+      <button aria-label="Previous frame">‹</button><button aria-label="Next frame">›</button>
+      <span></span><a href="${path}.gif?v=${clip.revision}">GIF</a></div>`
+  grid.append(card)
+  const canvas = card.querySelector('canvas')
+  const context = canvas.getContext('2d')
+  const [toggle, back, next] = card.querySelectorAll('button')
+  const counter = card.querySelector('span')
+  const strip = new Image()
+  const count = clip.delays.length
+  let frame = 0, elapsed = 0, running, ready = false
+  function draw() {
+    if (!ready) return
+    const {width:w, height:h} = canvas
+    context.drawImage(strip, frame*w, 0, w, h, 0, 0, w, h)
+    counter.textContent = (frame+1) + ' / ' + count
+  }
+  strip.onload = () => {
+    canvas.width = strip.width / count
+    canvas.height = strip.height
+    ready = true
+    draw()
+  }
+  strip.src = path + '.png?v=' + clip.revision
+  function play(value) {
+    running = value
+    toggle.textContent = running ? 'Pause' : 'Play'
+  }
+  function step(delta) {
+    play(false)
+    elapsed = 0
+    frame = (frame + delta + count) % count
+    draw()
+  }
+  toggle.onclick = () => play(!running)
+  back.onclick = () => step(-1)
+  next.onclick = () => step(1)
+  play(!paused)
+  players.push({play, tick(ms) {
+    if (!running || !ready) return
+    elapsed += ms
+    if (elapsed < clip.delays[frame]) return
+    while (elapsed >= clip.delays[frame]) {
+      elapsed -= clip.delays[frame]
+      frame = (frame+1) % count
+    }
+    draw()
+  }})
+}
+function setAll(value) {
+  paused = value
+  all.textContent = paused ? 'Play all' : 'Pause all'
+  for (const player of players) player.play(!paused)
+}
+setAll(paused)
+all.onclick = () => setAll(!paused)
+let last = performance.now()
+function animate(now) {
+  const ms = Math.min(100, now-last) * Number(speed.value)
+  last = now
+  for (const player of players) player.tick(ms)
+  requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate)
+</script>
+</html>
