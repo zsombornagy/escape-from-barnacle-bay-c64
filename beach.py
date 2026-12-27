@@ -124,7 +124,7 @@ def paint(im, style, change=None, sway=False):
         d.line((37,97,40,80),9)
         d.line((4,80,30,80),7)
     # Cover the original crab and its shadow, including the vacated sand.
-    d.rectangle((66,91,79,99),9)
+    d.rectangle((66,91,84,102),9)
     if change not in ('fed','bottle'):
         # Red claws, two eye stalks and a highlighted shell.
         stamp(66,84,[
@@ -144,7 +144,23 @@ def paint(im, style, change=None, sway=False):
             '..2........2..',
         ])
     if change!="bottle":
-        stamp(80,91,['.88.','.55.','.55.','0550','0510','0770','0770','0550','0000'])
+        # At row 96 the VIC-II gets a fresh set of three inks. Swap
+        # the cork's orange for white paper, keeping green glass and sand.
+        stamp(80,89,[
+            '.88.',
+            '.88.',
+            '.55.',
+            '.55.',
+            '.55.',
+            '.55.',
+            '5555',
+            '1555',
+            '5115',
+            '5115',
+            '5115',
+            '5555',
+            '0000',
+        ])
     if change!="stick":
         d.line((94,110,106,106),0,2)
         d.line((94,109,106,105),7)
