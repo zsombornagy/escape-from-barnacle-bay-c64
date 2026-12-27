@@ -497,3 +497,22 @@ chef_shading['R'] = (8, (
     (12,11,12),(12,14,15),(13,11,12),(14,10,12),(14,16,18),
     (15,11,13),(16,10,12),
 ))
+
+
+# Shorten N's nose by one multicolor dot. Keep a row of skin beneath
+# the open lip on both profiles, including the narrower jaw in T.
+short_nose = web_hat.rstrip() + """
+    .. .. .. .. .. 00 aa aa aa .. .. ..
+    .. .. .. .. 00 00 aa 00 aa .. .. ..
+    .. .. .. .. 00 00 aa 10 aa .. .. ..
+    .. .. .. 00 00 00 aa aa aa .. .. ..
+"""
+chef['S'] = short_nose + """    .. .. .. .. 00 00 aa aa 00 .. .. ..
+    .. .. .. .. .. 00 aa aa aa .. .. ..
+    .. .. .. .. .. aa aa aa aa .. .. ..
+"""
+chef['T'] = short_nose + """    .. .. .. .. 00 00 aa 00 .. .. .. ..
+    .. .. .. .. .. 00 aa aa .. .. .. ..
+    .. .. .. .. .. aa aa aa .. .. .. ..
+"""
+chef_open = {'S': ((8,15),), 'T': ((7,15),)}

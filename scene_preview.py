@@ -62,13 +62,14 @@ def beach():
                 # Shared multicolor also affects the arms and neck.
                 person.putdata([pal[skin]+(255,) if c[:3]==pal[10] else c
                                 for c in person.getdata()])
+            lips=cast_studies.chef_open.get(key,((7,14),(8,15)))
             if key!='E':
                 for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
                     pairs=line.split()
                     assert len(pairs)==12
                     for i,pair in enumerate(pairs):
                         assert len(set(pair)-{'1'})<=1
-                        if col==1 and (i,y) in ((7,14),(8,15)):
+                        if col==1 and (i,y) in lips:
                             assert pair=='aa'
                             pair='00'
                         for j,c in enumerate(pair):
@@ -81,8 +82,9 @@ def beach():
                         assert 0<=start<end<=24 and 0<=y<21
                         person.paste(pal[ink]+(255,), (start,y,end,y+1))
                 if key>='N':
-                    for x,y in ((14,14),(15,14),(16,15),(17,15)):
-                        assert person.getpixel((x,y))[:3]==pal[0 if col==1 else skin]
+                    for i,y in lips:
+                        for x in (2*i,2*i+1):
+                            assert person.getpixel((x,y))[:3]==pal[0 if col==1 else skin]
             scene.paste(person,(100,69),person)
             sheet.paste(scene,(320*col,120*n))
     sheet.save('site/fennimore-scene.png')
