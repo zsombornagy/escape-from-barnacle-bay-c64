@@ -40,6 +40,7 @@ Move the crosshair in eight directions. Hold a direction to accelerate or tap fo
 | Z · Close | X · Talk to | C · Walk to |
 
 - With no verb selected, press Fire once to look at an object or character. Click the ground to walk or an exit to leave. Selecting **Walk to** explicitly lets you approach an object without examining it.
+- On the island map, press Fire over a named place to enter it. Anywhere else on the map, Fennimore walks to the nearest point on the trail and stops. A new click redirects him mid-walk.
 - **Double-tap Fire** on the same target within about 0.35 seconds to use the highlighted verb. In your pockets this opens the bottle, searches an unsearched boot or selects an item for **Use**.
 
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.

@@ -74,4 +74,8 @@ In the shop, we grouped the merchandise on the shelves and left the area behind 
 
 On the island, we kept the green highlights in the forest muted so the yellow trail stands out. The fork in the trail is also the starting point for all three paths in `paths.json`.
 
+A click in the trees sends Fennimore to the nearest point on the trail. The same coordinates that draw the trail give us his possible stopping points. We measure the distance to each one using two small tables of squared distances, one for each axis. A horizontal step covers two screen dots, so we account for that and the change in picture height when we build the tables.
+
+Each point has a branch and a step number, counted from the fork. If Fennimore and his destination are on the same branch, he counts up or down until he reaches that step. To change branches he first walks back to zero. A second click replaces the destination, even halfway through a walk.
+
 What happens if we select the jungle when Fennimore is halfway to the docks? The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.
