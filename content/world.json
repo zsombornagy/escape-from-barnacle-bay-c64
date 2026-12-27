@@ -47,8 +47,8 @@
     "SIGN": {"target": "jungle/sign", "label": "sign", "bounds": [31, 50, 55, 85], "stand": [43, 90], "primary": "LOOK"}
   },
   "island": {
-    "MAP_BEACH": {"target": "island/the beach", "label": "beach", "bounds": [16, 59, 42, 93], "stand": [33, 77], "primary": "GO"},
-    "MAP_DOCK": {"target": "island/the docks", "label": "docks", "bounds": [101, 35, 133, 78], "stand": [119, 65], "primary": "GO"},
-    "MAP_JUNGLE": {"target": "island/the jungle", "label": "jungle", "bounds": [73, 9, 96, 44], "stand": [80, 40], "primary": "GO"}
+    "MAP_BEACH": {"target": "island/the beach", "label": "the beach", "bounds": [16, 60, 41, 92], "stand": [33, 77], "primary": "GO"},
+    "MAP_DOCK": {"target": "island/the docks", "label": "the docks", "bounds": [101, 36, 132, 78], "stand": [119, 65], "primary": "GO"},
+    "MAP_JUNGLE": {"target": "island/the jungle", "label": "the jungle", "bounds": [73, 10, 95, 43], "stand": [80, 40], "primary": "GO"}
   }
 }
