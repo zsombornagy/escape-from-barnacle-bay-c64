@@ -37,7 +37,7 @@ def picture(im,room,boot=False,change=None):
             pixels[y-1:y+2,x]=rgb[0]
         for x,y in trail:
             pixels[y,x]=rgb[7]
-    elif room!='beach':
+    elif room in rooms and room!='beach':
         from lighting import relight
         pixels=relight(im,room,rgb)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
@@ -110,6 +110,9 @@ if __name__ == '__main__':
     parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
     style=parser.parse_args().beach
     Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
+    Path('data/ending.bin').write_bytes(b''.join(
+        picture(Image.open(content/f'art/{name}.png').convert('RGB'),name)
+        for name in ('fog','ship','supper')))
     # Compare two drawings before VIC cell quantization. Where a leaf
     # moves away, reveal the original jungle at that exact coordinate.
     from beach import paint

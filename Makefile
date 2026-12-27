@@ -1,4 +1,4 @@
-barnacle.crt: boot.bin engine.prg data/rooms.bin data/faces.bin data/island.bin data/hero.bin data/motion.bin data/shifts.bin data/story.bin pack.py
+barnacle.crt: boot.bin engine.prg data/ending.bin data/rooms.bin data/faces.bin data/island.bin data/hero.bin data/motion.bin data/shifts.bin data/story.bin pack.py
 	python3 pack.py
 	cartconv -q -t ocean -n "ESCAPE FROM BARNACLE BAY" -i ocean.bin -o $@
 

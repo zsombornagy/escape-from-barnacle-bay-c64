@@ -23,8 +23,19 @@ hero+=Path('data/motion.bin').read_bytes()
 assert len(hero)<=8192
 rom += hero.ljust(8192,b"\xff")
 story = Path("data/story.bin").read_bytes()
-assert len(story) <= 5*8192
+assert len(story) <= 4*8192
 island = Path("data/island.bin").read_bytes()
 assert len(island)==6000
-rom += story.ljust(5*8192,b"\xff")+island
+ending = Path('data/ending.bin').read_bytes()
+assert len(ending)==18000
+rom += story.ljust(4*8192,b"\xff")+ending[12000:].ljust(8192,b'\xff')+island
+# Each room leaves 2 KiB beyond its face sprites. Use three of these
+# tails per sea picture, so the 128 KiB cartridge still has 16 banks.
+rom=bytearray(rom.ljust(131072,b'\xff'))
+for start,banks in [(0,(4,5,6)),(6000,(7,8,15))]:
+    for i,bank in enumerate(banks):
+        offset=bank*8192+6144
+        assert rom[offset:offset+2048]==b'\xff'*2048
+        chunk=ending[start+i*2048:start+min(6000,(i+1)*2048)]
+        rom[offset:offset+len(chunk)]=chunk
 Path('ocean.bin').write_bytes(rom.ljust(131072,b'\xff'))

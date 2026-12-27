@@ -39,6 +39,50 @@ ntsc: .res 1
 ; reach RAM beneath the KERNAL. The final 64 bytes of bitmap padding
 ; stop immediately before the first sprite. Overlap the last screen
 ; and color pages so the text rows and sprite pointers stay intact.
+; Sea pictures span the 2 KiB tails of three room banks. The third
+; contains the last 704 bitmap bytes and both 600-byte ink planes.
+.export _sea
+_sea:
+    sei
+    tay
+    lda #0
+    sta $d011
+    lda #$37
+    sta $01
+    ldx #0
+    .repeat 2,i
+    lda seaBanks+i,y
+    sta $de00
+:
+    .repeat 8,j
+    lda $9800+256*j,x
+    sta $e000+2048*i+256*j,x
+    .endrepeat
+    inx
+    bne :-
+    .endrepeat
+    lda seaBanks+2,y
+    sta $de00
+:
+    .repeat 3,i
+    lda $9800+256*i,x
+    sta $f000+256*i,x
+    .endrepeat
+    .repeat 2,i
+    lda $9ac0+256*i,x
+    sta $c000+256*i,x
+    lda $9d18+256*i,x
+    sta $d800+256*i,x
+    .endrepeat
+    lda $9c18,x
+    sta $c158,x
+    lda $9e70,x
+    sta $d958,x
+    inx
+    bne :-
+    jmp roomReady
+seaBanks: .byte 4,5,6,7,8,15
+
 _loadRoom:
     sei
     clc
@@ -75,6 +119,7 @@ faces:
     sta $c780,x
     dex
     bpl faces
+roomReady:
     lda #$35
     sta $01
     lda #252
@@ -307,10 +352,27 @@ tick:
     lda _song
     cmp playing
     bne change
+    cmp #8
+    beq quiet
     dec delay
-    beq beat
-    rts
+    bne quiet
+    cmp #7
+    bne beat
+    lda left
+    bne beat
+    lda #8          ; let the last chord decay, then stay silent
+    sta _song
 change:
+    cmp #8
+    bne tune
+    sta playing
+    lda #0
+    sta $d404
+    sta $d40b
+    sta $d412
+quiet:
+    rts
+tune:
     sta playing
     tax
     lda #<score
