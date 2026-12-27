@@ -10,7 +10,7 @@ The catch is the size. One sprite covers 24 × 21 screen dots. Fennimore is 42 d
 
 ### The price of a white apron
 
-The figure on the left uses two multicolor sprites. Just as in the beach bitmap, each pair of bits describes a wide pixel. This time one of the four choices means transparent. Two more are colors shared by the multicolor sprites, black and pink. That leaves one color to choose independently for each half of the cook. The shirt gets blue and the trousers get brown.
+The figure on the left uses two multicolor sprites. Just as in the beach bitmap, each pair of bits describes a wide pixel. This time one of the four choices means transparent. Two more are colors shared by the multicolor sprites, black and pink. That leaves one color to choose independently for each half of the cook. Both halves use blue so the sleeves can cross the seam at row 21. The trousers and shoes use black.
 
 We’ve used every choice and he still needs a white hat and apron. The middle picture shows the other two sprites. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. The figure on the right shows how the two pairs fit together. These are the **Body** and **White detail** layers in the beach viewer.
 

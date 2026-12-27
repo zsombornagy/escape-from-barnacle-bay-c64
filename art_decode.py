@@ -37,7 +37,7 @@ def hero(frame,detail,changes=()):
                 ink=(b>>(7-x%8))&1
             else:
                 code=(b>>(6-2*((x%8)//2)))&3
-                ink=[None,0,6 if y<21 else 9,10][code]
+                ink=[None,0,6,10][code]
                 if ink is None: continue
             if detail and not ink: continue
             im.putpixel((x,y),pal[ink]+(255,))

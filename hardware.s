@@ -232,7 +232,7 @@ sprite:
     sta $d02a
     lda #6
     sta $d02b
-    lda #9
+    ; Continue the blue shirt across the sprite seam.
     sta $d02c
     lda #0
     sta $d025
