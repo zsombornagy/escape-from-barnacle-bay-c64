@@ -102,6 +102,9 @@ def paint(im, style, change=None, sway=False):
     # The palm is outlined against the jungle, with a banded trunk.
     for y in range(31,110):
         x=palm_center(y)
+        # Erase the wider source trunk outside the five-column depth mask.
+        if y>=70:
+            d.line((x-5,y,x-3,y),0 if y<75 else 11 if y==109 else 9)
         d.line((x-2,y,x+2,y),0)
         d.line((x-1,y,x+1,y),9 if y%6 else 0)
         if y%6 not in (0,1): d.point((x-1,y),8)
