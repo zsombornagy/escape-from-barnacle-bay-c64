@@ -161,7 +161,8 @@ constants.update({'CUE_'+cue.upper().replace(' ','_'):i for i,cue in enumerate(c
 constants.update({k:json.dumps(v) for k,v in game['cards'].items()})
 inventory = read('items')
 assert set(items) == inventory.keys()
-assert all(0 < len(obj['label']) <= 8 for obj in inventory.values())
+for key,obj in inventory.items():
+    assert 0 < len(obj['label']) <= (18 if key in ('form','sform') else 8),key
 constants['ITEM_LABELS'] = ','.join(json.dumps(inventory[k]['label']) for k in items)
 constants['STRANGERS'] = ','.join(json.dumps(game['cast'][p].get('stranger','')) for p in people)
 constants['CAST_NAMES'] = ','.join(json.dumps(game['cast'][p]['name']) for p in people)

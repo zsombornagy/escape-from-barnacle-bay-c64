@@ -9,7 +9,7 @@ This directory contains the game data for the C64 port. The current story snapsh
 | [paths.json](paths.json) | The three arms of the island trail, each starting at the fork |
 | [actions.json](actions.json) | Script to run for each target, verb and item combination |
 | [scripts.json](scripts.json) | Lines, decisions, state changes, choices and battle outcomes |
-| [items.json](items.json) | Inventory names, short panel labels and icon rectangles |
+| [items.json](items.json) | Inventory names, panel labels (8 characters, or 18 for the two forms) and icon rectangles |
 | [music.json](music.json) | Track notes, instruments and seconds per beat |
 | [art](art) and [sprites](sprites) | Room pictures, changes to objects, character poses and walk strips |
 

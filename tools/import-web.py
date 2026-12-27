@@ -105,7 +105,7 @@ def merge(old,local,new,keep,details=False):
         items[k]={f:select(k+'/'+f,old['items'].get(k,{}).get(f),obj.get(f),v)
                   for f,v in new['items'][k].items()}
         items[k]['label']=obj.get('label',k)
-        if not 0<len(items[k]['label'])<=8:
+        if not 0<len(items[k]['label'])<=(18 if k in ('form','sform') else 8):
             raise SystemExit('Supply a short C64 label for '+k)
     if conflicts:
         raise SystemExit('Both versions edited '+', '.join(conflicts)+'. Resolve before applying.')
