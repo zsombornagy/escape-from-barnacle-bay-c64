@@ -26,7 +26,7 @@ def ink(p):
     if r>=145: return 3
     return 1
 
-def encode(im,bob,flip):
+def encode(im,bob,flip,frame):
     pixels=list(map(ink,im.get_flattened_data() if hasattr(im,'get_flattened_data') else im.getdata()))
     white,base=bytearray(),bytearray()
     for i in range(0,len(pixels),8):
@@ -56,7 +56,45 @@ def encode(im,bob,flip):
         .. .. .. .. 00 00 aa aa aa .. .. ..
         .. .. .. .. .. .. aa aa aa .. .. ..
     """
-    for y,line in enumerate(profile.strip().splitlines()):
+    # Keep the apron straps narrow at the shoulders. The elbows sit
+    # outside the bib, so the reach poses can replace the right sleeve.
+    jacket = '''
+        .. .. .. .. bb 11 aa aa 1b .. .. ..
+        .. .. .. bb bb b1 11 11 1b .. .. ..
+        .. .. .. bb bb bb 11 11 bb bb .. ..
+        .. .. bb bb bb bb 1b b1 bb bb .. ..
+        .. .. bb bb 00 bb 11 11 bb bb .. ..
+        .. .. bb bb 00 bb 11 11 bb bb .. ..
+        .. .. aa aa 00 bb 11 11 aa aa .. ..
+        .. .. aa aa bb b1 11 11 aa aa .. ..
+        .. .. .. aa aa b1 11 11 aa .. .. ..
+        .. .. .. aa aa 01 11 11 aa .. .. ..
+        .. .. .. .. aa a1 11 11 aa .. .. ..
+        .. .. .. .. 00 01 11 11 1. .. .. ..
+        .. .. .. .. 00 01 11 11 1. .. .. ..
+        .. .. .. .. 00 11 11 11 1. .. .. ..
+        .. .. .. .. 00 11 11 11 11 .. .. ..
+        .. .. .. .. 00 11 11 11 11 .. .. ..
+    '''
+    rows=profile.strip().splitlines()
+    if frame==0:
+        rows.extend(jacket.strip().splitlines())
+    else:
+        # Keep each swinging arm attached to its sleeve at full extension.
+        # The two passing poses share a silhouette on opposite strides.
+        arms = {
+            1: '...bbbb11b.. ..bbbb111bb. ..bbb0111bb. ..aab0111aa. ..a.b0111.aa .aa.b0111..a .a..b0111...',
+            2: '...bbb11b... ...bbb11b... ...aab11b... ...aab11a... ...aab11a... ...aab11a... ....ab11....',
+            3: '...bbb11b... ...bbb11b... ....aa11b... ....aa11b... ....baa1a... ....baa1a... ....bb11....',
+            4: '...bbb11bb.. ...bbbb11bb. ...bbbbaabb. ...bbbaa1aa. ....bbaa1.a. ....bb1aa.aa ....bb11aa..',
+        }
+        swing=arms[{5:3,6:2}.get(frame,frame)].split()
+        rows.extend(['']*(21-bob-len(rows)))
+        for line in swing:
+            assert len(line)==12
+            rows.append(''.join(c*2 for c in line))
+    for y,line in enumerate(rows):
+        if not line: continue
         row=''.join(line.split())
         assert len(row)==24
         if flip: row=row[::-1]
@@ -65,12 +103,12 @@ def encode(im,bob,flip):
         for x in range(0,24,2):
             pair=row[x:x+2].replace('1','')
             assert len(set(pair))<=1, pair
-            codes.append({'':'00','.':'00','0':'01','a':'11'}[pair[:1]])
+            codes.append({'':'00','.':'00','0':'01','b':'10','a':'11'}[pair[:1]])
         base[i:i+3]=int(''.join(codes),2).to_bytes(3,'big')
         white[i:i+3]=int(''.join('1' if c=='1' else '0' for c in row),2).to_bytes(3,'big')
     return b''.join(plane[i:i+63]+b'\0' for plane in (white,base) for i in (0,63))
 
-Path('data/hero.bin').write_bytes(b''.join(encode(ImageOps.mirror(im) if flip else im,int(i in (1,4)),flip)
+Path('data/hero.bin').write_bytes(b''.join(encode(ImageOps.mirror(im) if flip else im,int(i in (1,4)),flip,i)
     for flip in (False,True) for i,im in enumerate(poses)))
 
 # One custom character per pocket icon, preserving the original silhouettes.
