@@ -1,5 +1,7 @@
 # Escape from Barnacle Bay • Commodore 64
 
+[**Play Escape from Barnacle Bay in your browser**](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/)
+
 Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
 This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The port was developed with Codex, including the C and 6502 assembly engine, the artwork conversion tools and the automated playthrough in VICE.
