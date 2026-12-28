@@ -1,4 +1,5 @@
 /* Build the sentence, inventory rows and contextual verb highlights. */
+static char *itemLabels[] = {ITEM_LABELS};
 static char *names[] = {CAST_NAMES};
 /* Fennimore has no room hotspot. END represents his lines. */
 static const u8 actors[] = {END, HERMIT, CAPTAIN, CLERK, MERCHANT, MOLLY, BIRD, GULL, NONE};
@@ -21,7 +22,7 @@ static u8 defaultLook(void) {
            (hover >= POCKET || (hover < END && spots[hover].verb != GO));
 }
 static const char *itemName(u8 i) {
-    return i == ROD ? spots[POLE].name : verbs[i];
+    return i == ROD ? spots[POLE].name : itemLabels[i - STICK];
 }
 static void sentence(void) {
     u8 shown = defaultLook() ? EXAMINE : verb;
@@ -83,7 +84,7 @@ static void highlight(u8 h, u8 on) {
                     on                 ? 1
                     : item == slots[i] ? 7
                                        : 15,
-                    verbs[slots[i]]);
+                    itemLabels[slots[i] - STICK]);
                 break;
             }
     }
@@ -114,7 +115,7 @@ static void panel(void) {
         y = pocketRow + (n >> 1);
         chars[PANEL_OFFSET + 40 * y + x] = 64 + i - STICK;
         inks[PANEL_OFFSET + 40 * y + x] = 7;
-        put(y, x + 1, item == i ? 7 : 15, verbs[i]);
+        put(y, x + 1, item == i ? 7 : 15, itemLabels[i - STICK]);
     }
 
     hover = hit();

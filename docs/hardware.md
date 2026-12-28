@@ -11,7 +11,7 @@ All sixteen banks have assignments. The remaining bytes below belong to specific
 | Bootstrap | 0 | 94 | 256 | 162 |
 | Foreground masks | 0 | 3,580 | 3,584 | 4 |
 | Reversible scenery changes | 0 | 1,596 | 4,096 | 2,500 |
-| Resident program | 1–3 | 23,929 | 24,576 | 647 |
+| Resident program | 1–3 | 23,891 | 24,576 | 685 |
 | Walking and action poses | 9 | 7,104 | 8,192 | 1,088 |
 | Compressed story | 10–13 | 29,999 | 32,768 | 2,769 |
 
@@ -19,7 +19,7 @@ The program size excludes the two-byte PRG load address. Banks 4–8 hold the fi
 
 ## RAM ownership
 
-The linker map places the last byte of uninitialized static storage (BSS) at `$68AE`. That leaves **1,361 bytes** before the first fixed buffer. The packer rejects a BSS end at or above `$6E00`. Extra program code can move BSS upward too, so the two budgets overlap. This check covers static allocation only.
+The linker map places the last byte of uninitialized static storage (BSS) at `$6888`. That leaves **1,399 bytes** before the first fixed buffer. The packer rejects a BSS end at or above `$6E00`. Extra program code can move BSS upward too, so the two budgets overlap. This check covers static allocation only.
 
 | Address | Purpose |
 | --- | --- |

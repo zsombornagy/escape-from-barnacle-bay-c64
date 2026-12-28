@@ -32,7 +32,7 @@ void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
 enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND, STILL };
-/* Slots 0–9 in the label table precede the inventory in storyState. */
+/* Inventory IDs start at STICK in storyState. */
 enum {
     LOOK,
     TAKE,
@@ -64,9 +64,6 @@ typedef struct {
 } Spot;
 #include "data/world.h"
 
-static char *verbs[] = {
-    "look",         "pick up",     "talk",        "walk",      "push",     "ask about hardtack",
-    "boast battle", "open bottle", "search boot", "read note", ITEM_LABELS};
 static u8 room, target, mode, count, storyState[STATES];
 #define departed storyState[F_launched]
 #define freeBoat storyState[F_unchained]

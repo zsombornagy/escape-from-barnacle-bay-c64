@@ -4,6 +4,7 @@
 #include "animation.inc.c"
 #include "text.inc.c"
 #include "scenery.inc.c"
+#include "geometry.h"
 #include "targets.inc.c"
 #include "sprites.inc.c"
 #include "rooms.inc.c"

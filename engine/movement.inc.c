@@ -16,19 +16,6 @@ static void arrive(void) {
     resetVerb();
     draw();
 }
-/* Barnaby and his log reach the back edge of the walkable floor.
-   Leave room for the wide hat and a strip of ground in front. */
-enum { LOG_LEFT = 78, LOG_RIGHT = 115, LOG_FRONT = 102 };
-/* Coordinates on the boundary are walkable. Both click projection
-   and the frame-by-frame detour must use the same rectangle. */
-enum {
-    CRAB_LEFT = 65,
-    CRAB_RIGHT = 85,
-    CRAB_BACK = 91,
-    CRAB_FRONT = 104,
-    CRAB_CENTER_X = 75,
-    CRAB_CENTER_Y = 98
-};
 static u8 pace;
 enum { WALK_CYCLE = 6 * 4, STEPS_PER_SECOND = 30 };
 
@@ -145,7 +132,7 @@ static void sceneClick(void) {
     else if (target == END) {
         resetVerb();
         sentence();
-        goalX = cursorX < 6 ? 6 : cursorX > 154 ? 154 : cursorX;
+        goalX = cursorX < WALK_LEFT ? WALK_LEFT : cursorX > WALK_RIGHT ? WALK_RIGHT : cursorX;
         goalY = cursorY < floors[room]    ? floors[room]
                 : cursorY > bottoms[room] ? bottoms[room]
                                           : cursorY;

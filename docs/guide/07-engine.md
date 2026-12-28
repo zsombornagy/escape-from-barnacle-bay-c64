@@ -38,6 +38,8 @@ Once the counter changes, `animate()` updates details such as eyes and mouths. T
 
 The functions live in separate files such as `input.inc.c` and `movement.inc.c`. The C preprocessor inserts each file into `game.c` before compilation. This gives cc65 one program to compile. A variable declared `static` outside a function, such as `target`, can be shared by the included code that follows its declaration.
 
+Room geometry is shared too. When a click lands inside the crab’s footprint, the game moves the destination to the nearest clear row. On each step, the walking code checks the same boundaries in `geometry.h` to decide when Fennimore can turn the corner.
+
 ### One cast across several frames
 
 When the player selects the water, `press()` passes control to `sceneClick()`. The water covers a long strip below the quay. Its record contains both a rectangle for the crosshair and a single point where Fennimore can stand. Clicking anywhere in that rectangle gives him the same destination.

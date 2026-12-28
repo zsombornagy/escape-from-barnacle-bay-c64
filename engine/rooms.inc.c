@@ -13,7 +13,7 @@ static void visit(u8 id) {
         exitY = heroY;
     }
     heroX = start[id];
-    heroY = bottoms[id] - 6;
+    heroY = bottoms[id] - ENTRY_INSET;
     if (id == ISLAND) {
         origin = room;
         trailBranch = room == DOCK ? 1 : room == WOODS ? 2 : 0;
@@ -28,12 +28,12 @@ static void visit(u8 id) {
         }
     }
     if (id == BEACH && room == DOCK) {
-        heroX = 150;
-        heroY = 102;
+        heroX = BEACH_FROM_DOCK_X;
+        heroY = BEACH_FROM_DOCK_Y;
     }
     if (id == BEACH && room == WOODS) {
-        heroX = 102;
-        heroY = 81;
+        heroX = BEACH_FROM_WOODS_X;
+        heroY = BEACH_FROM_WOODS_Y;
     }
     /* One row inside the tavern door, facing Hardtack. */
     if (id == PUB) {
@@ -41,9 +41,9 @@ static void visit(u8 id) {
         heroY = spots[OUT].y + 1;
     }
     if (id == DOCK && room == PUB)
-        heroX = 29;
+        heroX = PUB_DOOR_X;
     if (id == DOCK && room == SHOP)
-        heroX = 85;
+        heroX = SHOP_DOOR_X;
     room = id;
     left = id == ISLAND ? trailBranch != 0 : id == PUB || heroX > 100;
     song = id == ISLAND ? 0 : id + 1;
