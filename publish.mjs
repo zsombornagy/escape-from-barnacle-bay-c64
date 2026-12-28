@@ -56,7 +56,7 @@ const page=read('site/index.html')
   .replace(/<a href="(https?:[^"]+|animations\.html|LICENSE|data\/LICENSE)"/g,
     '<a target="_blank" rel="noopener" href="$1"')
   .replace('href="style.css"',`href="style.css?v=${build}"`)
-  .replace('src="twilight.png"',`src="twilight.png?v=${build}"`)
+  .replace('src="docks.png"',`src="docks.png?v=${build}"`)
   .replace('src="player.js"',`src="player.js?v=${build}"`);
 if (page.includes('{{') || !page.includes('layer-room')) throw Error('Incomplete page');
 fs.writeFileSync('_site/index.html',page);

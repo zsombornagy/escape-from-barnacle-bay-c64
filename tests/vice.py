@@ -171,6 +171,9 @@ def click(tx,ty,expected='',walk=False):
     cursor(tx,ty)
     view=screen()
     assert expected in view[0],(tx,ty,expected,view)
+    if expected=='USE FISHING ROD WITH WATER' and os.getenv('PREVIEW'):
+        # Keep the final cast, when both inventory columns are populated.
+        shot('dock-cover')
     step(16)
     step()
     if walk:

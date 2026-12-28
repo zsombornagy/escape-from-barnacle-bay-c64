@@ -46,7 +46,7 @@ cast=[enlarge(capture(f'fish{i:03}').crop((80,45,240,120)),4) for i in range(4,1
 cast[0].save(out/'fishing.gif',save_all=True,append_images=cast[1:],loop=0,duration=100)
 
 screen=capture('starting')
-capture('walk038').crop((0,0,320,120)).save('site/twilight.png')
+capture('dock-cover').save('site/docks.png')
 crab=[enlarge(capture(path.stem).crop((120,76,180,106)),10)
       for path in sorted(shots.glob('crab*.png'))]
 assert len(crab)==130, 'Record the PAL walkthrough with PREVIEW=1'

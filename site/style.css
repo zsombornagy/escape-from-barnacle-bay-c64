@@ -21,8 +21,11 @@ p{color:#d2cde1}
 kbd{display:inline-block;text-align:center;width:78px;border:1px solid #686381;border-bottom-width:3px;border-radius:5px;line-height:1.75;color:#fff}
 #screen{position:relative;background:black;aspect-ratio:4/3;box-shadow:0 0 0 4px #48425e,0 12px 40px #0006}
 #game,#cover{position:absolute;inset:0;width:100%;height:100%}
-#cover{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:black}
-.preview{width:100%;position:relative}
+#screen:has(#cover){aspect-ratio:auto}
+#cover{position:relative;height:auto;display:flex;flex-direction:column;background:black}
+.launch{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:14px}
+@media(max-width:540px){.launch{flex-direction:column}}
+.preview{width:100%;position:relative;aspect-ratio:8/5}
 @media(min-width:851px){#cover .preview{order:1}}
 @media(max-width:360px){.bar{flex-wrap:wrap;gap:6px}.bar span,.bar label{white-space:nowrap}}
 #cover img{width:100%;display:block}
@@ -110,3 +113,6 @@ fieldset input{width:18px;height:18px}
 .claw button:is(:hover,:focus-visible){outline:2px solid #ffcb6b;outline-offset:1px}
 .claw button:active{transform:translateY(2px)}
 @media(max-width:780px){.byte-editor:not([hidden]){grid-template-columns:1fr;max-width:440px;margin:auto;padding:10px}.claw button{font-size:13px;padding:6px}.byte-cells button{padding:0}}
+article pre{padding:16px;background:#17182e;overflow:auto;line-height:1.55;font-size:16px}
+article pre code{overflow-wrap:normal}
+#screen{scroll-margin-top:12px}
