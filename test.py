@@ -46,6 +46,16 @@ def step(key=0):
         print('Motion',actions,tick)
         assert bitmap(0xd01c)==48  # The pointer sprites are single-colour again.
         assert 10<=tick<=160,tick
+        if actions==1 and os.getenv('CHECK_HELD'):
+            # No port reads during the pickup. The first sample after it
+            # sees the button already down, then held for two more frames.
+            line=screen()
+            assert 'FIRE >' in line[9],line
+            for _ in range(3):
+                step(16)
+                assert screen()==line, 'Held fire skipped the pickup line'
+            step()
+            print('Held fire preserved pickup dialogue')
     assert '#1 (Stop on' in stop,stop
     if preview is not None:
         if preview%2==0: shot(f'walk{preview:03}')
