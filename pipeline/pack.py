@@ -17,6 +17,7 @@ assert len(boot)<=8192 and prg[:2]==b'\x01\x08' and len(prg)-2<=24576
 assert len(rooms)==5*6000
 depth=Path('data/depth.bin').read_bytes()
 assert len(boot)<=256 and len(depth)<=14*256
+boot_size = len(boot)
 boot=boot.ljust(256,b'\xff')+depth
 shifts=Path('data/shifts.bin').read_bytes()
 assert len(shifts)<=4096
@@ -49,3 +50,19 @@ for start,banks in [(0,(4,5,6)),(6000,(7,8,15))]:
         chunk=ending[start+i*2048:start+min(6000,(i+1)*2048)]
         rom[offset:offset+len(chunk)]=chunk
 Path('ocean.bin').write_bytes(rom.ljust(131072,b'\xff'))
+
+# Each region has its own ceiling. Unused room in one bank cannot
+# compensate for code or a table that grows past a different boundary.
+regions = [
+    ('Boot code', boot_size, 256),
+    ('Foreground masks', len(depth), 14 * 256),
+    ('Scenery changes', len(shifts), 4096),
+    ('Resident program', len(prg) - 2, 3 * 8192),
+    ('Walk and action poses', len(hero), 8192),
+    ('Story', len(story), 4 * 8192),
+]
+print(f'{"ROM region":24} {"Used":>6} {"Limit":>6} {"Free":>6}')
+for name, used, limit in regions:
+    print(f'{name:24} {used:6} {limit:6} {limit - used:6}')
+ram_gap = cursor_backup - (int(bss[1], 16) + 1)
+print(f'RAM after BSS before cursor backup: {ram_gap} bytes')
