@@ -24,6 +24,8 @@ On pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds 
 
 ## A route through the source
 
+[Building the cartridge and reading the C code](docs/guide/07-engine.md) follows one cast of the fishing rod from the source files through the frame loop to the story interpreter.
+
 | Area | Starting point |
 | --- | --- |
 | Frame loop | [engine/game.c](engine/game.c) initializes the cartridge and waits for each raster tick. |
