@@ -20,7 +20,7 @@ The middle picture shows the two sprites reserved for the white hat and apron. E
 
 A sprite row is 24 bits wide, which takes three bytes. At 21 rows per sprite, that comes to 63 bytes. The chip expects each pattern to begin on a 64-byte boundary, so one byte goes unused. A complete pose takes 4 × 64 = 256 bytes.
 
-There are six walking poses and one standing pose. The build tool `sprites.py` makes a second set facing the other way. That costs 14 × 256 = 3,584 bytes, but the C64 never has to reverse a picture while Fennimore walks.
+There are six walking poses and one standing pose. The build tool `pipeline/sprites.py` makes a second set facing the other way. That costs 14 × 256 = 3,584 bytes, but the C64 never has to reverse a picture while Fennimore walks.
 
 Every four movement updates the game changes four numbers starting at `$C3FA`. These are **sprite pointers**. Each tells the chip which 64-byte pattern to read. Four one-byte writes change the whole pose.
 
@@ -76,7 +76,7 @@ Fennimore’s arms use a different trick. His reach, raised arm, bend, kneel and
 
 ![Barnaby hops in his boots, Polly pecks at a biscuit and Pruitt stamps the form.](images/reactions.gif)
 
-Barnaby’s eyebrows are in a sprite and his beard is in the bitmap. If the beard goes up four lines, the eyebrows have to follow. The build tool `motion.py` prepares two sets of changes for his body, one for a two-line hop and another for four lines. Both use the outline of Barnaby wearing both boots. Where a boot leaves the ground, the new pixels come from the empty clearing. The gaps between his legs stay fixed so the roots behind him don’t bounce along. At each height the program also moves sprite 6 by the same distance using its vertical position register, `$D00D`.
+Barnaby’s eyebrows are in a sprite and his beard is in the bitmap. If the beard goes up four lines, the eyebrows have to follow. The build tool `pipeline/motion.py` prepares two sets of changes for his body, one for a two-line hop and another for four lines. Both use the outline of Barnaby wearing both boots. Where a boot leaves the ground, the new pixels come from the empty clearing. The gaps between his legs stay fixed so the roots behind him don’t bounce along. At each height the program also moves sprite 6 by the same distance using its vertical position register, `$D00D`.
 
 Polly’s beak dips into the biscuit three times. Each dip removes a row from the biscuit sprite. At the docks, the game waits for the player to dismiss Pruitt’s inspection line before bringing down the stamp. The next line is “Approved!”
 
@@ -100,7 +100,7 @@ As Fennimore passes the palm tree, part of his white apron disappears behind the
 
 The game looks at his feet to decide which side of the tree he’s on. When he’s behind it, the engine makes a temporary copy of his pose with a trunk-shaped gap. The real tree shows through the gap.
 
-At build time `depth.py` works out which dots to keep in each 24-dot row. A zero in this mask clears a bit of the sprite. A one keeps it. Clearing two adjacent bits makes one wide pixel transparent in the color layer and removes two fine dots from the white layer. The same mask works for both.
+At build time `pipeline/depth.py` works out which dots to keep in each 24-dot row. A zero in this mask clears a bit of the sprite. A one keeps it. Clearing two adjacent bits makes one wide pixel transparent in the color layer and removes two fine dots from the white layer. The same mask works for both.
 
 The processor puts the clipped pose in four spare pattern locations at `$C680–$C77F`. Those are extra pictures in RAM. The VIC-II still displays them through the same four sprite slots. As soon as Fennimore clears the trunk, the pointers go back to the ordinary walk cycle.
 

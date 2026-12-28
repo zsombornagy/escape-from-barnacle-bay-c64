@@ -66,7 +66,7 @@ The boot is the only one of these items Fennimore can give away. If the third qu
 
 ### Six bytes for a branch
 
-During the build, `story.py` translates the first question into six bytes. Here they are in the order the C64 reads them from this cartridge.
+During the build, `pipeline/story.py` translates the first question into six bytes. Here they are in the order the C64 reads them from this cartridge.
 
 | Bytes | Meaning |
 | --- | --- |

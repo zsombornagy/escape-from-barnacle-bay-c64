@@ -30,7 +30,7 @@ A television picture is drawn from left to right, one horizontal line at a time.
 
 That gives us a narrow window for the switch. The VIC-II still needs the beach bitmap while it reads the last few pixels of line 170. By the time it starts reading the letters on line 171, it needs the font. The cursor matters here too. The VIC-II fetches its graphics from memory, and some of those reads make the processor wait.
 
-On line 167 the VIC-II interrupts the game to run a short routine in `hardware.s`. The routine prepares the settings, waits for line 170, then spends 46 processor cycles on 23 `NOP` instructions. Each one deliberately does nothing for two cycles. Meanwhile the video chip keeps drawing.
+On line 167 the VIC-II interrupts the game to run a short routine in `engine/hardware.s`. The routine prepares the settings, waits for line 170, then spends 46 processor cycles on 23 `NOP` instructions. Each one deliberately does nothing for two cycles. Meanwhile the video chip keeps drawing.
 
 Three consecutive writes to the chip finish the job. Writing to `$D018` selects the font, `$D011` switches to character mode and `$D016` turns off multicolor. The dollar sign marks a hexadecimal number, written with the digits 0–9 and the letters A–F. These addresses are registers, memory locations wired to controls on the chip. By the time the chip needs the first row of letters, the settings are in place.
 

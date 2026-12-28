@@ -26,12 +26,15 @@ On pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds 
 
 | Area | Starting point |
 | --- | --- |
-| Input and movement | [game.c](game.c) reads the joystick once per frame. `press()` handles selections, `walk()` advances the character and `arrive()` starts the action. |
-| Dialogue and puzzles | [story.py](story.py) compiles [editable scripts](content/README.md) into bytecode. `resume()` in [game.c](game.c) interprets it until the next pause. |
-| Animation | [motion.py](motion.py) prepares poses and scenery changes. [interactions.h](interactions.h) plays them during actions. |
-| Video and sound | [hardware.s](hardware.s) switches display modes and advances the SID player on raster interrupts. |
-| Cartridge | [pack.py](pack.py) lays out sixteen banks. [boot.s](boot.s) copies the resident program into RAM. |
-| Verification | [explore.py](explore.py) searches the story. [test.py](test.py) drives VICE. [guide_art.py](guide_art.py) checks captured pixels and generates the illustrations. |
+| Frame loop | [engine/game.c](engine/game.c) initializes the cartridge and waits for each raster tick. |
+| Input and movement | [Input](engine/input.inc.c) handles keyboard shortcuts and button presses. [Movement](engine/movement.inc.c) routes Fennimore to a target and starts the action on arrival. |
+| Dialogue and puzzles | [The compiler](pipeline/story.py) translates [editable scripts](content/README.md) into bytecode. [The interpreter](engine/interpreter.inc.c) executes it until a line or choice needs input. |
+| Animation | [Motion generation](pipeline/motion.py) prepares poses and scenery changes. [Interactions](engine/interactions.h) plays them during actions. |
+| Video and sound | [hardware.s](engine/hardware.s) switches display modes and advances the SID player on raster interrupts. |
+| Cartridge | [The packer](pipeline/pack.py) lays out sixteen banks. [The boot code](engine/boot.s) copies the resident program into RAM. |
+| Verification | [The story search](tests/explore.py) checks for dead ends. [The emulator driver](tests/vice.py) plays through VICE. [The illustration tools](docs/tools/) check captured pixels and generate the guide. |
+
+The C implementation files ending in `.inc.c` are included once by `engine/game.c`. This lets cc65 compile the game as one translation unit with private functions and shared static state. The [hardware notes](docs/hardware.md) document RAM ownership, cartridge space and limits on inventory, targets and sprites.
 
 ## Illustrated guide
 
@@ -43,14 +46,14 @@ To refresh the diagrams, use the unfiltered PAL VICE setup below with default bo
 
 ```sh
 shots=$(mktemp -d)
-ACTIONS=1 PREVIEW=1 NUMBER_KEYS=1 SKIP_OFFER=1 SHOTS="$shots" python3 test.py
-python3 guide_art.py "$shots"
-python3 animation_preview.py "$shots"
-python3 face_preview.py
+ACTIONS=1 PREVIEW=1 NUMBER_KEYS=1 SKIP_OFFER=1 SHOTS="$shots" python3 -m tests.vice
+python3 -m docs.tools.guide_art "$shots"
+python3 -m docs.tools.animation_preview "$shots"
+python3 -m docs.tools.face_preview
 python3 -m studies.scene_preview
 python3 -m studies.pruitt_preview
 make beaches
-python3 beach_preview.py
+python3 -m docs.tools.beach_preview
 ```
 
 The checks cover the assembled screen layers, the foreground mask during the palm crossing, the jungle behind Barnaby during both jigs and Fennimore’s head during pickups. The animation exporter checks the pixels and timing of every GIF against its source frames. The site build uses the checked-in pictures and needs neither VICE nor the original source.
@@ -85,13 +88,13 @@ The preview combines two clips recorded in PAL VICE. The cast blinks, the birds 
 
 ## Cartridge architecture
 
-This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence, conversations and ending from web release `2026.12.27-1`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
+This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence, conversations and ending from web release `2026.12.27-1`. The [editable game data](content/README.md) lives in this repository. `pipeline/story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
 A double press corresponds to a right click in the original web game. Each room has a walkable floor and fixed interaction points. Fennimore walks around the crab while it guards the bottle and passes in front of Barnaby and his log in the jungle. There is no voice-over or saved progress.
 
-The 128 KiB Ocean cartridge boots from bank 0, which also holds the foreground masks and reversible scenery changes. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and animated props and banks 10–13 hold the story. Bank 14 holds the supper picture and bank 15 contains the island map. The two sea pictures share spare space in banks 4–8 and 15. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
+The 128 KiB Ocean cartridge boots from bank 0, which also holds the foreground masks and reversible scenery changes. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and animated props and banks 10–13 hold the story. Bank 14 holds the supper picture and bank 15 contains the island map. The two sea pictures share spare space in banks 4–8 and 15. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `pipeline/animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
 The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Two stacked multicolor sprites draw Fennimore’s body. Two more add the white hat and apron in high resolution. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
@@ -99,9 +102,13 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Two stacke
 
 The reference build uses Debian 13, cc65 2.19, Make, Python 3.13 and VICE 3.9’s `cartconv`. For the artwork tools, install the tested versions with `python3 -m pip install -r requirements.txt` in a virtual environment. Run `make -B` to build the cartridge. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
+### Reproduce the CI checks
+
+Run `make verify` from the repository root. It tests the importer, builds from editable sources in a temporary directory, compares the full `data/` tree and cartridge with the checkout, then runs the story search on the rebuilt CRT. The checkout stays untouched. For an intentional game change, regenerate the assets and cartridge before running verification.
+
 ### Check for dead ends
 
-Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
+Run `make check` for the main cartridge or `python3 -m tests.explore twilight.crt` and `python3 -m tests.explore afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
 The current story check covers 334,203,584 actions and replies across 2,484,160 decision states. The search models the interpreter and input rules separately in Python. It groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It allows repeated topics within a conversation and assumes visible targets are selectable. The result applies to this model. Joystick timing, movement and rendering need separate testing.
 
@@ -115,11 +122,13 @@ For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs 
 x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.0.0.1:6522
 ```
 
-Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. Set `NUMBER_KEYS=1` to choose replies through the keyboard matrix during the playthrough. It contains spoilers.
+Once the title appears, run `python3 -m tests.vice` in another terminal. Use `-ntsc` instead of `-pal` for NTSC. The test sets a breakpoint immediately after the port read, supplies joystick values, checks walking frames, NPC bitmap changes and screen RAM, and closes the emulator after replay. Set `NUMBER_KEYS=1` to choose replies through the keyboard matrix during the playthrough. It contains spoilers.
 
-For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
+With `ACTIONS=1 CHECK_HELD=1`, the test records action frames and holds the joystick button across the driftwood pickup to check that the next line stays visible.
 
-For a short beach test, run `CHECK_BEACH=1 python3 test.py` against a fresh VICE instance. It reads sprite positions and verb colours to check single-press Look, explicit Walk to, the crab detour and the distance covered in one second.
+For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 -m tests.vice` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
+
+For a short beach test, run `CHECK_BEACH=1 python3 -m tests.vice` against a fresh VICE instance. It reads sprite positions and verb colours to check single-press Look, explicit Walk to, the crab detour and the distance covered in one second.
 
 ## License
 

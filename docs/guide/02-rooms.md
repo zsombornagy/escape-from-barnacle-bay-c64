@@ -56,7 +56,7 @@ One byte describes a row of four pixels. Eight rows make a cell. All eight rows 
 
 The original web game draws a 320 × 150 scene. When we reduce it to 160 × 120, we also have to decide which colors to keep in each cell. Around Barnaby’s head, his skin, his white hair and the blue sky can take up all three available colors besides black.
 
-We redrew the jungle on the smaller grid in `jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
+We redrew the jungle on the smaller grid in `pipeline/jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
 
 ### Redrawing the dock entrances
 

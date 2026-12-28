@@ -8,7 +8,7 @@ The C64’s processor can address 65,536 different locations. The cartridge alon
 
 The Ocean cartridge format takes its name from the game publisher. This game uses sixteen equal sections called **banks**. Each bank holds 8,192 bytes, or 8 KiB. Only one bank at a time appears in the window from `$8000` to `$9FFF`. Writing a bank number to `$DE00` changes which bytes appear there.
 
-The story starts in bank 10. Here’s the calculation the routine `_storyByte` in `hardware.s` makes to find our first letter.
+The story starts in bank 10. Here’s the calculation the routine `_storyByte` in `engine/hardware.s` makes to find our first letter.
 
 | Step | Result |
 | --- | --- |

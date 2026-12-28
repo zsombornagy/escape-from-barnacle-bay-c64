@@ -1,4 +1,4 @@
-"""Export the animation gallery from a PAL test.py run with ACTIONS=1 PREVIEW=1."""
+"""Export the animation gallery from a PAL tests.vice run with ACTIONS=1 PREVIEW=1."""
 import hashlib
 import json
 from pathlib import Path

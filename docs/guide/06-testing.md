@@ -4,7 +4,7 @@ Fennimore needs the coin inside an old boot. He can also give the boot to Barnab
 
 ### Searching for dead ends
 
-The program `explore.py` reads the story instructions from the cartridge. A separate Python interpreter models their effects. It uses the room definitions to restrict walking to exits and disables inventory actions on the island map. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
+The program `tests/explore.py` reads the story instructions from the cartridge. A separate Python interpreter models their effects. It uses the room definitions to restrict walking to exits and disables inventory actions on the island map. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
 
 The search starts with Fennimore on the beach. We can picture each action as an arrow from the current state to the one it produces. The program tries every available action and adds each new state to its list of places to explore. If two routes lead to exactly the same state, the program only has to explore it once. Otherwise the simple act of walking to the docks and back could keep the search busy forever.
 
@@ -22,7 +22,7 @@ The result applies to the model. Differences between the Python rules and the C 
 
 ### Playing through the joystick port
 
-A second program, `test.py`, runs the cartridge in VICE, a C64 emulator. It stops the processor just after the game reads the joystick, supplies the value that a real joystick would produce and lets the processor continue. To pick up the rod, the test has to move the crosshair to the right part of the screen and press the joystick button.
+A second program, `tests/vice.py`, runs the cartridge in VICE, a C64 emulator. It stops the processor just after the game reads the joystick, supplies the value that a real joystick would produce and lets the processor continue. To pick up the rod, the test has to move the crosshair to the right part of the screen and press the joystick button.
 
 It reads the text back from screen memory to check the result. The playthrough also asks Barnaby the same question on two visits, loses a Boast Battle, wins a later one and restarts the game after the ending.
 
@@ -36,9 +36,9 @@ That’s 390 frames on each video standard. The PAL and NTSC runs passed in VICE
 
 ### Checking individual animation frames
 
-For each of Barnaby’s two jigs, `guide_art.py` compares 48 frames from VICE with the final frame where his boots are on the ground. It allows changes inside the standing outline and the outline at the current jump height, including the face sprite. A changed pixel anywhere else in the scene fails the check.
+For each of Barnaby’s two jigs, `docs/tools/guide_art.py` compares 48 frames from VICE with the final frame where his boots are on the ground. It allows changes inside the standing outline and the outline at the current jump height, including the face sprite. A changed pixel anywhere else in the scene fails the check.
 
-The pickup test works the other way round. In each of the 60 frames for the stick, coconut and bottle, `animation_preview.py` checks the visible dots of Fennimore’s hat and face against the standing sprite at the expected height.
+The pickup test works the other way round. In each of the 60 frames for the stick, coconut and bottle, `docs/tools/animation_preview.py` checks the visible dots of Fennimore’s hat and face against the standing sprite at the expected height.
 
 ### Matching the browser build to the cartridge
 
