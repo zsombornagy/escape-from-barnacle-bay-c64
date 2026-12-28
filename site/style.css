@@ -90,6 +90,8 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:24px 0}
 th,td{text-align:left;padding:10px;border-bottom:1px solid #393650}
 th,legend{color:#8ce5cd}
 .inspector{max-width:640px;margin:28px auto}
+.plate img[src*="molly-example.png"]{max-width:640px}
+.plate img[src*="build-banks.png"],.plate img[src*="boot-search.png"]{max-width:900px;image-rendering:auto}
 .plate img[src*="pixels.png"]{max-width:600px}
 .plate img[src*="layers.png"],.plate img[src*="sprite.png"]{max-width:720px}
 .stack{position:relative;background:black;aspect-ratio:8/5}

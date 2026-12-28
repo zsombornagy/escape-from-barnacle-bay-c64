@@ -89,6 +89,52 @@ The same kind of test decides whether you can ask Barnaby to sign a form. Having
 
 When we return later, the old questions are available again. Barnaby sometimes points this out. The compiler stores identical lines of text only once, so the game can compare the address of his first answer with the one it remembered. If the answer has changed, he gets straight to the new information.
 
+### Adding a question to Molly’s menu
+
+This example adds one exchange to a **separate copy** of the game. The upper picture shows the new question at number 6. The lower panel shows Molly’s reply. At this point Fennimore hasn’t asked her name, so the game still calls her “bartender”.
+
+![Two PAL VICE captures from the example cartridge. Option 6 reads “Any rooms upstairs?” The bartender replies “Just the one. The parrot snores.”](images/molly-example.png)
+
+The menu stores a pair for each choice. The first part is the text to print. The second is the script to run when the player picks it. The new pair goes immediately before “Goodbye.” because the last entry is the exit.
+
+```json
+["Any rooms upstairs?", "s454"]
+```
+
+The label appears in the menu, but Fennimore still needs a line of his own to repeat the question in the dialogue panel. The new script in `content/scripts.json` contains three instructions.
+
+```json
+"s454": [
+  ["say", "fennimore", "Any rooms upstairs?"],
+  ["say", "molly", "Just the one. The parrot snores."],
+  ["return", "molly"]
+]
+```
+
+Each `say` waits for a button press. The final `return` looks up Molly’s conversation in `content/game.json`. Her menu changes after she tells Fennimore about Hardtack. Both versions need the new pair so the question is available on either visit. The game remembers the selected label and hides it for the rest of that conversation.
+
+The [example patch](https://github.com/zsombornagy/escape-from-barnacle-bay-c64/blob/main/docs/examples/molly.patch) includes the numbering changes. In the released game, `s454` already names a menu. The importer numbers scripts in the order it encounters them, with answers before their menus. Inserting the answer moves the two menus to `s455` and `s457` and Molly’s conversation entry to `s458`. The round-trip test in `make verify` checks that the importer can reproduce these files.
+
+### Building the example separately
+
+With the [build tools](https://github.com/zsombornagy/escape-from-barnacle-bay-c64#build-and-test) installed, these commands run from the repository root. They copy the committed files into a temporary directory. The original checkout and the cartridge running on this page stay unchanged.
+
+```sh
+example=$(mktemp -d)
+git archive HEAD | tar -x -C "$example"
+(
+  cd "$example" &&
+  git apply docs/examples/molly.patch &&
+  make &&
+  make verify
+)
+echo "$example/barnacle.crt"
+```
+
+In VICE, opening that cartridge and talking to the bartender in the tavern brings up the seven choices above. The new conversation uses **59 extra bytes** of story space, taking the total from 29,999 to 30,058. The cartridge file stays the same size because the banks already contain padding.
+
+The search checks 210,080 more replies across the game, yet the number of decision states stays at 2,484,160. The question is available with many different combinations of inventory and story flags. Answering it changes neither, and the search ignores which topics have already been asked on this visit.
+
 ### Hardtack’s Boast Battle
 
 ![The dock inventory and Hardtack's reply menu](images/adventure.png)

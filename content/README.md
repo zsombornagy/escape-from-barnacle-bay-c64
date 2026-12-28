@@ -13,6 +13,8 @@ This directory contains the game data for the C64 port. The current story snapsh
 | [music.json](music.json) | Track notes, instruments and seconds per beat |
 | [art](art) and [sprites](sprites) | Room pictures, changes to objects, character poses and walk strips |
 
+The [worked dialogue example](../docs/guide/04-story.md#adding-a-question-to-mollys-menu) adds a question to both of Molly’s menus. It includes a [patch](../docs/examples/molly.patch), a VICE capture and instructions for building a separate cartridge.
+
 ## Following a puzzle
 
 Find `dock/water` in `actions.json`. Its `use rod` entry points to `s134`. A specific item takes precedence over `use *` or `give *`. The plain `use` entry handles the verb with no item selected.
