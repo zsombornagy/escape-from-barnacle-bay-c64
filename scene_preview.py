@@ -50,7 +50,7 @@ for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibb
 def beach():
     from art_decode import hero
     from faces import chef_mouth
-    keys=sorted([*cast_studies.chef,'U'])
+    keys=sorted([*cast_studies.chef,'V'])
     sheet=Image.new('RGB',(960,120*len(keys)))
     profiles={}
     for n,key in enumerate(keys):
@@ -64,7 +64,19 @@ def beach():
                 person.putdata([pal[skin]+(255,) if c[:3]==pal[10] else c
                                 for c in person.getdata()])
             lips=cast_studies.chef_open.get(key,((7,14),(8,15)))
-            if key!='U':
+            if key!='V':
+                # Earlier heads end two rows higher, at the old jacket collar.
+                collar = (
+                    '.. .. .. .. bb 11 aa aa 1b .. .. ..',
+                    '.. .. .. bb bb b1 11 11 1b .. .. ..',
+                    '.. .. .. bb bb bb 11 11 bb bb .. ..',
+                    '.. .. bb bb bb bb 1b b1 bb bb .. ..',
+                )
+                for y,line in enumerate(collar,17):
+                    line=line.replace(' ','')
+                    for x,c in enumerate(line):
+                        ink={'.':None,'b':6,'1':1,'a':skin}[c]
+                        person.putpixel((x,y),(0,0,0,0) if ink is None else pal[ink]+(255,))
                 for y,line in enumerate(cast_studies.chef[key].strip().splitlines()):
                     pairs=line.split()
                     assert len(pairs)==12

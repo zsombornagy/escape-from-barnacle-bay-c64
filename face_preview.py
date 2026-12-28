@@ -31,9 +31,9 @@ def reference(index, name):
 reference(0, 'fennimore')
 for column in range(1,4):
     body = hero(0, False, chef_mouth() if column == 2 else ())
-    chef = Image.alpha_composite(body, hero(0, True)).crop((0,0,24,17))
+    chef = Image.alpha_composite(body, hero(0, True)).crop((0,0,24,19))
     left = hero(7, False, chef_mouth(True) if column == 2 else ())
-    mirrored = Image.alpha_composite(left, hero(7, True)).crop((0,0,24,17))
+    mirrored = Image.alpha_composite(left, hero(7, True)).crop((0,0,24,19))
     assert mirrored == ImageOps.mirror(chef)
     put(0, column, chef.crop(chef.getbbox()))
 

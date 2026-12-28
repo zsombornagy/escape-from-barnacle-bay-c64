@@ -515,7 +515,9 @@ chef['T'] = short_nose + """    .. .. .. .. 00 00 aa 00 .. .. .. ..
     .. .. .. .. .. 00 aa aa .. .. .. ..
     .. .. .. .. .. aa aa aa .. .. .. ..
 """
-chef_open = {'S': ((8,15),), 'T': ((7,15),)}
+# Last 17-row design, before the taller forehead and cheek.
+chef['U'] = '\n'.join(chef['N'].strip().splitlines()[:14] + chef['S'].strip().splitlines()[14:])
+chef_open = {'U': ((8,15),), 'S': ((8,15),), 'T': ((7,15),)}
 
 # Previous cartridge profile.
 chef["E"] = """
