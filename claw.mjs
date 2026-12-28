@@ -44,7 +44,23 @@ export function clawDemo() {
   if(!rest.includes('00 11 01 01') || !snap.includes('11 11 01 01') ||
      room[4800+417]!==0x81 || room[5400+417]!==2) throw Error('Update the claw example');
   return `<figure class="claw" id="claw-demo">
+    <div class="claw-tools" hidden>
+      <button type="button" aria-pressed="true">Compare frames</button>
+      <button type="button" aria-pressed="false">Edit pixels</button>
+    </div>
     ${rest}${snap}
     <figcaption>The mint outline marks the same four pixels in both frames. The enlarged strip below each crab shows those pixels in order, with the two bits that select each color.</figcaption>
+    <div class="byte-editor" hidden>
+      <div class="claw-zoom"></div>
+      <div>
+        <output aria-live="polite"></output>
+        <div class="byte-cells"></div>
+        <p>Each colored tile cycles through four colors. The switches below it flip individual bits. Only the outlined row changes.</p>
+        <div class="presets">
+          <button type="button" data-value="53">Row $35</button>
+          <button type="button" data-value="245">Row $F5</button>
+        </div>
+      </div>
+    </div>
   </figure>`;
 }

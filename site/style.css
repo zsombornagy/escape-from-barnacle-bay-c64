@@ -96,3 +96,17 @@ fieldset input{width:18px;height:18px}
 .claw figcaption{grid-column:1/-1;color:#d2cde1}
 .plate img[src*="crab.gif"]{max-width:600px}
 @media(max-width:640px){.claw{grid-template-columns:1fr;max-width:400px}}
+.claw-tools:not([hidden]),.presets{display:flex;justify-content:center;gap:8px;grid-column:1/-1}
+.claw button{font-size:15px;min-height:44px;padding:8px 12px}
+.claw-tools button[aria-pressed=true]{background:#8ce5cd;border-color:#408981}
+.byte-editor:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:16px;background:#17182e}
+.byte-editor output{display:block;text-align:center;font:700 20px monospace;color:#8ce5cd;margin-bottom:12px}
+.byte-editor p{font-size:16px}
+.byte-cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.byte-cells>div{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.byte-cells button{padding:0;background:#302d49;color:white;border:1px solid #625e7a;font-size:18px}
+.byte-cells button[aria-pressed=true]{background:#8ce5cd;color:#17182e}
+.byte-cells .ink{grid-column:1/-1;font-size:14px;text-shadow:0 1px 2px #0005}
+.claw button:is(:hover,:focus-visible){outline:2px solid #ffcb6b;outline-offset:1px}
+.claw button:active{transform:translateY(2px)}
+@media(max-width:780px){.byte-editor:not([hidden]){grid-template-columns:1fr;max-width:440px;margin:auto;padding:10px}.claw button{font-size:13px;padding:6px}.byte-cells button{padding:0}}
