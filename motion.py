@@ -30,13 +30,15 @@ def chef(kind,mirror):
         head=['..'+r[:-2] for r in rows[:19]]
         if kind=='bend':
             rows=['.'*24]*5+head+rows[22:31]+rows[33:]
-            paint(8,23,'bb..','bb..','bb..','ba..','aa..','aa..','.a..')
+            paint(8,24,'bb..','bb..','ba..','aa..','aa..','.a..')
         else:
             rows=['.'*24]*10+head+['.'*24]*13
             paint(0,29,'...bbbWWb...',
                   '..bbbbWWbb..','..baabWWba..','...aabWWaa..','...aaWWW.a..',
                   '...00WWW.aa.','...00WWWWaa.','...000000.a.','..000..00.aa',
                   '.0000..00.aa','.000...00...','..000..000..','.......000..')
+        top=5 if kind=='bend' else 10
+        assert rows[top:top+len(head)]==head
     # The raised sleeve starts beside the face. Keep the nose and chin
     # intact even where the hand and the new taller profile share a row.
     if kind in ('half','reach','up'):
