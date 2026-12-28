@@ -1,4 +1,5 @@
 """Rebuild the VIC-II pictures and SID score from the project art and score."""
+from pipeline.contracts import require
 from pathlib import Path
 from pipeline.cast import characters
 from pipeline.faces import faces
@@ -88,7 +89,7 @@ def picture(im,room,boot=False,change=None):
             for u in range(x//4,(x+11)//4+1):
                 cell=v*40+u
                 inks=set(layer[cell]) - {-1,0}
-                assert len(inks)<=3,(room,u,v,inks)
+                require(len(inks)<=3, f"convert.py: room {room} cell ({u},{v}): expected at most three inks, got {inks}")
                 for ink in sorted(inks):
                     cost[cell,layer[cell]==ink]=1e12
                     cost[cell,layer[cell]==ink,ink]=0
@@ -134,7 +135,7 @@ if __name__ == '__main__':
         if len(parts)==2:
             parts.append([n.split('+')[0] for n in parts[1]])
             parts[1] = [n.split('+')[-1] if '+' in n else '-' for n in parts[1]]
-        assert len(parts)==3 and len(set(map(len,parts)))==1
+        require(len(parts)==3 and len(set(map(len,parts)))==1, f"convert.py: music.json {name}: expected three equal tracks, lengths {list(map(len,parts))}")
         score.extend([round(float(step)*50),len(parts[0])])
         for beat in zip(*parts):
             for chord in beat:

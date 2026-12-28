@@ -1,4 +1,5 @@
 """Reassemble the web walk cycle, then layer high-res white over multicolor."""
+from pipeline.contracts import require
 from PIL import Image, ImageOps
 from pathlib import Path
 import json
@@ -91,18 +92,18 @@ def encode(im,bob,flip,frame):
         swing=arms[{5:3,6:2}.get(frame,frame)].split()
         rows.extend(['']*(21-bob-len(rows)))
         for line in swing:
-            assert len(line)==12
+            require(len(line)==12, f"sprites.py: expected 12 pixels in {line}")
             rows.append(''.join(c*2 for c in line))
     for y,line in enumerate(rows):
         if not line: continue
         row=''.join(line.split())
-        assert len(row)==24
+        require(len(row)==24, f"sprites.py: expected 24 pixels in {row}")
         if flip: row=row[::-1]
         i=3*(y+bob)
         codes=[]
         for x in range(0,24,2):
             pair=row[x:x+2].replace('1','')
-            assert len(set(pair))<=1, pair
+            require(len(set(pair))<=1, f"sprites.py: expected matching pixels in {pair}")
             codes.append({'':'00','.':'00','0':'01','b':'10','a':'11'}[pair[:1]])
         base[i:i+3]=int(''.join(codes),2).to_bytes(3,'big')
         white[i:i+3]=int(''.join('1' if c=='1' else '0' for c in row),2).to_bytes(3,'big')

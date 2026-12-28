@@ -1,4 +1,5 @@
 """Generate one index per possible beach sprite row and a dictionary of 24-bit keep masks."""
+from pipeline.contracts import require
 from pathlib import Path
 
 def palm_center(y):
@@ -23,6 +24,6 @@ if __name__=='__main__':
                 mask=(mask<<2) | (0 if foreground(x,y) else 3)
             if mask not in masks: masks.append(mask)
             rows.append(masks.index(mask))
-    assert len(masks)<=256
+    require(len(masks)<=256, f"depth.py: {len(masks)} masks, maximum 256")
     Path('data/depth.bin').write_bytes(rows + b''.join(
         bytes((mask>>shift)&255 for mask in masks).ljust(256,b'\0') for shift in (16,8,0)))

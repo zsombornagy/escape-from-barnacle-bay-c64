@@ -1,4 +1,5 @@
 """Compile small, reversible NPC poses against each room's actual VIC-II inks."""
+from pipeline.contracts import require
 from pathlib import Path
 from pipeline.faces import faces, plane, chef_mouth
 
@@ -23,18 +24,18 @@ def generate():
         masks={}
         for x,y,ink,width in strokes:
             for u in range(x,x+width):
-                assert (room,u,y) not in used
+                require((room,u,y) not in used, f"animate.py: {name}: duplicate pixel ({u},{y}) in room {room}")
                 used.add((room,u,y))
                 cell=y//8*40+u//4
                 screen=bank[4800+cell]
                 colors=[0,screen>>4,screen&15,bank[5400+cell]]
-                assert ink in colors,(name,u,y,colors)
+                require(ink in colors, f"animate.py: {name} ({u},{y}): ink {ink} not in {colors}")
                 offset=cell*8+y%8
                 shift=6-2*(u%4)
                 old=(bank[offset]>>shift)&3
                 if colors[old]!=ink:
                     masks[offset]=masks.get(offset,0)|((old^colors.index(ink))<<shift)
-        assert masks,name
+        require(masks, f"animate.py: {name}: empty pose mask")
         lines.append('static void '+name+'(void){')
         for offset,mask in sorted(masks.items()):
             lines.append(f'    REG(0x{0xe000+offset:04x}) ^= 0x{mask:02x};')

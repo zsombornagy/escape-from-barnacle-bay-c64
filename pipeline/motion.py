@@ -1,4 +1,5 @@
 """Pack the chef's interaction poses, movable props and reversible room motions."""
+from pipeline.contracts import require
 from pathlib import Path
 
 data=Path('data')
@@ -17,7 +18,7 @@ def chef(kind,mirror):
         for j,line in enumerate(lines,y):
             s=''.join(c*2 for c in line)
             rows[j]=rows[j][:2*x]+s+rows[j][2*x+len(s):]
-            assert len(rows[j])==24
+            require(len(rows[j])==24, f"motion.py: pose row {j}: expected 24 pixels in {rows[j]}")
     if kind=='half':
         paint(8,19,'bb..','bbb.','bba.','baa.','aa..')
     if kind=='reach':
@@ -38,13 +39,13 @@ def chef(kind,mirror):
                   '...00WWW.aa.','...00WWWWaa.','...000000.a.','..000..00.aa',
                   '.0000..00.aa','.000...00...','..000..000..','.......000..')
         top=5 if kind=='bend' else 10
-        assert rows[top:top+len(head)]==head
+        require(rows[top:top+len(head)]==head, f"motion.py: pose {kind}: head changed at row {top}")
     # The raised sleeve starts beside the face. Keep the nose and chin
     # intact even where the hand and the new taller profile share a row.
     if kind in ('half','reach','up'):
         for y in range(19):
-            assert all(a=='.' or a==b for a,b in zip(unpack(y),rows[y])), (kind,y)
-    assert len(rows)==42
+            require(all(a=='.' or a==b for a,b in zip(unpack(y),rows[y])), f"motion.py: pose {kind}: missing pixels on row {y}")
+    require(len(rows)==42, f"motion.py: pose {kind}: {len(rows)} rows, expected 42")
     buf=bytearray(256)
     for y,r in enumerate(rows):
         if mirror:r=r[::-1]
@@ -66,7 +67,7 @@ def prop(name,art):
     header.append(f'#define {name} {len(graphics)//64}')
     buf=bytearray(64)
     for y,line in enumerate(art.split()):
-        assert len(line)<=12 and y<21
+        require(len(line)<=12 and y<21, f"motion.py: prop row {y} outside 12x21: {line}")
         for x,c in enumerate(line):
             buf[3*y+x//4]|='.0xa'.index(c)<<(6-2*(x%4))
     graphics.extend(buf)
@@ -195,7 +196,7 @@ prop('FAR','''
 0aaaa0
 .0000.
 ''')
-assert len(graphics)<=4608
+require(len(graphics)<=4608, f"motion.py: motion.bin: {len(graphics)} bytes, maximum 4608")
 (data/'motion.bin').write_bytes(graphics)
 
 # Move a small region of the bitmap within its existing cell inks. Each
@@ -268,6 +269,6 @@ def jig(height):
 
 shift('HOP',4,pixels=jig(2))
 shift('LEAP',4,pixels=jig(4))
-assert len(deltas)<=4096,len(deltas)
+require(len(deltas)<=4096, f"motion.py: shifts.bin: {len(deltas)} bytes, maximum 4096")
 (data/'shifts.bin').write_bytes(deltas)
 (data/'motion.h').write_text('\n'.join(header)+'\n')

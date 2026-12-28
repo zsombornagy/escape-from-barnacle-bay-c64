@@ -3,13 +3,14 @@ The separate black detail sprite uses single pixels. Its origin is the
 top left of the base. Strokes are (x, y, length) in screen pixels.
 """
 from pathlib import Path
+from pipeline.contracts import require
 
 def profile(art):
     """Split dot-scale artwork into paired bitmap inks and black sprite dots."""
     rows, detail = [], []
     for y, line in enumerate(art.strip().splitlines()):
         pairs = line.split()
-        assert len(pairs) == 12
+        require(len(pairs) == 12, f"faces.py: expected 12 pairs, got {pairs}")
         row = ''
         for x, pair in enumerate(pairs):
             a,b = pair
@@ -17,7 +18,7 @@ def profile(art):
                 row += a
             else:
                 # The foreground sprite can mask either half with black.
-                assert '0' in pair, pair
+                require('0' in pair, f"faces.py: expected transparent pixel in {pair}")
                 row += b if a == '0' else a
                 detail.append((2*x + pair.index('0'), y, 1))
         rows.append(row)
@@ -142,13 +143,13 @@ def chef_mouth(left=False):
 def draw_heads(layer,room):
     for _,x,y,rows,*_ in faces.get(room,[]):
         for j,row in enumerate(rows):
-            assert len(row)==12
+            require(len(row)==12, f"faces.py: expected 12 pixels in {row}")
             layer[y+j,x:x+12]=[-1 if c=='.' else int(c,16) for c in row]
 
 def plane(strokes):
     data=bytearray(64)
     for x,y,w in strokes:
-        assert 0<=x<x+w<=24 and 0<=y<21
+        require(0<=x<x+w<=24 and 0<=y<21, f"faces.py: stroke x={x}, y={y}, width={w} outside 24x21")
         for u in range(x,x+w):
             data[y*3+u//8] |= 128>>(u%8)
     return data

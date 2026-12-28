@@ -77,3 +77,62 @@ class StoryTests(unittest.TestCase):
     def test_inventory_columns(self):
         self.items["stick"]["label"] = "123456789"
         self.reject("stick.*1..8")
+
+
+class LayoutTests(unittest.TestCase):
+    def test_hotspots(self):
+        from pipeline.world import index_spots
+
+        world = read("world")
+        self.assertEqual(len(index_spots(world)), 40)
+        world["dock"]["EXTRA"] = world["dock"]["POLE"]
+        with self.assertRaisesRegex(ValueError, "41 targets"):
+            index_spots(world)
+        del world["dock"]["EXTRA"]
+        world["island"] = dict(reversed(world["island"].items()))
+        with self.assertRaisesRegex(ValueError, "island order"):
+            index_spots(world)
+
+    def test_bss(self):
+        from pipeline.pack import check_bss
+
+        self.assertEqual(check_bss("BSS 006000 006DFF 000E00"), (3584, 0x6DFF))
+        for segments in ("", "BSS 006000 006E00 000E01"):
+            with self.assertRaisesRegex(ValueError, "BSS"):
+                check_bss(segments)
+
+    def test_bank_limits(self):
+        import tempfile
+        from pathlib import Path
+        from pipeline.pack import pack
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "data").mkdir()
+            (root / "boot.bin").write_bytes(bytes(256))
+            (root / "engine.prg").write_bytes(b"\x01\x08" + bytes(24576))
+            for name, size in dict(
+                rooms=30000,
+                faces=640,
+                depth=3584,
+                shifts=4096,
+                hero=3584,
+                motion=4608,
+                story=32768,
+                ending=18000,
+                island=6000,
+            ).items():
+                (root / "data" / (name + ".bin")).write_bytes(bytes(size))
+            self.assertEqual(len(pack(root)[0]), 131072)
+            for path in [
+                root / "boot.bin",
+                root / "engine.prg",
+                *(root / "data").iterdir(),
+            ]:
+                original = path.read_bytes()
+                path.write_bytes(original + b"x")
+                with self.subTest(path=path.name), self.assertRaisesRegex(
+                    ValueError, path.name
+                ):
+                    pack(root)
+                path.write_bytes(original)
