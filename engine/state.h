@@ -16,6 +16,13 @@ typedef unsigned char u8;
 #define VIC_SPRITE_X_HIGH REG(0xd010)
 #define VIC_SPRITE_ENABLE REG(0xd015)
 #define VIC_SPRITE_MULTICOLOR REG(0xd01c)
+/* Each bit selects a VIC-II slot in both the enable and X-high registers. */
+enum {
+    POINTER_MASK = 0x03, /* crosshair and shadow */
+    HERO_MASK = 0x3c,    /* four body layers, slots 2 through 5 */
+    MAP_HERO_MASK = 0x14, /* slots 2 and 4 */
+    PRUITT_MASK = 0x40
+};
 #define PANEL_OFFSET 600 /* 15 bitmap rows of 40 cells precede the text panel. */
 #define NONE 255
 extern const u8 icons[], changes[];

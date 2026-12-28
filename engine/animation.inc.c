@@ -81,6 +81,9 @@ static void setPose(u8 nextPose) {
             barnabyTalk();
     }
 }
+/* The frame counter wraps every 256 ticks. Stagger blinks so the
+   characters in the tavern never close their eyes together. */
+#define BLINK_AT(tick, start) ((u8)((tick) - (start)) < 6)
 static void animate(void) {
     u8 t = frame, p = 0;
     u8 voice = mode == SPEECH && mouthOpen ? speaker : NONE;
@@ -91,12 +94,12 @@ static void animate(void) {
                 p = 1;
             if ((u8)(t - 65) < 10 || (u8)(t - 190) < 8)
                 p |= 2;
-            if ((u8)(t - 122) < 6)
+            if (BLINK_AT(t, 122))
                 p |= 4;
         }
         break;
     case DOCK:
-        if ((u8)(t - 48) < 6)
+        if (BLINK_AT(t, 48))
             p = 1;
         if (voice == CLERK)
             p |= 2;
@@ -106,11 +109,11 @@ static void animate(void) {
             p |= 8;
         break;
     case PUB:
-        if ((u8)(t - 25) < 6)
+        if (BLINK_AT(t, 25))
             p = 1;
         if (voice == CAPTAIN)
             p |= 2;
-        if ((u8)(t - 176) < 6)
+        if (BLINK_AT(t, 176))
             p |= 4;
         if (voice == MOLLY)
             p |= 8;
@@ -120,7 +123,7 @@ static void animate(void) {
             p |= 32;
         break;
     case SHOP:
-        if ((u8)(t - 72) < 6)
+        if (BLINK_AT(t, 72))
             p = 1;
         if (voice == MERCHANT)
             p |= 2;

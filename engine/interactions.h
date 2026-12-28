@@ -11,19 +11,19 @@ void __fastcall__ shiftArt(unsigned list);
 static void beginAction(void) {
     setPose(0);
     sprites();
-    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : 60);
+    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : HERO_MASK);
     memcpy((void *)CURSOR_BACKUP, (void *)CURSOR_PATTERNS, 128);
     VIC_SPRITE_MULTICOLOR = 51;
 }
 static void finishAction(void) {
     suppressFire = 1;
-    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : 60);
+    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : HERO_MASK);
     VIC_SPRITE_MULTICOLOR = 48;
     REG(0xd028) = 0;
     memcpy((void *)CURSOR_PATTERNS, (void *)CURSOR_BACKUP, 128);
     cachedX = NONE;
     sprites();
-    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : 60);
+    VIC_SPRITE_ENABLE = faceEnable | (departed ? 0 : HERO_MASK);
 }
 static void stance(u8 page) {
     u8 i;

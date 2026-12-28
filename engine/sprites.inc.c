@@ -36,11 +36,11 @@ static void sprites(void) {
     REG(0xd001) = 43 + cursorY;
     REG(0xd003) = 44 + cursorY;
     if (px >= 256)
-        msb = 3;
+        msb = POINTER_MASK;
     REG(0xd027) = hover == NONE ? 1 : 7;
     px = 12 + 2u * heroX;
     if (px >= 256)
-        msb |= 60;
+        msb |= HERO_MASK;
     VIC_SPRITE_X_HIGH = msb | faceHigh;
     if (room == ISLAND) {
         /* White hat and apron on sprite 2, multicolor body on 4. */
@@ -53,7 +53,7 @@ static void sprites(void) {
         SCREEN[1020] = 31;
         REG(0xd004) = REG(0xd008) = px;
         REG(0xd005) = REG(0xd009) = 35 + heroY;
-        VIC_SPRITE_ENABLE = mode == SPEECH ? 20 : 23;
+        VIC_SPRITE_ENABLE = mode == SPEECH ? MAP_HERO_MASK : (MAP_HERO_MASK | POINTER_MASK);
         return;
     }
     base = heroBase();
@@ -63,5 +63,6 @@ static void sprites(void) {
         REG(0xd005 + i * 2) = 9 + heroY + 21 * (i & 1);
     }
     /* Sprites 0 and 1 are the crosshair and shadow. */
-    VIC_SPRITE_ENABLE = faceEnable | ((mode == TITLE || mode == SPEECH) ? 60 : 63);
+    VIC_SPRITE_ENABLE = faceEnable | ((mode == TITLE || mode == SPEECH)
+        ? HERO_MASK : (HERO_MASK | POINTER_MASK));
 }

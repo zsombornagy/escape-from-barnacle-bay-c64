@@ -10,7 +10,7 @@ static void castRod(void) {
     u8 i;
     left = 0;
     sprites();
-    VIC_SPRITE_ENABLE = 124;
+    VIC_SPRITE_ENABLE = HERO_MASK | PRUITT_MASK;
     memset((void *)0xc680, 0, 192);
     memcpy((void *)0xc680, pole, sizeof(pole));
     for (i = 38; i < 63; i += 3)
@@ -45,7 +45,7 @@ static void fishTick(void) {
         VIC_SPRITE_ENABLE = 255;
         return;
     }
-    VIC_SPRITE_ENABLE = 124;
+    VIC_SPRITE_ENABLE = HERO_MASK | PRUITT_MASK;
     SCREEN[1016] = 24;
     SCREEN[1017] = 25;
     SCREEN[1023] = 31;
