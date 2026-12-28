@@ -36,3 +36,7 @@ beaches:
 
 check: barnacle.crt
 	python3 -m tests.explore
+
+.PHONY: verify
+verify:
+	sh tools/verify.sh

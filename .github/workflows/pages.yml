@@ -21,16 +21,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Rebuild the artwork and cartridge from source
-        run: |
-          python3 -c "from importlib.metadata import version; assert all(version(pkg)==pin for pkg,pin in (line.strip().split('==') for line in open('requirements.txt')))"
-          cp barnacle.crt /tmp/shipped.crt
-          make assets
-          make -B
-          cmp /tmp/shipped.crt barnacle.crt
-          git diff --exit-code -- data/
-      - name: Check the story for dead ends
-        run: make check
+      - name: Rebuild all assets, compare the cartridge and search for dead ends
+        run: make verify
 
   build:
     needs: verify
