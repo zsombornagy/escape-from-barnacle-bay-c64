@@ -89,7 +89,7 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardw
 
 ## Build and test
 
-Install cc65, Make, Python 3.10 or later, Pillow, NumPy and VICE’s `cartconv`. Run `make -B` to build the cartridge. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
+The reference build uses Debian 13, cc65 2.19, Make, Python 3.13 and VICE 3.9’s `cartconv`. For the artwork tools, install the tested versions with `python3 -m pip install -r requirements.txt` in a virtual environment. Run `make -B` to build the cartridge. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Check for dead ends
 
