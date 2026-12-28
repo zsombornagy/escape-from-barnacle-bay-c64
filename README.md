@@ -120,3 +120,9 @@ Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` i
 For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
 
 For a short beach test, run `CHECK_BEACH=1 python3 test.py` against a fresh VICE instance. It reads sprite positions and verb colours to check single-press Look, explicit Walk to, the crab detour and the distance covered in one second.
+
+## License
+
+The [MIT License](LICENSE) covers the original code, tools, documentation and game content in this repository. This includes the artwork, characters, animations, music, story, dialogue, puzzles and cartridge images. You can reuse individual assets, make adaptations and sell copies. Include the copyright and permission notices from the license with copies or substantial portions of the work you reuse.
+
+Third-party software, including EmulatorJS and VICE, remains under its own licenses.
