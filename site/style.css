@@ -8,7 +8,12 @@ a{color:#8ce5cd;text-underline-offset:5px}
 header a{text-decoration:none}
 a:hover{color:#fff}
 img{image-rendering:pixelated}
-section{display:grid;grid-template-columns:38% 59%;gap:3%;align-items:center;padding:56px 0 24px}
+/* Keep the player at 4:3 and reserve room for the header and scanline switch. */
+body:has(#top)>header,#top{width:min(1560px,95%,calc(133.33svh + 290px))}
+body:has(#top)>header{height:64px}
+#top>section{display:grid;grid-template-columns:clamp(320px,26vw,400px) minmax(0,1fr);gap:3%;align-items:center;padding:24px 0 12px}
+#top h1{font-size:clamp(48px,4.2vw,66px)}
+#top>section>div:last-child{width:min(100%,max(720px,calc(133.33svh - 192px)));justify-self:end}
 small,.bar{font:bold 14px/1.6 monospace;letter-spacing:1px;color:#8ce5cd}
 small{text-transform:uppercase;letter-spacing:2px}
 h1,h2{font:bold clamp(44px,5.25vw,70px)/1 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
@@ -37,10 +42,11 @@ details,footer,article{border-top:1px solid #393650;padding:24px 0}
 summary{cursor:pointer;color:#ffcb6b}
 h2{font-size:clamp(34px,4vw,48px)}
 figure{margin:0}
-@media(max-width:850px){
- section{display:block}
- section{padding-top:22px}
- h1{margin:10px 0}h1 br{display:none}em:before{content:" "}
+@media(max-width:1020px){
+ #top>section{display:block;padding-top:22px}
+ #top>section>div:last-child{margin:auto}
+ #top h1{font-size:clamp(38px,6vw,56px)}
+ h1{margin:10px 0}h1 em{white-space:nowrap}
  header{font-size:13px;height:62px}
  .keys{margin:10px 0 22px;line-height:2.1}
  #cover{gap:6px}#status,.bar{font-size:12px}
