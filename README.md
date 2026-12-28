@@ -2,6 +2,10 @@
 
 Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
+This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The port was developed with Codex, including the C and 6502 assembly engine, the artwork conversion tools and the automated playthrough in VICE.
+
+The tests drive the joystick, read dialogue back from C64 screen memory and compare rendered frames pixel by pixel. A separate [story search](docs/guide/06-testing.md) checks that every reachable decision state in its model still has a route to the ending. The cartridge has passed PAL and NTSC playthroughs in VICE. Physical hardware remains unverified.
+
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
 ## Play in a browser
@@ -9,6 +13,17 @@ Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the b
 [Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys to move the crosshair and Space to select or continue dialogue. On a phone, use the touch pad and **Select**. Both Space and Select stand in for the joystick button marked **FIRE** on the title screen. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
 
 GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
+
+## A route through the source
+
+| Area | Starting point |
+| --- | --- |
+| Input and movement | [game.c](game.c) reads the joystick once per frame. `press()` handles selections, `walk()` advances the character and `arrive()` starts the action. |
+| Dialogue and puzzles | [story.py](story.py) compiles [editable scripts](content/README.md) into bytecode. `resume()` in [game.c](game.c) interprets it until the next pause. |
+| Animation | [motion.py](motion.py) prepares poses and scenery changes. [interactions.h](interactions.h) plays them during actions. |
+| Video and sound | [hardware.s](hardware.s) switches display modes and advances the SID player on raster interrupts. |
+| Cartridge | [pack.py](pack.py) lays out sixteen banks. [boot.s](boot.s) copies the resident program into RAM. |
+| Verification | [explore.py](explore.py) searches the story. [test.py](test.py) drives VICE. [guide_art.py](guide_art.py) checks captured pixels and generates the illustrations. |
 
 ## Illustrated guide
 
@@ -60,7 +75,7 @@ The [earlier single-load PRG](barnacle.prg) is also included. It has static scen
 
 The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and the speakers silently mouth their lines. All three SID voices keep playing the score during dialogue.
 
-## How the cartridge works
+## Cartridge architecture
 
 This adaptation of [the original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) uses the island map, fishing sequence, conversations and ending from web release `2026.12.27-1`. The [editable game data](content/README.md) lives in this repository. `story.py` compiles the JSON into cartridge scripts. The C64 follows those scripts for greetings, conversation choices, item exchanges and battle replies. For example, Barnaby only offers the signing question once you have the form.
 
