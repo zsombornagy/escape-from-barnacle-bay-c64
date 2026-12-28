@@ -1,12 +1,13 @@
 name: Publish playable cartridge
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -17,14 +18,39 @@ jobs:
         run: |
           sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.list.d/debian.sources
           apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates make cc65 vice python3-pil python3-numpy
+          apt-get install -y --no-install-recommends git ca-certificates make gcc libc6-dev cc65 vice xvfb xauth python3-pil python3-numpy
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Rebuild all assets, compare the cartridge and search for dead ends
-        run: make verify
+        run: |
+          make verify > /tmp/verify.log 2>&1 || { cat /tmp/verify.log; exit 1; }
+          cat /tmp/verify.log
+          {
+            echo '### Cartridge and RAM budget'
+            echo '```'
+            sed -n '/^ROM region/,/^RAM after BSS/p' /tmp/verify.log
+            echo '```'
+            grep 'actions and replies' /tmp/verify.log
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Run PAL and NTSC when licensed firmware is configured
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.C64_PLAYTEST == 'true'
+        env:
+          KERNAL: ${{ secrets.C64_KERNAL_BASE64 }}
+          BASIC: ${{ secrets.C64_BASIC_BASE64 }}
+          CHARGEN: ${{ secrets.C64_CHARGEN_BASE64 }}
+        run: |
+          : "${KERNAL:?missing KERNAL}" "${BASIC:?missing BASIC}" "${CHARGEN:?missing CHARGEN}"
+          roms=$(mktemp -d)
+          trap 'rm -rf "$roms"' EXIT
+          printf %s "${KERNAL}" | base64 -d > "$roms/kernal"
+          printf %s "${BASIC}" | base64 -d > "$roms/basic"
+          printf %s "${CHARGEN}" | base64 -d > "$roms/chargen"
+          unset KERNAL BASIC CHARGEN
+          make playtest C64_ROMS="$roms"
 
   build:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-latest
     steps:
