@@ -172,6 +172,18 @@ def actions(room, bag, visible):
     return tuple(calls.items())
 
 
+def filtered_menu(menu: int, asked: set[int]) -> list[int]:
+    """Exact label filtering for probes. Search omits the per-visit history."""
+    op, branches = decode(menu)
+    if op != OP_MENU:
+        raise ValueError(f"{menu}: expected a conversation")
+    return [
+        branch
+        for i, branch in enumerate(branches)
+        if word(menu + 2 + 4 * i) not in asked
+    ]
+
+
 def available(room, s, menu):
     if menu:
         op, choices = decode(menu)
