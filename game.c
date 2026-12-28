@@ -4,6 +4,14 @@ typedef unsigned char u8;
 #define REG(a) (*(volatile u8 *)(a))
 #define SCREEN ((u8*)0xc000)
 #define COLOR ((u8*)0xd800)
+/* KERNAL video standard and CIA 1 joystick/keyboard registers. */
+#define PAL_FLAG REG(0x02a6)
+#define CIA1_PORT_A REG(0xdc00)
+#define CIA1_PORT_B REG(0xdc01)
+#define CIA1_DIRECTION_A REG(0xdc02)
+/* Panel staging pages copied by showPanel in hardware.s. */
+#define PANEL_TEXT ((u8*)0x7000)
+#define PANEL_INK ((u8*)0x7400)
 #define BASE 600
 #define NONE 255
 extern const u8 icons[], changes[];
@@ -364,8 +372,8 @@ static void sentence(void){
     u8 shown=defaultLook()?EXAMINE:verb;
     u8 col=1;
     u8 direct=chars==SCREEN;
-    chars=(u8*)0x7000;
-    inks=(u8*)0x7400;
+    chars=PANEL_TEXT;
+    inks=PANEL_INK;
     memset(chars+BASE,32,40);
     if(room!=ISLAND){
         put(0,col,3,labels[shown]);col+=strlen(labels[shown])+1;
@@ -507,8 +515,8 @@ static void dialog(void){
     if(hover!=NONE) put(drawAt[hover],1,7,">");
 }
 static void draw(void){
-    chars=(u8*)0x7000;
-    inks=(u8*)0x7400;
+    chars=PANEL_TEXT;
+    inks=PANEL_INK;
     memset(chars+BASE,32,400);
     if(mode==TITLE || mode==WON){
         if(mode==TITLE){
@@ -701,7 +709,7 @@ static void castRod(void){
 static void fishTick(void){
     /* 20 beats of 100 ms. Drop, drift, two sharp tugs, lift. */
     static const u8 drop[]={0,6,12,17,18,17,16,17,18,17,16,17,20,16,20,18,15,10,5,0};
-    u8 beat=(u8)(frame-castStart)/(REG(0x02a6)?5:6);
+    u8 beat=(u8)(frame-castStart)/(PAL_FLAG?5:6);
     if(beat<sizeof(drop)){
         REG(0xd003)=125+drop[beat];
         REG(0xd00f)=141+drop[beat];
@@ -736,8 +744,8 @@ static u8 pace;
 static void walk(void){
     u8 x=dx,y=dy;
     pace+=30;
-    if(pace<(REG(0x02a6)?50:60)) return;
-    pace-=REG(0x02a6)?50:60;
+    if(pace<(PAL_FLAG?50:60)) return;
+    pace-=PAL_FLAG?50:60;
     if(room==ISLAND){
         u8 oldX=hx;
         if(!distance) arm=dx;
@@ -833,16 +841,16 @@ static u8 tapped=NONE, tapFrame;
 /* Number pairs 1/2, 3/4, 5/6 and 7/8 share column bits 0 and 3. */
 #define REPLY 16
 static u8 shortcut(void){
-    u8 free=REG(0xdc01),a,b,q,d;
-    REG(0xdc02)=2;
-    a=~REG(0xdc01)&free;
-    REG(0xdc02)=4;
-    b=~REG(0xdc01)&free;
-    REG(0xdc02)=128;
-    q=~REG(0xdc01)&free;
-    REG(0xdc02)=8;
-    d=~REG(0xdc01)&free;
-    REG(0xdc02)=0;
+    u8 free=CIA1_PORT_B,a,b,q,d;
+    CIA1_DIRECTION_A=2;
+    a=~CIA1_PORT_B&free;
+    CIA1_DIRECTION_A=4;
+    b=~CIA1_PORT_B&free;
+    CIA1_DIRECTION_A=128;
+    q=~CIA1_PORT_B&free;
+    CIA1_DIRECTION_A=8;
+    d=~CIA1_PORT_B&free;
+    CIA1_DIRECTION_A=0;
     if(q&1) return REPLY;
     if(q&8) return REPLY+1;
     if(a&1) return REPLY+2;
@@ -950,7 +958,7 @@ int main(void){
         last=frame;
         while(last==frame){}
         animate();
-        j=~REG(0xdc00)&31;
+        j=~CIA1_PORT_A&31;
         /* Blocking poses skip input samples. Require a release after them. */
         if(suppressFire){
             old|=FIRE_BUTTON;
@@ -979,7 +987,7 @@ int main(void){
         }
         if((j&FIRE_BUTTON) && !(old&FIRE_BUTTON)) press();
         else if(mode==SPEECH) { old=j; continue; }
-        else if(tapped!=NONE && (u8)(frame-tapFrame)>=(REG(0x02a6)?18:21)){
+        else if(tapped!=NONE && (u8)(frame-tapFrame)>=(PAL_FLAG?18:21)){
             u8 h=tapped;
             tapped=NONE;
             if(h>=POCKET) run(END+h-POCKET-STICK,EXAMINE,0);

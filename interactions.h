@@ -1,6 +1,10 @@
 /* Short, non-interactive actions. The raster IRQ keeps music and video
    running. No script instruction or joystick press advances during a pose. */
 #include "data/motion.h"
+/* The cursor lends its two patterns to props during a blocking pose. */
+#define CURSOR_PATTERNS 0xc600
+#define CURSOR_BACKUP 0x6e00
+#define ACTION_GRAPHICS 0xae00
 void __fastcall__ holdPose(u8 ticks);
 void __fastcall__ shiftArt(unsigned list);
 
@@ -8,7 +12,7 @@ static void beginAction(void){
     setPose(0);
     sprites();
     REG(0xd015)=faceEnable|(departed?0:60);
-    memcpy((void*)0x6e00,(void*)0xc600,128);
+    memcpy((void*)CURSOR_BACKUP,(void*)CURSOR_PATTERNS,128);
     REG(0xd01c)=51;
 }
 static void finishAction(void){
@@ -16,14 +20,14 @@ static void finishAction(void){
     REG(0xd015)=faceEnable|(departed?0:60);
     REG(0xd01c)=48;
     REG(0xd028)=0;
-    memcpy((void*)0xc600,(void*)0x6e00,128);
+    memcpy((void*)CURSOR_PATTERNS,(void*)CURSOR_BACKUP,128);
     oldX=NONE;
     sprites();
     REG(0xd015)=faceEnable|(departed?0:60);
 }
 static void stance(u8 page){
     u8 i;
-    memcpy((void*)0xc680,(const void*)(0xae00+256u*(page+left)),256);
+    memcpy((void*)0xc680,(const void*)(ACTION_GRAPHICS+256u*(page+left)),256);
     for(i=0;i<4;i++) SCREEN[1018+i]=26+i;
 }
 static void gesture(u8 end){
@@ -49,7 +53,7 @@ static void interact(void){
 
 /* Props borrow the pointer and shadow. X is in multicolour pixels. */
 static void prop(u8 slot,u8 image,u8 ink){
-    memcpy((void*)(0xc600+64u*slot),(const void*)(0xae00+64u*image),64);
+    memcpy((void*)(CURSOR_PATTERNS+64u*slot),(const void*)(ACTION_GRAPHICS+64u*image),64);
     REG(0xd027+slot)=ink;
 }
 static void place(u8 slot,u8 x,u8 y){
@@ -182,7 +186,7 @@ static void feed(void){
         holdPose(4);
         shiftArt(PECK);
         /* Bite a row off the biscuit on each dip. */
-        memset((void*)(0xc600+3*i),0,3);
+        memset((void*)(CURSOR_PATTERNS+3*i),0,3);
         place(1,93,44);
         holdPose(4);
         REG(0xd015)&=253;
@@ -237,7 +241,7 @@ static void rowOut(void){
         }
         if(i>=30){
             /* The crab stops where the dinghy used to be. */
-            memcpy((void*)0xc700,(const void*)(0xae00+64u*(RUN0+(i&1))),64);
+            memcpy((void*)0xc700,(const void*)(ACTION_GRAPHICS+64u*(RUN0+(i&1))),64);
             REG(0xd006)=i<56?224-4*(i-30):120;
             REG(0xd007)=139+(i&1);
             REG(0xd015)|=8;
