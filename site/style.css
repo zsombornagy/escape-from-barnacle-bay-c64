@@ -57,6 +57,22 @@ figure{margin:0}
 }
 @media(pointer:coarse){.keys{display:none}}
 
+/* Only a running touch player needs side controls. Reserve equal space
+   for both thumbs and leave room for the four-pixel screen border. */
+@media(orientation:landscape) and (max-height:540px){
+ #console:has(#touch:not([hidden])){
+  display:grid;
+  --pad:min(15vw,122px);
+  grid-template-columns:1fr min(calc((100dvh - 24px)*4/3),calc(100% - 2*var(--pad) - 24px)) 1fr;
+  align-items:center;
+ }
+ #console #touch:not([hidden]){display:contents}
+ #console:has(#touch:not([hidden])) #screen{grid-area:1/2;width:100%;min-width:0}
+ #pad{grid-area:1/1;width:var(--pad);height:var(--pad)}
+ #fire{grid-area:1/3;justify-self:end;width:min(92px,var(--pad));height:min(92px,var(--pad))}
+ #console .bar{grid-column:1/-1}
+}
+
 /* Chapters share the player grid’s outer edges. */
 nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;padding:32px 0}
 .overview{padding-top:32px}.overview p{margin:12px 0 0;line-height:1.65}

@@ -82,6 +82,19 @@ el('play').onclick=async () => {
     if (!document.createElement('canvas').getContext('webgl')) throw Error('Enable WebGL to play');
     await play();
     el('cover').remove();
+    if (!el('touch').hidden) {
+      // The cover and running picture have different heights. Recenter
+      // after layout and on rotation, unless the reader is in the guide.
+      const screen=el('screen');
+      let first=true;
+      new ResizeObserver(() => {
+        const box=screen.getBoundingClientRect();
+        const landscape=getComputedStyle(el('console')).display==='grid';
+        if ((first ? landscape : box.bottom>0 && box.top<innerHeight) && !document.fullscreenElement)
+          screen.scrollIntoView({block:'center'});
+        first=false;
+      }).observe(screen);
+    }
   } catch (error) {
     el('status').textContent=error.message;
     el('play').disabled=false;
