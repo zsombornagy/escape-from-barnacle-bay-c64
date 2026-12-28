@@ -56,10 +56,10 @@ Each room bank also holds two 64-byte facial detail patterns just after the pict
 
 ### Keeping the music in time
 
-At the end of a line, Fennimore’s mouth comes to rest and the story interpreter waits for a button press. The music keeps playing because it runs on a separate schedule.
+During a conversation in a room, at the end of each line, Fennimore’s mouth comes to rest and the story interpreter waits for a button press. The music keeps playing because it runs on a separate schedule.
 
 At raster line 252, the same interrupt routine that handles the screen split prepares the display for the next frame and gives the music player a turn. A tune in `music.json` has a time per step. For example, the title tune uses 0.3 seconds. At 50 updates per second that gives the player 15 ticks before it advances to the next step.
 
 An NTSC machine draws about 60 frames per second. Advancing on every frame would shorten those 15 ticks to about a quarter of a second. Skipping one update in six brings the tempo back to about 50 ticks per second. The pitch table is still tuned for PAL.
 
-The SID sound chip has three voices. Two play triangle waves and the third plays a pulse wave. All three play music throughout the dialogue. The mouth animation uses the same clock as the music player.
+The SID sound chip has three voices. Voices one and three play triangle waves. Voice two plays a pulse wave. The ending switches off the music while the still pictures are on screen. The mouth animation uses the same clock as the music player.

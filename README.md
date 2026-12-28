@@ -8,6 +8,14 @@ The tests drive the joystick, read dialogue back from C64 screen memory and comp
 
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
+## Direction and playtesting
+
+Zsombor Nagy directed both versions. The first C64 prototype used static scenes and a list of targets. Zsombor asked for a walking character, nine verbs and a joystick-controlled crosshair. During playtesting, a button press just after an automatic dialogue advance could skip the next line. He chose manual advancement and dropped the synthesized voices.
+
+The [portrait studies](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) document another round of decisions. Zsombor rejected heavy outlines, compared faces against their actual backgrounds and chose Fennimore’s nose and mouth from different drawings. He also spotted the jungle moving during Barnaby’s jig. The resulting regression test checks every pixel outside Barnaby’s silhouette across both performances.
+
+Codex made most of the commits while implementing and testing these decisions. The commit history retains those original author credits.
+
 ## Play in a browser
 
 [Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys to move the crosshair and Space to select or continue dialogue. On a phone, use the touch pad and **Select**. Both Space and Select stand in for the joystick button marked **FIRE** on the title screen. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
@@ -73,7 +81,7 @@ The [earlier single-load PRG](barnacle.prg) is also included. It has static scen
 
 [Compare the room artwork](docs/room-notes.md) · [Early NPC size and outline study](docs/cast-options.png)
 
-The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and the speakers silently mouth their lines. All three SID voices keep playing the score during dialogue.
+The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and the speakers silently mouth their lines. Room music continues during conversations. The ending stills are silent.
 
 ## Cartridge architecture
 
@@ -85,7 +93,7 @@ A double press corresponds to a right click in the original web game. Each room 
 
 The 128 KiB Ocean cartridge boots from bank 0, which also holds the foreground masks and reversible scenery changes. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and animated props and banks 10–13 hold the story. Bank 14 holds the supper picture and bank 15 contains the island map. The two sea pictures share spare space in banks 4–8 and 15. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
-The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardware sprites layer high-resolution detail over Fennimore's multicolor body. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
+The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Two stacked multicolor sprites draw Fennimore’s body. Two more add the white hat and apron in high resolution. The six walking frames and idle pose are mirrored for left and right. Two more sprites form the crosshair and shadow. A raster interrupt changes display modes and advances eight SID arrangements of the original scores. Pitch is tuned for PAL.
 
 ## Build and test
 
