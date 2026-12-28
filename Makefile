@@ -40,3 +40,9 @@ check: barnacle.crt
 .PHONY: verify
 verify:
 	sh tools/verify.sh
+
+.PHONY: playtest
+playtest:
+	@if [ -z "$$DISPLAY" ] && command -v xvfb-run >/dev/null; then \
+		GDK_GL=disable LP_NUM_THREADS=1 xvfb-run -a python3 -m tests.playtest; \
+	else python3 -m tests.playtest; fi

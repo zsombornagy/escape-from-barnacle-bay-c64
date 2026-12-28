@@ -120,7 +120,11 @@ The current story check covers 334,203,584 actions and replies across 2,484,160 
 
 The main cartridge passed on PAL and NTSC in VICE. Twilight is the default. Afterglow has also passed on PAL. Physical hardware remains untested.
 
-For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs configured.
+Run `make playtest` from the repository root to test the checked-in cartridge. It runs the beach movement checks and a full playthrough on both PAL and NTSC, including the screen split and held-button checks. PAL uses numbered replies and NTSC uses the joystick. Each run starts a fresh emulator and removes its temporary screenshots afterwards.
+
+This requires Python 3 with Pillow, VICE 3.9 (`x64sc` on PATH) and C64 system ROMs configured in VICE. Alternatively, `make playtest C64_ROMS=/path/to/C64` accepts a directory with one file each starting with `kernal`, `basic` and `chargen`. On headless Linux, install `xvfb` and `xauth`. The ROMs are supplied locally and the emulator tests run separately from CI.
+
+For an individual test or a screenshot capture, launch VICE manually.
 
 ```sh
 x64sc -pal -cartcrt barnacle.crt -remotemonitor -remotemonitoraddress ip4://127.0.0.1:6522
