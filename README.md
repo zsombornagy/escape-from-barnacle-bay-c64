@@ -4,19 +4,11 @@
 
 Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
-This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The port was developed with Codex, including the C and 6502 assembly engine, the artwork conversion tools and the automated playthrough in VICE.
+This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The C64 version took shape over several weeks of playtesting and revisions with Codex. Most commits list Codex as the author because it also committed the changes as work progressed.
 
 The tests drive the joystick, read dialogue back from C64 screen memory and compare rendered frames pixel by pixel. A separate [story search](docs/guide/06-testing.md) checks that every reachable decision state in its model still has a route to the ending. The cartridge has passed PAL and NTSC playthroughs in VICE. Physical hardware remains unverified.
 
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
-
-## Direction and playtesting
-
-Zsombor Nagy directed both versions. The first C64 prototype used static scenes and a list of targets. Zsombor asked for a walking character, nine verbs and a joystick-controlled crosshair. During playtesting, a button press just after an automatic dialogue advance could skip the next line. He chose manual advancement and dropped the synthesized voices.
-
-The [portrait studies](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) document another round of decisions. Zsombor rejected heavy outlines, compared faces against their actual backgrounds and chose Fennimore’s nose and mouth from different drawings. He also spotted the jungle moving during Barnaby’s jig. The resulting regression test checks every pixel outside Barnaby’s silhouette across both performances.
-
-Codex made most of the commits while implementing and testing these decisions. The commit history retains those original author credits.
 
 ## Play in a browser
 

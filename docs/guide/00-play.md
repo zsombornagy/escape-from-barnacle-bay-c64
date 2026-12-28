@@ -18,8 +18,4 @@ On a Commodore 64, copy the CRT to a Kung Fu Flash SD card. With the computer of
 
 ## Behind the port
 
-Zsombor Nagy directed the adaptation and playtested both versions. He replaced the first prototype’s list of targets with a walking cook and a joystick-controlled crosshair. When timed dialogue skipped a line during playtesting, he switched to manual advances.
-
-Fennimore’s face went through more than twenty drawings. Zsombor chose the nose from one and the smaller mouth from another, then asked for a taller head. The [portrait comparisons](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html#fennimore) show the alternatives against the beach.
-
-The [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) was built with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. The Commodore 64 port was written in C and 6502 assembly using OpenAI’s GPT-6.3 Astra in Codex.
+The [original web game](https://zsombornagy.github.io/escape-from-barnacle-bay/) was built with Claude Code, mainly using Anthropic’s Claude Opus 5.5 and 5.6. The Commodore 64 port was written in C and 6502 assembly using OpenAI’s GPT-6.3 Astra in Codex. Over several weeks of playtesting, the controls, dialogue pacing and [character portraits](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) went through many revisions. Codex committed most of those changes, which is why its name appears throughout the Git history.

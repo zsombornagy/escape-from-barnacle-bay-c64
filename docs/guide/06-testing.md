@@ -28,7 +28,7 @@ It reads the text back from screen memory to check the result. The playthrough a
 
 ### Testing the tests
 
-During a code review, a reviewer deliberately introduced three faults in a local copy. Removing the button release check let a held press skip the line after a pickup. Shortening the detour around the crab put Fennimore too close to its claws. The VICE tests caught both changes.
+During an independent review of the code written with Codex, Claude deliberately introduced three faults in a local copy to see which tests would catch them. Removing the button release check let a held press skip the line after a pickup. Shortening the detour around the crab put Fennimore too close to its claws. The VICE tests caught both changes.
 
 The third change introduced a dead end. The story search reported **512,400 states with no route to victory** in that modified build. A single missing way out can affect every earlier decision that leaves the player dependent on it.
 
