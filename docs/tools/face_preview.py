@@ -1,7 +1,7 @@
-"""Run python face_preview.py after building barnacle.crt to refresh site/faces.html."""
+"""Run python3 -m docs.tools.face_preview after building barnacle.crt to refresh site/faces.html."""
 from PIL import Image, ImageOps
-from art_decode import bank, hero, pal, room
-from faces import faces, plane, chef_mouth
+from docs.tools.art_decode import bank, hero, pal, room
+from pipeline.faces import faces, plane, chef_mouth
 
 # Columns are web, cartridge at rest, speaking, blinking and a palette study.
 sheet = Image.new('RGBA', (32 * 5, 24 * 8))

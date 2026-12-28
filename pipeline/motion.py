@@ -252,8 +252,8 @@ shift('ROLL',0,(10,78,50,97),0,1)
 shift('PECK',2,(88,31,96,41),0,2)
 
 def jig(height):
-    from cast import characters
-    from jungle import clearing
+    from pipeline.cast import characters
+    from pipeline.jungle import clearing
     # Undo the character layer's VIC cell ordering. Transparent gaps
     # between legs and under the beard belong to the stationary clearing.
     layer=characters(Path('content'),'jungle',boot=True)

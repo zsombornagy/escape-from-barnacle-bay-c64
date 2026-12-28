@@ -3,6 +3,7 @@ import argparse
 from difflib import unified_diff
 from collections import Counter
 import json
+import shutil
 from pathlib import Path
 import re
 import sys
@@ -168,7 +169,8 @@ def main():
         for file in ('world.json','paths.json'):
             (stage/'content'/file).write_bytes((CONTENT/file).read_bytes())
         sys.stdout.flush()
-        subprocess.run([sys.executable,ROOT/'story.py'],cwd=stage,check=True)
+        shutil.copytree(ROOT/'pipeline',stage/'pipeline',ignore=shutil.ignore_patterns('__pycache__'))
+        subprocess.run([sys.executable,'-m','pipeline.story'],cwd=stage,check=True)
     if args.out:
         args.out.mkdir(parents=True)
     if args.apply or args.out:

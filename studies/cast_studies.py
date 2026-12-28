@@ -1,7 +1,7 @@
 """Alternative profiles for the comparison page. Each pair is two VIC-II dots.
 Only changed rows are listed. Expressions are separate black sprite strokes.
 """
-from faces import profile
+from pipeline.faces import profile
 
 def variant(actor, start, art, eye=None, blink=None, lips=None, talk=None):
     name,x,y,base,detail,*poses = actor
@@ -15,7 +15,7 @@ def variant(actor, start, art, eye=None, blink=None, lips=None, talk=None):
 
 def hardtack(a):
     # Reconstruct the earlier A profile for the other studies.
-    from faces import full_beard
+    from pipeline.faces import full_beard
     a=(*a[:4],a[4][:-len(full_beard)],*a[5:])
     yield a
     # B: narrow brow and swept moustache

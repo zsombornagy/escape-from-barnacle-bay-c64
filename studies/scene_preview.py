@@ -1,8 +1,8 @@
 """Generate scene studies with the same bitmap encoder and black sprite masks as the game."""
 from PIL import Image
-from art_decode import bank, pal, room
-from faces import faces, plane
-from convert import picture, original
+from docs.tools.art_decode import bank, pal, room
+from pipeline.faces import faces, plane
+from pipeline.convert import picture, original
 from . import cast_studies
 
 def render(location, number, slot, name):
@@ -48,8 +48,8 @@ for args in [('tavern',6,0,'hardtack'),('tavern',6,1,'molly'),('shop',7,0,'quibb
     render(*args)
 
 def beach():
-    from art_decode import hero
-    from faces import chef_mouth
+    from docs.tools.art_decode import hero
+    from pipeline.faces import chef_mouth
     keys=sorted([*cast_studies.chef,'V'])
     sheet=Image.new('RGB',(960,120*len(keys)))
     profiles={}

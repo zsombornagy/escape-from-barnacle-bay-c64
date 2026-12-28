@@ -19,7 +19,7 @@ inks = {
 
 def relight(im,room,rgb):
     if room=='jungle':
-        from jungle import clearing
+        from pipeline.jungle import clearing
         return rgb[np.asarray(clearing())]
     if room=='shop':
         art=Image.new('L',(160,120))

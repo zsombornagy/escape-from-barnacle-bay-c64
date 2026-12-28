@@ -2,7 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path
-from world import rooms, targets as hotspots, read
+from pipeline.world import rooms, targets as hotspots, read
 
 game, actions, scripts = map(read, ('game', 'actions', 'scripts'))
 people, items = game['people'], game['items']

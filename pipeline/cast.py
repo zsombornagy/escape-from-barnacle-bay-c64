@@ -1,7 +1,7 @@
 """Repaint foreground characters separately from the lighting of the scene."""
 from PIL import Image, ImageOps
 import numpy as np
-from faces import draw_heads
+from pipeline.faces import draw_heads
 
 # Name, horizontal center and baseline in 160x120, visible source height,
 # final size, mirror, three costume/face inks. Keep counters in front.

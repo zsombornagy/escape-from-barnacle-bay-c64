@@ -1,7 +1,7 @@
 """Rebuild the VIC-II pictures and SID score from the project art and score."""
 from pathlib import Path
-from cast import characters
-from faces import faces
+from pipeline.cast import characters
+from pipeline.faces import faces
 import json
 import argparse
 import numpy as np
@@ -25,7 +25,7 @@ def original(room):
 def picture(im,room,boot=False,change=None):
     pixels = np.array(im.resize((160,120),Image.Resampling.BOX),float)
     if room=='island':
-        from world import paths, route
+        from pipeline.world import paths, route
         # Reserve a continuous ochre trail through a dark, low-detail forest.
         r,g,b=pixels.transpose(2,0,1)
         forest=(g>r+6)&(g>b)
@@ -38,7 +38,7 @@ def picture(im,room,boot=False,change=None):
         for x,y in trail:
             pixels[y,x]=rgb[7]
     elif room in rooms and room!='beach':
-        from lighting import relight
+        from pipeline.lighting import relight
         pixels=relight(im,room,rgb)
     pixels = pixels.reshape(15,8,40,4,3).transpose(0,2,1,3,4).reshape(600,32,3)
     # Choose three inks per cell by minimizing residual colour error.
@@ -59,7 +59,7 @@ def picture(im,room,boot=False,change=None):
     mask=layer>=0
     cost[mask]=((rgb[layer[mask],None,:]-rgb)**2).sum(axis=2)*64
     if room=='beach':
-        from beach import paint
+        from pipeline.beach import paint
         art=paint(im,'twilight' if style=='classic' else style,change).reshape(15,8,40,4).transpose(0,2,1,3).reshape(600,32)
         indexed=((rgb[art[:,:,None]]-rgb)**2).sum(axis=3)
         y,x=divmod(np.arange(600),40)
@@ -110,13 +110,13 @@ if __name__ == '__main__':
     parser.add_argument('--beach',choices=['classic','twilight','afterglow'],default='twilight')
     style=parser.parse_args().beach
     Path('data/rooms.bin').write_bytes(b''.join((picture(original(r),r) for r in rooms)))
-    import ending
+    from pipeline import ending
     supper=Image.open(content/'art/supper.png').convert('RGB')
     stills=(ending.sea(False),ending.sea(True),ending.supper(supper))
     Path('data/ending.bin').write_bytes(b''.join(ending.encode(im,rgb) for im in stills))
     # Compare two drawings before VIC cell quantization. Where a leaf
     # moves away, reveal the original jungle at that exact coordinate.
-    from beach import paint
+    from pipeline.beach import paint
     beach=original('beach')
     still=paint(beach,style)
     bent=paint(beach,style,sway=True)

@@ -1,7 +1,7 @@
 """Render diagrams from the packaged CRT and unfiltered 384x272 PAL VICE captures."""
 from pathlib import Path
-from faces import faces, chef_mouth
-from art_decode import bank, hero, pal, room
+from pipeline.faces import faces, chef_mouth
+from docs.tools.art_decode import bank, hero, pal, room
 import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -144,7 +144,7 @@ for n in range(count):
 enlarge(strip,7).save(out/'icons.png')
 
 # Compare every visible foreground pixel with the stationary scene during the walk.
-from depth import foreground,palm_center
+from pipeline.depth import foreground,palm_center
 # A foreground check alone misses bands from the old, wider trunk.
 # Immediately to the left of the mask we expect jungle, then clear sand.
 for y in range(70,109):
@@ -185,8 +185,8 @@ def clip(n,after):
 
 # The guarded bottle and the one left behind must match the painted
 # pixels exactly. Extra inks in either cell can recolor the neck or note.
-from beach import paint
-from convert import original
+from pipeline.beach import paint
+from pipeline.convert import original
 painted=paint(original('beach'),'twilight')
 unguarded=capture('fed')
 for y in range(89,102):
@@ -196,7 +196,7 @@ for y in range(89,102):
 beach_actions=clip(2,'fallen')+action_frames(3)+clip(4,'fed')
 # The first 38 PAL ticks precede the coconut drop. Only the six fronds
 # may change in the canopy, including the pixels they uncover.
-from beach import fronds
+from pipeline.beach import fronds
 leaves=Image.new('L',(160,60))
 for sway in (False,True):
     fronds(ImageDraw.Draw(leaves),sway)
@@ -217,7 +217,7 @@ action_gif('coconut',[enlarge(im,3) for im in beach_actions])
 sequences=[action_frames(n) for n in (9,10,12)]
 # Only Barnaby's old and new silhouettes may differ from the planted pose.
 # Include sprite 6, whose black dots can extend beyond the bitmap profile.
-from cast import characters
+from pipeline.cast import characters
 layer=characters(Path('content'),'jungle',boot=True)
 layer=layer.reshape(15,40,8,4).transpose(0,2,1,3).reshape(120,160)
 body=Image.fromarray((layer>=0).astype('uint8')*255).resize((320,120),Image.Resampling.NEAREST)

@@ -1,7 +1,7 @@
 """Render alternate dock portraits without changing the cartridge."""
 from PIL import Image
-from art_decode import bank, pal, room
-from faces import faces, plane, profile
+from docs.tools.art_decode import bank, pal, room
+from pipeline.faces import faces, plane, profile
 
 previous = (*profile("""
             .. .. .. .. .. 66 66 66 .. .. .. ..

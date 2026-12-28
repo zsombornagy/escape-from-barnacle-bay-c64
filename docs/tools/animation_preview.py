@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import sys
 from PIL import Image
-from art_decode import bank, hero, pal, room
-from faces import chef_mouth, faces
+from docs.tools.art_decode import bank, hero, pal, room
+from pipeline.faces import chef_mouth, faces
 
 shots = Path(sys.argv[1])
 out = Path('site/loops')

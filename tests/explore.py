@@ -1,6 +1,6 @@
 """Explore gameplay decisions in the actual Ocean ROM and reverse-search for softlocks."""
 import sys
-import world
+from pipeline import world
 from pathlib import Path
 from functools import lru_cache
 from collections import deque, Counter
@@ -27,7 +27,7 @@ known=[bit('know_c'+str(i)) for i in (1,2,3)]
 def word(p): return story[p]+256*story[p+1]
 def entry(code): return word(code*2)
 def lines(at,start):
-    # Same wrapping as game.c. Every option must fit and be clickable.
+    # Same wrapping as engine/text.inc.c. Every option must fit and be clickable.
     if story[at]<32: at+=1
     text=''.join(chr(c) if c<128 else dictionary[2*c-256:2*c-254].decode('ascii')
                  for c in story[at:story.index(0,at)])

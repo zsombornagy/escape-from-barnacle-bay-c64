@@ -1,6 +1,6 @@
 """Compile small, reversible NPC poses against each room's actual VIC-II inks."""
 from pathlib import Path
-from faces import faces, plane, chef_mouth
+from pipeline.faces import faces, plane, chef_mouth
 
 # Room bank index and horizontal strokes (x, y, VIC ink, width).
 poses = {

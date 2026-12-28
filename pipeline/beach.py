@@ -1,5 +1,5 @@
 """Two art directions for the opening beach, in VIC-II ink indices."""
-from depth import palm_center
+from pipeline.depth import palm_center
 import numpy as np
 from PIL import Image, ImageDraw
 

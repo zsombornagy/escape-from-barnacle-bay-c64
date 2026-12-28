@@ -6,7 +6,7 @@ from pathlib import Path
 import runpy
 import unittest
 
-tool = runpy.run_path(str(Path(__file__).with_name('import-web.py')))
+tool = runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/import-web.py'))
 
 
 class ImportTest(unittest.TestCase):

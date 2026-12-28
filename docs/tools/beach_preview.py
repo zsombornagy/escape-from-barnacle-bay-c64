@@ -1,7 +1,7 @@
 """Render both beach variants after make beaches, using the current sprite."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from art_decode import cart, hero, room
+from docs.tools.art_decode import cart, hero, room
 
 assert Path('twilight.crt').read_bytes() == cart, 'Rebuild with make beaches'
 sheet = Image.new('RGB', (1328, 308), '#101028')
