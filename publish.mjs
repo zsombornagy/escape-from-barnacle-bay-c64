@@ -43,17 +43,23 @@ const chapters=parts.map(file=>{
     })
     .replaceAll('<p><figure','<figure').replaceAll('</figure></p>','</figure>')
     .replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>');
-  return `<article id="${id}">${body}<a class="back" href="#top">↑ Back to the game</a></article>`;
+  return `<article id="${id}">${body}<a class="back" href="#top">↑ Back to chapters</a></article>`;
 });
+const guidePage=read('site/guide.html')
+  .replaceAll('{{build}}',build)
+  .replace('{{links}}',links.join('\n'))
+  .replace('{{chapters}}',()=>chapters.join('\n'));
+if (guidePage.includes('{{') || !guidePage.includes('layer-room')) throw Error('Incomplete guide');
+fs.writeFileSync('_site/guide.html',guidePage);
+
 const page=read('site/index.html')
   .replace('{{intro}}',marked.parse(intro))
   .replace('{{controls}}',marked.parse(controls))
   .replace('{{overview}}',marked.parse(overview))
-  .replace('{{links}}',links.join('\n'))
-  .replace('{{chapters}}',()=>chapters.join('\n'))
+  .replace('{{links}}',links.join('\n').replaceAll('href="#','href="guide.html#'))
   .replace('{{build}}',build)
   .replace('href="style.css"',`href="style.css?v=${build}"`)
   .replace('src="twilight.png"',`src="twilight.png?v=${build}"`)
   .replace('src="player.js"',`src="player.js?v=${build}"`);
-if (page.includes('{{') || !page.includes('layer-room')) throw Error('Incomplete page');
+if (page.includes('{{')) throw Error('Incomplete page');
 fs.writeFileSync('_site/index.html',page);

@@ -35,7 +35,7 @@ On pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds 
 
 ## Illustrated guide
 
-The [screen layers](docs/guide/01-screen.md), [room and island comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
+The [screen layers](docs/guide/01-screen.md), [room and island comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections of [Inside the cartridge](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/guide.html). Images use relative paths under `docs/guide/images/`.
 
 The [face comparison](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) shows the original artwork, the cartridge portraits and the palette studies. The [animation gallery](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/animations.html) has 45 loops with slow playback and frame controls.
 

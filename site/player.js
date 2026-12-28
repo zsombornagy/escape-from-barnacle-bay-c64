@@ -1,3 +1,11 @@
+// Preserve bookmarks to chapters from the original single-page edition.
+function followChapter() {
+  if (location.hash.startsWith('#guide-') || location.hash === '#claw-demo')
+    location.replace('guide.html' + location.hash);
+}
+followChapter();
+window.addEventListener('hashchange', followChapter);
+
 // Use the official core from npm. No firmware or VICE binaries in the Pages artifact.
 async function coreFiles() {
   const response = await fetch('https://registry.npmjs.org/@emulatorjs/core-vice_x64sc/-/core-vice_x64sc-4.2.3.tgz');
@@ -110,21 +118,5 @@ for (const id of ['pad','fire']) {
   };
   button.onlostpointercapture=()=>{
     for(const key of id==='pad'?[4,5,6,7]:[0]) input(key,false);
-  };
-}
-
-for (const toggle of document.querySelectorAll('[data-layer]')) {
-  const update = () => { el('layer-'+toggle.dataset.layer).hidden = !toggle.checked; };
-  toggle.addEventListener('change', update);
-  update();
-}
-
-const claw=document.querySelector('.claw');
-if (claw) {
-  const toggle=claw.querySelector('button');
-  toggle.onclick=()=>{
-    const moved=toggle.getAttribute('aria-pressed')!=='true';
-    toggle.setAttribute('aria-pressed',String(moved));
-    claw.querySelectorAll('.claw-frame').forEach((frame,i)=>frame.hidden=i!==Number(moved));
   };
 }
