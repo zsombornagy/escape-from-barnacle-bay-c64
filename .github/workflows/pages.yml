@@ -9,7 +9,31 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install the cartridge toolchain
+        run: |
+          sed -i 's/^Components: main$/Components: main contrib/' /etc/apt/sources.list.d/debian.sources
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates make cc65 vice python3-pil python3-numpy
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild the artwork and cartridge from source
+        run: |
+          python3 -c "from importlib.metadata import version; assert all(version(pkg)==pin for pkg,pin in (line.strip().split('==') for line in open('requirements.txt')))"
+          cp barnacle.crt /tmp/shipped.crt
+          make assets
+          make -B
+          cmp /tmp/shipped.crt barnacle.crt
+          git diff --exit-code -- data/
+      - name: Check the story for dead ends
+        run: make check
+
   build:
+    needs: verify
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -12,7 +12,7 @@ The tests drive the joystick, read dialogue back from C64 screen memory and comp
 
 [Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys to move the crosshair and Space to select or continue dialogue. On a phone, use the touch pad and **Select**. Both Space and Select stand in for the joystick button marked **FIRE** on the title screen. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
 
-GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
+On pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds the cartridge, compares it byte for byte with the checked-in CRT and runs `make check` before publishing. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
 
 ## A route through the source
 
