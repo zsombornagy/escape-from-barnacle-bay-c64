@@ -11,7 +11,7 @@ const clips = [
       140,
       120
     ],
-    "revision": "6db98abcab6a"
+    "revision": "873d25fe5763"
   },
   {
     "group": "Movement",
@@ -27,7 +27,7 @@ const clips = [
       120,
       720
     ],
-    "revision": "7e9728d00026"
+    "revision": "61cfb6013bab"
   },
   {
     "group": "Movement",
@@ -41,7 +41,7 @@ const clips = [
       140,
       120
     ],
-    "revision": "603d3426d8a5"
+    "revision": "db7f1c4824ed"
   },
   {
     "group": "Movement",
@@ -57,7 +57,7 @@ const clips = [
       120,
       720
     ],
-    "revision": "b908df7b0776"
+    "revision": "e90e8b34296b"
   },
   {
     "group": "Movement",
@@ -202,7 +202,8 @@ const clips = [
       40,
       40,
       40,
-      80,
+      40,
+      40,
       40,
       40,
       40,
@@ -252,7 +253,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "d1a7552b8400"
+    "revision": "4f30b16dfe01"
   },
   {
     "group": "Movement",
@@ -321,7 +322,7 @@ const clips = [
       40,
       1360
     ],
-    "revision": "39a62de0c312"
+    "revision": "7742a88ef3fa"
   },
   {
     "group": "Faces and wildlife",
@@ -512,19 +513,19 @@ const clips = [
     "name": "crab",
     "title": "Claws and eyes",
     "delays": [
-      1360,
+      480,
+      120,
+      1240,
+      160,
+      1880,
       160,
       160,
       160,
       120,
       200,
-      920,
-      120,
-      1240,
-      160,
-      600
+      520
     ],
-    "revision": "6039463971f1"
+    "revision": "4439565e4f23"
   },
   {
     "group": "Beach",
@@ -540,7 +541,7 @@ const clips = [
       140,
       160
     ],
-    "revision": "d3f3e6e1daec"
+    "revision": "dc78bcbaa7cf"
   },
   {
     "group": "Beach",
@@ -552,7 +553,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "ba3ce6f0cda4"
+    "revision": "dc628d355f7f"
   },
   {
     "group": "Beach",
@@ -586,7 +587,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "d70b8007eba8"
+    "revision": "9bb6ef99c56c"
   },
   {
     "group": "Beach",
@@ -598,7 +599,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "02212f7cfcd2"
+    "revision": "d7e41b28eeea"
   },
   {
     "group": "Beach",
@@ -660,7 +661,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "49e758985ee5"
+    "revision": "8ec1522cc49c"
   },
   {
     "group": "Beach",
@@ -672,7 +673,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "690764ef84bb"
+    "revision": "e3f171fe20f9"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -684,7 +685,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "8a935bb2b30d"
+    "revision": "f400c213854d"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -713,7 +714,7 @@ const clips = [
       100,
       700
     ],
-    "revision": "0c7e417e138a"
+    "revision": "5f1ee3784b40"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -725,7 +726,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "655332588ea0"
+    "revision": "8a98b492d63f"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -737,7 +738,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "655332588ea0"
+    "revision": "8a98b492d63f"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -763,7 +764,7 @@ const clips = [
       40,
       700
     ],
-    "revision": "a8975ac9677c"
+    "revision": "e8059169fd08"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -787,7 +788,7 @@ const clips = [
       80,
       680
     ],
-    "revision": "f79a37887e56"
+    "revision": "983137459ab5"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -799,7 +800,7 @@ const clips = [
       180,
       100
     ],
-    "revision": "cae773042c5d"
+    "revision": "0d322f002e5f"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -816,7 +817,7 @@ const clips = [
       80,
       800
     ],
-    "revision": "9e8262d4521e"
+    "revision": "904447fb2df5"
   },
   {
     "group": "Launch and farewell",
@@ -832,7 +833,7 @@ const clips = [
       100,
       660
     ],
-    "revision": "ffb4896339de"
+    "revision": "7cd285769266"
   },
   {
     "group": "Launch and farewell",
@@ -850,7 +851,7 @@ const clips = [
       60,
       660
     ],
-    "revision": "559808974d80"
+    "revision": "b6e51cbda060"
   },
   {
     "group": "Launch and farewell",
@@ -866,7 +867,7 @@ const clips = [
       100,
       660
     ],
-    "revision": "460caa8d5e86"
+    "revision": "bad79acc1efa"
   },
   {
     "group": "Launch and farewell",
