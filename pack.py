@@ -1,5 +1,15 @@
 """Pack a 128 KiB Ocean cartridge. Banks 1-3 hold the resident program."""
 from pathlib import Path
+import re
+
+# The linker reserves stack space at the top of RAM but knows nothing
+# about the cursor backup and panel buffers below it.
+cursor_backup = 0x6E00
+segments = Path('game.map').read_text()
+bss = re.search(r'^BSS +[0-9A-F]+ +([0-9A-F]+) ', segments, re.M)
+if not bss or int(bss[1], 16) >= cursor_backup:
+    raise SystemExit('Cannot fit engine BSS below the cursor backup at $6E00')
+
 boot = Path('boot.bin').read_bytes()
 prg = Path('engine.prg').read_bytes()
 rooms = Path('data/rooms.bin').read_bytes()
