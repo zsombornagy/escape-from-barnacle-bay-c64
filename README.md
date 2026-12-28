@@ -1,12 +1,12 @@
 # Escape from Barnacle Bay • Commodore 64
 
-Fennimore Pike fell asleep in a dinghy. The tow rope came loose, and he woke up on the wrong island. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
+Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
 ![Twilight beach walk and animated tavern greeting captured in VICE](docs/walk.gif)
 
 ## Play in a browser
 
-[Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys and Space, or the touch pad and Fire on a phone. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
+[Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys to move the crosshair and Space to select or continue dialogue. On a phone, use the touch pad and **Select**. Both Space and Select stand in for the joystick button marked **FIRE** on the title screen. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
 
 GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
 
@@ -14,44 +14,49 @@ GitHub Actions publishes the checked-in CRT on pushes to `main`. For a local pre
 
 The [screen layers](docs/guide/01-screen.md), [room and island comparisons](docs/guide/02-rooms.md), [sprite animation](docs/guide/03-motion.md), [dialogue](docs/guide/04-story.md), [memory layout](docs/guide/05-cartridge.md) and [tests](docs/guide/06-testing.md) are the source for the public guide. The [opening copy and controls](docs/guide/00-play.md) also come from Markdown. Edit the numbered files and run `sh build-site.sh` with Node.js 20, curl and GNU coreutils. The numbered chapters become sections in the player page. Images use relative paths under `docs/guide/images/`.
 
-The [face comparison](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) shows the original artwork, the cartridge portraits and the palette studies. Run `python3 face_preview.py` after rebuilding the CRT to refresh `site/portraits.png`.
+The [face comparison](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) shows the original artwork, the cartridge portraits and the palette studies. The [animation gallery](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/animations.html) has 45 loops with slow playback and frame controls.
 
-To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. With Pillow and DejaVu Sans installed, run the following in a second terminal.
+To refresh the diagrams, use the unfiltered PAL VICE setup below with default borders. The picture labels use DejaVu Sans. In a second terminal, run the capture and preview tools.
 
 ```sh
 shots=$(mktemp -d)
-ACTIONS=1 PREVIEW=1 SHOTS="$shots" python3 test.py
+ACTIONS=1 PREVIEW=1 NUMBER_KEYS=1 SKIP_OFFER=1 SHOTS="$shots" python3 test.py
 python3 guide_art.py "$shots"
+python3 animation_preview.py "$shots"
+python3 face_preview.py
+python3 scene_preview.py
+python3 pruitt_preview.py
+make beaches
+python3 beach_preview.py
 ```
 
-The generator compares the assembled layers with a VICE screenshot and verifies the palm and sign against the beach bitmap during the crossing. The site build uses the checked-in pictures and needs neither VICE nor the original source.
+The checks cover the assembled screen layers, the foreground mask during the palm crossing, the jungle behind Barnaby during both jigs and Fennimore’s head during pickups. The animation exporter checks the pixels and timing of every GIF against its source frames. The site build uses the checked-in pictures and needs neither VICE nor the original source.
 
 ## Play the cartridge edition
 
-Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press fire at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
+Copy **[barnacle.crt](barnacle.crt)** to your Kung Fu Flash SD card. With the computer off, connect the cartridge and a joystick in **port 2**. Power up, launch the CRT in the cartridge browser and press the joystick button at the title screen. For VICE, run `x64sc -cartcrt barnacle.crt` and map a joystick to port 2.
 
 The main cartridge opens on the **Twilight** beach. [Compare the beach designs](docs/beaches.png). The optional Afterglow build has a warmer sunset and the same story.
 
-Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press fire to click. The keyboard shortcuts follow the verb grid.
+Move the crosshair in eight directions. Hold a direction to accelerate or tap for precision. The crosshair turns yellow over a target. Press the joystick button to select. The keyboard shortcuts follow the verb grid.
 
 | Q · Give | W · Pick up | E · Use |
 | --- | --- | --- |
 | A · Open | S · Look at | D · Push |
 | Z · Close | X · Talk to | C · Walk to |
 
-- With no verb selected, press Fire once to look at an object or character. Click the ground to walk or an exit to leave. Selecting **Walk to** explicitly lets you approach an object without examining it.
-- On the island map, press Fire over a named place to enter it. Anywhere else on the map, Fennimore walks to the nearest point on the trail and stops. A new click redirects him mid-walk.
-- **Double-tap Fire** on the same target within about 0.35 seconds to use the highlighted verb. In your pockets this opens the bottle, searches an unsearched boot or selects an item for **Use**.
-
+- With no verb selected, press once to look at an object or character. Click the ground to walk or an exit to leave. Selecting **Walk to** explicitly lets you approach an object without examining it.
+- On the island map, press the button over a named place to enter it. Anywhere else on the map, Fennimore walks to the nearest point on the trail and stops. A new click redirects him mid-walk.
+- **Press twice** on the same target within about 0.35 seconds to use the highlighted verb. In your pockets this opens the bottle, searches an unsearched boot or selects an item for **Use**.
 - Choose **Look at**, **Pick up**, **Talk to**, **Open**, **Close** or **Push**, then click a target. You can also open or inspect an item in your pockets.
 - For **Use** and **Give**, click the verb, an inventory item and finally the target. The cyan sentence above the panel shows your selection. Choose another verb to cancel.
-- Every spoken line stays on screen until you press fire. Release and press again for the next line. Holding fire never skips ahead. Press the number beside a reply or select it with Fire. Choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
+- Every spoken line stays on screen until you press the button. Release and press again for the next line. Holding the button never skips ahead. Select a reply with the crosshair or press its number key (1–8). Choose Goodbye or click outside the conversation to leave. In a Boast Battle, the replies you have learned appear alongside the bad ones.
 
-The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and fire confirms. Its source is at commit `63d673d`.
+The [earlier single-load PRG](barnacle.prg) is also included. It has static scenes and different controls. Left and right select targets, up and down select actions, and the joystick button confirms. Its source is at commit `63d673d`.
 
 ## Art and sound
 
-[Compare the room artwork](docs/room-notes.md) · [Compare NPC sizes and outlines](docs/cast-options.png)
+[Compare the room artwork](docs/room-notes.md) · [Early NPC size and outline study](docs/cast-options.png)
 
 The preview combines two clips recorded in PAL VICE. The cast blinks, the birds move their wings and the speakers silently mouth their lines. All three SID voices keep playing the score during dialogue.
 
@@ -61,7 +66,7 @@ This adaptation of [the original web game](https://zsombornagy.github.io/escape-
 
 ![Barnaby’s first conversation on the left and later questions on the right, captured in VICE](docs/guide/images/questions.png)
 
-Double Fire corresponds to a right click in the browser game. The C64 uses a floor area per room, fixed interaction points and a detour around the crab while it guards the bottle. There is no voice-over or saved progress.
+A double press corresponds to a right click in the original web game. Each room has a walkable floor and fixed interaction points. Fennimore walks around the crab while it guards the bottle and passes in front of Barnaby and his log in the jungle. There is no voice-over or saved progress.
 
 The 128 KiB Ocean cartridge boots from bank 0, which also holds the foreground masks and reversible scenery changes. A small loader running in the cassette buffer copies banks 1–3 into RAM at `$0801`. Banks 4–8 hold the rooms, bank 9 holds Fennimore’s poses and animated props and banks 10–13 hold the story. Bank 14 holds the supper picture and bank 15 contains the island map. The two sea pictures share spare space in banks 4–8 and 15. Each room has a dedicated 8 KiB bank, selected at `$DE00` on entry. Only the active picture occupies VIC memory. Small patches update objects as puzzles progress. During the build, `animate.py` reads each room’s palette and compiles reversible bitmap changes for the NPCs. Two single-color sprites draw the finer features of the faces. The birds and crab animate directly in the bitmap.
 
@@ -69,7 +74,7 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Four hardw
 
 ## Build and test
 
-Run `make -B` with cc65, Make, Python 3 and VICE's `cartconv` installed. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, install Pillow and NumPy, then run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
+Install cc65, Make, Python 3.10 or later, Pillow, NumPy and VICE’s `cartconv`. Run `make -B` to build the cartridge. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Check for dead ends
 
@@ -79,7 +84,7 @@ The current story check covers 392,410,150 actions and replies across 2,484,160 
 
 ### Play through in VICE
 
-The main cartridge passed on PAL and NTSC in VICE. Both alternate beaches passed on PAL. Physical hardware remains untested.
+The main cartridge passed on PAL and NTSC in VICE. Twilight is the default. Afterglow has also passed on PAL. Physical hardware remains untested.
 
 For the automated playthrough, launch a fresh VICE x64sc instance with C64 ROMs configured.
 
@@ -91,4 +96,4 @@ Once the title appears, run `python3 test.py` in another terminal. Use `-ntsc` i
 
 For the raster split regression test, install Pillow and run `CHECK_SPLIT=1 python3 test.py` against a fresh VICE instance with default borders. It compares the lower right edge of the scene across 390 frames as the cursor crosses the boundary between the bitmap and text.
 
-For a short beach test, run `CHECK_BEACH=1 python3 test.py` against a fresh VICE instance. It reads sprite positions and verb colours to check single-fire Look, explicit Walk to, the crab detour and the distance covered in one second.
+For a short beach test, run `CHECK_BEACH=1 python3 test.py` against a fresh VICE instance. It reads sprite positions and verb colours to check single-press Look, explicit Walk to, the crab detour and the distance covered in one second.

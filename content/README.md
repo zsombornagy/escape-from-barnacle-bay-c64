@@ -1,6 +1,6 @@
 # Editing Barnacle Bay
 
-This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.27-1`, commit `14f67a5`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game now has its own source. Changes to the web game no longer change this build.
+This directory contains the game data for the C64 port. The current story snapshot is web release `2026.12.27-1`, commit `14f67a5`. The full revision is in `game.json`. The conversion traced the interactions with different flag and inventory values and recorded the resulting branches. The C64 game has its own source. Changes to the web game no longer change this build.
 
 | File | What to edit |
 | --- | --- |
@@ -21,12 +21,13 @@ A script runs from top to bottom. Follow the references in a test to reach the n
 
 | Instruction | Effect |
 | --- | --- |
-| `say` | Display one speaker's line until Fire |
+| `say` | Display one speaker's line until the next button press |
 | `turn`, `greet`, `random` | Cycle through lines, reserve the first for the first visit, or choose at random |
 | `set`, `test` | Write a Boolean value or branch on it |
 | `menu`, `return` | Offer label and script pairs, or rebuild the current speaker's menu |
 | `again` | Compare the following answer with the last one for this question and speaker |
 | `bout`, `music` | Select battle replies or switch the battle theme |
+| `cue` | Trigger a gesture, change rooms or show an ending picture |
 | `enter`, `win` | Load a location or show the end cards |
 
 The last menu entry is the exit. The player can leave by clicking outside the choices. Once the exit is the only remaining option the engine selects it automatically.
