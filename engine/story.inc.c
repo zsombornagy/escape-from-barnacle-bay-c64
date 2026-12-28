@@ -53,3 +53,11 @@ static void shuffle(u8 *list, u8 n) {
         list[n] = t;
     }
 }
+
+static void loadDictionary(void) {
+    u8 index = 0;
+    /* The byte index wraps to zero after all 128 two-character pairs. */
+    do {
+        pairs[index] = storyByte(DICTIONARY + index);
+    } while (++index);
+}

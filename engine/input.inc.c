@@ -1,4 +1,16 @@
 /* Translate keyboard and joystick actions into verbs, item choices and movement. */
+/* CIA 1 port A is active low. Invert it once per input sample. */
+enum {
+    JOY_UP = 1,
+    JOY_DOWN = 2,
+    JOY_LEFT = 4,
+    JOY_RIGHT = 8,
+    FIRE_BUTTON = 16,
+    DIRECTIONS = 15,
+    JOYSTICK_MASK = 31
+};
+enum { FIRST_ACCEL = 6, SECOND_ACCEL = 16, PAL_TAP_FRAMES = 18, NTSC_TAP_FRAMES = 21 };
+
 static void inventory(u8 i) {
     if (verb == USE || verb == GIVE) {
         if (item == i && verb == USE) {
@@ -189,4 +201,82 @@ static void pointer(u8 joystick, u8 speed) {
         }
     }
     sprites();
+}
+
+/* One keyboard event per press. A numbered reply consumes this frame.
+   Verb shortcuts can be followed by a joystick selection on the same frame. */
+static u8 handleShortcut(void) {
+    static u8 previousKey = NONE;
+    u8 key = shortcut();
+    if (key == previousKey)
+        return 0;
+    previousKey = key;
+    if ((mode == CHAT || mode == BATTLE) && key >= REPLY && key < REPLY + count) {
+        hover = key - REPLY;
+        press();
+        return 1;
+    }
+    if (mode == PLAY && room != ISLAND && key < REPLY) {
+        moving = item = 0;
+        verbSelected = 1;
+        pendingTap = NONE;
+        verb = key;
+        draw();
+    }
+    return 0;
+}
+
+/* Once the double-press window closes, examine the original target,
+   even if the player has moved the cursor elsewhere. */
+static void examinePendingTap(void) {
+    u8 selected = pendingTap;
+    pendingTap = NONE;
+    if (selected >= POCKET) {
+        run(END + selected - POCKET - STICK, EXAMINE, 0);
+    } else {
+        target = selected;
+        verb = EXAMINE;
+        arrive();
+    }
+}
+
+static void inputTick(void) {
+    static u8 previousJoystick = JOYSTICK_MASK, held;
+    u8 previous = previousJoystick;
+    u8 joystick = ~CIA1_PORT_A & JOYSTICK_MASK;
+
+    /* Record every sample, even on frames consumed by fishing or a reply.
+       Blocking poses skip input samples, so require a release after them. */
+    previousJoystick = joystick;
+    if (suppressFire) {
+        previous |= FIRE_BUTTON;
+        suppressFire = 0;
+    }
+    if (mode == FISHING) {
+        fishTick();
+        return;
+    }
+    if (handleShortcut())
+        return;
+
+    if ((joystick & DIRECTIONS) && mode != TITLE && mode != WON && mode != SPEECH) {
+        if ((joystick & DIRECTIONS) != (previous & DIRECTIONS))
+            held = 0;
+        pointer(joystick, held < FIRST_ACCEL ? 1 : held < SECOND_ACCEL ? 2 : 3);
+        if (held < SECOND_ACCEL)
+            ++held;
+    }
+
+    /* A fresh press takes priority over an expiring tap or a walking step. */
+    if ((joystick & FIRE_BUTTON) && !(previous & FIRE_BUTTON)) {
+        press();
+        return;
+    }
+    if (mode == SPEECH)
+        return;
+    if (pendingTap != NONE &&
+        (u8)(frame - firstTapFrame) >= (PAL_FLAG ? PAL_TAP_FRAMES : NTSC_TAP_FRAMES))
+        examinePendingTap();
+    else if (moving)
+        walk();
 }
