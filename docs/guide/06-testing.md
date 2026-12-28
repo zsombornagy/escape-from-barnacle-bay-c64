@@ -4,7 +4,7 @@ Fennimore needs the coin inside an old boot. He can also give the boot to Barnab
 
 ### Searching for dead ends
 
-The program `explore.py` reads the same instructions the adventure runs from the cartridge. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
+The program `explore.py` reads the story instructions from the cartridge. A separate Python interpreter models their effects. It uses the room definitions to restrict walking to exits and disables inventory actions on the island map. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
 
 The search starts with Fennimore on the beach. We can picture each action as an arrow from the current state to the one it produces. The program tries every available action and adds each new state to its list of places to explore. If two routes lead to exactly the same state, the program only has to explore it once. Otherwise the simple act of walking to the docks and back could keep the search busy forever.
 
@@ -12,13 +12,13 @@ Finding the ending proves there’s at least one way to win. To find dead ends, 
 
 | Story check | Result for this build |
 | --- | ---: |
-| Actions and replies considered | 392,410,150 |
+| Actions and replies considered | 334,203,584 |
 | Reachable decision states | 2,484,160 |
 | States with no path to victory | 0 |
 
 If you hand over the boot without searching it, Barnaby hears the doubloon rattling around and gives it back. If you’ve already emptied the boot, he has nothing to give you. The two routes can meet again with the same inventory.
 
-The count depends on what the search remembers. It ignores variations in greetings and lets you revisit a topic without first leaving the conversation. It also assumes you can select the object you want. A fishing rod with a perfectly good script and a misplaced click area would pass this test.
+The result applies to the model. Differences between the Python rules and the C engine could hide a dead end. It ignores variations in greetings and lets you revisit a topic without first leaving the conversation. It also assumes you can select the object you want. A fishing rod with a perfectly good script and a misplaced click area would pass this test.
 
 ### Playing through the joystick port
 

@@ -95,7 +95,7 @@ Install cc65, Make, Python 3.10 or later, Pillow, NumPy and VICE’s `cartconv`.
 
 Run `make check` for the main cartridge or `python3 explore.py twilight.crt` and `python3 explore.py afterglow.crt` after building the optional editions. The bot reads the packaged story scripts, tries verb and item combinations and dialogue replies, then works backwards from victory. It fails if any reachable decision leaves the player without a path to the ending.
 
-The current story check covers 392,410,150 actions and replies across 2,484,160 decision states. The search groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It checks story logic. Joystick timing, movement and rendering need separate testing.
+The current story check covers 334,203,584 actions and replies across 2,484,160 decision states. The search models the interpreter and input rules separately in Python. It groups equivalent outcomes and cosmetic greeting variants and covers the possible shuffled battle replies. It allows repeated topics within a conversation and assumes visible targets are selectable. The result applies to this model. Joystick timing, movement and rendering need separate testing.
 
 ### Play through in VICE
 

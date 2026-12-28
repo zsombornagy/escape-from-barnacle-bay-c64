@@ -1,5 +1,6 @@
 """Explore gameplay decisions in the actual Ocean ROM and reverse-search for softlocks."""
 import sys
+import world
 from pathlib import Path
 from functools import lru_cache
 from collections import deque, Counter
@@ -8,12 +9,19 @@ from itertools import combinations
 rom=Path(sys.argv[1] if len(sys.argv)>1 else 'barnacle.crt').read_bytes()
 assert rom[:16]==b'C64 CARTRIDGE   ' and rom[23]==5
 banks=[rom[i+16:i+8208] for i in range(64,len(rom),8208)]
-story=b''.join(banks[10:])
+story=b''.join(banks[10:14])
 defines={line.split()[1]:int(line.split()[2]) for line in Path('data/story.h').read_text().splitlines() if line.startswith('#define') and line.split()[2].isdigit()}
 def bit(name): return 1<<defines['F_'+name]
 items=range(10,10+defines['ITEM_COUNT'])
 dictionary=story[defines['DICTIONARY']:defines['DICTIONARY']+256]
-rooms=[range(0,10),range(10,18),range(18,26),range(26,33),range(33,37),range(37,40)]
+spots=list(world.spots)
+rooms=[[spots.index(name) for name in world.world[r]] for r in world.rooms]
+exits={i for i,spot in enumerate(world.spots.values()) if spot['primary']=='GO'}
+island=world.rooms.index('island')
+end=len(spots)
+game=world.read('game')
+give=game['verbs'].index('give')
+walk=game['verbs'].index('walk')
 mask=sum(1<<i for i in items)
 known=[bit('know_c'+str(i)) for i in (1,2,3)]
 def word(p): return story[p]+256*story[p+1]
@@ -78,31 +86,36 @@ def actions(room,bag,visible):
     assert len(active)<=18
     # Compile identical outcomes only once for this inventory and room.
     calls=Counter()
-    for obj in [*rooms[room],*(40+i-10 for i in active)]:
-        if obj<40 and not (visible>>obj)&1: continue
+    if room==island:
+        return tuple((entry(obj*defines['STRIDE']+walk),1) for obj in rooms[room])
+    for obj in [*rooms[room],*(end+i-10 for i in active)]:
+        if obj<end and not (visible>>obj)&1: continue
         base=obj*defines['STRIDE']
         for v in range(9):
-            if obj>=40 and v==0:continue # Give selects an item
+            if obj>=end and v==give:continue # Give selects an item
+            if obj<end and v==walk and obj not in exits:continue
             calls[entry(base+v)]+=1
         for i in active:
-            if obj==40+i-10:continue # deselect
+            if obj==end+i-10:continue # Use alone counted above, Give deselects
             for v in (9,9+len(items)):calls[entry(base+v+i-10)]+=1
     return tuple(calls.items())
 
 def available(room,s,menu):
     if menu:
         op,choices=decode(menu)
-        # Each of the five decoys can occur in the shuffled set of three.
+        # Each of the six decoys can occur in the shuffled set of three.
         # All have the same loss path, and learned replies always appear.
         return [(p,1) for i,p in enumerate(choices) if op==8 or i>=3 or s&known[i]]
-    visible=(1<<40)-1
+    visible=(1<<end)-1
     for obj,b in hidden:
         if s&b:visible &= ~(1<<obj)
-    if not s&bit('cocoDown'):visible &= ~(1<<7)
+    if not s&bit('cocoDown'):visible &= ~(1<<spots.index('NUT'))
     return actions(room,s&mask,visible)
 
-hidden=[(0,bit('unchained')),(3,bit('crabGone')),(4,bit('bottle')),
-        (5,bit('stick')),(7,bit('coco')),(14,bit('rod'))]
+hidden=[(spots.index(name),bit(flag)) for name,flag in (
+    ('LOCK','unchained'),('CRAB','crabGone'),('GLASS','bottle'),('TWIG','stick'),
+    ('NUT','coco'),('NUT','crabGone'),('POLE','rod'))]
+hidden.append((spots.index('GLASS'),1<<(10+game['items'].index('note'))))
 WIN=(-1,0,0)
 start=execute(0,0,entry(defines['INTRO']))
 states=[WIN,start]; ids={WIN:0,start:1}; reverse=[[],[]]
