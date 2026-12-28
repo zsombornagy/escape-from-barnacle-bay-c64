@@ -15,7 +15,13 @@ def read_story(path: Path) -> bytes:
     return b"".join(banks[10:14])
 
 
-story = read_story(Path("barnacle.crt"))
+# Only the CLI selects an alternate beach cartridge.
+cartridge = (
+    Path(sys.argv[1])
+    if __name__ == "__main__" and len(sys.argv) > 1
+    else Path("barnacle.crt")
+)
+story = read_story(cartridge)
 defines = {
     line.split()[1]: int(line.split()[2])
     for line in Path("data/story.h").read_text().splitlines()
@@ -101,7 +107,7 @@ def decode(pc: int) -> tuple[int, tuple[int, ...]]:
     if op == OP_AGAIN:
         p += 3  # question ID and previous answer pointer precede counter
     if op in (OP_TURN, OP_GREET, OP_RANDOM, OP_AGAIN):
-        assert (op == OP_AGAIN or story[p] < len(game["people"])) and story[
+        assert (op == OP_AGAIN or story[p] < game["people"].index("sailor")) and story[
             p + 1
         ] < defines["SEEN"]
         n = story[p + 2]
@@ -149,7 +155,9 @@ def execute(room: int, state: int, pc: int) -> tuple[int, int, int]:
 @lru_cache(None)
 def actions(room, bag, visible):
     active = [i for i in items if bag & (1 << i)]
-    assert len(active) <= len(items)
+    # Both halves of the form row point to a single item.
+    forms = sum(i in active for i in (defines["FORM"], defines["SIGNED"]))
+    assert forms <= 1 and len(active) + forms <= len(items)
     # Compile identical outcomes only once for this inventory and room.
     calls = Counter()
     if room == island:
@@ -225,7 +233,7 @@ WIN = (-1, 0, 0)
 
 
 def search() -> None:
-    start = execute(0, 0, entry(defines["INTRO"]))
+    start = execute(defines["BEACH"], 0, entry(defines["INTRO"]))
     states = [WIN, start]
     ids = {WIN: 0, start: 1}
     reverse = [[], []]
@@ -271,7 +279,4 @@ def search() -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        story = read_story(Path(sys.argv[1]))
-        dictionary = story[defines["DICTIONARY"] : defines["DICTIONARY"] + 256]
     search()

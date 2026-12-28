@@ -1,11 +1,18 @@
 """Assemble the adventure in content/ into data/story.bin and C constants."""
 
 import json
-from pipeline.contracts import FIRST_ITEM, OPS as ops, check_order, identifiers
 from collections import Counter
 from pathlib import Path
 from pipeline.world import rooms, targets as hotspots, read
-from pipeline.contracts import MAX_REPLIES, STORY_SIZE, require
+from pipeline.contracts import (
+    FIRST_ITEM,
+    OPS as ops,
+    check_order,
+    identifiers,
+    MAX_REPLIES,
+    STORY_SIZE,
+    require,
+)
 
 
 # Only the menu has a nine-row limit. Keep the spoken lines intact.
@@ -57,9 +64,13 @@ def rows(line: str, start: int) -> int:
 
 
 def check_sequence(shared: dict, kind: str, key, lines: list) -> None:
+    require(
+        isinstance(lines, list),
+        f"scripts.json {kind} {key}: expected a list of lines, got {lines!r}",
+    )
     minimum = 2 if kind == "greet" else 1
     require(
-        isinstance(lines, list) and minimum <= len(lines) <= 255,
+        minimum <= len(lines) <= 255,
         f"scripts.json {kind} {key}: {len(lines)} lines, expected {minimum}..255",
     )
     # Random selection never reads or advances seen[].
@@ -82,7 +93,21 @@ def check_menu(source: str, choices: list, battle: bool) -> None:
         low <= len(choices) <= high,
         f"{source}: {len(choices)} choices, expected {low}..{high}",
     )
+    require(
+        all(
+            isinstance(pair, list)
+            and len(pair) == 2
+            and all(isinstance(v, str) for v in pair)
+            for pair in choices
+        ),
+        f"{source}: expected label and script pairs, got {choices!r}",
+    )
     labels = [label for label, _ in choices]
+    if not battle:
+        normalized = {label.replace("é", "e").upper() for label in labels}
+        require(
+            len(normalized) == len(labels), f"{source}: duplicate reply labels {labels}"
+        )
     if battle:
         labels = [battle_labels.get(label, label) for label in labels]
     heights = [rows(label, 2) for label in labels]
@@ -130,39 +155,7 @@ def action_table(
     return entries, len(commands)
 
 
-def compile_story(
-    game: dict, actions: dict, scripts: dict, inventory: dict
-) -> tuple[bytes, dict]:
-    people, items = game["people"], game["items"]
-    check_order(game)
-    cues = [
-        "boat budges",
-        "tavern",
-        "shop",
-        "jungle",
-        "barnaby jigs",
-        "dock",
-        "stamp",
-        "fog",
-        "ship looms",
-        "supper",
-    ]
-    entries, stride = action_table(game, actions, scripts)
-    intro = len(entries) - 1 - len(people)
-    require(
-        set(game["cards"]) == {"END_TAIL"}, "game.json: expected only END_TAIL in cards"
-    )
-    for person in people:
-        for field in ("name", "stranger"):
-            label = game["cast"][person].get(field, "")
-            require(
-                len(label) <= 39
-                and label.isascii()
-                and (not label or label.isprintable()),
-                f"game.json {person} {field}: expected at most 39 printable characters, got {label!r}",
-            )
-    rom = bytearray(len(entries) * 2)
-
+def build_dictionary(scripts: dict) -> tuple[dict[str, int], bytes]:
     # A token in $80..$ff expands to two literal ASCII characters. Keep the
     # dictionary in the story itself so the ROM checker reads the same bytes.
     def strings(value):
@@ -185,6 +178,53 @@ def compile_story(
         len(dictionary) == 256,
         f"scripts.json: dictionary needs 128 pairs, got {len(tokens)}",
     )
+    return tokens, dictionary
+
+
+def compile_story(
+    game: dict, actions: dict, scripts: dict, inventory: dict
+) -> tuple[bytes, dict]:
+    check_order(game)
+    people, items = game["people"], game["items"]
+    cues = [
+        "boat budges",
+        "tavern",
+        "shop",
+        "jungle",
+        "barnaby jigs",
+        "dock",
+        "stamp",
+        "fog",
+        "ship looms",
+        "supper",
+    ]
+    entries, stride = action_table(game, actions, scripts)
+    intro = len(entries) - 1 - len(people)
+    require(
+        set(game["cards"]) == {"END_TAIL"}, "game.json: expected only END_TAIL in cards"
+    )
+    tail = game["cards"]["END_TAIL"]
+    require(
+        tail.isascii() and tail.isprintable() and 0 < len(tail) <= 24,
+        f"game.json END_TAIL: expected 1..24 printable characters, got {tail!r}",
+    )
+    for person in people:
+        require(
+            person in game["cast"] and game["cast"][person].get("name", "").strip(),
+            f"game.json: missing cast name for {person}",
+        )
+        for field in ("name", "stranger"):
+            label = game["cast"][person].get(field, "")
+            require(
+                len(label) <= 39
+                and label.isascii()
+                and (not label or label.isprintable()),
+                f"game.json {person} {field}: expected at most 39 printable characters, got {label!r}",
+            )
+    rom = bytearray(len(entries) * 2)
+
+    tokens, dictionary = build_dictionary(scripts)
+    pair_list = list(tokens)
     dictionary_at = len(rom)
     rom.extend(dictionary)
     strangers = {
@@ -198,10 +238,10 @@ def compile_story(
     )
     flags, counters, questions, pool, offsets = {}, {}, {}, {}, {}
 
-    def word(n):
+    def word(n: int) -> bytes:
         return n.to_bytes(2, "little")
 
-    def store(data):
+    def store(data: bytes | bytearray) -> bytes:
         data = bytes(data)
         if data not in pool:
             require(
@@ -212,7 +252,7 @@ def compile_story(
             rom.extend(data)
         return word(pool[data])
 
-    def text(line):
+    def text(line: str) -> bytes:
         line = line.replace("é", "e")
         rows(line, 1)
         # Match the web speech hook before uppercasing loses case distinctions.
@@ -234,7 +274,7 @@ def compile_story(
         require(decoded == line, f"scripts.json: token round trip failed for {line!r}")
         return store(bytes(encoded) + b"\0")
 
-    def slot(name):
+    def slot(name: str) -> int:
         kind, _, key = name.partition(":")
         if kind == "has":
             require(key in items, f"scripts.json: unknown item {name}")
@@ -271,7 +311,14 @@ def compile_story(
         visiting.add(name)
         code = bytearray()
         script = scripts[name]
-        for i, (op, *args) in enumerate(script):
+        for i, instruction in enumerate(script):
+            require(
+                isinstance(instruction, list)
+                and instruction
+                and isinstance(instruction[0], str),
+                f"scripts.json {name}[{i}]: expected instruction, got {instruction!r}",
+            )
+            op, *args = instruction
             source = f"scripts.json {name}[{i}] {op}"
             require(
                 op in ARITY
@@ -303,6 +350,11 @@ def compile_story(
                 code.extend([slot(key), int(value)])
             elif op in ("turn", "random", "greet"):
                 who, key, lines = args
+                require(who != "sailor", f"{source}: sailor has no animated sequence")
+                require(
+                    key is None or isinstance(key, str),
+                    f"{source}: invalid sequence key {key!r}",
+                )
                 code.append(people.index(who))
                 code.extend(sequence(key, lines, op))
             elif op == "again":
@@ -351,7 +403,10 @@ def compile_story(
                 require(args[0] in cues, f"{source}: unknown cue {args[0]}")
                 code.append(cues.index(args[0]))
             elif op == "music":
-                require(args[0] in (0, 1), f"{source}: expected 0 or 1, got {args[0]}")
+                require(
+                    type(args[0]) is int and args[0] in (0, 1),
+                    f"{source}: expected 0 or 1, got {args[0]}",
+                )
                 code.append(args[0])
         code.append(ops.index("stop"))
         visiting.remove(name)
