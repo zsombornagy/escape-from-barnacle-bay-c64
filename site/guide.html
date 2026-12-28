@@ -1,17 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inside the cartridge • Escape from Barnacle Bay</title>
-<link rel="icon" href="fenn.png">
-<link rel="stylesheet" href="style.css?v={{build}}">
-<body>
-<header><a href="./"><img src="fenn.png" alt=""> Barnacle Bay</a><a href="./">Play the game</a></header>
-<main id="top">
-<h1>Inside the <em>cartridge</em></h1>
-<nav aria-label="Chapters">{{links}}</nav>
-{{chapters}}
-<footer>Build <code>{{build}}</code> · © Zsombor Nagy · <a href="./">Play the game</a> · <a href="animations.html">Animation gallery</a></footer>
-</main>
-<script src="guide.js?v={{build}}"></script>
-</body></html>
+<script>location.replace('./' + (location.hash || '#guide'))</script>
+<a href="./#guide">Read the illustrated guide alongside the game</a>
+</html>

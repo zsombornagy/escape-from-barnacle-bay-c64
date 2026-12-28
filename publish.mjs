@@ -39,27 +39,24 @@ const chapters=parts.map(file=>{
     .replace(/<img src="([^"]+)" alt="([^"]*)">/g,(_,src,alt)=>{
       const url=image(src);
       if(src==='images/screen.png') return inspector();
-      return `<a class="plate" href="${url}"><img loading="lazy" src="${url}" alt="${alt}"></a>`;
+      return `<a class="plate" target="_blank" rel="noopener" href="${url}"><img loading="lazy" src="${url}" alt="${alt}"></a>`;
     })
     .replaceAll('<p><figure','<figure').replaceAll('</figure></p>','</figure>')
     .replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>');
-  return `<article id="${id}">${body}<a class="back" href="#top">↑ Back to chapters</a></article>`;
+  return `<article id="${id}">${body}<a class="back" href="#screen">↑ Back to the game</a> · <a class="back" href="#guide">Chapters</a></article>`;
 });
-const guidePage=read('site/guide.html')
-  .replaceAll('{{build}}',build)
-  .replace('{{links}}',links.join('\n'))
-  .replace('{{chapters}}',()=>chapters.join('\n'));
-if (guidePage.includes('{{') || !guidePage.includes('layer-room')) throw Error('Incomplete guide');
-fs.writeFileSync('_site/guide.html',guidePage);
-
+// Open diagrams and related pages separately so the running cartridge survives.
 const page=read('site/index.html')
   .replace('{{intro}}',marked.parse(intro))
   .replace('{{controls}}',marked.parse(controls))
   .replace('{{overview}}',marked.parse(overview))
-  .replace('{{links}}',links.join('\n').replaceAll('href="#','href="guide.html#'))
-  .replace('{{build}}',build)
+  .replace('{{links}}',links.join('\n'))
+  .replace('{{chapters}}',()=>chapters.join('\n'))
+  .replaceAll('{{build}}',build)
+  .replace(/<a href="(https?:[^"]+|animations\.html|LICENSE|data\/LICENSE)"/g,
+    '<a target="_blank" rel="noopener" href="$1"')
   .replace('href="style.css"',`href="style.css?v=${build}"`)
   .replace('src="twilight.png"',`src="twilight.png?v=${build}"`)
   .replace('src="player.js"',`src="player.js?v=${build}"`);
-if (page.includes('{{')) throw Error('Incomplete page');
+if (page.includes('{{') || !page.includes('layer-room')) throw Error('Incomplete page');
 fs.writeFileSync('_site/index.html',page);

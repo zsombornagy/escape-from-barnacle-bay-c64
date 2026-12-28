@@ -12,7 +12,7 @@
 <div class="intro">
 <small>Commodore 64 edition</small>
 {{intro}}
-<p>Directed by Zsombor Nagy. A web adventure rebuilt with Codex for a 128 KiB C64 cartridge. <a href="guide.html">Inside the cartridge</a></p>
+<p>Directed by Zsombor Nagy. A web adventure rebuilt with Codex for a 128 KiB C64 cartridge. <a href="#guide">Inside the cartridge</a></p>
 </div>
 <div>
 <div id="screen" class="scan">
@@ -27,13 +27,15 @@
 <details><summary>How to play</summary>
 {{controls}}
 </details>
-<div class="overview"><small>Behind the port</small>
+<div class="overview" id="guide"><small>Behind the port</small>
 {{overview}}
 </div>
 <nav aria-label="Behind the port">{{links}}</nav>
+{{chapters}}
 
 <footer>Build <code>{{build}}</code> · © Zsombor Nagy · <a href="animations.html">Animation gallery</a> · <a href="LICENSE">MIT license for code and game content</a> · <a href="https://github.com/zsombornagy/escape-from-barnacle-bay-c64">GitHub (private)</a><br>
 Powered by <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a> (<a href="data/LICENSE">GPL</a>) and <a href="https://github.com/EmulatorJS/vice-libretro">VICE</a>. Playing downloads the emulator core from npm.</footer>
 </main>
+<script type="module" src="guide.js?v={{build}}"></script>
 <script src="player.js"></script>
 </body></html>
