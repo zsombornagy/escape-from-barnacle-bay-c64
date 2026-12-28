@@ -1,6 +1,6 @@
-## Four colors at a time
+## Room artwork and the four-color limit
 
-Between the sky, the palm leaves and the sand, the beach already uses more than four colors. So where does the four-color limit apply?
+The sky, palm leaves and sand each have a different palette. The four-color limit applies to a small square of the picture at a time.
 
 ![Sunset, reflected light and the palm canopy in both versions](images/beach.png)
 
@@ -8,7 +8,7 @@ The VIC-II divides the picture on the right into a grid of 40 columns and 15 row
 
 In Barnacle Bay, black is the one color shared by every cell in the bitmap. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
-### Reading one byte of the crab
+### Decoding a row of the crab’s claw
 
 ![The beach crab opening and closing its claws beside the bottle](images/crab.gif)
 
@@ -29,7 +29,7 @@ The chip reads this byte from the working copy of the beach in RAM. The original
 
 <!-- claw-demo -->
 
-### How much space does a room take?
+### 6,000 bytes per room
 
 One byte describes a row of four pixels. Eight rows make a cell. All eight rows share the same two bytes of color information, so a cell takes ten bytes. There are 40 × 15 = 600 cells.
 
@@ -40,7 +40,7 @@ One byte describes a row of four pixels. Eight rows make a cell. All eight rows 
 | Color RAM | 600 four-bit numbers stored one per byte | 600 |
 | **Total** | **600 × 10** | **6,000** |
 
-### Barnaby’s hairline
+### Preserving the outline of Barnaby’s hair
 
 ![Barnaby and his hut framed by trees and vines](images/jungle.png)
 
@@ -48,7 +48,7 @@ The original web game draws a 320 × 150 scene. When we reduce it to 160 × 120,
 
 We redrew the jungle on the smaller grid in `jungle.py`. The strip of sky between the trees gives the white hair a clear edge. The converter reserves the colors used in each face before it fits the surrounding scenery. The next chapter shows how the eyes get finer detail than the grid allows.
 
-### Doors at the docks
+### Redrawing the dock entrances
 
 ![The tavern, shop and dockmaster under the crescent moon](images/dock.png)
 
@@ -56,19 +56,19 @@ In each comparison the web artwork is on the left. The picture on the right come
 
 At the docks, a door frame could shrink to the same color as the wall. That matters when clicking the door is the only way into a building. The converter draws the entrances again at their final size. The yellow windows and signs help locate them from across the room.
 
-### Behind the bar
+### Molly and the bar counter
 
 ![Hardtack, Polly and Molly in the tavern](images/tavern.png)
 
 Molly’s picture ends exactly where the counter begins. She never walks away from the bar, so the cartridge has no need to store the part of her costume hidden by the wood. Fennimore can walk in front of the same counter, which rules out that shortcut for him.
 
-### Quibble’s shelves
+### Contrast behind Quibble’s shelves
 
 ![The web shop and the hand-drawn C64 shop](images/shop.png)
 
 In the shop, we grouped the merchandise on the shelves and left the area behind Quibble dark. Against that background, his white hair and the rim of the glass case stand out.
 
-### A picture Fennimore can follow
+### Walking the island’s three paths
 
 ![The island and its three routes in the web game and the cartridge](images/island.png)
 

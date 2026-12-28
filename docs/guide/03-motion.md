@@ -1,20 +1,20 @@
-## How many sprites does it take to draw a cook?
+## Sprite animation and depth
 
 As Fennimore walks away from the water, the sea and sand reappear behind him. The program can leave the entire beach untouched.
 
 The VIC-II draws Fennimore with **sprites**, small pictures it places over the background. The beach shows through wherever a sprite is transparent. When the sprite moves, the chip combines it with a different part of the beach on the next pass.
 
-The catch is the size. One sprite covers 24 × 21 screen dots. Fennimore is 42 dots tall. Two sprites stacked vertically would be exactly the right height. So why does he need four?
+One sprite covers 24 × 21 screen dots. Fennimore is 42 dots tall, so each of his two layers needs an upper and a lower sprite.
 
 ![Fennimore's multicolor body, high-resolution white mask and combined pose](images/sprite.png)
 
-### The price of a white apron
+### Four sprites for one character
 
 The figure on the left uses two multicolor sprites. Just as in the beach bitmap, each pair of bits describes a wide pixel. This time one of the four choices means transparent. Two more are colors shared by the multicolor sprites, black and pink. That leaves one color to choose independently for each half of the cook. Both halves use blue so the sleeves can cross the seam at row 21. The trousers and shoes use black.
 
-We’ve used every choice and he still needs a white hat and apron. The middle picture shows the other two sprites. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. The figure on the right shows how the two pairs fit together. These are the **Body** and **White detail** layers in the beach viewer.
+The middle picture shows the two sprites reserved for the white hat and apron. Each pixel only needs one bit, clear or white, so the white layer can draw details one dot wide. The figure on the right shows how the two pairs fit together. These are the **Body** and **White detail** layers in the beach viewer.
 
-### What changes when he takes a step?
+### Walking poses in memory
 
 ![The six walking frames in right-facing order](images/stride.png)
 
@@ -24,11 +24,11 @@ There are six walking poses and one standing pose. The build tool `sprites.py` m
 
 Every four movement updates the game changes four numbers starting at `$C3FA`. These are **sprite pointers**. Each tells the chip which 64-byte pattern to read. Four one-byte writes change the whole pose.
 
-### Counting to eight in the tavern
+### Sharing eight sprites in the tavern
 
 ![Fennimore walks across the beach and Hardtack greets him in the tavern](../walk.gif)
 
-In the tavern, Hardtack’s lips move as he speaks, Molly blinks and Polly flaps a wing. How many sprites are left for the three of them?
+In the tavern, Hardtack’s lips move as he speaks, Molly blinks and Polly flaps a wing. Only two of them use sprites.
 
 The VIC-II has eight slots. Fennimore takes four. The crosshair and its shadow take two more whenever the player can point at something. That leaves two slots for three characters.
 
@@ -44,13 +44,13 @@ Fennimore’s mouth moves too. His face travels with him, so the game changes on
 
 The [face test page](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
 
-### Moving a wing with a few changed bits
+### Animating the bitmap with XOR
 
-Polly’s wing is part of the bitmap. To move it, the processor edits a handful of bytes in the picture itself. We can see exactly what that means by going back to the crab.
+Polly’s wing is part of the bitmap. To move it, the processor edits a handful of bytes in the picture itself. The beach crab uses the same technique.
 
 ![The crab snaps its claws in turn and blinks beside the bottle](images/crab.gif)
 
-We can follow the change in the same four pixels of the claw we decoded earlier.
+The four pixels in the claw example change from black, red, orange, orange to red, red, orange, orange. Only the first pair of bits changes.
 
 | Operation | Bits | Byte |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ The instruction is called exclusive OR, usually written **XOR**. A one in the ma
 
 That’s why the same instruction can open the claw and close it again. The whole movement changes four bytes, including the one shown here. The other claw and the eyes have their own masks. A counter advances once per frame and wraps around after 256 frames, so on a PAL machine the sequence repeats about every five seconds. Before removing the crab, the engine undoes any active gesture. Otherwise a final blink could put two eyes back on the empty beach.
 
-### How the crab leaves the picture
+### Moving the crab from bitmap to sprite
 
 ![The coconut bounces off Fennimore’s shoe. The crab lifts it over its head and runs past the palm.](images/coconut.gif)
 
@@ -84,7 +84,7 @@ Polly’s beak dips into the biscuit three times. Each dip removes a row from th
 
 The dinghy is wider than four sprites side by side. For the rocking motion, the build tool compares the hull with a copy shifted by one line. Each difference costs three bytes, two for the address in the bitmap and one for the bits to flip. Applying the same list twice puts the hull back exactly where it started.
 
-### What if the change has to last?
+### Saving changes to a room
 
 ![The few cells replaced to move the coconut from the palm to the ground](images/patch.png)
 
@@ -92,11 +92,11 @@ The pink boxes mark the parts of the picture that change when the coconut falls.
 
 It saves that fact in a flag, a value that can be true or false. When you return, the engine loads the original beach and uses the flags to decide which patches to apply. Each patch entry gives the cell number in two bytes, followed by the ten bytes needed to draw that cell. A change to one cell costs twelve bytes. A second copy of the beach would cost 6,000.
 
-### Walking behind the palm
+### Masking Fennimore behind the palm
 
 ![Fennimore passing behind the palm trunk and the sign on his way to the docks](images/crossing.gif)
 
-As Fennimore passes the palm tree, part of his white apron disappears behind the trunk. The palm is painted into the same flat picture as the sea. How can one part of that picture cover Fennimore while the rest stays behind him?
+As Fennimore passes the palm tree, part of his white apron disappears behind the trunk. The palm is painted into the same flat picture as the sea. The illusion of depth comes from cutting a temporary hole in his sprites.
 
 The game looks at his feet to decide which side of the tree he’s on. When he’s behind it, the engine makes a temporary copy of his pose with a trunk-shaped gap. The real tree shows through the gap.
 

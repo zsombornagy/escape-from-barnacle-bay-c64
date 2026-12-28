@@ -1,10 +1,8 @@
-## Can you get stuck?
+## Testing the story and the running cartridge
 
-What if we give the boot to Barnaby as soon as we catch it, then discover we needed the coin inside? Can we still finish the game?
+Fennimore needs the coin inside an old boot. He can also give the boot to Barnaby before searching it. A test that always takes the coin first would miss a possible dead end.
 
-A playthrough where we search the boot first tells us nothing about the other order. Even this small puzzle needs a second test, and the boot is only one of the items we can give away.
-
-### Starting at the ending
+### Searching for dead ends
 
 The program `explore.py` reads the same instructions the adventure runs from the cartridge. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
 
@@ -18,7 +16,7 @@ Finding the ending proves there’s at least one way to win. To find dead ends, 
 | Reachable decision states | 2,484,160 |
 | States with no path to victory | 0 |
 
-And the coin? If you hand over the boot without searching it, Barnaby hears the doubloon rattling around and gives it back. If you’ve already emptied the boot, he has nothing to give you. The two routes can meet again with the same inventory.
+If you hand over the boot without searching it, Barnaby hears the doubloon rattling around and gives it back. If you’ve already emptied the boot, he has nothing to give you. The two routes can meet again with the same inventory.
 
 The count depends on what the search remembers. It ignores variations in greetings and lets you revisit a topic without first leaving the conversation. It also assumes you can select the object you want. A fishing rod with a perfectly good script and a misplaced click area would pass this test.
 
@@ -28,7 +26,7 @@ A second program, `test.py`, runs the cartridge in VICE, a C64 emulator. It stop
 
 It reads the text back from screen memory to check the result. The playthrough also asks Barnaby the same question on two visits, loses a Boast Battle, wins a later one and restarts the game after the ending.
 
-### How steady is the screen split?
+### Checking the screen split on PAL and NTSC
 
 Reading screen memory tells us which letters the game put in the panel. To check whether the VIC-II switches modes at the right moment, we need to see the pixels it actually draws.
 
@@ -36,13 +34,13 @@ The test moves the cursor to six heights on the left, above and below the bounda
 
 That’s 390 frames on each video standard. The PAL and NTSC runs passed in VICE. This build hasn’t been tested on a physical C64 yet.
 
-### Does the jungle move when Barnaby jumps?
+### Checking individual animation frames
 
 For each of Barnaby’s two jigs, `guide_art.py` compares 48 frames from VICE with the final frame where his boots are on the ground. It allows changes inside the standing outline and the outline at the current jump height, including the face sprite. A changed pixel anywhere else in the scene fails the check.
 
 The pickup test works the other way round. In each of the 60 frames for the stick, coconut and bottle, `animation_preview.py` checks the visible dots of Fennimore’s hat and face against the standing sprite at the expected height.
 
-### Which cartridge is running on this page?
+### Matching the browser build to the cartridge
 
 Every build fills a 128 KiB cartridge, so the file size alone can’t distinguish two versions. GitHub Actions builds the page from these Markdown chapters and includes part of the cartridge’s SHA-256 hash in the filename. A change to a single byte gives the browser a new address to request. Before publication the build checks that the player and the download link point to the same file and compares it byte for byte with `barnacle.crt`.
 

@@ -1,4 +1,4 @@
-## What happens when you press the joystick button?
+## From joystick input to story scripts
 
 With the pointer over Pruitt, the sentence says **Look at** and **Talk to** lights up. The sentence describes a single press. The yellow verb tells us what a double press will do.
 
@@ -12,7 +12,7 @@ The processor reads a byte at `$DC00`. Five bits report up, down, left, right an
 
 A short tap moves the cursor by one unit. If we hold the same direction, the cursor speeds up to two units after six updates and three after sixteen. The slower start helps you point at something as narrow as the fishing rod.
 
-### Why the keyboard needs a turn
+### Sharing the input ports with the keyboard
 
 | Left | Middle | Right |
 | --- | --- | --- |
@@ -28,25 +28,23 @@ The chip that handles both is called CIA 1. Its direction register at `$DC02` le
 
 The number keys share those four rows. Each row gives us a pair of numbers, starting with 1 and 2. A reply can wrap across two lines, and still gets a single number. Once the game shuffles the Boast Battle answers, it assigns numbers in the order they appear. Both the joystick and the keyboard select from that same list.
 
-### How the fishing rod fits in the font
+### Inventory icons in the font
 
 ![Eighteen pocket icons decoded from the cartridge's character data](images/icons.png)
 
-Each item in the inventory has a little picture beside its name. How does the game draw those pictures in character mode?
-
-The character generator will draw any eight rows of bits you give it. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. Most rows hold two items. The blank form takes a full row so its name fits, and the label changes to “signed form” when Barnaby signs it. The inventory grows upward when the first five rows fill up.
+The fishing rod beside its name in the inventory is a character in the game’s font. The build reduces each item to an 8 × 8 silhouette. At startup the game copies those shapes into its font at `$CA00`. Eighteen pictures cost 18 × 8 = 144 bytes. Printing the rod beside its name takes one character position. Most rows hold two items. The blank form takes a full row so its name fits, and the label changes to “signed form” when Barnaby signs it. The inventory grows upward when the first five rows fill up.
 
 ### Three sprites for a fishing rod
 
 ![Fennimore fishing from the quay in VICE. The float dips twice before the line comes up.](images/fishing.gif)
 
-The VIC-II has eight sprites. Fennimore uses four and Pruitt’s face uses one. Where do the three for the fishing rod come from?
+The VIC-II has eight sprites. Fennimore uses four and Pruitt’s face uses one. The fishing sequence uses all three remaining slots.
 
 Once Fennimore reaches the water, the crosshair disappears. Its two sprites become the pole and the line. The last free sprite draws the pink float. The pole stays still while the line slides down behind it. The two sprites overlap along a single column of pixels, so the line looks as though it’s getting longer.
 
 The float follows a table of 20 heights. Each lasts five frames on PAL or six on NTSC, about a tenth of a second. Two quick dips signal a bite. After two seconds the game restores the pointer sprites and runs the script for the catch.
 
-### Following a cast of the line
+### The fishing script
 
 **Puzzle spoilers follow.** The next example gives away what you can catch at the docks.
 
@@ -66,7 +64,7 @@ The C64 project stores the story in editable JSON files. In `actions.json`, the 
 
 The boot is the only one of these items Fennimore can give away. If the third question checked his pockets, he could catch the boot again after giving it to Barnaby. A separate flag remembers the catch.
 
-### Six bytes for a question
+### Six bytes for a branch
 
 During the build, `story.py` translates the first question into six bytes. Here they are in the order the C64 reads them from this cartridge.
 
@@ -79,11 +77,11 @@ During the build, `story.py` translates the first question into six bytes. Here 
 
 The C64 stores the low byte of an address first. At `$2CCC` the next four bytes are `01 00 9F 2C`. The first tells the engine to speak, the second selects Fennimore, and the last two point to his line at `$2C9F`. After the line, the script puts the seaweed in his pocket.
 
-### How the bartender becomes Molly
+### Revealing Molly’s name
 
 The cursor calls her “bartender” until someone says her name. During conversion, the compiler marks lines that contain a character’s name. When an islander speaks one of those lines, the game remembers the introduction. Fennimore’s own questions don’t count.
 
-### Why Barnaby has more to say the second time
+### Conversation flags in Barnaby’s dialogue
 
 ![Old Barnaby's conversation choices before and after the paperwork and Hardtack topics unlock](images/questions.png)
 

@@ -1,8 +1,8 @@
-## Where the word “seaweed” lives
+## Cartridge banks and text compression
 
-On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2C9F` for that line. If you open a C64 memory monitor and look at `$2C9F`, you won’t find the word there. That number counts from the beginning of the story data on the cartridge.
+On the first cast, Fennimore says “Seaweed. The harbour’s idea of a salad.” The script gives us the address `$2C9F` for that line. This is an offset measured from the beginning of the story data on the cartridge. The processor needs a bank number and an address within its window to read the line.
 
-Why keep two ways of numbering the bytes? The C64’s processor can address 65,536 different locations. The cartridge alone holds 131,072 bytes. And we still need room for the game’s working memory and all those registers that control the picture and sound.
+The C64’s processor can address 65,536 different locations. The cartridge alone holds 131,072 bytes. Some of those locations are already occupied by working memory and the registers that control the picture and sound.
 
 ### One window into sixteen banks
 
@@ -16,13 +16,13 @@ The story starts in bank 10. Here’s the calculation the routine `_storyByte` i
 | Skip one bank from bank 10 | Select bank 11 |
 | Count `$0C9F` bytes from the start of the window | `$8000 + $0C9F = $8C9F` |
 
-A read from `$8C9F` returns `$B3`. Where is the S? The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B3` means **SE**.
+A read from `$8C9F` returns `$B3`. The story compiler counts pairs of characters in the text. It gives the 128 most frequent pairs a byte each, starting at `$80`. In this cartridge `$B3` means **SE**.
 
 The first five bytes are `B3 41 57 C0 D7`. The middle two are ordinary ASCII, A and W. The last two pairs are **EE** and **D.** Together they spell **SEAWEED.** The decoder expands the pairs into a line of text in RAM before measuring the words for the screen.
 
 The table takes 256 bytes. Including the table and the instructions, this version of the adventure occupies 29,999 of the 32,768 bytes reserved for the story. The bank calculation runs on each byte, so a sentence can cross a bank boundary without any special instructions in the script.
 
-### Where everything else goes
+### The cartridge layout
 
 | Banks | Contents | When the game reads them |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The table takes 256 bytes. Including the table and the instructions, this versio
 | 14 | Supper on the beach | During the ending |
 | 15 | Island map and the last part of the ship picture | On the map and during the ending |
 
-### How two more pictures fit
+### Fitting the ending pictures into spare space
 
 A room takes 6,000 bytes for the bitmap and its colors. Two sprites add 128 bytes. If we start at byte 6,144, there are exactly 2,048 bytes left in the bank. The five rooms and the map give us six such spaces.
 
@@ -42,11 +42,11 @@ Each picture at sea takes three of those spaces. The first two hold 4,096 bytes 
 
 ### Starting the cartridge
 
-There’s a problem with the very first bank switch. The C64 starts by running code in bank 0. If that code selects bank 1, where will the processor find its next instruction?
+The C64 starts by running code in bank 0. Selecting bank 1 replaces the entire window, including the code that made the switch. The next instruction has to come from somewhere safe.
 
 Before changing banks, the startup routine copies a small loop into RAM at `$033C`. That space normally buffers data from a cassette drive. A cartridge game can borrow it. The processor jumps there and can now change banks as often as it likes without losing the loop. It copies banks 1–3 into RAM starting at `$0801` and jumps to the game at `$080D`.
 
-### Why the beach stays visible while you read
+### Keeping the beach in video memory
 
 The beach has its own bank, yet it stays on screen when the game selects a bank full of dialogue. By then the video chip has its own copy of the picture in RAM. The processor can read another part of the cartridge while the VIC-II continues drawing the beach.
 
@@ -56,7 +56,7 @@ Each room bank also holds two 64-byte facial detail patterns just after the pict
 
 ### Keeping the music in time
 
-If we wait for Fennimore to finish speaking, his mouth comes to rest. The words stay on screen and the music carries on. While the game waits for the next button press, the story interpreter pauses.
+At the end of a line, Fennimore’s mouth comes to rest and the story interpreter waits for a button press. The music keeps playing because it runs on a separate schedule.
 
 At raster line 252, the same interrupt routine that handles the screen split prepares the display for the next frame and gives the music player a turn. A tune in `music.json` has a time per step. For example, the title tune uses 0.3 seconds. At 50 updates per second that gives the player 15 ticks before it advances to the next step.
 
