@@ -4,7 +4,7 @@
 
 Fennimore Pike wakes up on the beach. His ship has sailed without him. Get the boat seaworthy, deal with the dockmaster and beat Captain Hardtack at his own game.
 
-This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The C64 version took shape over several weeks of playtesting and revisions with Codex. Most commits list Codex as the author because it also committed the changes as work progressed.
+This is a 128 KiB Commodore 64 cartridge port of [the web adventure](https://zsombornagy.github.io/escape-from-barnacle-bay/). The original was built with Claude Code. The C64 version took shape over two weeks of playtesting and revisions with Codex. Most commits list Codex as the author because it also committed the changes as work progressed.
 
 The tests drive the joystick, read dialogue back from C64 screen memory and compare rendered frames pixel by pixel. A separate [story search](docs/guide/06-testing.md) checks that every reachable decision state in its model still has a route to the ending. The cartridge has passed PAL and NTSC playthroughs in VICE. Physical hardware remains unverified.
 
