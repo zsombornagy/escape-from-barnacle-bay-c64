@@ -22,15 +22,41 @@ async function coreFiles() {
 }
 async function play() {
   const files = await coreFiles();
+  let gameStarted;
+  const started = new Promise(resolve => { gameStarted = resolve; });
   Object.assign(window, {
     EJS_paths: files, EJS_player:'#game', EJS_core:'c64', EJS_gameUrl:'barnacle.crt',
     EJS_gameName:'Barnacle Bay', EJS_pathtodata:'data/', EJS_startOnLoaded:true,
-    EJS_onGameStart:ready, EJS_disableCue:true, EJS_disableAutoLang:false,
+    EJS_onGameStart:gameStarted, EJS_disableCue:true, EJS_disableAutoLang:false,
     EJS_defaultControls:{0:{0:{value:32,value2:'BUTTON_2'},4:{value:38,value2:'DPAD_UP'},5:{value:40,value2:'DPAD_DOWN'},6:{value:37,value2:'DPAD_LEFT'},7:{value:39,value2:'DPAD_RIGHT'}},1:{},2:{},3:{}}
   });
   const script=document.createElement('script');
   script.src='data/loader.js';
-  document.head.append(script);
+  let timer;
+  try {
+    const loaded = new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = () => reject(Error('Could not load EmulatorJS. Try again.'));
+      document.head.append(script);
+    });
+    // The loader starts asynchronous work after the script itself loads.
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        // A partial initialization can leave global listeners and a running core.
+        el('play').textContent = 'Reload player';
+        el('play').onclick = () => location.reload();
+        reject(Error('Emulator startup timed out.'));
+      }, 60000);
+    });
+    await Promise.race([Promise.all([loaded, started]), timeout]);
+    ready();
+  } catch (error) {
+    script.remove();
+    Object.values(files).forEach(url => URL.revokeObjectURL(url));
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const el = id => document.getElementById(id);
