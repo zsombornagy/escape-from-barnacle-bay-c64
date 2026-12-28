@@ -70,7 +70,9 @@ article strong,code{color:#fff3dc}
 table{width:100%;border-collapse:collapse;font-size:16px;margin:24px 0}
 th,td{text-align:left;padding:10px;border-bottom:1px solid #393650}
 th,legend{color:#8ce5cd}
-.inspector{margin:28px 0}
+.inspector{max-width:640px;margin:28px auto}
+.plate img[src*="pixels.png"]{max-width:600px}
+.plate img[src*="layers.png"],.plate img[src*="sprite.png"]{max-width:720px}
 .stack{position:relative;background:black;aspect-ratio:8/5}
 .stack img{position:absolute;inset:0;width:100%}
 fieldset{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px;border:1px solid #48425e;margin:12px 0}
