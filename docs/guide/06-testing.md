@@ -26,6 +26,14 @@ A second program, `tests/vice.py`, runs the cartridge in VICE, a C64 emulator. I
 
 It reads the text back from screen memory to check the result. The playthrough also asks Barnaby the same question on two visits, loses a Boast Battle, wins a later one and restarts the game after the ending.
 
+### Testing the tests
+
+During a code review, a reviewer deliberately introduced three faults in a local copy. Removing the button release check let a held press skip the line after a pickup. Shortening the detour around the crab put Fennimore too close to its claws. The VICE tests caught both changes.
+
+The third change introduced a dead end. The story search reported **512,400 states with no route to victory** in that modified build. A single missing way out can affect every earlier decision that leaves the player dependent on it.
+
+The emulator checks run with `make playtest` using locally supplied C64 ROMs. The story search runs with `make check` and needs no emulator.
+
 ### Checking the screen split on PAL and NTSC
 
 Reading screen memory tells us which letters the game put in the panel. To check whether the VIC-II switches modes at the right moment, we need to see the pixels it actually draws.
