@@ -473,9 +473,10 @@ static u8 loadText(unsigned at){
     return mentions;
 }
 static u8 roll(u8 n){
+    /* The 3,5,4 xorshift visits all 255 nonzero byte values. */
     randomByte^=randomByte<<3;
     randomByte^=randomByte>>5;
-    randomByte^=randomByte<<1;
+    randomByte^=randomByte<<4;
     return randomByte%n;
 }
 static void shuffle(u8 *list,u8 n){
