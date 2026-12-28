@@ -42,7 +42,7 @@ Fennimore’s hat and face occupy the top 19 rows of his 42-row figure. When he 
 
 Fennimore’s mouth moves too. His face travels with him, so the game changes one wide pixel just below his lip in the upper body sprite. Changing its bit pair from `11` to `01` turns it from pink to black, with a row of pink left underneath for his chin. The game makes the same change in the left-facing and right-facing poses.
 
-The [face test page](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
+The [portrait gallery](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/faces.html) lets you freeze a blink or watch the lips move. Each speaking pose lasts six ticks, about 120 milliseconds. The game estimates one opening and closing of the mouth for every four letters and adds pauses at punctuation.
 
 ### Animating the bitmap with XOR
 
