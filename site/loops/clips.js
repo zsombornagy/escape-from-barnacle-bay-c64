@@ -763,7 +763,7 @@ const clips = [
       40,
       700
     ],
-    "revision": "17bfeef00984"
+    "revision": "a8975ac9677c"
   },
   {
     "group": "Docks, jungle and tavern",
@@ -955,7 +955,7 @@ const clips = [
       40,
       700
     ],
-    "revision": "573e451f42d8"
+    "revision": "13f2838ebfae"
   },
   {
     "group": "Launch and farewell",

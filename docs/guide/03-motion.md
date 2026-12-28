@@ -74,7 +74,7 @@ Fennimore’s arms use a different trick. His reach, raised arm, bend, kneel and
 
 ![Barnaby hops in his boots, Polly pecks at a biscuit and Pruitt stamps the form.](images/reactions.gif)
 
-Barnaby’s eyebrows are in a sprite and his beard is in the bitmap. If the beard goes up four lines, the eyebrows have to follow. The build tool `motion.py` prepares two sets of changes for his body, one for a two-line hop and another for four lines. They include the boot he’s just put on. At each height the program also moves sprite 6 by the same distance using its vertical position register, `$D00D`.
+Barnaby’s eyebrows are in a sprite and his beard is in the bitmap. If the beard goes up four lines, the eyebrows have to follow. The build tool `motion.py` prepares two sets of changes for his body, one for a two-line hop and another for four lines. Both use the outline of Barnaby wearing both boots. Where a boot leaves the ground, the new pixels come from the empty clearing. The gaps between his legs stay fixed so the roots behind him don’t bounce along. At each height the program also moves sprite 6 by the same distance using its vertical position register, `$D00D`.
 
 Polly’s beak dips into the biscuit three times. Each dip removes a row from the biscuit sprite. At the docks, the game waits for the player to dismiss Pruitt’s inspection line before bringing down the stamp. The next line is “Approved!”
 
