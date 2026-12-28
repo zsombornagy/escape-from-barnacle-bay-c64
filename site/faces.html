@@ -106,7 +106,7 @@ function render(mode) {
     if (i>=2) add(i,'C64');
     else {
       if (mode!==2) add(i+6,'A · Earlier');
-      if (mode!==1) add(i,i===0 ? "E · Current" : "F · Current");
+      if (mode!==1) add(i,i===0 ? "V · Current" : "F · Current");
     }
     if (i>=2 || mode!==0) add(i,'Study',4);
     main.append(card);
