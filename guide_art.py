@@ -79,6 +79,32 @@ assert still.convert('RGB').crop((0,0,320,120)) == capture('title').crop((0,0,32
 diff=ImageChops.difference(combined,screen)
 assert not diff.getbbox(),diff.getbbox()
 
+# Equal physical areas, with grid lines at independently addressable pixels.
+def pixel_grid(x, y, step):
+    crop = screen.crop((x, y, x + 8, y + 8))
+    grid = enlarge(crop, 32)
+    pen = ImageDraw.Draw(grid)
+    for row in range(8):
+        for col in range(0, 8, step):
+            if step == 2:
+                assert crop.getpixel((col, row)) == crop.getpixel((col + 1, row))
+            pen.rectangle((col*32, row*32, (col+step)*32-1, (row+1)*32-1),
+                          outline='#464860')
+    return grid
+
+sheet([pixel_grid(272, 12, 2), pixel_grid(112, 192, 1)],
+      ['Palm leaf  ·  4 × 8', 'W in WALK TO  ·  8 × 8'], 300, 272).save(out/'pixels.png')
+
+# Show each input to the composition even in a static Markdown reader.
+layers = []
+for name in ('room', 'body', 'detail'):
+    with Image.open(out/(name+'.png')) as layer:
+        crop = layer.crop((96, 68, 128, 112))
+        backing = Image.new('RGBA', crop.size, '#514864')
+        layers.append(enlarge(Image.alpha_composite(backing, crop), 5))
+layers.append(enlarge(combined.crop((96, 68, 128, 112)), 5))
+sheet(layers, ['Beach', 'Body', 'White detail', 'Combined'], 180, 236).save(out/'layers.png')
+
 body,detail=hero(0,False),hero(0,True)
 full=Image.alpha_composite(body,detail)
 sheet([enlarge(p,7) for p in (body,detail,full)],['Multicolor','High resolution','Combined'],240,320).save(out/'sprite.png')
