@@ -78,4 +78,4 @@ A click in the trees sends Fennimore to the nearest point on the trail. The same
 
 Each point has a branch and a step number, counted from the fork. If Fennimore and his destination are on the same branch, he counts up or down until he reaches that step. To change branches he first walks back to zero. A second click replaces the destination, even halfway through a walk.
 
-What happens if we select the jungle when Fennimore is halfway to the docks? The game knows which path he’s on and how many steps he’s taken from the fork. It counts down to zero, changes paths and counts up again. The converter draws the trail from those very same points, so the little figure follows every bend.
+The verb panel and pockets disappear on the map. Only the name of the destination under the crosshair appears below the picture.

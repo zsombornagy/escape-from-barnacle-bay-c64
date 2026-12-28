@@ -6,7 +6,7 @@ Why keep two ways of numbering the bytes? The C64’s processor can address 65,5
 
 ### One window into sixteen banks
 
-The Ocean cartridge format takes its name from the game publisher. It divides the cartridge into sixteen equal sections called **banks**. Each bank holds 8,192 bytes, or 8 KiB. Only one bank at a time appears in the window from `$8000` to `$9FFF`. Writing a bank number to `$DE00` changes which bytes appear there.
+The Ocean cartridge format takes its name from the game publisher. This game uses sixteen equal sections called **banks**. Each bank holds 8,192 bytes, or 8 KiB. Only one bank at a time appears in the window from `$8000` to `$9FFF`. Writing a bank number to `$DE00` changes which bytes appear there.
 
 The story starts in bank 10. Here’s the calculation the routine `_storyByte` in `hardware.s` makes to find our first letter.
 
@@ -26,13 +26,13 @@ The table takes 256 bytes. Including the table and the instructions, this versio
 
 | Banks | Contents | When the game reads them |
 | --- | --- | --- |
-| 0 | Startup code | Power on |
+| 0 | Startup code, foreground masks and reversible scenery changes | Power on |
 | 1–3 | Game engine, music and graphics patches | Copied into RAM on startup |
-| 4–8 | Five room pictures and facial detail sprites | On entry to a room |
-| 9 | Walk cycle, gestures and props | Copied into sprite memory once |
+| 4–8 | Five room pictures, facial detail sprites and parts of the two sea pictures | On entry to a room and during the ending |
+| 9 | Walk cycle, gestures and props | Walk poses go into sprite memory at startup. Gestures and props wait in RAM at `$AE00` |
 | 10–13 | Story instructions, menus and text | As each script executes |
 | 14 | Supper on the beach | During the ending |
-| 15 | Island map | When entering the map |
+| 15 | Island map and the last part of the ship picture | On the map and during the ending |
 
 ### How two more pictures fit
 
@@ -52,11 +52,11 @@ The beach has its own bank, yet it stays on screen when the game selects a bank 
 
 The VIC-II sees a 16 KiB region at the top of RAM. Screen data begins at `$C000`, the copied font at `$C800` and the bitmap at `$E000`. The beach uses only 4,800 bitmap bytes. Twelve poses fit above it at `$F300–$FEFF`. The other two fit at `$C400–$C5FF`, leaving the interrupt vectors at the very top of memory untouched.
 
-Each room bank also holds two 64-byte facial detail patterns just after the picture. The loader puts them at `$C780` and `$C7C0`. On the island, Fennimore uses both locations. One sprite draws his white hat and apron over a multicolor sprite carrying his face, blue shirt and shoes. Each step replaces both patterns.
+Each room bank also holds two 64-byte facial detail patterns just after the picture. The loader puts them at `$C780` and `$C7C0`. On the island, Fennimore uses both locations. One sprite draws his white hat and apron over a multicolor sprite carrying his face, blue shirt and shoes. The game replaces both patterns when he turns or changes stride. His feet alternate every four movement updates.
 
 ### Keeping the music in time
 
-If we wait for Fennimore to finish speaking, his mouth comes to rest. The words stay on screen and the music carries on. Waiting for Fire only pauses the story interpreter.
+If we wait for Fennimore to finish speaking, his mouth comes to rest. The words stay on screen and the music carries on. While the game waits for the next button press, the story interpreter pauses.
 
 At raster line 252, the same interrupt routine that handles the screen split prepares the display for the next frame and gives the music player a turn. A tune in `music.json` has a time per step. For example, the title tune uses 0.3 seconds. At 50 updates per second that gives the player 15 ticks before it advances to the next step.
 

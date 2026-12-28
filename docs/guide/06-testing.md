@@ -24,7 +24,7 @@ The count depends on what the search remembers. It ignores variations in greetin
 
 ### Playing through the joystick port
 
-A second program, `test.py`, runs the cartridge in VICE, a C64 emulator. It stops the processor just after the game reads the joystick, supplies the value that a real joystick would produce and lets the processor continue. To pick up the rod, the test has to move the crosshair to the right part of the screen and press Fire.
+A second program, `test.py`, runs the cartridge in VICE, a C64 emulator. It stops the processor just after the game reads the joystick, supplies the value that a real joystick would produce and lets the processor continue. To pick up the rod, the test has to move the crosshair to the right part of the screen and press the joystick button.
 
 It reads the text back from screen memory to check the result. The playthrough also asks Barnaby the same question on two visits, loses a Boast Battle, wins a later one and restarts the game after the ending.
 
@@ -36,10 +36,14 @@ The test moves the cursor to six heights on the left, above and below the bounda
 
 That’s 390 frames on each video standard. The PAL and NTSC runs passed in VICE. This build hasn’t been tested on a physical C64 yet.
 
+### Does the jungle move when Barnaby jumps?
+
+For each of Barnaby’s two jigs, `guide_art.py` compares 48 frames from VICE with the final frame where his boots are on the ground. It allows changes inside the standing outline and the outline at the current jump height, including the face sprite. A changed pixel anywhere else in the scene fails the check.
+
+The pickup test works the other way round. In each of the 60 frames for the stick, coconut and bottle, `animation_preview.py` checks the visible dots of Fennimore’s hat and face against the standing sprite at the expected height.
+
 ### Which cartridge is running on this page?
 
-Every version of the adventure fills a 128 KiB cartridge. That caused a problem in the browser. EmulatorJS could see the same filename and the same byte count and reuse an older copy even after the story had changed.
+Every build fills a 128 KiB cartridge, so the file size alone can’t distinguish two versions. GitHub Actions builds the page from these Markdown chapters and includes part of the cartridge’s SHA-256 hash in the filename. A change to a single byte gives the browser a new address to request. Before publication the build checks that the player and the download link point to the same file and compares it byte for byte with `barnacle.crt`.
 
-GitHub Actions now builds the page from these Markdown chapters and includes part of the cartridge’s SHA-256 hash in the filename. A change to a single byte gives the browser a new address to request. Before publication the build checks that the player and the download link point to the same file and compares it byte for byte with `barnacle.crt`.
-
-When you choose **Play cartridge**, the browser downloads the VICE core from npm and checks its SHA-256 digest. The arrow keys, Space and touch controls operate joystick port 2. Letter keys reach the C64 keyboard. The browser runs the same cartridge you can load on a C64 with a Kung Fu Flash.
+When you choose **Play cartridge**, the browser downloads the VICE core from npm and checks its SHA-256 digest. The arrow keys, Space and touch controls operate joystick port 2. The verb shortcuts and numbered replies use the emulated C64 keyboard. The browser runs the same cartridge you can load on a C64 with a Kung Fu Flash.

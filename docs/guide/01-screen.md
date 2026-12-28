@@ -24,4 +24,4 @@ On line 167 the VIC-II interrupts the game to run a short routine in `hardware.s
 
 Three consecutive writes to the chip finish the job. Writing to `$D018` selects the font, `$D011` switches to character mode and `$D016` turns off multicolor. The dollar sign marks a hexadecimal number, written with the digits 0–9 and the letters A–F. These addresses are registers, memory locations wired to controls on the chip. By the time the chip needs the first row of letters, the settings are in place.
 
-If we turn off **CRT scanlines** in the browser, the split stays in exactly the same place. That switch only darkens every third row of the displayed image. The cartridge itself handles the timing.
+If we turn off **CRT scanlines** in the browser, the split stays in exactly the same place. The browser darkens every third row of the displayed image and adjusts contrast and saturation. The cartridge itself handles the timing.
