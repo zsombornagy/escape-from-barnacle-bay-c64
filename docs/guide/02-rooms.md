@@ -8,26 +8,36 @@ The VIC-II divides the picture on the right into a grid of 40 columns and 15 row
 
 In Barnacle Bay, black is the one color shared by every cell in the bitmap. Each cell can have three more colors from the C64’s palette of sixteen. A cell in the sky can spend them on a blue gradient. A cell just below it can use the same three slots for the sun and its reflection.
 
-### Decoding a row of the crab’s claw
+### Four pixels in the crab’s claw
 
-![The beach crab opening and closing its claws beside the bottle](images/crab.gif)
-
-A byte consists of eight bits. Each bit can be zero or one, so two bits together give four possible combinations. That’s where the limit of four colors comes from. A single hexadecimal digit represents four bits, which gives us a convenient way to write a whole byte in two digits.
-
-A row of four pixels in the claw on the left is stored as the number `$35`, or `00 11 01 01` in binary. Each pair of bits selects one color. To find out which colors, the chip needs two more pieces of information about the cell.
-
-| Bits | Where the chip looks | Color in this cell |
-| --- | --- | --- |
-| `00` | Shared background register | Black |
-| `01` | First half of the screen byte `$81` | Orange (8) |
-| `10` | Second half of the same byte | White (1) |
-| `11` | Color RAM | Red (2) |
-
-From left to right, the pairs give us **black, red, orange, orange**. If we change the first pair to `11`, the red part of the claw grows by one wide pixel. The same change in a cell near the moon could produce a completely different color.
-
-The chip reads this byte from the working copy of the beach in RAM. The original picture stays on the cartridge.
+When the crab closes its claw, a small black gap fills with red. The pictures below show two frames of that movement. Both come from the beach bitmap and the same drawing instructions the cartridge uses.
 
 <!-- claw-demo -->
+
+The first strip reads **black, red, orange, orange**. In the second strip the first pixel has turned red. The other three stay exactly as they were.
+
+The C64 stores this strip in one **byte**, a row of eight bits. Each bit can be either zero or one. The video chip reads them in pairs, from left to right, so the eight bits describe four wide pixels. The first pair controls the leftmost pixel, the second pair controls its neighbor, and so on.
+
+### The four colors available in this cell
+
+A pair of bits can have four different values. Each one selects a slot in the cell’s palette. Here the four slots contain black, orange, white and red. White is available even though this particular row never uses it.
+
+| Bit pair | Color in the claw | Where the chip gets the color |
+| --- | --- | --- |
+| `00` | Black | Background shared by the whole beach |
+| `01` | Orange | First half of the cell’s screen byte |
+| `10` | White | Second half of the cell’s screen byte |
+| `11` | Red | The cell’s entry in color RAM |
+
+That explains why the last two pairs are both `01`. They draw two orange pixels side by side. In another cell, the same pair might draw blue sky.
+
+### Changing one pixel in memory
+
+The four pairs in the first strip are `00 11 01 01`. Programmers often write those eight bits as two hexadecimal digits. The first four bits, `0011`, give **3**. The last four, `0101`, give **5**. Together they make `$35`.
+
+To fill the gap, the game changes the first pair from `00` to `11`. The first four bits are now `1111`, written **F** in hexadecimal. The last four still give **5**. The new byte is `$F5`.
+
+Both values belong to the same address, `$ED0D`, in the working copy of the beach in RAM. The address tells the processor **where to write**. The value tells the video chip **what to draw**. The complete claw movement changes four bytes in all. This strip accounts for one of them.
 
 ### 6,000 bytes per room
 
