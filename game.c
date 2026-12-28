@@ -558,6 +558,8 @@ static void choices(u8 battle){
         options[i]=address();
     }
 }
+#define FIRE_BUTTON 16
+static u8 suppressFire;
 #include "interactions.h"
 void __fastcall__ sea(u8 offset);
 static void finale(u8 cue){
@@ -949,6 +951,11 @@ int main(void){
         while(last==frame){}
         animate();
         j=~REG(0xdc00)&31;
+        /* Blocking poses skip input samples. Require a release after them. */
+        if(suppressFire){
+            old|=FIRE_BUTTON;
+            suppressFire=0;
+        }
         if(mode==FISHING){fishTick();old=j;continue;}
         key=shortcut();
         if(key==previousKey) key=NONE;
@@ -970,7 +977,7 @@ int main(void){
             pointer(j,held<6?1:held<16?2:3);
             if(held<16) ++held;
         }
-        if((j&16) && !(old&16)) press();
+        if((j&FIRE_BUTTON) && !(old&FIRE_BUTTON)) press();
         else if(mode==SPEECH) { old=j; continue; }
         else if(tapped!=NONE && (u8)(frame-tapFrame)>=(REG(0x02a6)?18:21)){
             u8 h=tapped;

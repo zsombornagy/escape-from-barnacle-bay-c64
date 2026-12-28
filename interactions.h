@@ -12,6 +12,7 @@ static void beginAction(void){
     REG(0xd01c)=51;
 }
 static void finishAction(void){
+    suppressFire=1;
     REG(0xd015)=faceEnable|(departed?0:60);
     REG(0xd01c)=48;
     REG(0xd028)=0;
