@@ -3,7 +3,7 @@ from PIL import Image
 from art_decode import bank, pal, room
 from faces import faces, plane
 from convert import picture, original
-import cast_studies
+from . import cast_studies
 
 def render(location, number, slot, name):
     actors=faces[location]

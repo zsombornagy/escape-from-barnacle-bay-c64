@@ -39,8 +39,8 @@ ACTIONS=1 PREVIEW=1 NUMBER_KEYS=1 SKIP_OFFER=1 SHOTS="$shots" python3 test.py
 python3 guide_art.py "$shots"
 python3 animation_preview.py "$shots"
 python3 face_preview.py
-python3 scene_preview.py
-python3 pruitt_preview.py
+python3 -m studies.scene_preview
+python3 -m studies.pruitt_preview
 make beaches
 python3 beach_preview.py
 ```
