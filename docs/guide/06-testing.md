@@ -20,6 +20,12 @@ If you hand over the boot without searching it, Barnaby hears the doubloon rattl
 
 The result applies to the model. Differences between the Python rules and the C engine could hide a dead end. It ignores variations in greetings and lets you revisit a topic without first leaving the conversation. It also assumes you can select the object you want. A fishing rod with a perfectly good script and a misplaced click area would pass this test.
 
+### Comparing the two interpreters
+
+The game keeps a story flag for finding the stick and a separate inventory slot for carrying it. These values usually agree. A test can set just the inventory slot, run the same action through both interpreters and compare the list of visible objects. The C engine hides the stick on the beach. A copy of the Python rule deliberately changed to read the story flag leaves it visible. The test checks that the comparison catches the difference.
+
+For these comparisons, a desktop C compiler builds the game’s script interpreter, reply selection and object visibility code into a small test program. It reads the same story bytes as the search. Drawing, sound and bank switching are left out. A conversation test supplies the labels of questions already asked and checks that the final goodbye runs automatically. The exhaustive search leaves those labels out of the state, so it can offer a topic earlier than the game would. That extra choice could hide a blocked conversation. The battle test compares the union of replies over several shuffles with the choices in the search.
+
 ### Playing through the joystick port
 
 A second program, `tests/vice.py`, runs the cartridge in VICE, a C64 emulator. It stops the processor just after the game reads the joystick, supplies the value that a real joystick would produce and lets the processor continue. To pick up the rod, the test has to move the crosshair to the right part of the screen and press the joystick button.

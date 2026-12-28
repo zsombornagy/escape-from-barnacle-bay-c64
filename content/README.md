@@ -34,7 +34,7 @@ The last menu entry is the exit. The player can leave by clicking outside the ch
 
 ## Building
 
-From the repository root, run `make assets && make -B && make check`. The conversion uses Python 3, Pillow and NumPy. Assembly and packaging use cc65 and VICE's cartconv. Commit the edited sources, regenerated files under `data/` and `barnacle.crt` together.
+From the repository root, run `make -B && make check`. The conversion uses Python 3, Pillow and NumPy. Assembly and packaging use cc65 and VICE's cartconv. GNU Make 4.3 or newer tracks generated files. The engine comparison tests need a native C99 compiler. Commit the edited sources, regenerated files under `data/` and `barnacle.crt` together.
 
 The engine uses fixed item, speaker and verb indices. Keep those arrays in order. Hotspots use 160 × 120 coordinates. The map uses the same points for drawing the trail and moving the sprite. Room-specific drawing code and animation masks live in the Python files at the repository root. The C64 reuses the earlier object change crops where the port still uses the original puzzle poses. Browser effects, voice clips and the browser save system are outside the cartridge build.
 
@@ -60,9 +60,20 @@ Once the candidate looks right, apply the same revision and any chosen overrides
 
 ```sh
 python3 tools/import-web.py "$web" "$revision" --apply
-make assets && make -B && make check
+make -B && make check
 ```
 
 The importer compiles the candidate story in a temporary directory before writing `game.json`, `items.json`, `actions.json` and `scripts.json`. It keeps existing short labels. C64 room art, portraits, paths, hit areas and music stay local. Review web engine and room changes separately. New verbs, new rooms, new hotspots, unsupported script operations or more than 18 item definitions need engine work. The tracer uses the C64 target list and does not discover extra web hotspots automatically.
 
 The ending runs in the same scripts as the four ways to launch the dinghy. A `cue` between lines changes the view or plays a gesture. The importer traces `sailAway()` along with the other handlers. The three 320 × 150 stills in `art/` were captured from the original game with the speech layer hidden. The ship appears between the first and second lines at sea. The two sea pictures are redrawn in `pipeline/ending.py` on the 160 × 120 multicolor grid. The supper picture uses the original background with a local palette and new figures drawn at cartridge resolution. The encoder gives small details such as faces and lantern light extra weight when choosing three inks per cell.
+
+
+## Identifiers and content limits
+
+The order of verbs, inventory items and speakers in `game.json` must match [the runtime contract](../pipeline/contracts.py). Reordering these lists can silently change a keyboard shortcut, the meaning of an inventory bit or the sprite that speaks. The compiler checks the lists and writes IDs and table offsets to `data/story.h`. The room order also determines which picture occupies each cartridge bank.
+
+A hotspot's position in `data/world.h` selects its action row. The same source order drives the compiler. Two different clickable areas can share one action target, as the shop shelves do. Inventory rows follow the hotspots. Each row has nine verbs, eighteen Give combinations and eighteen Use combinations. The final two groups use the inventory order. The introduction and conversation pointers follow the rows.
+
+A rotating sequence needs 1–255 lines. A greeting needs at least two because it plays line zero once and restarts at line one. Counters shared between scripts must agree on the operation and length. Random quips bypass the counter. A dialogue menu has two to eight distinct choices including the exit, with nine printed rows available. The compiler checks the tallest possible selection of battle replies. Spoken text must fit seven rows and 254 characters. The word buffer and the starting column also limit the longest unbroken word.
+
+The C64 uses the generated header and binary together. Commit both after a content change. The byte-for-byte comparison in `make verify` catches a stale header even when its changes would leave the cartridge unchanged.

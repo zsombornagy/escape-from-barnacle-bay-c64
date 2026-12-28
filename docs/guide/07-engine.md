@@ -16,7 +16,7 @@ A Commodore 64 running the game never opens a PNG or reads a JSON file. The buil
 | C and assembly in `engine/` | The cc65 tools compile the C, assemble the hardware routines and link them together. | `engine.prg`, the resident program, and a separate startup routine in `boot.bin` |
 | Program, startup routine and generated data | `pipeline/pack.py` fills sixteen 8 KiB banks. VICE’s `cartconv` adds the Ocean cartridge headers. | `barnacle.crt`, the file used by the browser player and Kung Fu Flash |
 
-From the repository root, `make assets` regenerates the content and `make -B` rebuilds the cartridge. A separate command, `make verify`, repeats the build in a temporary directory with an empty `data/` folder. It compares every generated file and the finished cartridge against the checkout, then runs the story search.
+From the repository root, `make` rebuilds the files affected by an edit. For example, a change to a conversation regenerates the script table and the C header that describes it. The command `make -B` forces every generator to run. A separate command, `make verify`, repeats the build in a temporary directory with an empty `data/` folder. It compares every generated file and the finished cartridge against the checkout, then runs the story search.
 
 ### The frame loop
 

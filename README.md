@@ -14,7 +14,7 @@ The tests drive the joystick, read dialogue back from C64 screen memory and comp
 
 [Launch the C64 player](https://zsombornagy.github.io/escape-from-barnacle-bay-c64/) and choose **Play cartridge**. Use the arrow keys to move the crosshair and Space to select or continue dialogue. On a phone, use the touch pad and **Select**. Both Space and Select stand in for the joystick button marked **FIRE** on the title screen. A recent browser with WebGL and WebAssembly is required. The player fetches the VICE core from npm on demand.
 
-On pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds the cartridge, compares it byte for byte with the checked-in CRT and runs `make check` before publishing. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
+On pull requests and pushes to `main`, GitHub Actions regenerates the artwork and story, rebuilds the cartridge, compares it byte for byte with the checked-in CRT and runs `make check`. Only `main` can publish the site. For a local preview on Linux, run `sh build-site.sh` and `python3 -m http.server 8000 -d _site`, then open `http://localhost:8000`.
 
 ## A route through the source
 
@@ -96,11 +96,11 @@ The VIC-II displays 160 × 120 multicolor pixels above ten text rows. Two stacke
 
 ## Build and test
 
-The reference build uses Debian 13, cc65 2.19, Make, Python 3.13 and VICE 3.9’s `cartconv`. For the artwork tools, install the tested versions with `python3 -m pip install -r requirements.txt` in a virtual environment. Run `make -B` to build the cartridge. The generated graphics, music and scripts in `data/` are included. To regenerate everything from `content/`, run `make assets && make -B`. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
+The reference build uses Debian 13, cc65 2.19, GNU Make 4.3 or newer, Python 3.13 and VICE 3.9’s `cartconv`. For the artwork tools, install the tested versions with `python3 -m pip install -r requirements.txt` in a virtual environment. Run `make` after editing content or code. Make tracks the source files for each generated asset, including generators that write several files together. Use `make -B` to force a full rebuild or `make assets` for the generated data alone. No web checkout or JavaScript runtime is needed to build the cartridge. The [optional web importer](content/README.md#reviewing-a-web-release) can compare releases and merge selected changes into the local JSON. Run `make beaches` to regenerate the Twilight and Afterglow cartridges from the same source.
 
 ### Reproduce the CI checks
 
-Run `make verify` from the repository root. It tests the importer, builds from editable sources in a temporary directory, compares the full `data/` tree and cartridge with the checkout, then runs the story search on the rebuilt CRT. The checkout stays untouched. For an intentional game change, regenerate the assets and cartridge before running verification.
+Run `make verify` from the repository root with a native C99 compiler installed (`gcc` and `libc6-dev` on Debian). It tests the importer, builds from editable sources in a temporary directory, compares the full `data/` tree and cartridge with the checkout, then runs malformed input tests under `python3 -O`, [C interpreter comparisons](tests/test_engine.py) and the story search on the rebuilt CRT. The checkout stays untouched. For an intentional game change, regenerate the assets and cartridge before running verification.
 
 ### Check for dead ends
 
@@ -114,7 +114,9 @@ The main cartridge passed on PAL and NTSC in VICE. Twilight is the default. Afte
 
 Run `make playtest` from the repository root to test the checked-in cartridge. It runs the beach movement checks and a full playthrough on both PAL and NTSC, including the screen split and held-button checks. PAL uses numbered replies and NTSC uses the joystick. Each run starts a fresh emulator and removes its temporary screenshots afterwards.
 
-This requires Python 3 with Pillow, VICE 3.9 (`x64sc` on PATH) and C64 system ROMs configured in VICE. Alternatively, `make playtest C64_ROMS=/path/to/C64` accepts a directory with one file each starting with `kernal`, `basic` and `chargen`. On headless Linux, install `xvfb` and `xauth`. The ROMs are supplied locally and the emulator tests run separately from CI.
+This requires Python 3 with Pillow, VICE 3.9 (`x64sc` on PATH) and C64 system ROMs configured in VICE. Alternatively, `make playtest C64_ROMS=/path/to/C64` accepts a directory with one file each starting with `kernal`, `basic` and `chargen`. On headless Linux, install `xvfb` and `xauth`. The ROMs are supplied locally. No build step downloads firmware.
+
+The optional GitHub Actions playtest runs only on `main` outside pull requests. Leave it disabled unless the firmware licence permits use on a hosted runner. To enable it, store the three base64-encoded files in Actions secrets `C64_KERNAL_BASE64`, `C64_BASIC_BASE64` and `C64_CHARGEN_BASE64`, then set the repository variable `C64_PLAYTEST` to `true`. The workflow decodes them into a temporary directory and deletes it on exit.
 
 For an individual test or a screenshot capture, launch VICE manually.
 

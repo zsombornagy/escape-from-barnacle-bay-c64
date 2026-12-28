@@ -33,7 +33,20 @@ The linker map places the last byte of uninitialized static storage (BSS) at `$6
 
 ## Limits that affect game design
 
-- **40 room and map targets.** The first verb button uses hit ID 40. Adding another target requires moving the button range in [targets.inc.c](../engine/targets.inc.c) and updating the limit in [world.py](../pipeline/world.py).
+- **40 room and map targets.** The first verb button uses hit ID 40. The [shared definitions](../pipeline/contracts.py) set this boundary. Moving it also requires checking the verb and pocket ranges for overlap.
 - **18 inventory items.** The story compiler lays out a Give and a Use action for every item. The panel reserves nine rows of two slots, with the form occupying a whole row. Adding an item requires checking the maximum simultaneous inventory and the action table.
 - **Eight hardware sprites.** In a room, Fennimore uses four, the crosshair uses two and facial details can use the remaining two. During an action the cursor can lend its patterns to a prop. The [animation chapter](guide/03-motion.md) shows the layers and their priorities.
 - **Raster timing.** The last bitmap line is 170 and the first text line is 171. The split in [hardware.s](../engine/hardware.s) depends on instruction timing and VIC-II memory fetches. After changing it, run the [VICE tests](../README.md#play-through-in-vice) with `CHECK_SPLIT=1` on PAL and NTSC.
+
+## Shared state in the C engine
+
+The files included by `engine/game.c` form one cc65 translation unit. File-scope static variables live for the whole game. The sections below identify which code changes the values that other sections read.
+
+| State | Where it changes |
+| --- | --- |
+| Frame, song and mouth timing | The raster interrupt advances the frame counter and speech timing. The main loop reads those volatile values. Room transitions and the interpreter request songs. |
+| Room and position | `visit()` sets the room and arrival point. Movement updates the coordinates and island trail position. The finale can switch to a still picture. |
+| Input and selection | The input code sets the cursor, selected verb, item and pending tap. Hit testing reads the inventory slots and reply rows built by the panel and dialogue code. |
+| Puzzle state | The interpreter writes inventory and flag bytes in `storyState`. The panel, visibility checks and movement read them. Starting a new game clears the state. |
+| Conversation | The interpreter advances `scriptPC`. The dialogue code builds the reply list. Input records the chosen label and resumes at its branch. Starting a new action clears the list of asked questions. |
+| Screen and sprites | Panel drawing stages text and colour in RAM. The assembly routine copies them to the VIC-II display. Sprite rendering and interaction poses share scratch patterns, so a pose that overwrites the clipped walking sprite invalidates its cache. |
