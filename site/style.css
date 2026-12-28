@@ -115,4 +115,4 @@ fieldset input{width:18px;height:18px}
 @media(max-width:780px){.byte-editor:not([hidden]){grid-template-columns:1fr;max-width:440px;margin:auto;padding:10px}.claw button{font-size:13px;padding:6px}.byte-cells button{padding:0}}
 article pre{padding:16px;background:#17182e;overflow:auto;line-height:1.55;font-size:16px}
 article pre code{overflow-wrap:normal}
-#screen{scroll-margin-top:12px}
+#game{scroll-margin-top:12px}

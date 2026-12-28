@@ -43,7 +43,7 @@ const chapters=parts.map(file=>{
     })
     .replaceAll('<p><figure','<figure').replaceAll('</figure></p>','</figure>')
     .replaceAll('<table>','<div class="scroll"><table>').replaceAll('</table>','</table></div>');
-  return `<article id="${id}">${body}<a class="back" href="#screen">↑ Back to the game</a> · <a class="back" href="#guide">Chapters</a></article>`;
+  return `<article id="${id}">${body}<a class="back" href="#game">↑ Back to the game</a> · <a class="back" href="#guide">Chapters</a></article>`;
 });
 // Open diagrams and related pages separately so the running cartridge survives.
 const page=read('site/index.html')
