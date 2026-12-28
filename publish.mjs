@@ -46,7 +46,7 @@ const chapters=parts.map(file=>{
   return `<article id="${id}">${body}<a class="back" href="#top">↑ Back to the game</a></article>`;
 });
 const page=read('site/index.html')
-  .replace('{{intro}}',marked.parse(intro).replace(' <em>','<br><em>'))
+  .replace('{{intro}}',marked.parse(intro))
   .replace('{{controls}}',marked.parse(controls))
   .replace('{{overview}}',marked.parse(overview))
   .replace('{{links}}',links.join('\n'))
