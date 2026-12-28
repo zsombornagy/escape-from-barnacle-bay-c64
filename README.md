@@ -44,6 +44,7 @@ To refresh the diagrams, use the unfiltered PAL VICE setup below with default bo
 shots=$(mktemp -d)
 ACTIONS=1 PREVIEW=1 NUMBER_KEYS=1 SKIP_OFFER=1 SHOTS="$shots" python3 -m tests.vice
 python3 -m docs.tools.guide_art "$shots"
+python3 -m docs.tools.guide_diagrams
 python3 -m docs.tools.animation_preview "$shots"
 python3 -m docs.tools.face_preview
 python3 -m studies.scene_preview

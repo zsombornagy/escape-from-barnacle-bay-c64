@@ -6,17 +6,29 @@ Fennimore needs the coin inside an old boot. He can also give the boot to Barnab
 
 The program `tests/explore.py` reads the story instructions from the cartridge. A separate Python interpreter models their effects. It uses the room definitions to restrict walking to exits and disables inventory actions on the island map. It keeps a record of the current room, the inventory, the story flags and any pending choice. Together those values describe a **state**. Walking to another room or answering a question can lead to another state.
 
-The search starts with Fennimore on the beach. We can picture each action as an arrow from the current state to the one it produces. The program tries every available action and adds each new state to its list of places to explore. If two routes lead to exactly the same state, the program only has to explore it once. Otherwise the simple act of walking to the docks and back could keep the search busy forever.
+### A missing coin in four states
 
-Finding the ending proves there’s at least one way to win. To find dead ends, the program starts a second search at victory and follows the arrows **backwards**. Every state it reaches this way has a route to the ending. Any state reached on the first pass and missed on the second is a place the player can get stuck.
+Suppose Barnaby kept the boot **and** the coin inside it. The diagram shows that hypothetical rule, with the rest of the puzzles condensed into one arrow.
+
+![Forward search reaches Boot found, Coin found, Victory and Coin lost. Tracing backwards from Victory reaches Coin found and Boot found, leaving Coin lost unmarked.](images/boot-search.png)
+
+The first pass starts at **Boot found**. Searching the boot leads to **Coin found**. Giving it away unopened leads to **Coin lost**. The first route eventually reaches **Victory**, so a playthrough that follows only that route would pass.
+
+As it discovers each state, the search records which states led there. For example, the list for **Coin found** includes **Boot found**. This list points in the opposite direction to the moves a player can make.
+
+The second pass starts at **Victory** and follows those lists backwards. It marks **Coin found**, then **Boot found**. The player can still win from both. **Coin lost** stays unmarked. Even if Fennimore could walk back and forth between the beach and the docks forever, none of those moves would put the coin back in his pocket.
+
+In the actual game, Barnaby hears the doubloon rattling inside the boot and hands it back. In `content/scripts.json`, script `s261` sets both `flag:bootEmpty` and `has:coin`. That second assignment keeps the purchase at Quibble’s shop possible.
+
+### The full search
+
+The search only needs to explore a state once. Two walks that end in the same room with the same inventory, flags and pending choice have the same possible next moves in the model. The program still records both routes into that state for the backwards pass.
 
 | Story check | Result for this build |
 | --- | ---: |
 | Actions and replies considered | 334,203,584 |
 | Reachable decision states | 2,484,160 |
 | States with no path to victory | 0 |
-
-If you hand over the boot without searching it, Barnaby hears the doubloon rattling around and gives it back. If you’ve already emptied the boot, he has nothing to give you. The two routes can meet again with the same inventory.
 
 The result applies to the model. Differences between the Python rules and the C engine could hide a dead end. It ignores variations in greetings and lets you revisit a topic without first leaving the conversation. It also assumes you can select the object you want. A fishing rod with a perfectly good script and a misplaced click area would pass this test.
 

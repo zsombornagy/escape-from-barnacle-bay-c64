@@ -8,6 +8,16 @@ Those jobs run at different times. The build tools work out where the water is a
 
 A Commodore 64 running the game never opens a PNG or reads a JSON file. The build runs on a modern computer. The intermediate files in `data/` are included with the source, so a change to the walking code can be tested without converting the artwork again.
 
+![Three build paths from C and assembly, room art and story JSON through the build tools to the sixteen numbered banks of barnacle.crt](images/build-banks.png)
+
+The numbered strip is the cartridge laid out in order. **Bank 0** starts the machine and holds masks and scenery changes. **Banks 1–3** contain the program copied into RAM at startup. The music and the small inventory icons travel with that program because the assembler includes their bytes in `hardware.s`.
+
+The green banks hold the five rooms (4–8), Fennimore’s poses and props (9), the supper picture (14) and the island map (15). The two pictures at sea fit into spare space at the ends of the room and map banks. That leaves **banks 10–13** together for the story. One continuous block lets the compiler give each line of dialogue a single offset, even when the line crosses a bank boundary.
+
+### Files shared between build steps
+
+Some of the Python output goes to the C compiler too. For example, `story.py` writes the dialogue bytes to `story.bin` and the location of the text dictionary to `story.h`. Moving the dictionary changes the number the C program uses to find it.
+
 | Source | Build step | Result |
 | --- | --- | --- |
 | Room paintings, portraits and sprite drawings | Python chooses legal colors for each cell and packs the pixels into bytes. | Room bitmaps, sprite patterns and small lists of changes for animations |
