@@ -202,8 +202,7 @@ const clips = [
       40,
       40,
       40,
-      40,
-      40,
+      80,
       40,
       40,
       40,
@@ -253,7 +252,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "4f30b16dfe01"
+    "revision": "1bbfa4063e81"
   },
   {
     "group": "Movement",
@@ -513,19 +512,19 @@ const clips = [
     "name": "crab",
     "title": "Claws and eyes",
     "delays": [
-      480,
+      1120,
+      160,
+      160,
+      160,
+      80,
+      200,
+      960,
       120,
       1240,
       160,
-      1880,
-      160,
-      160,
-      160,
-      120,
-      200,
-      520
+      840
     ],
-    "revision": "4439565e4f23"
+    "revision": "8f8b21b223d5"
   },
   {
     "group": "Beach",
@@ -587,7 +586,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "9bb6ef99c56c"
+    "revision": "6af928938197"
   },
   {
     "group": "Beach",
@@ -606,8 +605,7 @@ const clips = [
     "name": "scuttle",
     "title": "Crab running off with the coconut",
     "delays": [
-      20,
-      40,
+      60,
       60,
       60,
       60,
@@ -661,7 +659,7 @@ const clips = [
       40,
       640
     ],
-    "revision": "8ec1522cc49c"
+    "revision": "b6e304cfb879"
   },
   {
     "group": "Beach",
