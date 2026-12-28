@@ -49,6 +49,7 @@ function ready() {
   if (navigator.maxTouchPoints) el('touch').hidden=false;
 }
 el('play').onclick=async () => {
+  el('screen').scrollIntoView({block:'center'});
   el('play').disabled=true;
   el('status').textContent='Loading VICE…';
   try {
