@@ -9,6 +9,8 @@ mkdir -p _site
 cp -R "$out/package/data" _site/
 cp "$out/package/LICENSE" _site/data/
 cp -R site/* barnacle.crt LICENSE _site/
+clips=$(sha256sum site/loops/clips.js | cut -c1-16)
+sed -i "s|loops/clips.js|loops/clips.js?v=$clips|" _site/animations.html
 portraits=$(sha256sum site/portraits.png | cut -c1-16)
 sed -i "s/portraits.png/portraits.png?v=$portraits/" _site/faces.html
 studies=$(sha256sum site/scene-faces.js site/*-scene.png site/*-web.png site/pruitt-dock.png | sha256sum | cut -c1-16)
