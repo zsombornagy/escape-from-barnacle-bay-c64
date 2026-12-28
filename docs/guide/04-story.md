@@ -1,6 +1,6 @@
-## What happens when you press Fire?
+## What happens when you press the joystick button?
 
-With the pointer over Pruitt, the sentence says **Look at** and **Talk to** lights up. The sentence describes a single press of Fire. The yellow verb tells us what a double press will do.
+With the pointer over Pruitt, the sentence says **Look at** and **Talk to** lights up. The sentence describes a single press. The yellow verb tells us what a double press will do.
 
 A joystick has just one button, so the first press records the target and the frame number. A second press on Pruitt within 18 PAL frames or 21 NTSC frames starts the conversation. Both intervals are about 350 milliseconds. If the time runs out, Fennimore describes Pruitt instead. Scenery with only a Look action responds immediately.
 
@@ -8,7 +8,7 @@ Choosing **Walk to** explicitly bypasses that timer. The web game moves Fennimor
 
 ### Reading a joystick
 
-The processor reads a byte at `$DC00`. Five bits report up, down, left, right and Fire. Pressing a switch connects its line to ground, so a pressed button reads as zero. The game flips those bits to make a one mean pressed.
+The processor reads a byte at `$DC00`. Five bits report up, down, left, right and the button. Pressing a switch connects its line to ground, so a pressed button reads as zero. The game flips those bits to make a one mean pressed.
 
 A short tap moves the cursor by one unit. If we hold the same direction, the cursor speeds up to two units after six updates and three after sixteen. The slower start helps you point at something as narrow as the fishing rod.
 
@@ -20,7 +20,7 @@ A short tap moves the cursor by one unit. If we hold the same direction, the cur
 | A · Open | S · Look at | D · Push |
 | Z · Close | X · Talk to | C · Walk to |
 
-The keys follow the layout of the verb panel. For example, E selects **Use**. We can then pick an item and press Fire over its target.
+The keys follow the layout of the verb panel. For example, E selects **Use**. We can then pick an item and select its target.
 
 Inside the C64, each key connects a row wire to a column wire. To find out which key is down, the game pulls one row low and checks which column follows it. The complication is that the joystick in port 2 shares the row wires.
 
@@ -52,9 +52,9 @@ The float follows a table of 20 heights. Each lasts five frames on PAL or six on
 
 ![Title screen and Fennimore's first line in VICE](images/opening.png)
 
-Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press Fire. Behind each line is a short program. You can follow one of them by choosing **Use fishing rod with water**.
+Every line, from Fennimore’s first words on the beach to his reaction to a catch, stays on screen until you press the button. Behind each line is a short program. You can follow one of them by choosing **Use fishing rod with water**.
 
-The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s134`. If we follow that reference into `scripts.json`, we find a single question. Is there seaweed in Fennimore’s pocket?
+The C64 project stores the story in editable JSON files. In `actions.json`, the entry for `use rod` under `dock/water` points to a script called `s134`. The first test in `scripts.json` asks whether Fennimore already has seaweed.
 
 | Question | If no | If yes |
 | --- | --- | --- |

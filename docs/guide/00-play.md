@@ -4,11 +4,13 @@ Fennimore Pike needs a seaworthy boat to leave Barnacle Bay. The dockmaster need
 
 ## How to play
 
-Select **Play cartridge**. Press Space or Fire to start the game and advance dialogue. Use the arrow keys or touch pad to move the crosshair. Press Fire to select a verb, object or reply. In conversations and Boast Battles, you can also press the number beside a reply.
+Choose **Play cartridge** and press **Space** at the title screen. The arrow keys move the crosshair. Space selects a verb, object or reply and advances dialogue one line at a time. On a touchscreen, use the pad and **Select**. Both Space and Select act as the joystick button, labeled **FIRE** in the game.
 
-Press Fire once to look at a person or object. Double-tap Fire for the highlighted action, such as talking to someone or picking up a loose item. Select **Walk to** to approach without interacting.
+In conversations and Boast Battles, the number beside each reply is also a keyboard shortcut.
 
-Click the ground to walk or a path to open the island map. On the map, click a place to enter it. Click anywhere else to stop at the nearest point on the trail. You can change direction while Fennimore walks.
+With no verb selected, press once to look at a person or object. Press twice on the same target for the highlighted action, such as talking to someone or picking up a loose item. Select **Walk to** to approach without interacting.
+
+Select the ground to walk or a path out of the area to open the island map. On the map, select a named place to enter it. Anywhere else on the map, Fennimore stops at the nearest point on the trail. You can change direction while Fennimore walks.
 
 For **Give** or **Use**, select the verb, an inventory item and a target. Reloading the page resets the game.
 
