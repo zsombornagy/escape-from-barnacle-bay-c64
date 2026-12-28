@@ -5,9 +5,12 @@ enum { WALK_LEFT = 6, WALK_RIGHT = 154, ENTRY_INSET = 6 };
 /* Returning from a side room places the cook at its door on the quay.
    The two beach paths also enter at different heights. */
 enum {
-    PUB_DOOR_X = 29, SHOP_DOOR_X = 85,
-    BEACH_FROM_DOCK_X = 150, BEACH_FROM_DOCK_Y = 102,
-    BEACH_FROM_WOODS_X = 102, BEACH_FROM_WOODS_Y = 81
+    PUB_DOOR_X = 29,
+    SHOP_DOOR_X = 85,
+    BEACH_FROM_DOCK_X = 150,
+    BEACH_FROM_DOCK_Y = 102,
+    BEACH_FROM_WOODS_X = 102,
+    BEACH_FROM_WOODS_Y = 81
 };
 /* Barnaby and his log reach the back edge of the walkable floor.
    Leave room for the wide hat and a strip of ground in front. */

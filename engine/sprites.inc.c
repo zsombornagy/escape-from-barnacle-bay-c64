@@ -63,6 +63,6 @@ static void sprites(void) {
         REG(0xd005 + i * 2) = 9 + heroY + 21 * (i & 1);
     }
     /* Sprites 0 and 1 are the crosshair and shadow. */
-    VIC_SPRITE_ENABLE = faceEnable | ((mode == TITLE || mode == SPEECH)
-        ? HERO_MASK : (HERO_MASK | POINTER_MASK));
+    VIC_SPRITE_ENABLE =
+        faceEnable | ((mode == TITLE || mode == SPEECH) ? HERO_MASK : (HERO_MASK | POINTER_MASK));
 }

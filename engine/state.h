@@ -18,8 +18,8 @@ typedef unsigned char u8;
 #define VIC_SPRITE_MULTICOLOR REG(0xd01c)
 /* Each bit selects a VIC-II slot in both the enable and X-high registers. */
 enum {
-    POINTER_MASK = 0x03, /* crosshair and shadow */
-    HERO_MASK = 0x3c,    /* four body layers, slots 2 through 5 */
+    POINTER_MASK = 0x03,  /* crosshair and shadow */
+    HERO_MASK = 0x3c,     /* four body layers, slots 2 through 5 */
     MAP_HERO_MASK = 0x14, /* slots 2 and 4 */
     PRUITT_MASK = 0x40
 };
