@@ -189,6 +189,22 @@ action_gif('coconut',[enlarge(im,3) for im in beach_actions])
 
 # Present the three reactions side by side, in the same time scale.
 sequences=[action_frames(n) for n in (9,10,12)]
+# Only Barnaby's old and new silhouettes may differ from the planted pose.
+# Include sprite 6, whose black dots can extend beyond the bitmap profile.
+from cast import characters
+layer=characters(Path('content'),'jungle',boot=True)
+layer=layer.reshape(15,40,8,4).transpose(0,2,1,3).reshape(120,160)
+body=Image.fromarray((layer>=0).astype('uint8')*255).resize((320,120),Image.Resampling.NEAREST)
+_,x,y,*_=faces['jungle'][0]
+body.paste(255,(2*x,y,2*x+24,y+21),Image.frombytes('1',(24,21),bank(8)[6000:6063]))
+heights=([2]*3+[4]*5+[2]*3+[0]*5)*3
+for jig in (sequences[0],action_frames(17)):
+    for tick,(pic,height) in enumerate(zip(jig,heights,strict=True)):
+        allowed=ImageChops.lighter(body,ImageChops.offset(body,0,-height))
+        delta=ImageChops.difference(pic,jig[-1])
+        delta.paste((0,0,0),(0,0,320,120),allowed)
+        assert not delta.getbbox(),('Moving jungle',tick,delta.getbbox())
+
 reactions=[]
 for tick in range(max(map(len,sequences))):
     row=Image.new('RGB',(316,80))
