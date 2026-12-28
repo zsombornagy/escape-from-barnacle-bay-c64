@@ -9,7 +9,8 @@ from PIL import Image
 
 style='twilight'
 content = Path('content')
-rooms = ['beach','dock','tavern','shop','jungle']
+from pipeline.contracts import ROOMS
+rooms = ROOMS[:-1]
 palette = (
     '000000 ffffff 883932 67b6bd 8b3f96 55a049 40318d bfce72 8b5429 574200 b86962 505050 787878 94e089 7869c4 9f9f9f'.split())
 rgb = np.array([list(bytes.fromhex(c)) for c in palette],float)

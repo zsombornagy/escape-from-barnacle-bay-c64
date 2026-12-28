@@ -1,12 +1,9 @@
 /* Hit testing uses disjoint ranges for room objects, verbs and inventory slots. */
-enum { GIVE, PICK, USE, UNCORK, EXAMINE, SHOVE, CLOSE, SPEAK, WALK };
-#define BUTTON 40
-#define POCKET 50
 static char *labels[] = {"give", "pick up", "use",     "open",   "look at",
                          "push", "close",   "talk to", "walk to"};
 static const u8 columns[] = {0, 6, 14};
 static u8 cursorX = 80, cursorY = 56, heroX, heroY, goalX, goalY, left, stride, moving;
-static u8 replyStartRow[8], replyEndRow[8];
+static u8 replyStartRow[MAX_REPLIES], replyEndRow[MAX_REPLIES];
 static u8 verb = WALK, verbSelected, item, hover = NONE, slots[ITEM_COUNT], pocketRow;
 
 static u8 hit(void) {

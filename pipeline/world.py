@@ -6,7 +6,7 @@ def read(name):
     return json.loads(Path(f'content/{name}.json').read_text())
 
 world, paths = read('world'), read('paths')
-rooms = ['beach','dock','tavern','shop','jungle','island']
+from pipeline.contracts import ROOMS as rooms
 assert set(rooms) == world.keys()
 spots = {k:v for room in rooms for k,v in world[room].items()}
 assert len(spots) == sum(map(len,world.values())) <= 40

@@ -166,7 +166,7 @@ static void resume(void) {
 static void run(u8 obj, u8 v, u8 it) {
     unsigned id = (unsigned)obj * STRIDE + v;
     if (it)
-        id = (unsigned)obj * STRIDE + 9 + (v == GIVE ? 0 : ITEM_COUNT) + it - STICK;
+        id = (unsigned)obj * STRIDE + VERB_COUNT + (v == GIVE ? 0 : ITEM_COUNT) + it - STICK;
     resetVerb();
     askedCount = 0;
     entry(id);

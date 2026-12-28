@@ -52,7 +52,7 @@ static void resetVerb(void) {
 }
 static void choices(u8 battle) {
     static const u8 learned[] = {F_know_c1, F_know_c2, F_know_c3};
-    u8 i, k, n = next(), list[8], lame[BATTLE_SIZE - 3];
+    u8 i, k, n = next(), list[MAX_REPLIES], lame[BATTLE_SIZE - 3];
     unsigned base = scriptPC;
     mode = battle ? BATTLE : CHAT;
     count = 0;

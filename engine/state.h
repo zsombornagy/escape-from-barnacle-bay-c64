@@ -31,30 +31,8 @@ void setup(void);
 void showPanel(void);
 void __fastcall__ loadRoom(u8 id);
 
-enum { BEACH, DOCK, PUB, SHOP, WOODS, ISLAND, STILL };
-/* Inventory IDs start at STICK in storyState. */
-enum {
-    LOOK,
-    TAKE,
-    TALK,
-    GO,
-    MAIN_USE,
-    STICK = 10,
-    COCONUT,
-    BOTTLE,
-    CORK,
-    NOTE,
-    ROD,
-    BOOT,
-    COIN,
-    FORM,
-    SIGNED,
-    BISCUIT,
-    KEY,
-    OARS,
-    COMPASS,
-    ITEM_LIMIT = STICK + ITEM_COUNT
-};
+/* Context actions on hotspots are distinct from the verb grid. */
+enum { LOOK, TAKE, TALK, GO, MAIN_USE };
 enum { TITLE, PLAY, BATTLE, WON, CHAT, SPEECH, FISHING };
 /* Horizontal coordinates in double pixels, vertical in raster lines.
    Bounds followed by the point where Fennimore stands to interact. */

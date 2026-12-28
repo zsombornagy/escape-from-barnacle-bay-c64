@@ -112,7 +112,7 @@ static void press(void) {
     if (mode == CHAT || mode == BATTLE) {
         if (hover == NONE && mode == BATTLE)
             return;
-        if (mode == CHAT && hover != NONE && hover < count - 1 && askedCount < 8)
+        if (mode == CHAT && hover != NONE && hover < count - 1 && askedCount < MAX_REPLIES)
             asked[askedCount++] = labelsAt[hover];
         scriptPC = options[hover == NONE ? count - 1 : hover];
         resume();

@@ -1,9 +1,9 @@
 /* Read compressed text and little-endian story offsets from the cartridge. */
 static char speech[256];
-static unsigned asked[8], lastAnswer[QUESTIONS];
+static unsigned asked[MAX_REPLIES], lastAnswer[QUESTIONS];
 static u8 askedCount;
 static u8 who, seen[SEEN], randomByte = 1;
-static unsigned scriptPC, options[8], labelsAt[8];
+static unsigned scriptPC, options[MAX_REPLIES], labelsAt[MAX_REPLIES];
 extern u8 __fastcall__ storyByte(unsigned address);
 static u8 next(void) {
     return storyByte(scriptPC++);

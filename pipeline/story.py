@@ -1,15 +1,15 @@
 """Assemble the adventure in content/ into data/story.bin and C constants."""
 import json
+from pipeline.contracts import FIRST_ITEM, OPS as ops, check_order, identifiers
 from collections import Counter
 from pathlib import Path
 from pipeline.world import rooms, targets as hotspots, read
 
 game, actions, scripts = map(read, ('game', 'actions', 'scripts'))
 people, items = game['people'], game['items']
-assert len(items)<=18 and items[:14]=='stick coconut bottle cork note rod boot coin form sform biscuit key oars compass'.split()
+check_order(game)
 targets = hotspots + ['item/'+item for item in items]
 commands = game['verbs'] + [v+' '+item for v in ('give','use') for item in items]
-ops = 'stop say test set turn greet random enter menu return bout win music again cue'.split()
 cues=['boat budges','tavern','shop','jungle','barnaby jigs','dock','stamp','fog','ship looms','supper']
 entries = []
 assert set(targets) == actions.keys()
@@ -76,9 +76,9 @@ def text(line):
 def slot(name):
     kind, key = name.split(':')
     if kind == 'has':
-        return 10 + items.index(key)
+        return FIRST_ITEM + items.index(key)
     assert kind == 'flag'
-    return flags.setdefault(key, 10+len(items)+len(flags))
+    return flags.setdefault(key, FIRST_ITEM+len(items)+len(flags))
 
 def sequence(key, lines):
     idx = counters.setdefault(key,len(counters))
@@ -154,9 +154,9 @@ assert len(rom) <= 4*8192
 battle_size, = battle_sizes
 assert 6 <= battle_size <= 64
 constants = dict(BATTLE_SIZE=battle_size,DICTIONARY=dictionary_at,ITEM_COUNT=len(items),STRIDE=len(commands),INTRO=intro,MENUS=intro+1,SEEN=len(counters),
-                 STATES=10+len(items)+len(flags),QUESTIONS=len(questions))
+                 STATES=FIRST_ITEM+len(items)+len(flags),QUESTIONS=len(questions))
 constants.update({'F_'+k.replace('-','_'):v for k,v in flags.items()})
-constants.update({'OP_'+op.upper():i for i,op in enumerate(ops)})
+constants.update(identifiers())
 constants.update({'CUE_'+cue.upper().replace(' ','_'):i for i,cue in enumerate(cues)})
 constants.update({k:json.dumps(v) for k,v in game['cards'].items()})
 inventory = read('items')

@@ -119,7 +119,7 @@ static void panel(void) {
     }
 
     hover = hit();
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < VERB_COUNT; i++)
         put(5 + 2 * (i / 3), columns[i % 3], litVerb() == i ? 7 : 13, labels[i]);
     highlight(hover, 1);
     sentence();
