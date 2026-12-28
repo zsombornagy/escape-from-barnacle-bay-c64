@@ -137,7 +137,7 @@ faces = {
 def chef_mouth(left=False):
     # Open one double-width pixel under the lip, preserving the chin.
     x=6 if left else 16
-    yield 15*3+x//8, 128>>(x%8)
+    yield 17*3+x//8, 128>>(x%8)
 
 def draw_heads(layer,room):
     for _,x,y,rows,*_ in faces.get(room,[]):

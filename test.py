@@ -121,8 +121,8 @@ first=screen()
 # a line and verify that neither orientation retains the open mouth.
 def chef_lips():
     return tuple(int(cmd(f'm {a:04x} {a:04x}').split(f'>C:{a:04x}')[1].split()[0],16)
-                 for a in (0xf3af,0xfaad,0xf3ab,0xfaab))
-closed=tuple(banks[9][offset] for offset in (0xaf,0x7ad,0xab,0x7ab))
+                 for a in (0xf3b5,0xfab3,0xf3b2,0xfab0))
+closed=tuple(banks[9][offset] for offset in (0xb5,0x7b3,0xb2,0x7b0))
 opened=(closed[0]^128,closed[1]^2,*closed[2:])
 poses_seen=set()
 for _ in range(160):

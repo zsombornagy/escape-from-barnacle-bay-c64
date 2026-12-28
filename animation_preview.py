@@ -51,7 +51,7 @@ def export(name, title, frames, times, pause=0):
 # through all three poses. A mid-raster pointer change can put the brim
 # across the eyes even if every byte of sprite data is correct.
 pickups = {'stick': (188,73), 'nut': (214,68), 'bottle': (128,63)}
-head = Image.alpha_composite(hero(0,False), hero(0,True)).crop((0,0,24,17))
+head = Image.alpha_composite(hero(0,False), hero(0,True)).crop((0,0,24,19))
 
 
 def check_pickup(scene, name, tick):
@@ -59,7 +59,7 @@ def check_pickup(scene, name, tick):
     if tick:
         x += 2
         y += 10 if 6 <= tick < 15 else 5
-    actual = scene.crop((x,y,x+24,y+17))
+    actual = scene.crop((x,y,x+24,y+19))
     expected = actual.copy()
     expected.paste(head, (0,0), head)
     assert actual.tobytes() == expected.tobytes(), (name, tick, 'torn head')

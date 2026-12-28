@@ -49,9 +49,11 @@ def encode(im,bob,flip,frame):
         .. .. .. .. 01 11 11 11 10 .. .. ..
         .. .. .. .. 01 11 11 00 00 .. .. ..
         .. .. .. .. .. 00 aa aa aa .. .. ..
+        .. .. .. .. 00 00 aa aa aa .. .. ..
         .. .. .. .. 00 00 aa 00 aa .. .. ..
         .. .. .. .. 00 00 aa 10 aa .. .. ..
         .. .. .. 00 00 00 aa aa aa aa .. ..
+        .. .. .. .. 00 00 aa aa aa .. .. ..
         .. .. .. .. 00 00 aa aa 00 .. .. ..
         .. .. .. .. .. 00 aa aa aa .. .. ..
         .. .. .. .. .. aa aa aa aa .. .. ..
@@ -61,8 +63,6 @@ def encode(im,bob,flip,frame):
     jacket = '''
         .. .. .. .. bb 11 aa aa 1b .. .. ..
         .. .. .. bb bb b1 11 11 1b .. .. ..
-        .. .. .. bb bb bb 11 11 bb bb .. ..
-        .. .. bb bb bb bb 1b b1 bb bb .. ..
         .. .. bb bb 00 bb 11 11 bb bb .. ..
         .. .. bb bb 00 bb 11 11 bb bb .. ..
         .. .. aa aa 00 bb 11 11 aa aa .. ..

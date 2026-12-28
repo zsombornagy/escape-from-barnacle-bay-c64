@@ -21,21 +21,27 @@ def chef(kind,mirror):
     if kind=='half':
         paint(8,19,'bb..','bbb.','bba.','baa.','aa..')
     if kind=='reach':
-        paint(8,18,'b...','bbaa','bbaa','bb..','....','....','....','....','....','....')
+        paint(8,19,'bbaa','bbaa','bb..','....','....','....','....','....','....')
     if kind=='up':
         paint(10,9,'aa','aa','aa','.a','.a','.a','.a','ba','bb','b.')
-        paint(8,17,'bbb.','bbb.','bb..','b...','....','....','....','....','....','....','....')
+        paint(9,17,'bb.','bb.')
+        paint(8,19,'bb..','b...','....','....','....','....','....','....','....')
     if kind in ('bend','kneel'):
-        head=['..'+r[:-2] for r in rows[:17]]
+        head=['..'+r[:-2] for r in rows[:19]]
         if kind=='bend':
-            rows=['.'*24]*5+head+rows[20:31]+rows[33:]
+            rows=['.'*24]*5+head+rows[22:31]+rows[33:]
             paint(8,23,'bb..','bb..','bb..','ba..','aa..','aa..','.a..')
         else:
-            rows=['.'*24]*10+head+['.'*24]*15
-            paint(0,27,'...bbbWWb...','..bbbWWWbb..','..bbbbWWbb..',
+            rows=['.'*24]*10+head+['.'*24]*13
+            paint(0,29,'...bbbWWb...',
                   '..bbbbWWbb..','..baabWWba..','...aabWWaa..','...aaWWW.a..',
                   '...00WWW.aa.','...00WWWWaa.','...000000.a.','..000..00.aa',
                   '.0000..00.aa','.000...00...','..000..000..','.......000..')
+    # The raised sleeve starts beside the face. Keep the nose and chin
+    # intact even where the hand and the new taller profile share a row.
+    if kind in ('half','reach','up'):
+        for y in range(19):
+            assert all(a=='.' or a==b for a,b in zip(unpack(y),rows[y])), (kind,y)
     assert len(rows)==42
     buf=bytearray(256)
     for y,r in enumerate(rows):
