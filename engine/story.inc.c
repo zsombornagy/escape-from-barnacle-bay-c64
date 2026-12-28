@@ -1,47 +1,55 @@
 /* Read compressed text and little-endian story offsets from the cartridge. */
 static char speech[256];
-static unsigned asked[8],lastAnswer[QUESTIONS];
+static unsigned asked[8], lastAnswer[QUESTIONS];
 static u8 askedCount;
-static u8 who,seen[SEEN],randomByte=1;
-static unsigned pc,options[8],labelsAt[8];
+static u8 who, seen[SEEN], randomByte = 1;
+static unsigned scriptPC, options[8], labelsAt[8];
 extern u8 __fastcall__ storyByte(unsigned address);
-static u8 next(void){return storyByte(pc++);}
-static unsigned address(void){
-    unsigned lo=next();
-    return lo+256u*next();
+static u8 next(void) {
+    return storyByte(scriptPC++);
 }
-static void entry(unsigned id){
-    pc=id*2;
-    pc=address();
+static unsigned address(void) {
+    unsigned lo = next();
+    return lo + 256u * next();
+}
+static void entry(unsigned id) {
+    scriptPC = id * 2;
+    scriptPC = address();
 }
 static u8 pairs[256];
-static u8 loadText(unsigned at){
-    u8 n=0,c,mentions=0;
-    c=storyByte(at++);
-    if(c<32){mentions=c;c=storyByte(at++);}
-    while(c){
-        if(c>=128){
-            c<<=1;
-            speech[n++]=pairs[c];
-            c=pairs[c+1];
-        }
-        speech[n++]=c;
-        c=storyByte(at++);
+static u8 loadText(unsigned at) {
+    u8 n = 0, c, mentions = 0;
+    c = storyByte(at++);
+    if (c < 32) {
+        mentions = c;
+        c = storyByte(at++);
     }
-    speech[n]=0;
+    while (c) {
+        if (c >= 128) {
+            c <<= 1;
+            speech[n++] = pairs[c];
+            c = pairs[c + 1];
+        }
+        speech[n++] = c;
+        c = storyByte(at++);
+    }
+    speech[n] = 0;
     return mentions;
 }
-static u8 roll(u8 n){
+static u8 roll(u8 n) {
     /* The 3,5,4 xorshift visits all 255 nonzero byte values. */
-    randomByte^=randomByte<<3;
-    randomByte^=randomByte>>5;
-    randomByte^=randomByte<<4;
-    return randomByte%n;
+    randomByte ^= randomByte << 3;
+    randomByte ^= randomByte >> 5;
+    randomByte ^= randomByte << 4;
+    return randomByte % n;
 }
-static void shuffle(u8 *list,u8 n){
-    u8 i,t;
-    while(n>1){
-        i=roll(n);--n;
-        t=list[i];list[i]=list[n];list[n]=t;
+static void shuffle(u8 *list, u8 n) {
+    u8 i, t;
+    while (n > 1) {
+        i = roll(n);
+        --n;
+        t = list[i];
+        list[i] = list[n];
+        list[n] = t;
     }
 }
