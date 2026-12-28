@@ -17,9 +17,7 @@ PY
 python3 -m tests.test_import
 cp -R Makefile content engine pipeline tests "$work/"
 cd "$work"
-mkdir data
-make assets
-make -B
+make barnacle.crt
 diff -qr "$root/data" data
 cmp "$root/barnacle.crt" barnacle.crt
 echo "Generated files and cartridge match the checkout."
